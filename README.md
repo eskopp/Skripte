@@ -1,6 +1,6 @@
 # Skripte
 
-LaTeX sources of my scripts for university lectures, one folder per course and one subfolder per lecture. A script is made for revising a lecture: it explains the content in simple words and ends with exercises and solutions.
+LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul gibt es einen eigenen Ordner und für jede Vorlesung einen Unterordner. Die Skripte dienen der Nachbereitung der Vorlesungen: Sie erklären die Inhalte in verständlichen Worten und schließen mit Übungsaufgaben und Lösungen ab.
 
 ```
 Grundlagen-der-Chemie/
@@ -8,17 +8,17 @@ Grundlagen-der-Chemie/
     skript.tex
 ```
 
-## Build
+## PDF erstellen
 
 ```bash
 cd Grundlagen-der-Chemie/2026-12-09-Wasserstoffperoxid-und-Ozon
-pdflatex skript.tex   # run it three times for the table of contents
+pdflatex skript.tex   # Für das Inhaltsverzeichnis dreimal ausführen
 ```
 
-The packages come with a normal TeX Live installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` and `lmodern` on Debian and Ubuntu). PDFs are not stored in the repository. The workflow `Build` builds every `.tex` file and attaches the PDFs to the run as the artifact `pdfs`.
+Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede `.tex`-Datei und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit.
 
-## What is not here
+## Was hier nicht enthalten ist
 
-No photos of slides or the blackboard, no recordings and no transcripts. The scripts are written in my own words, and the figures are drawn with TikZ.
+Keine Fotos von Vorlesungsfolien oder Tafelbildern, keine Aufnahmen und keine Transkripte. Die Skripte sind in eigenen Worten verfasst, die Abbildungen werden mit TikZ erstellt.
 
-The scripts are written by a student and may contain mistakes. Open points are marked in the text.
+Die Skripte werden von einem Studenten erstellt und können Fehler enthalten. Offene Punkte sind im Text gekennzeichnet.
