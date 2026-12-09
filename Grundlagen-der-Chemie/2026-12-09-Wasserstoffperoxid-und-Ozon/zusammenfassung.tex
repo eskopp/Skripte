@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\angstrom}{\,\text{\AA}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{offen}{colback=orange!8, colframe=orange!70!black, title=Noch zu klären, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.3em]\large Vorlesung vom 9. Dezember 2026: Wasserstoffperoxid und Ozon}
+\author{Zusammenfassung aus Tafelbild, Folien, Versuchsaufbau und eigenen Notizen}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Wasserstoffperoxid \texorpdfstring{\chem{H_2O_2}}{H2O2}}
+
+\subsection{Aufbau}
+
+Wasserstoffperoxid hat die Formel \chem{H_2O_2}. Zwei Sauerstoffatome sind direkt miteinander verbunden, an jedem hängt ein Wasserstoffatom: \chem{H-O-O-H}.
+
+Das Molekül ist nicht flach. Die beiden \chem{O-H}-Gruppen liegen in zwei Ebenen, die gegeneinander verdreht sind wie die Seiten eines aufgeschlagenen Buches. Darum heißt die Form \emph{open-book-Struktur}.
+
+\begin{itemize}
+  \item Bindungslänge \chem{O-O}: $1{,}49\angstrom$ (berechnet: $1{,}48\angstrom$).
+  \item Winkel an der Tafel: $93{,}51^\circ$.
+  \item Die Sauerstoffatome haben hier die Oxidationszahl $-1$. In Wasser ist sie $-2$.
+\end{itemize}
+
+\subsection{Eigenschaften}
+
+\begin{itemize}
+  \item \chem{H_2O_2} ist stärker sauer als \chem{H_2O}.
+  \item Es ist \emph{metastabil}: Es hält sich eine Zeit lang, zerfällt aber von selbst. Die Reaktion lautet
+    \[
+      2\,\chem{H_2O_2} \longrightarrow 2\,\chem{H_2O} + \chem{O_2}.
+    \]
+  \item Katalysatoren beschleunigen den Zerfall, zum Beispiel fein verteilte Metalle oder Braunstein \chem{MnO_2}. Bekannt ist dieser Zerfall aus dem Flaschengeist-Experiment.
+  \item Salze mit dem Peroxid-Ion sind \chem{Na_2O_2} und \chem{BaO_2}.
+\end{itemize}
+
+\subsection{Herstellung}
+
+\textbf{Früher und im Labor:} Aus Bariumperoxid und Schwefelsäure entsteht Bariumsulfat, das ausfällt, und Wasserstoffperoxid:
+\[
+  \chem{BaO_2} + \chem{H_2SO_4} \longrightarrow \chem{BaSO_4} + \chem{H_2O_2}.
+\]
+
+\textbf{Technisch:} Das Anthrachinonverfahren. Wasserstoff lagert sich nicht direkt an Sauerstoff an. Er geht den Umweg über einen organischen Stoff, das 2-Ethylanthrachinon (Rest $\mathrm{R} = \mathrm{C_2H_5}$):
+
+\begin{enumerate}[label=\arabic*.]
+  \item Das Anthrachinon wird mit \chem{H_2} und einem Palladium-Katalysator zum Anthrahydrochinon (zwei \chem{OH}-Gruppen) umgesetzt.
+  \item Dieses reagiert mit \chem{O_2} zurück zum Anthrachinon (zwei \chem{C{=}O}-Gruppen) und bildet dabei \chem{H_2O_2}.
+\end{enumerate}
+
+Der organische Stoff kommt unverändert zurück und wird immer wieder benutzt. Verbraucht werden \chem{H_2} und \chem{O_2}. Man nennt das \emph{indirekte Anlagerung von H an Sauerstoff}.
+
+\subsection{Oxidationsmittel und Reduktionsmittel}
+
+\textbf{Als Oxidationsmittel} bildet \chem{H_2O_2} Peroxosäuren, zum Beispiel Peroxodischwefelsäure \chem{H_2S_2O_8}:
+\[
+  \chem{HO-SO_2-O-O-SO_2-OH}.
+\]
+Salze der Perborsäure stecken in vielen Waschmitteln. Daher kommt der Name \emph{Persil}.
+
+\textbf{Als Reduktionsmittel} wirkt \chem{H_2O_2} vor allem in alkalischer Lösung. Es gibt dann selbst Elektronen ab:
+\[
+  \chem{H_2O_2} \longrightarrow \chem{O_2} + 2\,\chem{H^+} + 2\,e^-.
+\]
+
+\subsection{Bedeutung für das Leben}
+
+\chem{H_2O_2} entsteht als Stoffwechselprodukt in lebenden Zellen. Es ist ein Zellgift und wird von besonderen Enzymen abgebaut.
+
+\begin{merke}
+Sauerstoff hat in \chem{H_2O_2} die Oxidationszahl $-1$. Es kann deshalb beides: zu $-2$ reduziert werden (Oxidationsmittel) oder zu $0$ im \chem{O_2} oxidiert werden (Reduktionsmittel).
+\end{merke}
+
+\section{Ozon \texorpdfstring{\chem{O_3}}{O3}}
+
+\subsection{Aufbau}
+
+Ozon besteht aus drei Sauerstoffatomen. Die Anordnung als geschlossener Ring (Dreieck) ist \emph{falsch}. Das Molekül ist gewinkelt.
+
+Man kann es mit zwei Formeln zeichnen, die sich nur in der Lage der Doppelbindung und der Ladungen unterscheiden. Die Wirklichkeit liegt dazwischen (\emph{Mesomerie}):
+
+\begin{center}
+\begin{tikzpicture}[
+    atom/.style={inner sep=1pt, font=\large},
+    charge/.style={circle, draw, inner sep=0pt, minimum size=9pt, font=\scriptsize},
+    dbl/.style={double distance=1.6pt, line width=0.4pt}]
+  \begin{scope}
+    \node[atom] (a) at (-1.1,0) {O};
+    \node[atom] (b) at (0,0.65) {O};
+    \node[atom] (c) at (1.1,0) {O};
+    \draw (a) -- (b);
+    \draw[dbl] (b) -- (c);
+    \node[charge] at (-1.1,0.55) {$-$};
+    \node[charge] at (0,1.25) {$+$};
+  \end{scope}
+  \draw[<->, thick] (1.9,0.3) -- (3.1,0.3);
+  \begin{scope}[xshift=5cm]
+    \node[atom] (a) at (-1.1,0) {O};
+    \node[atom] (b) at (0,0.65) {O};
+    \node[atom] (c) at (1.1,0) {O};
+    \draw[dbl] (a) -- (b);
+    \draw (b) -- (c);
+    \node[charge] at (1.1,0.55) {$-$};
+    \node[charge] at (0,1.25) {$+$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Keine der beiden Formeln stimmt allein. Die beiden Bindungen sind gleich lang und liegen zwischen einer Einfach- und einer Doppelbindung. Das ist wie beim Benzol: Die Elektronen sind verteilt (\emph{delokalisiert}). Man spricht vom \emph{aromatischen Zustand}.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Bindung & Länge & Art \\
+  \midrule
+  \chem{O-O} in \chem{H_2O_2} & $1{,}49\angstrom$ & Einfachbindung \\
+  \chem{O-O} in \chem{O_3} & $1{,}278\angstrom$ & 1,5-fach-Bindung \\
+  \chem{O=O} in \chem{O_2} & $1{,}21\angstrom$ & Doppelbindung \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Der Bindungswinkel in \chem{O_3} beträgt $116{,}49^\circ$.
+
+\subsection{Weitere Eigenschaften}
+
+\begin{itemize}
+  \item Siedepunkt: $-110{,}5\,^\circ\mathrm{C}$, Schmelzpunkt: $-192{,}5\,^\circ\mathrm{C}$ (Werte von der Tafel).
+  \item Ozon ist \emph{diamagnetisch}, anders als \chem{O_2}. Alle Elektronen sind gepaart.
+  \item Es ist ein sehr starkes Oxidationsmittel. Es zerstört Gummi und ist ein starkes Atemgift.
+  \item Nur wenige Stoffe oxidieren noch stärker: \chem{F_2}, \chem{H_4XeO_6} und \chem{KrF_2}.
+\end{itemize}
+
+\subsection{Das \texorpdfstring{$\pi$}{pi}-System}
+
+Die Folie zeigt die drei $p$-Orbitale, die senkrecht zur Molekülebene stehen, und wie sie sich zusammensetzen:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Orbital & Besetzung \\
+  \midrule
+  antibindend ($\pi^*$) & leer \\
+  nichtbindend & 2 Elektronen \\
+  bindend ($\pi^\mathrm{b}$) & 2 Elektronen \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Vier Elektronen verteilen sich so auf drei Atome. Man nennt das eine Drei-Zentren-Vier-Elektronen-Bindung. Daraus ergibt sich, dass die beiden \chem{O-O}-Bindungen gleich sind.
+
+\subsection{Bildung von Ozon}
+
+Ozon entsteht in zwei Schritten. Zuerst wird ein \chem{O_2}-Molekül gespalten. Das kostet Energie. Dann lagert sich ein Sauerstoffatom an ein weiteres \chem{O_2} an. Das setzt Energie frei.
+\begin{align*}
+  \chem{O_2} &\longrightarrow 2\,\chem{O} & \Delta H &= +494\ \mathrm{kJ/mol} & &\text{(endotherm)}\\
+  2\,\chem{O} + 2\,\chem{O_2} &\longrightarrow 2\,\chem{O_3} & \Delta H &= -210\ \mathrm{kJ/mol} & &\text{(exotherm)}\\
+  \cline{1-5}
+  3\,\chem{O_2} &\rightleftharpoons 2\,\chem{O_3} & \Delta H &= +284\ \mathrm{kJ/mol} & &\text{(endotherm)}
+\end{align*}
+
+Die Summe ist positiv: Insgesamt muss Energie zugeführt werden. Ozon ist deshalb energiereicher als Sauerstoff und zerfällt leicht wieder.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=0.0045cm, >=stealth]
+  \draw[->] (0,-60) -- (0,560) node[above] {$H$};
+  \draw[thick] (0.5,0) -- (2.5,0) node[midway, below] {$3\,\chem{O_2}$};
+  \draw[thick] (4,494) -- (6,494) node[midway, above] {$2\,\chem{O} + 2\,\chem{O_2}$};
+  \draw[thick] (7.5,284) -- (9.5,284) node[midway, below] {$2\,\chem{O_3}$};
+  \draw[->, red!70!black] (1.5,0) -- (1.5,490) ;
+  \draw[->, blue!70!black] (5,490) -- (5,290);
+  \node[red!70!black, right] at (1.5,250) {$+494$};
+  \node[blue!70!black, right] at (5,390) {$-210$};
+  \draw[dashed] (2.5,0) -- (9.5,0);
+  \draw[<->] (9.9,0) -- (9.9,284) node[midway, right] {$+284$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Wie man Ozon herstellt}
+
+Die Energie zur Spaltung des \chem{O_2}-Moleküls kann auf zwei Wegen zugeführt werden:
+
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Elektrisch} im \emph{Ozonisator} durch eine \emph{stille elektrische Entladung} in einem \chem{O_2}-Strom.
+  \item \textbf{Photochemisch} durch UV-Strahlung, zum Beispiel Sonnenlicht, UV-Lampen oder Laserlicht.
+\end{enumerate}
+
+Der Ozonisator besteht aus zwei ineinander steckenden Rohren. Zwischen ihnen liegt eine Spannung. Unten strömt \chem{O_2} hinein, oben kommt \chem{O_3} heraus.
+
+\subsection{Ozon in der Stratosphäre}
+
+In der oberen Atmosphäre halten zwei photochemische Prozesse die Ozonmenge konstant. Beide benötigen UV-Licht:
+\begin{align*}
+  \text{a)}\quad & \lambda < 242\ \mathrm{nm}: & \chem{O_2} &\longrightarrow 2\,\chem{O}\\
+  \text{b)}\quad & \lambda < 310\ \mathrm{nm}: & \chem{O_3} &\longrightarrow \chem{O_2} + \chem{O}
+\end{align*}
+
+Langwelligere UV-Strahlung wird nur absorbiert, wenn die Ozonschicht dick genug ist. Radikale wie Chloratome oder \chem{NO} bauen Ozon ab und lassen die Schicht dünner werden.
+
+\section{Versuche in der Vorlesung}
+
+\begin{itemize}
+  \item \textbf{Aufbau:} Eine Sauerstoffflasche mit Druckminderer ist an einen Ozongenerator angeschlossen. Dahinter stehen vier Waschflaschen in einer Reihe.
+  \item \textbf{Versuch mit Magnetrührer:} In einem Becherglas (600\,ml) ändert sich die Farbe der Lösung immer wieder: dunkelblau, blau, fast farblos, gelb, dann wieder dunkelblau. Das ist eine \emph{oszillierende Reaktion}.
+\end{itemize}
+
+\begin{offen}
+\begin{itemize}
+  \item Welche Reaktion lief im Becherglas ab, und welche Stoffe waren darin?
+  \item Was passierte in den Waschflaschen, und wofür war der Edelstahlzylinder?
+  \item Was hat die Perchlorsäure \chem{HClO_4} (Chlor mit Oxidationszahl $+7$) mit dem Ozon zu tun? Sie stand neben dem Ozon an der Tafel.
+  \item Nachtrag aus den Notizen: Chromperoxid, eine \emph{Schmetterlingsstruktur}, die Aktivierungsenergie und ein Energiediagramm zur oszillierenden Reaktion.
+\end{itemize}
+\end{offen}
+
+\end{document}
