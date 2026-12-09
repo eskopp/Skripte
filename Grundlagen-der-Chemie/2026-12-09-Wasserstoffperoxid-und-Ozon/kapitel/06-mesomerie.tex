@@ -1,0 +1,84 @@
+\chapter{Mesomerie bei Benzol und Perchlorsäure}
+\label{chap:mesomerie}
+
+Nach dem Ozon zog der Dozent zwei weitere Beispiele heran, um zu zeigen, wie delokalisierte Elektronen eine Verbindung stabilisieren: Benzol \zeit{0:43} und Perchlorsäure \zeit{0:47}.
+
+\section{Benzol}
+
+Aus der Schule kennt man die Kekulé-Formel mit drei Doppelbindungen im Sechsring \zeit{0:43}. Wenn sie wörtlich stimmte, müssten die Bindungen abwechselnd kurz (Doppelbindung) und lang (Einfachbindung) sein. Tatsächlich sind alle sechs Bindungen gleich lang \zeit{0:44}. Auch hier verteilen sich die Elektronen auf den ganzen Ring. Solche mesomeren Grenzstrukturen \emph{stabilisieren} das Molekül \zeit{0:45}. Man spricht vom \emph{aromatischen Zustand} \zeit{0:46}. Er gilt entsprechend für das Ozon.
+
+Eine Folge davon ist, dass man an Benzol nicht einfach etwas \emph{addieren} kann \zeit{0:46}. An gewöhnliche Doppelbindungen kann man zum Beispiel Brom addieren. Das passiert bei Benzol nicht, denn dabei würde der stabilisierte Ring zerstört. Die typische Reaktion aromatischer Verbindungen ist die \emph{Substitution} \zeit{0:47}: Ein Wasserstoffatom wird abgelöst, und an seine Stelle tritt ein anderes Atom oder eine Gruppe. Der Ring bleibt erhalten.
+
+\begin{ergaenzung}
+\textbf{Zahlen zum Benzol.} Alle \chem{C-C}-Bindungen im Benzol sind etwa $1{,}39\angstrom$ lang. Eine \chem{C-C}-Einfachbindung hat etwa $1{,}54\angstrom$, eine \chem{C=C}-Doppelbindung etwa $1{,}34\angstrom$. Die Bindungslänge liegt also dazwischen, wie beim Ozon.
+
+Die Stabilisierung lässt sich messen. Die Hydrierung von Cyclohexen setzt etwa $-120\kJmol$ frei. Für drei isolierte Doppelbindungen erwartet man $3\cdot(-120)=-360\kJmol$. Die Hydrierung von Benzol setzt aber nur etwa $-208\kJmol$ frei. Die Differenz von rund $150\kJmol$ ist die \emph{Resonanzenergie} (Stabilisierungsenergie) des Benzols.
+
+In der Hückel-Näherung (siehe Kapitel~\ref{chap:ozon}) ergeben sich für die sechs $\pi$-Elektronen die Energien $\alpha+2\beta$, zweimal $\alpha+\beta$, zweimal $\alpha-\beta$ und $\alpha-2\beta$. Die drei bindenden Orbitale sind besetzt, $E_\pi=6\alpha+8\beta$. Drei lokalisierte Doppelbindungen hätten $6\alpha+6\beta$. Der Gewinn ist $2\,|\beta|$.
+\end{ergaenzung}
+
+\section{Perchlorsäure und das Perchlorat-Ion}
+
+\subsection{Die Aussagen der Vorlesung}
+
+Anlass war die Frage nach starken Oxidationsmitteln \zeit{0:47}. Der Dozent erwähnte, dass diese Säure im verdünnten Zustand kaum ein Oxidationsmittel ist, im konzentrierten Zustand aber sehr explosiv, sodass sie bereits mit Staub aus der Luft explosionsartig reagieren kann \zeit{0:48}. Im Transkript steht hier \enquote{Chlorsäure}. Gemeint ist nach dem Zusammenhang die Perchlorsäure. Dann schrieb er die Perchlorsäure \chem{HClO_4} an die Tafel \zeit{0:48}.
+
+\begin{itemize}
+  \item Chlor hat darin die formale Oxidationszahl $+7$ \zeit{0:49}. Die Bindungselektronen gehören alle dem Sauerstoff, dem Chlor bleibt keines.
+  \item In diesem Zustand wäre das Chloratom ein \enquote{furchtbares Oxidationsmittel}. Es will unbedingt Elektronen haben \zeit{0:49}.
+  \item Gibt die Säure ihr Proton ab, entsteht das \emph{Perchlorat-Ion} \chem{ClO_4^-}. Das ist bei Zugabe von Wasser praktisch vollständig der Fall. Perchlorsäure ist eine der stärksten bekannten Säuren, stärker als Salpetersäure \zeit{0:50}.
+  \item In der Säure selbst können \enquote{vorne} keine mesomeren Grenzformen existieren, weil dort das Wasserstoffatom sitzt. Im Anion kann die Ladung \enquote{einmal herumlaufen}, und es sind mehrere gleichwertige Grenzformen möglich. Das stabilisiert das Anion \enquote{unglaublich}. Deshalb reagiert es nicht \zeit{0:50}.
+  \item Verhindert man diese Elektronenverschiebung, indem man ein Wasserstoffatom anbringt, ist es vorbei: Dann kann es explosionsartig reagieren \zeit{0:50}. Man soll deshalb sehr vorsichtig sein \zeit{0:51}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[atom/.style={font=\normalsize, inner sep=1pt}, x=1cm, y=1cm]
+  \node[atom] (cl) at (0,0) {Cl};
+  \node[atom] (o1) at (0,1.2) {O};
+  \node[atom] (o2) at (0,-1.2) {O};
+  \node[atom] (o3) at (1.4,0) {O};
+  \node[atom] (o4) at (-1.4,0) {O};
+  \draw (cl) -- (o1); \draw (cl) -- (o2); \draw (cl) -- (o3); \draw (cl) -- (o4);
+  \node[atom] at (-2.3,0) {H};
+  \draw (o4) -- (-2.1,0);
+  \node[font=\small] at (0,-2.0) {\chem{HClO_4}: Cl $+7$};
+  \begin{scope}[xshift=6cm]
+    \node[atom] (cl) at (0,0) {Cl};
+    \node[atom] (o1) at (0,1.2) {O};
+    \node[atom] (o2) at (0,-1.2) {O};
+    \node[atom] (o3) at (1.4,0) {O};
+    \node[atom] (o4) at (-1.4,0) {O};
+    \draw (cl) -- (o1); \draw (cl) -- (o2); \draw (cl) -- (o3); \draw (cl) -- (o4);
+    \node[font=\small] at (0,-2.0) {\chem{ClO_4^-}: vier gleiche O};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Perchlorsäure und Perchlorat-Ion (nur das Gerüst). Im Ion sind alle vier Sauerstoffatome gleichwertig, in der Säure trägt eines das Wasserstoffatom.}
+\end{center}
+
+\subsection{Richtigstellungen und Vertiefung}
+
+\begin{ergaenzung}
+\textbf{Auch die Säure hat Grenzformen.} Die Aussage \enquote{vorne gibt es keine mesomeren Grenzformen} ist vereinfacht. Auch in \chem{HClO_4} lassen sich für die \emph{drei} Sauerstoffatome ohne Wasserstoff mehrere gleichwertige Grenzformeln zeichnen. Der Unterschied liegt darin, dass das Sauerstoffatom mit dem Wasserstoff nicht an der Verteilung teilnimmt. Im \chem{ClO_4^-}-Ion sind dagegen \emph{alle vier} Sauerstoffatome gleichwertig, und die negative Ladung verteilt sich auf alle vier. Das Anion ist daher stärker stabilisiert als die Säure. Eben diese Stabilisierung des Anions erklärt die große Säurestärke: Die Abgabe des Protons ist günstig, weil das Anion so stabil ist. Der $\mathrm{p}K_\mathrm{s}$-Wert liegt bei etwa $-10$, bei Salpetersäure bei etwa $-1{,}4$.
+
+\textbf{Thermodynamik gegen Kinetik.} In der Vorlesung stand: \enquote{Das Anion reagiert nicht.} Das muss man genauer sagen. Chlor in der Oxidationsstufe $+7$ ist thermodynamisch ein starkes Oxidationsmittel (Standardpotential $E^\circ(\chem{ClO_4^-}/\chem{ClO_3^-})\approx +1{,}2\,\mathrm{V}$ in saurer Lösung). Das Perchlorat-Ion reagiert trotzdem in kalter, verdünnter Lösung praktisch nicht. Das liegt nicht an der Thermodynamik, sondern an der Kinetik: Die Reaktion hat eine hohe Aktivierungsbarriere. Die Sauerstoffatome schirmen das Chloratom ab, und es gibt keinen einfachen Reaktionsweg. Man sagt, das Ion ist \emph{kinetisch inert}. Deshalb verwendet man Perchlorate als \enquote{unauffällige} Gegenionen.
+
+Wird die Barriere überwunden, zum Beispiel durch hohe Temperatur und hohe Konzentration, oxidiert Perchlorsäure sehr heftig. Mit organischen Stoffen können explosive Gemische und explosive Ester entstehen.
+
+\textbf{Zur Beschreibung der Bindung.} Die Formel mit vier \chem{Cl=O}-Doppelbindungen und sieben Bindungen am Chlor ist ein Hilfsmittel. Moderne Rechnungen beschreiben die \chem{Cl-O}-Bindungen als stark polar, mit Beiträgen aus der sogenannten negativen Hyperkonjugation. Man braucht keine \enquote{erweiterte Oktettregel}, um die Struktur zu verstehen. Für das Skript genügt: Die Ladung ist im Ion über vier gleichwertige Sauerstoffatome verteilt.
+\end{ergaenzung}
+
+\subsection{Die Anekdote vom Abzug}
+
+Der Dozent erzählte eine Begebenheit aus der Praxis \zeit{0:51}: In einer Firma wurde regelmäßig mit Perchlorsäure gearbeitet, um bestimmte Legierungselemente aus Stählen in Lösung zu bringen (genannt wurde unter anderem Nickel), weil man dafür ein starkes Oxidationsmittel braucht. Die Dämpfe wurden im Abzug abgesaugt. Über lange Zeit hatten sich im Abzug Ablagerungen gebildet. Eines Tages zerlegte eine spontane Reaktion den Abzug komplett, und Steine flogen durch den Raum \zeit{0:53}. Zufällig stand niemand davor.
+
+\begin{achtung}
+Das Beispiel zeigt die Gefahr: Perchlorsäuredämpfe bilden in Abzugsrohren Perchlorate, die mit organischem Material explosive Gemische ergeben können. Perchlorsäure darf deshalb nur mit speziellen Abzügen mit Wasserwäsche und mit Schutzvorrichtungen verwendet werden. Die Anekdote gehört zum Vorlesungsinhalt, die Sicherheitsempfehlung ist ergänzt.
+\end{achtung}
+
+\begin{merke}
+\begin{itemize}
+  \item Mesomerie verteilt Elektronen oder Ladung über mehrere Atome. Das stabilisiert Moleküle und Ionen (Ozon, Benzol, Perchlorat).
+  \item Stabilisierung erklärt Messwerte (gleiche Bindungslängen), Reaktivität (Substitution statt Addition) und Säurestärke (stabiles Anion).
+  \item \enquote{Stabil} kann thermodynamisch oder kinetisch gemeint sein. Das Perchlorat-Ion ist kinetisch inert, nicht thermodynamisch.
+\end{itemize}
+\end{merke}

@@ -5,7 +5,9 @@ LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul 
 ```
 Grundlagen-der-Chemie/
   2026-12-09-Wasserstoffperoxid-und-Ozon/
-    skript.tex
+    skript.tex        Hauptdatei
+    kapitel/          ein Kapitel je Datei
+    bilder/           Fotos aus der Vorlesung (Ausschnitte)
 ```
 
 ## PDF erstellen
@@ -15,10 +17,12 @@ cd Grundlagen-der-Chemie/2026-12-09-Wasserstoffperoxid-und-Ozon
 pdflatex skript.tex   # Für das Inhaltsverzeichnis dreimal ausführen
 ```
 
-Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede `.tex`-Datei und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit.
+Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede Hauptdatei (jede `.tex`-Datei mit `\documentclass`) und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit.
 
-## Was hier nicht enthalten ist
+## Fotos und Rechte
 
-Keine Fotos von Vorlesungsfolien oder Tafelbildern, keine Aufnahmen und keine Transkripte. Die Skripte sind in eigenen Worten verfasst, die Abbildungen werden mit TikZ erstellt.
+Die Skripte enthalten Ausschnitte von Fotos aus der Vorlesung (Folien, Tafelbilder, Versuche). Es sind keine Personen zu sehen, und die Metadaten (zum Beispiel der Aufnahmeort) sind entfernt. Die Inhalte der Folien und Tafelbilder stammen vom Dozenten. Die MIT-Lizenz gilt für den selbst geschriebenen Text und die selbst gezeichneten Abbildungen, nicht für Rechte Dritter an den abgebildeten Vorlesungsinhalten.
 
-Die Skripte werden von einem Studenten erstellt und können Fehler enthalten. Offene Punkte sind im Text gekennzeichnet.
+Nicht enthalten sind Tonaufnahmen und Transkripte.
+
+Die Skripte werden von einem Studenten erstellt und können Fehler enthalten. Offene Punkte sind im Text gekennzeichnet (oranger Kasten).

@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,a4paper]{report}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -7,484 +7,89 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, calc}
 \usepackage[most]{tcolorbox}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6em}
 \setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
 
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Chemische Formeln und Einheiten
 \newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
 \newcommand{\angstrom}{\,\text{\AA}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
 
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 09:09 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3 \emph{Eigene Aufnahme in der Vorlesung, #4 Uhr.}}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres
 \newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
 \newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
-\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Unsichere Rekonstruktion, fonttitle=\bfseries, breakable}
 
-\title{Grundlagen der Chemie\\[0.3em]\large Skript zur Vorlesung vom 9. Dezember 2026\\Sauerstoff, Wasserstoffperoxid und Ozon}
-\author{Zum Nacharbeiten}
+\title{Grundlagen der Chemie\\[0.4em]\Large Skript zur Vorlesung vom 9.~Dezember 2026\\[0.2em]Sauerstoff, Wasserstoffperoxid, Ozon und chemische Oszillationen}
+\author{Zum Nacharbeiten, für Studierende der Technischen Physik}
 \date{}
 
 \begin{document}
 \maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 9.~Dezember 2026 nach. Es folgt dem Inhalt der Vorlesung, erklärt aber auch die physikalischen Grundlagen dahinter: Thermodynamik und Kinetik, Molekülorbitaltheorie, Magnetismus und nichtlineare Dynamik chemischer Oszillationen. Grundlage sind Tafelbilder, Folien, Versuche, eigene Mitschrift und die Tonaufnahme der Vorlesung. Zahlenwerte wurden mit Fachliteratur verglichen. Wo die Vorlesung und die Literatur abweichen, steht beides.
+\end{abstract}
+
 \tableofcontents
 
-\bigskip
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
 
-\begin{tcolorbox}[colback=gray!8, colframe=gray!50, title=Worum es geht]
-In dieser Vorlesung ging es um den Sauerstoff und seine wichtigen Verbindungen: das Wasserstoffperoxid \chem{H_2O_2} und das Ozon \chem{O_3}. An ihnen lernt man drei Ideen, die in der ganzen Chemie wiederkommen: \emph{Oxidationszahlen}, \emph{Mesomerie} (verteilte Elektronen) und \emph{Katalyse} (Reaktionen beschleunigen).
-
-Dieses Skript fasst Tafel, Folien, Versuche und eigene Notizen zusammen. Am Ende stehen Übungsfragen mit Lösungen.
-\end{tcolorbox}
-
-%--------------------------------------------------------------------
-\section{Zum Einstieg: Sauerstoff}
-
-Unsere Luft besteht zu etwa einem Fünftel aus Sauerstoff. Ändert man die Konzentration oder die Oberfläche eines Stoffes, ändert sich die Reaktionsgeschwindigkeit stark. Das hatten wir schon beim Eisen gesehen: Sehr fein verteiltes Eisen reagiert viel heftiger als ein Eisenstück.
-
-\subsection{Wie klein darf Eisen sein?}
-
-Wie viele Atome nötig sind, damit ein Stoff seine bekannten Eigenschaften zeigt, hängt von der Teilchenzahl ab. Ein einzelnes Eisenatom oder ein kleiner Cluster aus bis zu etwa 50 Atomen zeigt noch nicht die Eigenschaften von metallischem Eisen. Erst bei ungefähr 100 bis 500 Atomen verhält sich das Eisen wie Eisen.
-
-Ein Beispiel aus der Technik sind Magnetbänder. Ferromagnetische Stoffe bestehen aus kleinen Bereichen, in denen die magnetischen Momente der Atome gleich ausgerichtet sind, den \emph{Weiss-Bezirken}. Für hohe Speicherdichten nimmt man ultradünne, nicht kristalline (amorphe) Eisenschichten. Man erhält sie, indem man flüssiges Eisen auf eine stark gekühlte Trommel spritzt und es so schnell abkühlt, dass es nicht kristallisiert.
-
-\subsection{Flüssiger Sauerstoff}
-
-Zur Vorführung gab es flüssigen Sauerstoff. Er ist hellblau, darum sind Sauerstoffflaschen blau gekennzeichnet. Die Konzentration von Sauerstoff ist in der Flüssigkeit viel höher als im Gas. Eine angezündete Zigarette brennt darin sehr schnell ab. Das zeigt, wie stark die Sauerstoffkonzentration die Reaktionsgeschwindigkeit bestimmt.
-
-\begin{achtung}
-Gasflaschen stehen unter Druck. Gefährlich ist weniger ein Explosionsrisiko der Flasche selbst als ein defektes Ventil. Konzentrierte Oxidationsmittel wie flüssiger Sauerstoff dürfen nur in fachgerechter Laborumgebung benutzt werden.
-\end{achtung}
-
-%--------------------------------------------------------------------
-\section{Wasserstoffperoxid \texorpdfstring{\chem{H_2O_2}}{H2O2}}
-
-\subsection{Aufbau}
-
-Früher hieß die Verbindung Wasserstoffsuperoxid. Die Formel ist \chem{H_2O_2}: Zwei Sauerstoffatome sind direkt miteinander verbunden, an jedem hängt ein Wasserstoffatom, also \chem{H-O-O-H}.
-
-Das Molekül ist nicht flach. Die beiden \chem{O-H}-Gruppen liegen in zwei Ebenen, die gegeneinander verdreht sind wie die Seiten eines aufgeschlagenen Buches. Darum heißt die Form \emph{open-book-Struktur}.
-
-\begin{center}
-\begin{tikzpicture}[atom/.style={font=\large, inner sep=1pt}, x=1cm, y=1cm]
-  \fill[blue!12] (0,0) -- (2,0) -- (1.5,-1.4) -- (-0.7,-1.4) -- cycle;
-  \fill[green!12] (0,0) -- (2,0) -- (2.7,1.2) -- (0.6,1.2) -- cycle;
-  \draw[blue!40] (0,0) -- (2,0) -- (1.5,-1.4) -- (-0.7,-1.4) -- cycle;
-  \draw[green!50!black!40] (0,0) -- (2,0) -- (2.7,1.2) -- (0.6,1.2) -- cycle;
-  \node[atom] (o1) at (0,0) {O};
-  \node[atom] (o2) at (2,0) {O};
-  \node[atom] (h1) at (-0.8,-1.1) {H};
-  \node[atom] (h2) at (2.8,1.0) {H};
-  \draw (o1) -- (o2);
-  \draw (o1) -- (h1);
-  \draw (o2) -- (h2);
-  \node[above=2pt] at (1,0.05) {\small $1{,}49\angstrom$};
-  \node[below right, font=\small] at (3.4,-0.2) {Skizze, nicht maßstäblich};
-\end{tikzpicture}
-\end{center}
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von drei Sorten, die man am Aussehen erkennt:
 
 \begin{itemize}
-  \item Bindungslänge \chem{O-O}: $1{,}49\angstrom$ gemessen, $1{,}48\angstrom$ berechnet.
-  \item Winkel an der Tafel: $93{,}51^\circ$. Das Buch ist also etwas weiter als rechtwinklig geöffnet.
-  \item Die Sauerstoffatome haben die Oxidationszahl $-1$. In Wasser ist sie $-2$.
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind fachliche Ergänzungen aus der Literatur. Sie standen nicht in der Vorlesung und sind zum Verstehen und zum Prüfen der Zahlen gedacht.
+  \item \textbf{Orange Kästen} sind unsichere Rekonstruktionen. Hier fehlen Quellen, oder die Aufnahme war nicht zu verstehen.
 \end{itemize}
 
-\subsection{Formale Oxidationszahlen}
-
-Die Oxidationszahl ordnet man nach festen Regeln zu. Sie sagt nicht, dass ein Atom wirklich so geladen ist.
-
-\begin{enumerate}[label=\roman*)]
-  \item Bindungselektronen einer polaren Bindung gehören ganz dem elektronegativeren Partner.
-  \item Bei einer Bindung zwischen zwei gleichen Atomen wird das Elektronenpaar genau in der Mitte geteilt.
-  \item Freie Elektronenpaare bleiben beim Atom.
-\end{enumerate}
-
-\textbf{Beispiel \chem{H_2O_2}.} Wasserstoff ist weniger elektronegativ als Sauerstoff. Das Elektronenpaar der \chem{O-H}-Bindung gehört deshalb dem Sauerstoff, und der Wasserstoff bekommt $+1$. Ein Sauerstoffatom zählt dann:
-\[
-  \underbrace{4}_{\text{freie Paare}} + \underbrace{2}_{\text{O--H-Bindung}} + \underbrace{1}_{\text{halbe O--O-Bindung}} = 7\ \text{Elektronen}.
-\]
-Ein Element der 6. Hauptgruppe hat im Grundzustand 6 Valenzelektronen. Mit 7 hat das Atom ein Elektron zu viel, also $-1$.
-
-\textbf{Beispiel \chem{HClO_4}.} Der Sauerstoff zieht alle Bindungselektronen an sich ($-2$ je Atom), Wasserstoff hat $+1$. Dem Chlor der 7. Hauptgruppe bleiben rechnerisch 0 Valenzelektronen: Oxidationszahl $+7$.
-
-\subsection{Eigenschaften}
-
-\begin{itemize}
-  \item \chem{H_2O_2} ist stärker sauer als \chem{H_2O}: Die Protonen lassen sich leichter abspalten.
-  \item Es ist \emph{metastabil}: Es hält sich eine Zeit lang, zerfällt aber von selbst und stark exotherm:
-    \[
-      2\,\chem{H_2O_2} \longrightarrow 2\,\chem{H_2O} + \chem{O_2}.
-    \]
-  \item Katalysatoren beschleunigen den Zerfall, zum Beispiel fein verteilte Metalle oder Braunstein \chem{MnO_2}. In Zellen übernehmen das Enzyme.
-  \item Das kennen wir aus dem Flaschengeist-Experiment: Dort wird zuerst Kaliumpermanganat zu \chem{MnO_2} reduziert, und dieses \chem{MnO_2} katalysiert dann den weiteren Zerfall. Es entstehen sehr stark exotherm Wasser und Sauerstoff.
-  \item Salze mit dem Peroxid-Ion sind \chem{Na_2O_2} und \chem{BaO_2}.
-\end{itemize}
-
-\subsection{Herstellung}
-
-\textbf{Früher und im Labor.} Aus Bariumperoxid und Schwefelsäure entsteht Bariumsulfat, das ausfällt, und Wasserstoffperoxid:
-\[
-  \chem{BaO_2} + \chem{H_2SO_4} \longrightarrow \chem{BaSO_4}\downarrow + \chem{H_2O_2}.
-\]
-Das Prinzip dahinter: Eine starke Säure verdrängt eine schwache Säure aus ihrem Salz. Hier ist \chem{H_2O_2} die schwache, \chem{H_2SO_4} die starke Säure. Heute ist das nicht mehr die Methode der Wahl, aber es geht gut für kleine Mengen.
-
-\textbf{Technisch: Anthrachinonverfahren.} Wasserstoff und Sauerstoff werden nicht direkt zusammengebracht. Der Wasserstoff nimmt den Umweg über einen organischen Stoff, das 2-Ethylanthrachinon (Rest $\mathrm{R}=\mathrm{C_2H_5}$). Man nennt das \emph{indirekte Anlagerung von H an Sauerstoff}.
-
-\begin{center}
-\begin{tikzpicture}[
-    box/.style={draw, rounded corners, align=center, minimum width=3.6cm, minimum height=1.1cm, font=\small},
-    >=Stealth]
-  \node[box] (hydro) at (0,0) {Anthrahydrochinon\\(zwei \chem{OH}-Gruppen)};
-  \node[box] (chinon) at (7,0) {Anthrachinon\\(zwei \chem{C{=}O}-Gruppen)};
-  \draw[->, thick] ([yshift=0.25cm]hydro.east) -- node[above, font=\small] {$+\ \chem{O_2}$} ([yshift=0.25cm]chinon.west);
-  \draw[->, thick] ([yshift=-0.25cm]chinon.west) -- node[below, font=\small] {$+\ \chem{H_2}$, Pd-Katalysator} ([yshift=-0.25cm]hydro.east);
-  \node[font=\small] at (3.5,1.0) {$\Rightarrow\ \chem{H_2O_2}$ entsteht};
-\end{tikzpicture}
-\end{center}
-
-Der organische Stoff kommt unverändert zurück und wird immer wieder benutzt. Verbraucht werden nur \chem{H_2} und \chem{O_2}.
-
-\subsection{Oxidationsmittel und Reduktionsmittel}
-
-\textbf{Als Oxidationsmittel} bildet \chem{H_2O_2} Peroxosäuren, zum Beispiel Peroxodischwefelsäure \chem{H_2S_2O_8}. Sie enthält zwischen zwei Schwefelgruppen eine \chem{O-O}-Brücke:
-\[
-  \chem{HO-SO_2-O-O-SO_2-OH}.
-\]
-Salze der Perborsäure stecken in vielen Waschmitteln. Daher kommt der Name \emph{Persil}: \emph{Per}borat und \emph{Sil}ikat.
-
-\textbf{Als Reduktionsmittel} wirkt \chem{H_2O_2} vor allem in alkalischer Lösung. Es gibt dann selbst Elektronen ab:
-\[
-  \chem{H_2O_2} \longrightarrow \chem{O_2} + 2\,\chem{H^+} + 2\,e^-.
-\]
-
-\begin{merke}
-Sauerstoff hat in \chem{H_2O_2} die Oxidationszahl $-1$, genau zwischen $-2$ (in Wasser) und $0$ (in \chem{O_2}). Deshalb kann \chem{H_2O_2} beides: zu $-2$ reduziert werden (Oxidationsmittel) oder zu $0$ oxidiert werden (Reduktionsmittel). Wer beides kann, heißt \emph{redox-amphoter}. Es hängt vom Reaktionspartner ab, was passiert.
-\end{merke}
-
-\subsection{Bedeutung für das Leben}
-
-\chem{H_2O_2} entsteht als Stoffwechselprodukt in lebenden Zellen. Es ist ein Zellgift und wird von besonderen Enzymen abgebaut (zum Beispiel Katalase und Dismutase).
-
-%--------------------------------------------------------------------
-\section{Ozon \texorpdfstring{\chem{O_3}}{O3}}
-
-\subsection{Aufbau und Mesomerie}
-
-Ozon besteht aus drei Sauerstoffatomen. Die Anordnung als geschlossener Ring (Dreieck) ist \emph{falsch}. Das Molekül ist gewinkelt.
-
-Man kann es mit zwei Formeln zeichnen, die sich nur in der Lage der Doppelbindung und der Ladungen unterscheiden. Die Wirklichkeit liegt dazwischen. Das nennt man \emph{Mesomerie}, und die beiden Formeln heißen \emph{mesomere Grenzformen}:
-
-\begin{center}
-\begin{tikzpicture}[
-    atom/.style={inner sep=1pt, font=\large},
-    charge/.style={circle, draw, inner sep=0pt, minimum size=9pt, font=\scriptsize},
-    dbl/.style={double distance=1.6pt, line width=0.4pt}]
-  \begin{scope}
-    \node[atom] (a) at (-1.1,0) {O};
-    \node[atom] (b) at (0,0.65) {O};
-    \node[atom] (c) at (1.1,0) {O};
-    \draw (a) -- (b);
-    \draw[dbl] (b) -- (c);
-    \node[charge] at (-1.1,0.55) {$-$};
-    \node[charge] at (0,1.25) {$+$};
-  \end{scope}
-  \draw[<->, thick] (1.9,0.3) -- (3.1,0.3);
-  \begin{scope}[xshift=5cm]
-    \node[atom] (a) at (-1.1,0) {O};
-    \node[atom] (b) at (0,0.65) {O};
-    \node[atom] (c) at (1.1,0) {O};
-    \draw[dbl] (a) -- (b);
-    \draw (b) -- (c);
-    \node[charge] at (1.1,0.55) {$-$};
-    \node[charge] at (0,1.25) {$+$};
-  \end{scope}
-\end{tikzpicture}
-\end{center}
-
-Keine der beiden Formeln stimmt allein. Die beiden Bindungen sind gleich lang und liegen zwischen einer Einfach- und einer Doppelbindung. Das Molekül wechselt nicht schnell zwischen den beiden Formen hin und her, sondern ist eine \emph{Mischform} mit gleichmäßig verteilten Elektronen.
-
-\textbf{Regeln für mesomere Grenzformen:}
-\begin{itemize}
-  \item Man darf nur Elektronen und Ladungen verschieben, niemals Atome.
-  \item Eine Grenzform ist umso unwahrscheinlicher, je mehr Ladungen getrennt werden.
-  \item Haben zwei Formen gleich viele Ladungen, sind sie gleichwertig. Das ist beim Ozon der Fall.
-\end{itemize}
-
-\textbf{Messwerte.} Der Bindungswinkel in \chem{O_3} beträgt $116{,}49^\circ$.
-
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-  \toprule
-  Bindung & Länge & Art \\
-  \midrule
-  \chem{O-O} in \chem{H_2O_2} & $1{,}49\angstrom$ & Einfachbindung \\
-  \chem{O-O} in \chem{O_3} & $1{,}278\angstrom$ & 1,5-fach-Bindung \\
-  \chem{O=O} in \chem{O_2} & $1{,}21\angstrom$ & Doppelbindung \\
-  \bottomrule
-\end{tabular}
-\end{center}
-
-Die Länge von Ozon liegt genau zwischen Einfach- und Doppelbindung. Das ist der Beweis für die Mesomerie.
-
-\subsection{Vergleich mit Benzol}
-
-Mit der Kekulé-Formel müsste Benzol drei kurze und drei lange Bindungen im Wechsel haben. Tatsächlich sind alle sechs gleich lang. Die verteilten Elektronen stabilisieren den Ring. Man spricht vom \emph{aromatischen Zustand}.
-
-Eine Folge: An Benzol kann man nicht einfach etwas addieren, zum Beispiel Brom an eine Doppelbindung, wie man es sonst von Doppelbindungen kennt. Die typische Reaktion ist die \emph{Substitution}: Ein Atom wird abgelöst und durch ein anderes ersetzt.
-
-\subsection{Das \texorpdfstring{$\pi$}{pi}-System im Molekülorbitalbild}
-
-Die drei $p$-Orbitale, die senkrecht zur Molekülebene stehen, setzen sich zu drei Molekülorbitalen zusammen (Linearkombination). Je nach Vorzeichen der Wellenfunktion überlappen sie bindend, nichtbindend oder antibindend.
-
-\begin{center}
-\begin{tikzpicture}[>=Stealth]
-  \draw[thick] (0,0) -- (2,0) node[right] {bindend ($\pi^\mathrm{b}$)};
-  \draw[thick] (0,1.6) -- (2,1.6) node[right] {nichtbindend};
-  \draw[thick] (0,3.2) -- (2,3.2) node[right] {antibindend ($\pi^*$)};
-  \node at (1,0.35) {$\uparrow\downarrow$};
-  \node at (1,1.95) {$\uparrow\downarrow$};
-  \draw[->] (-0.6,-0.2) -- (-0.6,3.5) node[above] {$E$};
-\end{tikzpicture}
-\end{center}
-
-Vier Elektronen verteilen sich auf drei Atome: zwei im bindenden, zwei im nichtbindenden Orbital. Das antibindende bleibt leer. Man nennt das eine \emph{Drei-Zentren-Vier-Elektronen-Bindung}. Daraus ergibt sich, dass die beiden \chem{O-O}-Bindungen gleich sind und zusammen 1,5-fach zählen.
-
-\subsection{Mesomerie bei der Perchlorsäure \texorpdfstring{\chem{HClO_4}}{HClO4}}
-
-Als zweites Beispiel stand die Perchlorsäure an der Tafel. Chlor hat darin die Oxidationszahl $+7$.
-
-\begin{itemize}
-  \item In der Säure \chem{HClO_4} selbst gibt es keine mesomeren Grenzformen, denn das Wasserstoffatom hängt fest an einem Sauerstoff.
-  \item Gibt die Säure ihr Proton ab, entsteht das Perchlorat-Ion \chem{ClO_4^-}. Dort kann die Ladung über alle vier Sauerstoffatome wandern. Das stabilisiert das Ion sehr stark.
-  \item Darum ist Perchlorsäure eine der stärksten Säuren, stärker als Salpetersäure. Und darum ist das Perchlorat-Ion kaum noch ein Oxidationsmittel, obwohl Chlor mit $+7$ eigentlich Elektronen aufnehmen will.
-  \item Wo das Wasserstoffatom die Verteilung der Elektronen verhindert, ist Perchlorsäure dagegen ein sehr starkes Oxidationsmittel. Konzentriert ist sie explosiv, verdünnt kaum.
-\end{itemize}
-
-\subsection{Weitere Eigenschaften}
-
-\begin{itemize}
-  \item Siedepunkt: $-110{,}5\,^\circ\mathrm{C}$, Schmelzpunkt: $-192{,}5\,^\circ\mathrm{C}$ (Werte von der Tafel).
-  \item Festes Ozon neigt zur spontanen Detonation. Das Ausfrieren von Ozon ist deshalb gefährlich.
-  \item Ozon ist \emph{diamagnetisch}, anders als \chem{O_2}. Alle Elektronen sind gepaart.
-  \item Es ist ein sehr starkes Oxidationsmittel. Es zerstört Gummi, bleicht, tötet Bakterien ab und ist ein starkes Atemgift.
-  \item Nur wenige Stoffe oxidieren noch stärker: \chem{F_2}, \chem{H_4XeO_6} und \chem{KrF_2}.
-  \item Technisch dient es zum Beispiel zur Entkeimung von Trinkwasser und Schwimmbadwasser. Früher nahm man dafür Chlor. Chlor bleibt viel länger im Wasser, Ozon ist nicht stabil. Darum muss man das Wasser beim Ozon ständig umwälzen und neu ozonisieren.
-\end{itemize}
-
-\subsection{Bildung von Ozon}
-
-Ozon entsteht in zwei Schritten. Zuerst wird ein \chem{O_2}-Molekül gespalten. Das kostet Energie. Dann lagert sich ein Sauerstoffatom an ein weiteres \chem{O_2} an. Das setzt Energie frei.
-\begin{align*}
-  \chem{O_2} &\longrightarrow 2\,\chem{O} & \Delta H &= +494\ \mathrm{kJ/mol} & &\text{(endotherm)}\\
-  2\,\chem{O} + 2\,\chem{O_2} &\longrightarrow 2\,\chem{O_3} & \Delta H &= -210\ \mathrm{kJ/mol} & &\text{(exotherm)}\\
-  \cline{1-5}
-  3\,\chem{O_2} &\rightleftharpoons 2\,\chem{O_3} & \Delta H &= +284\ \mathrm{kJ/mol} & &\text{(endotherm)}
-\end{align*}
-
-Die Summe ist positiv: Insgesamt muss Energie zugeführt werden. Ozon ist deshalb energiereicher als Sauerstoff und zerfällt leicht wieder.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm, y=0.0045cm, >=stealth]
-  \draw[->] (0,-60) -- (0,560) node[above] {$H$};
-  \draw[thick] (0.5,0) -- (2.5,0) node[midway, below] {$3\,\chem{O_2}$};
-  \draw[thick] (4,494) -- (6,494) node[midway, above] {$2\,\chem{O} + 2\,\chem{O_2}$};
-  \draw[thick] (7.5,284) -- (9.5,284) node[midway, below] {$2\,\chem{O_3}$};
-  \draw[->, red!70!black] (1.5,0) -- (1.5,490) ;
-  \draw[->, blue!70!black] (5,490) -- (5,290);
-  \node[red!70!black, right] at (1.5,250) {$+494$};
-  \node[blue!70!black, right] at (5,390) {$-210$};
-  \draw[dashed] (2.5,0) -- (9.5,0);
-  \draw[<->] (9.9,0) -- (9.9,284) node[midway, right] {$+284$};
-\end{tikzpicture}
-\end{center}
-
-\subsection{Wie man Ozon herstellt}
-
-Die Energie zur Spaltung des \chem{O_2}-Moleküls kann auf zwei Wegen zugeführt werden:
-
-\begin{enumerate}[label=\alph*)]
-  \item \textbf{Elektrisch} im \emph{Ozonisator} durch eine \emph{stille elektrische Entladung} in einem \chem{O_2}-Strom.
-  \item \textbf{Photochemisch} durch UV-Strahlung, zum Beispiel Sonnenlicht, UV-Lampen oder Laserlicht.
-\end{enumerate}
-
-Der Ozonisator besteht aus zwei ineinander steckenden (konzentrischen) Rohren, die an eine Hochspannung angeschlossen sind. Unten strömt \chem{O_2} hinein, oben kommt \chem{O_3} heraus. Zwischen den Rohren brennt die stille Entladung, die genau die Energie liefert, die zum Spalten der \chem{O_2}-Moleküle nötig ist.
-
-\begin{center}
-\begin{tikzpicture}[>=Stealth]
-  \draw[thick] (0,0) rectangle (1.6,3.2);
-  \draw[thick, fill=gray!15] (0.5,0.2) rectangle (1.1,3.0);
-  \draw (-0.9,1.6) -- (0,1.6) node[pos=0, left] {$\ominus$};
-  \draw (1.6,1.6) -- (2.5,1.6) node[right] {$\oplus$};
-  \draw[->, thick] (0.4,-0.9) -- (0.4,0.1) node[pos=0, below] {\chem{O_2}};
-  \draw[->, thick] (1.2,-0.9) -- (1.2,0.1) node[pos=0, below] {\chem{O_2}};
-  \draw[->, thick] (0.8,3.2) -- (0.8,4.0) node[above] {\chem{O_3}};
-  \node[font=\small, align=left] at (4.7,2.4) {stille elektrische\\Entladung zwischen\\den beiden Rohren};
-\end{tikzpicture}
-\end{center}
-
-Auch in der Natur entsteht Ozon durch UV-Strahlung. Darum steigt die Ozonkonzentration am Boden im Sommer bei bestimmten Wetterlagen an.
-
-\subsection{Ozon in der Stratosphäre}
-
-In der oberen Atmosphäre halten zwei photochemische Prozesse die Ozonmenge konstant. Beide benötigen UV-Licht:
-\begin{align*}
-  \text{a)}\quad & \lambda < 242\ \mathrm{nm}: & \chem{O_2} &\longrightarrow 2\,\chem{O}\\
-  \text{b)}\quad & \lambda < 310\ \mathrm{nm}: & \chem{O_3} &\longrightarrow \chem{O_2} + \chem{O}
-\end{align*}
-
-Langwelligere UV-Strahlung wird nur absorbiert, wenn die Ozonschicht dick genug ist. Radikale wie Chloratome oder \chem{NO} bauen Ozon ab und lassen die Schicht dünner werden. Das ist der Grund, warum Fluorchlorkohlenwasserstoffe (FCKW) die Ozonschicht schädigen.
-
-%--------------------------------------------------------------------
-\section{Versuche in der Vorlesung}
-
-\subsection{Ozon nachweisen}
-
-Das Ozon aus dem Ozongenerator wurde durch mehrere Waschflaschen in einer Reihe geleitet:
-
-\begin{center}
-\begin{tikzpicture}[
-    node distance=0.5cm,
-    box/.style={draw, rounded corners, align=center, text width=2.3cm, minimum height=1.4cm, font=\footnotesize},
-    >=Stealth]
-  \node[box] (o2) {\chem{O_2}-Flasche};
-  \node[box, right=of o2] (gen) {Ozon\-generator};
-  \node[box, right=of gen] (w1) {Wasch\-flasche 1: blau};
-  \node[box, right=of w1] (w2) {Wasch\-flasche 2: \chem{KI}};
-  \node[box, right=of w2] (w3) {Wasch\-flasche 3: fängt Ozon ab};
-  \draw[->, thick] (o2) -- (gen);
-  \draw[->, thick] (gen) -- (w1);
-  \draw[->, thick] (w1) -- (w2);
-  \draw[->, thick] (w2) -- (w3);
-\end{tikzpicture}
-\end{center}
-
-\begin{itemize}
-  \item \textbf{Erste Waschflasche:} blau gefärbt. Wird die Farbe oxidiert, entfärbt sie sich. Das dauert etwas länger.
-  \item \textbf{Zweite Waschflasche:} Kaliumiodid. Ozon oxidiert das Iodid zu Iod, die Lösung wird braun:
-    \[
-      \chem{O_3} + 2\,\chem{I^-} + \chem{H_2O} \longrightarrow \chem{I_2} + \chem{O_2} + 2\,\chem{OH^-}.
-    \]
-    Diese Flasche reagierte zuerst.
-  \item \textbf{Weitere Flasche:} Sie fängt überschüssiges Ozon ab, damit es nicht in den Raum gelangt.
-\end{itemize}
-
-\subsection{Wasserstoff herstellen: Kipp'scher Apparat}
-
-Klassisch gewinnt man Wasserstoff aus Zink und Salzsäure:
-\[
-  \chem{Zn} + 2\,\chem{HCl} \longrightarrow \chem{ZnCl_2} + \chem{H_2}\uparrow.
-\]
-Im Kipp'schen Apparat regelt sich die Gasentwicklung selbst. Bei geschlossenem Hahn drückt das entstehende Gas die Säure vom Zink weg, und die Reaktion hört auf. Wird Gas entnommen, sinkt der Druck, die Säure steigt wieder, und die Reaktion läuft weiter.
-
-\subsection{Döbereiner-Feuerzeug}
-
-Wasserstoff und Sauerstoff reagieren stark exotherm zu Wasser (Knallgas). Trotzdem passiert bei Raumtemperatur nichts, denn die Reaktion braucht eine \emph{Aktivierungsenergie}. Ein Katalysator senkt diese Schwelle. Sehr gut eignet sich Platin mit großer Oberfläche, hier ein Platinschwamm (auf Asbest). Er wird zuerst ausgeglüht, damit er aktiv ist.
-
-Strömt Wasserstoff auf den Platinschwamm, entzündet er sich an der Luft von selbst. Das ist das Prinzip des Döbereiner-Feuerzeugs, benannt nach dem Chemiker aus Jena. Es war im 19.~Jahrhundert ein teures Prestigeobjekt.
-
-\subsection{Chromperoxid \texorpdfstring{\chem{CrO_5}}{CrO5}}
-
-Zu den Peroxidverbindungen gehört das tiefblaue Chromperoxid \chem{CrO_5} mit einer \emph{Schmetterlingsstruktur}. Es dient dem Nachweis von Chrom.
-
-\begin{itemize}
-  \item Versuch: Kaliumdichromat wird mit Wasserstoffperoxid versetzt. Es entsteht die blaue Verbindung, die man mit Diethylether ausschütteln kann.
-  \item Warum gilt hier nicht die einfache Rechnung? Mit fünf Sauerstoffatomen zu je $-2$ käme man auf Chrom $+10$. Das ist falsch. In \chem{CrO_5} stecken zwei Peroxogruppen (O mit $-1$) und ein normales Oxo-Sauerstoffatom. Chrom hat darin $+6$.
-\end{itemize}
-
-\subsection{Oszillierende Reaktion}
-
-In einem Becherglas auf dem Magnetrührer wurden mehrere Lösungen (A, B und C) zusammengegeben. Die Farbe wechselt danach immer wieder: dunkelblau, blau, fast farblos, gelblich, wieder dunkelblau. Iod ist an der Reaktion beteiligt. Der Mechanismus ist kompliziert. Die Zyklen werden im Lauf der Zeit kürzer.
-
-Eine normale exotherme Reaktion läuft von den Ausgangsstoffen über eine Aktivierungsenergie zu den energieärmeren Produkten. Eine oszillierende Reaktion schwankt dagegen um diesen Reaktionsverlauf herum. Irgendwann sind auch hier die Produkte erreicht, aber das kann dauern. Voraussetzung ist ein Stoff, der beim Entstehen die Rückreaktion wieder anstößt (Rückkopplung).
-
-\begin{center}
-\begin{tikzpicture}[>=Stealth]
-  \draw[->] (0,0) -- (0,3.6) node[above] {$E$};
-  \draw[->] (0,0) -- (7,0) node[right] {Reaktionskoordinate};
-  \draw[thick, blue!70!black] plot[smooth] coordinates {(0.2,2.3) (1.2,2.5) (2,3.2) (2.8,2.5) (3.8,1.1) (5,0.7) (6.8,0.6)};
-  \node[blue!70!black, font=\small] at (2.2,3.55) {normal};
-  \draw[thick, red!70!black] plot[domain=0.2:6.8, samples=120, smooth] (\x, {2.4 - 0.29*\x + 0.45*sin(3.4*\x r)*exp(-0.18*\x)});
-  \node[red!70!black, font=\small] at (5.6,2.1) {oszillierend};
-  \draw[<->] (2,2.5) -- (2,3.2) node[midway, right, font=\scriptsize] {$E_\mathrm{A}$};
-\end{tikzpicture}
-\end{center}
-
-\subsection{Kaliumpermanganat und Glycerin}
-
-Kaliumpermanganat ist ein starkes Oxidationsmittel (Mangan hat darin $+7$). Als Reduktionsmittel diente Glycerin. Solche Reaktionen setzen viel Wärme frei.
-
-\begin{unsicher}
-Diese Punkte sind aus den Quellen noch nicht klar:
-\begin{itemize}
-  \item Der Name der oszillierenden Reaktion und die Stoffe in den Lösungen A, B und C. Vermutlich ist es die Briggs-Rauscher-Reaktion, der Name wurde in der Aufnahme nicht verstanden.
-  \item Der Stoff in der blauen ersten Waschflasche und der Stoff der dritten Waschflasche.
-  \item Genaue Beobachtung beim Versuch mit Kaliumpermanganat und Glycerin.
-  \item Wofür der Edelstahlzylinder auf dem Tisch war. Vermutlich enthielt er den Wasserstoff für das Döbereiner-Feuerzeug.
-\end{itemize}
-\end{unsicher}
-
-%--------------------------------------------------------------------
-\section{Überblick in Zahlen}
-
-\begin{center}
-\begin{tabular}{@{}p{3.6cm}p{5.4cm}p{5.4cm}@{}}
-  \toprule
-  Größe & \chem{H_2O_2} & \chem{O_3} \\
-  \midrule
-  Form & open-book & gewinkelt \\
-  Bindungslänge \chem{O-O} & $1{,}49\angstrom$ & $1{,}278\angstrom$ (1,5-fach) \\
-  Winkel & $93{,}51^\circ$ (Tafel) & $116{,}49^\circ$ \\
-  Sauerstoff & Oxidationszahl $-1$ & Mischform zweier Grenzformen \\
-  Rolle & Oxidations- und Reduktionsmittel & sehr starkes Oxidationsmittel \\
-  Bildung & aus \chem{BaO_2} oder nach dem Anthrachinonverfahren & aus \chem{O_2}, $3\,\chem{O_2}\rightleftharpoons 2\,\chem{O_3}$, $\Delta H=+284$ kJ/mol \\
-  \bottomrule
-\end{tabular}
-\end{center}
-
-%--------------------------------------------------------------------
-\section{Übungsfragen}
-
-Versuche zuerst alle Fragen selbst. Die Lösungen stehen auf der nächsten Seite.
-
-\begin{enumerate}
-  \item Wie kommt die Oxidationszahl $-1$ für Sauerstoff in \chem{H_2O_2} zustande?
-  \item Warum kann \chem{H_2O_2} sowohl Oxidations- als auch Reduktionsmittel sein?
-  \item Schreibe die Zerfallsreaktion von \chem{H_2O_2} auf und nenne zwei Katalysatoren.
-  \item Beschreibe das Anthrachinonverfahren in zwei Sätzen. Was wird verbraucht, was nicht?
-  \item Warum ist die Ringformel für Ozon falsch? Was zeigt die Bindungslänge von $1{,}278\angstrom$?
-  \item Nenne zwei Regeln für mesomere Grenzformen.
-  \item Warum reagiert Benzol durch Substitution und nicht durch Addition?
-  \item Berechne die Reaktionsenthalpie für $3\,\chem{O_2}\rightleftharpoons 2\,\chem{O_3}$ aus den beiden Teilschritten.
-  \item Welche zwei Prozesse halten das Ozon in der Stratosphäre im Gleichgewicht? Welche Wellenlängen gehören dazu?
-  \item Warum ist das Perchlorat-Ion kaum oxidierend, obwohl Chlor die Oxidationszahl $+7$ hat?
-  \item Welche Oxidationszahl hat Chrom in \chem{CrO_5}, und warum ist die einfache Rechnung falsch?
-  \item Wie weist man Ozon nach? Gib die Reaktionsgleichung an.
-  \item Was ist ein Döbereiner-Feuerzeug, und warum zündet der Wasserstoff am Platin?
-  \item Was haben normale und oszillierende Reaktionen im Energiediagramm gemeinsam, und was unterscheidet sie?
-\end{enumerate}
-
-\newpage
-\section*{Lösungen}
-
-\begin{enumerate}
-  \item Die Bindungselektronen gehören dem elektronegativeren Partner, bei gleichen Atomen teilt man sie. Sauerstoff zählt $4+2+1=7$ Elektronen statt 6, also $-1$.
-  \item Mit $-1$ liegt Sauerstoff zwischen $-2$ (Wasser) und $0$ ($\chem{O_2}$). Es kann zu $-2$ reduziert oder zu $0$ oxidiert werden.
-  \item $2\,\chem{H_2O_2}\to 2\,\chem{H_2O}+\chem{O_2}$. Katalysatoren: \chem{MnO_2} und fein verteilte Metalle (in Zellen Enzyme).
-  \item Anthrahydrochinon reagiert mit \chem{O_2} zu Anthrachinon und \chem{H_2O_2}. Anthrachinon wird mit \chem{H_2} und Palladium zurückverwandelt. Verbraucht werden \chem{H_2} und \chem{O_2}, der organische Stoff nicht.
-  \item Das Molekül ist gewinkelt, nicht ringförmig. Die Länge liegt zwischen Einfach- und Doppelbindung. Das beweist die Mesomerie, die Bindungen zählen 1,5-fach.
-  \item Nur Elektronen und Ladungen verschieben, keine Atome. Je mehr Ladungstrennung, desto unwahrscheinlicher ist die Grenzform. Gleich viele Ladungen heißt gleichwertig.
-  \item Die verteilten Elektronen stabilisieren den aromatischen Ring. Eine Addition würde ihn zerstören, bei einer Substitution bleibt er erhalten.
-  \item $+494\ \mathrm{kJ/mol}+(-210\ \mathrm{kJ/mol})=+284\ \mathrm{kJ/mol}$, also endotherm.
-  \item $\lambda<242$ nm: $\chem{O_2}\to 2\,\chem{O}$ (Bildung). $\lambda<310$ nm: $\chem{O_3}\to\chem{O_2}+\chem{O}$ (Abbau).
-  \item Im Ion verteilt sich die Ladung über vier Sauerstoffatome (Mesomerie). Das stabilisiert das Ion stark.
-  \item Chrom hat $+6$. Fünf Sauerstoffatome zu je $-2$ ergäben $+10$. In \chem{CrO_5} stecken aber zwei Peroxogruppen mit O ($-1$) und ein Oxo-Sauerstoff.
-  \item Man leitet Ozon durch Kaliumiodid-Lösung. Sie wird braun: $\chem{O_3}+2\,\chem{I^-}+\chem{H_2O}\to\chem{I_2}+\chem{O_2}+2\,\chem{OH^-}$.
-  \item Ein Platinschwamm mit großer Oberfläche senkt die Aktivierungsenergie der Knallgasreaktion. Strömt Wasserstoff darauf, entzündet er sich an der Luft von selbst.
-  \item Gemeinsam: Ausgangs- und Endniveau und der Weg zu den Produkten. Eine normale Reaktion läuft glatt über eine Aktivierungsenergie. Eine oszillierende schwankt um diesen Verlauf herum, bis die Produkte erreicht sind.
-\end{enumerate}
+Blaue Kästen enthalten Merksätze, rote Kästen Sicherheitshinweise.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 9:09 Uhr. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn, also 10:21 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme.
+
+\textbf{Abweichungen von der Vorlesung.} In wenigen Fällen weicht das Skript bewusst ab, weil eine Aussage der Vorlesung vereinfacht war oder mit der Literatur nicht übereinstimmt. Das ist jeweils ausdrücklich vermerkt.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Fotos, Mitschrift, Aufnahme und die benutzte Literatur. Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme und die automatisch erzeugte Zusammenfassung. Zahlen daraus habe ich nur übernommen, wenn sie mit den Fotos oder der Literatur übereinstimmen.
+
+\input{kapitel/01-einstieg}
+\input{kapitel/02-grundlagen}
+\input{kapitel/03-orbitale}
+\input{kapitel/04-wasserstoffperoxid}
+\input{kapitel/05-ozon}
+\input{kapitel/06-mesomerie}
+\input{kapitel/07-oszillationen}
+\input{kapitel/08-versuche}
+\input{kapitel/09-anhang}
+\input{kapitel/10-uebungen}
 
 \end{document}

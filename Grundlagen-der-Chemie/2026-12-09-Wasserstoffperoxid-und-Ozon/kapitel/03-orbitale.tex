@@ -1,0 +1,96 @@
+\chapter{Molekülorbitale und Magnetismus}
+\label{chap:orbitale}
+
+Die Vorlesung zeigte beim Ozon ein Molekülorbital-Diagramm \zeit{1:05}. Um es zu verstehen, braucht man die Grundidee der Molekülorbitaltheorie (MO-Theorie). Dieses Kapitel erklärt sie am einfacheren Fall, dem Sauerstoffmolekül \chem{O_2}. Es ist ergänzt und steht so nicht in der Vorlesung.
+
+\section{Linearkombination von Atomorbitalen}
+
+In der MO-Theorie beschreibt man die Elektronen eines Moleküls durch Wellenfunktionen $\psi_i$, die über das ganze Molekül reichen. Man setzt sie als Summe von Atomorbitalen $\varphi_\mu$ an (\emph{LCAO}, linear combination of atomic orbitals):
+\[
+  \psi_i = \sum_\mu c_{i\mu}\,\varphi_\mu.
+\]
+Aus $N$ Atomorbitalen entstehen $N$ Molekülorbitale. Zwei Atomorbitale ergeben zum Beispiel
+\[
+  \psi_\pm = \frac{1}{\sqrt{2(1\pm S)}}\,(\varphi_1 \pm \varphi_2).
+\]
+Dabei ist $S$ das Überlappungsintegral.
+
+\begin{itemize}
+  \item Das \textbf{bindende} Orbital $\psi_+$ hat zwischen den Kernen einen gleichen Vorzeichenverlauf. Die Elektronendichte zwischen den Kernen ist erhöht, die Energie sinkt.
+  \item Das \textbf{antibindende} Orbital $\psi_-$ hat zwischen den Kernen einen Vorzeichenwechsel und eine Knotenfläche. Die Energie steigt.
+  \item Ein \textbf{nichtbindendes} Orbital hat keine Dichte, wo die Bindung läge. Seine Energie ändert sich kaum.
+\end{itemize}
+
+Die Elektronen füllen die Orbitale von unten nach oben, jedes mit höchstens zwei Elektronen mit entgegengesetztem Spin (Pauli-Prinzip). Bei gleich energiereichen Orbitalen besetzt man zuerst jedes einzeln mit parallelem Spin (Hundsche Regel). Die \emph{Bindungsordnung} ist
+\[
+  \text{BO} = \frac{n_\text{bindend} - n_\text{antibindend}}{2}.
+\]
+
+\section{Das Sauerstoffmolekül \texorpdfstring{\chem{O_2}}{O2}}
+
+Jedes Sauerstoffatom steuert die 2s- und 2p-Orbitale bei. Zusammen entstehen acht Molekülorbitale. Für \chem{O_2} liegt das $\sigma_{2p}$-Orbital unter den beiden $\pi_{2p}$-Orbitalen. Die zwölf Valenzelektronen besetzen sie so:
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, lev/.style={thick}, x=1cm, y=0.7cm]
+  \draw[->] (-0.4,-0.5) -- (-0.4,10.6) node[above] {$E$};
+  % Atomorbitale links und rechts
+  \foreach \y/\n in {1.0/2s, 6.0/2p} {
+    \draw[lev] (-3.8,\y) -- (-2.6,\y);
+    \draw[lev] (3.8,\y) -- (2.6,\y);
+    \node[left] at (-3.8,\y) {\small\n};
+    \node[right] at (3.8,\y) {\small\n};
+  }
+  % Molekülorbitale
+  \draw[lev] (-0.7,0.0) -- (0.7,0.0) node[right, font=\small] {$\sigma_{2s}$};
+  \draw[lev] (-0.7,2.0) -- (0.7,2.0) node[right, font=\small] {$\sigma^*_{2s}$};
+  \draw[lev] (-0.7,4.5) -- (0.7,4.5) node[right, font=\small] {$\sigma_{2p}$};
+  \draw[lev] (-1.5,5.5) -- (-0.5,5.5);
+  \draw[lev] (0.5,5.5) -- (1.5,5.5) node[right, font=\small] {$\pi_{2p}$};
+  \draw[lev] (-1.5,7.5) -- (-0.5,7.5);
+  \draw[lev] (0.5,7.5) -- (1.5,7.5) node[right, font=\small] {$\pi^*_{2p}$};
+  \draw[lev] (-0.7,9.5) -- (0.7,9.5) node[right, font=\small] {$\sigma^*_{2p}$};
+  % Elektronen
+  \node at (0,0.3) {$\uparrow\downarrow$};
+  \node at (0,2.3) {$\uparrow\downarrow$};
+  \node at (0,4.8) {$\uparrow\downarrow$};
+  \node at (-1,5.8) {$\uparrow\downarrow$};
+  \node at (1,5.8) {$\uparrow\downarrow$};
+  \node at (-1,7.8) {$\uparrow$};
+  \node at (1,7.8) {$\uparrow$};
+  % Verbindungslinien
+  \draw[dotted] (-2.6,1.0) -- (-0.7,0.0); \draw[dotted] (-2.6,1.0) -- (-0.7,2.0);
+  \draw[dotted] (2.6,1.0) -- (0.7,0.0); \draw[dotted] (2.6,1.0) -- (0.7,2.0);
+  \draw[dotted] (-2.6,6.0) -- (-0.7,4.5); \draw[dotted] (-2.6,6.0) -- (-0.5,5.5); \draw[dotted] (-2.6,6.0) -- (-0.5,7.5); \draw[dotted] (-2.6,6.0) -- (-0.7,9.5);
+  \draw[dotted] (2.6,6.0) -- (0.7,4.5); \draw[dotted] (2.6,6.0) -- (0.5,5.5); \draw[dotted] (2.6,6.0) -- (0.5,7.5); \draw[dotted] (2.6,6.0) -- (0.7,9.5);
+\end{tikzpicture}
+\captionof{figure}{Molekülorbital-Schema von \chem{O_2} (Valenzelektronen). Die beiden einzelnen Elektronen im $\pi^*$-Niveau haben parallele Spins.}
+\end{center}
+
+Die Bindungsordnung ist
+\[
+  \text{BO} = \frac{(2+2+4) - (2+2)}{2} = 2.
+\]
+Das entspricht einer Doppelbindung und passt zur Bindungslänge von $1{,}21\angstrom$ (die Vorlesung nannte denselben Wert). Das Wichtigste ist aber die Besetzung der beiden $\pi^*$-Orbitale. Sie sind gleich energiereich und enthalten zusammen nur zwei Elektronen. Nach der Hundschen Regel besetzt jedes Orbital ein Elektron, die Spins sind parallel.
+
+\section{Paramagnetismus und Diamagnetismus}
+
+\begin{itemize}
+  \item \textbf{Paramagnetisch} ist ein Stoff, der ungepaarte Elektronen hat. Seine Spins und Bahnmomente richten sich im Feld aus. Das Material wird in ein Magnetfeld hineingezogen. Die magnetische Suszeptibilität ist positiv.
+  \item \textbf{Diamagnetisch} ist ein Stoff, in dem alle Elektronen gepaart sind. Ein äußeres Feld induziert ein schwaches Gegenfeld. Das Material wird leicht aus dem Feld herausgedrängt. Die Suszeptibilität ist negativ und klein.
+\end{itemize}
+
+Beim Sauerstoff sind zwei Elektronen ungepaart. Der Grundzustand ist ein \emph{Triplett}-Zustand mit Gesamtspin $S=1$. Man schreibt ihn $^3\Sigma_\mathrm{g}^-$. Deshalb ist \chem{O_2} \emph{paramagnetisch}. Das magnetische Moment folgt aus der Spin-Formel mit $n=2$ ungepaarten Elektronen:
+\[
+  \mu_\mathrm{eff} = g\sqrt{S(S+1)}\,\mu_\mathrm{B} \approx \sqrt{n(n+2)}\,\mu_\mathrm{B} = \sqrt{8}\,\mu_\mathrm{B} \approx 2{,}83\,\mu_\mathrm{B}.
+\]
+Das passt zu den gemessenen Werten von etwa $2{,}8\,\mu_\mathrm{B}$. Ein bekannter Versuch zeigt es: Flüssiger Sauerstoff bleibt zwischen den Polen eines starken Magneten hängen.
+
+Das Ozonmolekül hat dagegen eine \emph{geschlossene Schale}. Alle Elektronen sind gepaart (Kapitel~\ref{chap:ozon}). Deshalb ist Ozon \emph{diamagnetisch}. Die Vorlesung sagte es so: \emph{Ozon ist diamagnetisch, anders als Sauerstoff} \zeit{0:57}.
+
+\begin{merke}
+Das Magnetverhalten verrät die Elektronenstruktur: Ungepaarte Spins führen zu Paramagnetismus (\chem{O_2}), vollständig gepaarte Spins zu Diamagnetismus (\chem{O_3}). Eine Lewis-Formel mit \chem{O=O} und allen Elektronen gepaart würde bei \chem{O_2} das falsche Ergebnis liefern. Die MO-Theorie liefert es richtig.
+\end{merke}
+
+\section{Warum \texorpdfstring{\chem{O_2}}{O2} blau absorbiert}
+
+Das Magnetverhalten und die blaue Farbe des flüssigen Sauerstoffs hängen beide mit dem Triplett-Grundzustand zusammen, also mit den Spins der beiden ungepaarten Elektronen. Im Gas absorbiert \chem{O_2} nur Strahlung im Ultravioletten stark. In der Flüssigkeit tritt eine schwache, durch Stöße ermöglichte Absorption bei etwa $630\,\mathrm{nm}$ auf, bei der zwei Moleküle gemeinsam angeregt werden. Das Licht im roten Bereich wird so geschwächt, und die Flüssigkeit erscheint hellblau.

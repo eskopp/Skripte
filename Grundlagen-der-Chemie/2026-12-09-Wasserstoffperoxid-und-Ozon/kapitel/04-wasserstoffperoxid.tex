@@ -1,0 +1,221 @@
+\chapter{Wasserstoffperoxid}
+\label{chap:h2o2}
+
+Die Vorlesung nannte Wasserstoffperoxid eine \emph{sehr wichtige Verbindung} \zeit{0:16}. Auch seine Salze und die Säuren mit einer \emph{Peroxogruppe} \chem{-O-O-} spielen eine große Rolle, zum Beispiel die Peroxoschwefelsäuren, die stark oxidierend wirken. Früher hieß \chem{H_2O_2} \emph{Wasserstoffsuperoxid}. Später ließ man das \emph{Super} weg, und es heißt heute Peroxid \zeit{0:17}.
+
+\foto{folie_h2o2}{0.55}{Folie zu Wasserstoffperoxid: Formel, Säurestärke, Oxidationszahl, Zerfall mit Katalysatoren, Salze und die frühere Darstellung aus Bariumperoxid.}{09:25}
+
+\section{Aufbau}
+
+Die Formel ist \chem{H_2O_2}. Zwei Sauerstoffatome sind direkt verbunden, an jedem hängt ein Wasserstoffatom: \chem{H-O-O-H}. Der Dozent zeichnete die Strukturformel und wollte sie räumlich begreifbar machen \zeit{0:17}.
+
+Das Molekül ist \emph{nicht flach}. Man zeichnete es als zwei Ebenen, die gegeneinander verdreht sind, wie ein aufgeschlagenes Buch. Daher der Name \emph{open-book-Struktur} \zeit{0:18}. Die Bindung zwischen den beiden Sauerstoffatomen liegt im \enquote{Buchrücken}, die beiden \chem{O-H}-Gruppen liegen in den beiden \enquote{Buchseiten}.
+
+\foto{tafel_h2o2}{0.98}{Tafelbild: Strukturformel von \chem{H_2O_2} als open-book-Struktur mit den Zahlen $1{,}49\angstrom$ (berechnet $1{,}48\angstrom$) und $93{,}51^\circ$, Zerfallsgleichung, technische Herstellung, Laborsynthese, Peroxodischwefelsäure.}{10:07}
+
+\begin{center}
+\begin{tikzpicture}[atom/.style={font=\large, inner sep=1pt}, x=1cm, y=1cm]
+  \fill[blue!12] (0,0) -- (2,0) -- (1.5,-1.4) -- (-0.7,-1.4) -- cycle;
+  \fill[green!12] (0,0) -- (2,0) -- (2.7,1.2) -- (0.6,1.2) -- cycle;
+  \draw[blue!40] (0,0) -- (2,0) -- (1.5,-1.4) -- (-0.7,-1.4) -- cycle;
+  \draw[green!50!black!40] (0,0) -- (2,0) -- (2.7,1.2) -- (0.6,1.2) -- cycle;
+  \node[atom] (o1) at (0,0) {O};
+  \node[atom] (o2) at (2,0) {O};
+  \node[atom] (h1) at (-0.8,-1.1) {H};
+  \node[atom] (h2) at (2.8,1.0) {H};
+  \draw (o1) -- (o2);
+  \draw (o1) -- (h1);
+  \draw (o2) -- (h2);
+  \node[above=2pt] at (1,0.05) {\small $d_{\mathrm{OO}}$};
+  \node[below right, font=\small] at (3.4,-0.2) {Skizze, nicht maßstäblich};
+\end{tikzpicture}
+\captionof{figure}{Open-book-Struktur von \chem{H_2O_2}: Die beiden Ebenen schneiden sich in der \chem{O-O}-Achse.}
+\end{center}
+
+\subsection{Zahlen: Bindungswinkel, Diederwinkel und Bindungslänge}
+
+An der Tafel standen drei Zahlen \zeit{0:19}: die Bindungslänge $1{,}49\angstrom$ als Messung, $1{,}48\angstrom$ als Berechnung und ein Winkel von $93{,}51^\circ$. Zum Winkel sagte der Dozent, das Buch sei nicht genau im rechten Winkel geöffnet, sondern etwas weiter \zeit{0:20}.
+
+Bei einem gewinkelten, verdrehten Molekül muss man zwei Winkel unterscheiden:
+\begin{itemize}
+  \item Der \textbf{Bindungswinkel} $\angle(\mathrm{H{-}O{-}O})$ liegt zwischen zwei Bindungen am selben Atom.
+  \item Der \textbf{Diederwinkel} (Torsionswinkel) $\tau(\mathrm{H{-}O{-}O{-}H})$ ist der Winkel zwischen den beiden Ebenen. Er beschreibt, wie weit das \enquote{Buch} aufgeschlagen ist.
+\end{itemize}
+
+\begin{ergaenzung}
+\textbf{Literaturwerte.} Für das Gas ergeben mikrowellenspektroskopische Messungen eine \chem{O-O}-Bindungslänge von etwa $1{,}475\angstrom$ und einen Bindungswinkel \chem{H-O-O} von etwa $95^\circ$. Der Diederwinkel hängt stark vom Aggregatzustand ab: Im Gas liegt er je nach Quelle zwischen etwa $110^\circ$ und $120^\circ$, im Kristall nahe $90^\circ$. Die Molekülform ist wegen einer flachen Energiebarriere für die Drehung um die \chem{O-O}-Achse empfindlich.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Größe & Vorlesung & Literatur (Gas) \\
+  \midrule
+  \chem{O-O}-Länge & $1{,}49\angstrom$ gemessen, $1{,}48\angstrom$ berechnet & $\approx 1{,}475\angstrom$ \\
+  Winkel \chem{H-O-O} & nicht genannt & $\approx 95^\circ$ \\
+  Diederwinkel \chem{H-O-O-H} & $93{,}51^\circ$ (?) & $\approx 110$ bis $120^\circ$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{ergaenzung}
+
+\begin{unsicher}
+Es ist nicht klar, was der Wert $93{,}51^\circ$ an der Tafel genau bezeichnet. Wegen der Erklärung \enquote{das Buch ist etwas weiter als rechtwinklig geöffnet} liegt der Diederwinkel nahe. Der Zahlenwert liegt aber auch nahe am Bindungswinkel \chem{H-O-O} von etwa $95^\circ$. Außerdem ist unbekannt, aus welcher Quelle er stammt. Das Skript übernimmt die Zahl als \enquote{Wert aus der Vorlesung} und behauptet keine Zuordnung. Wer sie prüfen will, sollte den Wert in einer Strukturdatenbank (Gasphase und Kristall getrennt) nachschlagen.
+\end{unsicher}
+
+\subsection{Oxidationszahl $-1$}
+
+Sauerstoff hat in \chem{H_2O_2} die Oxidationszahl $-1$ \zeit{0:20}, wie in Kapitel~\ref{chap:grundlagen} berechnet. Der Dozent betonte: Das sei ein Essential, man müsse wissen, was \chem{H_2O_2} ist und wie es aussieht \zeit{0:23}.
+
+\section{Eigenschaften}
+
+\subsection{Säurestärke}
+
+\chem{H_2O_2} ist \emph{stärker sauer} als \chem{H_2O} \zeit{0:24}. Die Protonen lassen sich leichter abspalten.
+
+\begin{ergaenzung}
+Der \emph{p}$K_\mathrm{s}$-Wert liegt bei etwa $11{,}6$, der von Wasser bei etwa $15{,}7$. Beide Stoffe sind schwache Säuren. Das ist wichtig für die Laborsynthese (siehe unten).
+\end{ergaenzung}
+
+\subsection{Metastabilität und Zerfall}
+
+Wasserstoffperoxid ist \emph{metastabil} \zeit{0:24}: Es zerfällt erst durch Zugabe bestimmter Katalysatoren zu \chem{H_2O} und \chem{O_2}:
+\[
+  2\,\chem{H_2O_2} \xrightarrow{\ \mathrm{Kat.}\ } 2\,\chem{H_2O} + \chem{O_2}.
+\]
+Als Katalysatoren nannte die Vorlesung fein verteilte Metalle und Braunstein \chem{MnO_2} \zeit{0:25}. Die Thermodynamik und die Kinetik dazu stehen in Abschnitt~\ref{sec:kinetik}: Die Reaktion ist stark exotherm ($\approx-98\kJmol$), aber kinetisch gehemmt.
+
+\subsection{Das Flaschengeist-Experiment}
+
+Der Dozent erinnerte an das Flaschengeist-Experiment, das in einem früheren Termin gezeigt wurde \zeit{0:25}. Dort wird Kaliumpermanganat mit \chem{H_2O_2} umgesetzt. Der erste Schritt ist, dass Permanganat zu \chem{MnO_2} reduziert wird. Dieses \chem{MnO_2} katalysiert dann den weiteren Zerfall von \chem{H_2O_2} in sehr stark exothermer Reaktion. Es entstehen Wasser und Sauerstoff.
+
+\begin{ergaenzung}
+Die erste Stufe in neutraler oder alkalischer Lösung lautet
+\[
+  2\,\chem{KMnO_4} + 3\,\chem{H_2O_2} \longrightarrow 2\,\chem{MnO_2} + 2\,\chem{KOH} + 3\,\chem{O_2} + 2\,\chem{H_2O}.
+\]
+Hier ist \chem{H_2O_2} das Reduktionsmittel (Sauerstoff geht von $-1$ nach $0$), Mangan wird von $+7$ nach $+4$ reduziert.
+\end{ergaenzung}
+
+\begin{unsicher}
+Was beim \enquote{Flaschengeist-Experiment} genau abläuft, wurde in der Vorlesung nur angedeutet. Der Text oben gibt wieder, was der Dozent sagte. Die Aufnahme ist an dieser Stelle schwer zu verstehen.
+\end{unsicher}
+
+\section{Salze: Peroxide}
+
+Wenn \chem{H_2O_2} eine (schwache) Säure ist, muss es Salze geben \zeit{0:25}. Beispiele sind Natriumperoxid \chem{Na_2O_2} und Bariumperoxid \chem{BaO_2}. Natriumperoxid entsteht laut Vorlesung durch Umsetzung von Natronlauge mit \chem{H_2O_2}, und Bariumperoxid fällt aus Lösungen von Bariumsalzen aus. Sauerstoff hat darin die Oxidationszahl $-1$ im Peroxid-Ion $\chem{O_2^{2-}}$. (Die Aufnahme ist an dieser Stelle schwer zu verstehen, die Herstellungswege sind daher nur sinngemäß wiedergegeben.)
+
+\section{Herstellung}
+
+\subsection{Laborsynthese und frühere Darstellung}
+
+\emph{Früher}, und heute noch im Labor für kleine Mengen, stellt man \chem{H_2O_2} aus Bariumperoxid her. Säuert man es an, fällt Bariumsulfat aus, und \chem{H_2O_2} bleibt \zeit{0:26}:
+\[
+  \chem{BaO_2} + \chem{H_2SO_4} \longrightarrow \chem{BaSO_4}\downarrow + \chem{H_2O_2}.
+\]
+Dahinter steht ein Prinzip, das der Dozent ausdrücklich nannte: Gibt man eine \emph{starke Säure} zum Salz einer \emph{schwachen Säure}, vertreibt sie die schwache Säure aus dem Salz \zeit{0:26}. Die schwache Säure ist hier \chem{H_2O_2}, die starke ist \chem{H_2SO_4}. Es ist eine allgemeine Synthesemethode für schwache Säuren. Heute ist das nicht mehr die Methode der Wahl.
+
+\subsection{Technische Herstellung: Anthrachinonverfahren}
+
+Technisch nutzt man das \emph{Anthrachinonverfahren} \zeit{0:27}. Der Dozent wollte die Formeln nicht selbst zeichnen und zeigte eine Folie.
+
+\foto{folie_anthrachinon}{0.75}{Folie zum Anthrachinonverfahren: Anthrahydrochinon ($\mathrm{R}=\chem{C_2H_5}$) wird mit \chem{O_2} zu Anthrachinon und \chem{H_2O_2} oxidiert, die Rückreaktion läuft mit \chem{H_2} und Palladium.}{09:37}
+
+Das Prinzip ist die \emph{indirekte Anlagerung von Wasserstoff an Sauerstoff} \zeit{0:28}. Man bringt \chem{H_2} und \chem{O_2} nicht direkt zusammen, denn dann entstünde Wasser, nicht \chem{H_2O_2}. Der Wasserstoff nimmt einen Umweg über ein organisches Molekül, das 2-Ethylanthrachinon (Rest $\mathrm{R}=\chem{C_2H_5}$):
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, align=center, minimum width=3.6cm, minimum height=1.1cm, font=\small},
+    >=Stealth]
+  \node[box] (hydro) at (0,0) {Anthrahydrochinon\\(zwei \chem{OH}-Gruppen)};
+  \node[box] (chinon) at (7,0) {Anthrachinon\\(zwei \chem{C{=}O}-Gruppen)};
+  \draw[->, thick] ([yshift=0.25cm]hydro.east) -- node[above, font=\small] {$+\ \chem{O_2}$} ([yshift=0.25cm]chinon.west);
+  \draw[->, thick] ([yshift=-0.25cm]chinon.west) -- node[below, font=\small] {$+\ \chem{H_2}$, Pd-Katalysator} ([yshift=-0.25cm]hydro.east);
+  \node[font=\small] at (3.5,1.0) {$\Rightarrow\ \chem{H_2O_2}$ entsteht};
+\end{tikzpicture}
+\captionof{figure}{Kreisprozess des Anthrachinonverfahrens.}
+\end{center}
+
+\begin{enumerate}
+  \item Das Anthrachinon wird mit \chem{H_2} und einem Palladium-Katalysator zum Anthrahydrochinon umgesetzt \zeit{0:29}.
+  \item Dieses wird mit \chem{O_2} wieder zum Anthrachinon \emph{oxidiert}. Dabei wird \chem{H_2O_2} frei.
+\end{enumerate}
+Das organische Molekül wird nicht verbraucht. Man kann es immer wieder verwenden (\emph{recyceln}). Verbraucht werden nur \chem{H_2} und \chem{O_2}. In der Summe gilt
+\[
+  \chem{H_2} + \chem{O_2} \longrightarrow \chem{H_2O_2}.
+\]
+
+\section{\texorpdfstring{\chem{H_2O_2}}{H2O2} als Oxidationsmittel}
+\label{sec:peroxo}
+
+\chem{H_2O_2} ist ein \emph{Oxidationsmittel} \zeit{0:31}. Dabei wird es selbst zu Wasser reduziert (Sauerstoff von $-1$ nach $-2$).
+
+\subsection{Peroxosäuren}
+
+Es bildet auch Säuren mit Peroxogruppe, die \emph{Peroxosäuren}. Ein Beispiel ist die Peroxodischwefelsäure \chem{H_2S_2O_8} \zeit{0:32}. Sie hat zwei Schwefelgruppen, die durch eine \chem{O-O}-Brücke verbunden sind:
+\[
+  \chem{HO-SO_2-O-O-SO_2-OH}.
+\]
+Die Peroxogruppe liegt in der Mitte, die beiden anderen Sauerstoffatome an jedem Schwefel sind Oxogruppen. Schwefel hat dabei $+6$, die beiden Peroxo-Sauerstoffatome haben $-1$, die übrigen sechs $-2$.
+
+\subsection{Perborat und \enquote{Persil}}
+
+Salze der Perborsäure sind Bestandteil vieler Waschmittel, zum Beispiel von Persil \zeit{0:33}. Der Name kommt von der Perborsäure.
+
+\begin{ergaenzung}
+\textbf{Name Persil.} Der Name setzt sich aus \emph{Per}borat und \emph{Sil}ikat zusammen, den beiden Bestandteilen des ersten Waschmittels dieser Marke. Perborat setzt beim Waschen \chem{H_2O_2} frei und bleicht.
+\end{ergaenzung}
+
+\subsection{Chromperoxid}
+
+Zu den Peroxoverbindungen gehört auch Chromperoxid. Es hat die Formel \chem{CrO_5}, ist tiefblau und hat eine \emph{Schmetterlingsstruktur} \zeit{1:16}. Es dient dem Nachweis von Chrom. Der zugehörige Versuch steht in Abschnitt~\ref{sec:chromperoxid}.
+
+\section{\texorpdfstring{\chem{H_2O_2}}{H2O2} als Reduktionsmittel}
+
+Weil Sauerstoff in \chem{H_2O_2} die Oxidationszahl $-1$ hat, kann er auch zu $0$ oxidiert werden. Dann wirkt \chem{H_2O_2} als \emph{Reduktionsmittel} \zeit{0:35}. Das passiert vor allem in \emph{alkalischer} Lösung:
+\[
+  \chem{H_2O_2} \longrightarrow \chem{O_2} + 2\,\chem{H^+} + 2\,e^-.
+\]
+Ob es als Oxidations- oder als Reduktionsmittel wirkt, hängt vom Reaktionspartner ab \zeit{0:36}.
+
+\begin{ergaenzung}
+Diese Halbreaktion ist so geschrieben, wie sie an der Tafel stand. In alkalischer Lösung bilanziert man sie genauer mit Hydroxid-Ionen:
+\[
+  \chem{H_2O_2} + 2\,\chem{OH^-} \longrightarrow \chem{O_2} + 2\,\chem{H_2O} + 2\,e^-.
+\]
+\end{ergaenzung}
+
+\section{\texorpdfstring{\chem{H_2O_2}}{H2O2} im Körper}
+
+\chem{H_2O_2} ist \emph{für das Leben wichtig} \zeit{0:36}. Es ist ein Stoffwechselprodukt in lebenden Zellen und zugleich ein \emph{Zellgift}, das von speziellen Enzymen abgebaut wird \zeit{0:37}. Der Dozent nannte die Enzymgruppen, die auf \emph{-asen} enden \zeit{0:38}.
+
+\begin{ergaenzung}
+\textbf{Wer macht was?} Diese Zuordnung ist genauer als die Aufzählung in der Vorlesung. Drei Enzymklassen sind beteiligt:
+\begin{itemize}
+  \item \textbf{Superoxiddismutase (SOD)} \emph{erzeugt} \chem{H_2O_2}. Sie wandelt das Radikal-Anion Superoxid in \chem{H_2O_2} um:
+    \[
+      2\,\chem{O_2^{\bullet-}} + 2\,\chem{H^+} \longrightarrow \chem{H_2O_2} + \chem{O_2}.
+    \]
+  \item \textbf{Katalase} \emph{baut} \chem{H_2O_2} \emph{ab}. Sie katalysiert die Disproportionierung
+    \[
+      2\,\chem{H_2O_2} \longrightarrow 2\,\chem{H_2O} + \chem{O_2},
+    \]
+    mit einem Eisen-Häm-Zentrum. Sie gehört zu den schnellsten bekannten Enzymen.
+  \item \textbf{Peroxidasen}, zum Beispiel Glutathionperoxidase, reduzieren \chem{H_2O_2} mit einem Reduktionsmittel:
+    \[
+      \chem{H_2O_2} + 2\,\mathrm{GSH} \longrightarrow 2\,\chem{H_2O} + \mathrm{GSSG}.
+    \]
+\end{itemize}
+\textbf{Wichtig:} Die Dismutase ist also nicht an erster Stelle der Abbau von \chem{H_2O_2}, sondern deren Bildung aus Superoxid. Erst Katalase und Peroxidasen beseitigen das Produkt.
+\end{ergaenzung}
+
+\section{Zusammenfassung des Kapitels}
+
+\begin{merke}
+\begin{itemize}
+  \item \chem{H_2O_2} ist ein nicht planares Molekül (open-book-Struktur), Sauerstoff hat $-1$.
+  \item Es ist metastabil: Thermodynamisch stark instabil, kinetisch gehemmt, durch Katalysatoren zersetzt.
+  \item Es kann Oxidations- und Reduktionsmittel sein (redox-amphoter).
+  \item Technisch gewinnt man es mit dem Anthrachinon-Kreisprozess, im Labor aus \chem{BaO_2} und \chem{H_2SO_4}.
+  \item Im Körper entsteht es als Stoffwechselprodukt und wird von Katalase und Peroxidasen abgebaut.
+\end{itemize}
+\end{merke}

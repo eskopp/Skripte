@@ -1,0 +1,307 @@
+\chapter{Ozon}
+\label{chap:ozon}
+
+Die Vorlesung nannte Ozon das letzte Kapitel zum Sauerstoff \zeit{0:38}. Ozon \chem{O_3} ist eine zweite Form (Modifikation) des elementaren Sauerstoffs neben \chem{O_2}.
+
+\section{Struktur}
+
+\subsection{Lewis-Formeln und Formalladungen}
+
+Man kann sich fragen, wie drei Sauerstoffatome angeordnet sind \zeit{0:39}. Eine Anordnung als geschlossener Dreiring ist falsch. Der Dozent sagte klar: \emph{Das ist falsch, das ist ganz falsch} \zeit{0:40}. Ozon ist gewinkelt. Man kann zwei Valenzstrichformeln zeichnen:
+
+\begin{center}
+\begin{tikzpicture}[
+    atom/.style={inner sep=1pt, font=\large},
+    charge/.style={circle, draw, inner sep=0pt, minimum size=9pt, font=\scriptsize},
+    dbl/.style={double distance=1.6pt, line width=0.4pt}]
+  \begin{scope}
+    \node[atom] (a) at (-1.1,0) {O};
+    \node[atom] (b) at (0,0.65) {O};
+    \node[atom] (c) at (1.1,0) {O};
+    \draw (a) -- (b);
+    \draw[dbl] (b) -- (c);
+    \node[charge] at (-1.1,0.55) {$-$};
+    \node[charge] at (0,1.25) {$+$};
+  \end{scope}
+  \draw[<->, thick] (1.9,0.3) -- (3.1,0.3);
+  \begin{scope}[xshift=5cm]
+    \node[atom] (a) at (-1.1,0) {O};
+    \node[atom] (b) at (0,0.65) {O};
+    \node[atom] (c) at (1.1,0) {O};
+    \draw[dbl] (a) -- (b);
+    \draw (b) -- (c);
+    \node[charge] at (1.1,0.55) {$-$};
+    \node[charge] at (0,1.25) {$+$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Die beiden gleichwertigen Grenzformeln von Ozon. Der Doppelpfeil ist der Resonanzpfeil, kein Gleichgewichtspfeil.}
+\end{center}
+
+\foto{tafel_ozon}{0.98}{Tafelbild zum Ozon: durchgestrichene Ringformel, die beiden Grenzformeln mit Doppelpfeil, Bindungswinkel, Bindungslänge, Vergleichswerte $1{,}21\angstrom$ und $1{,}49\angstrom$, Siede- und Schmelzpunkt, \enquote{Ozon ist diamagnetisch}, Benzol, \chem{H_2O_2} als Reduktionsmittel.}{10:07}
+
+\textbf{Formalladungen.} In jeder Grenzformel trägt das mittlere Sauerstoffatom die Formalladung $+1$. Es hat drei Bindungen und ein freies Paar. Das endständige Atom mit nur einer Einfachbindung hat drei freie Paare und die Formalladung $-1$. Das Atom mit der Doppelbindung hat zwei freie Paare und die Formalladung $0$. Die Summe ist null, das Molekül ist neutral. Zur Unterscheidung von der Oxidationszahl siehe Kapitel~\ref{chap:grundlagen}.
+
+\subsection{Was Mesomerie bedeutet}
+
+Beide Formeln sind für sich unvollständig. Misst man die Struktur, findet man zwei \emph{gleich lange} Bindungen \zeit{0:41}. Das liegt an der Existenz der beiden \emph{mesomeren Grenzformen}. Beim Umgang mit ihnen gelten drei Regeln, die der Dozent nannte \zeit{0:41}:
+
+\begin{itemize}
+  \item Man darf nur \emph{Elektronen} verschieben, niemals Atome.
+  \item Eine Grenzform ist umso unwahrscheinlicher, je mehr Ladung dabei getrennt wird. Solche Formen spielen praktisch keine Rolle.
+  \item Die beiden Formen des Ozons haben jeweils gleich viele Ladungen. Deshalb sind sie gleichwertig \zeit{0:42}.
+\end{itemize}
+
+Die Elektronen der $\pi$-Bindung sind dann gleichmäßig auf beide Bindungen verteilt \zeit{0:42}. Der Dozent betonte, dass man sich das nicht so vorstellen darf, als oszilliere das Molekül schnell zwischen den beiden Formen \zeit{0:43}.
+
+\begin{merke}
+\textbf{Was ist Mesomerie (Resonanz)?} Das reale Molekül hat \emph{eine einzige} Elektronenverteilung. Sie lässt sich mit einer Valenzstrichformel allein nicht zeichnen, weil diese nur lokalisierte Bindungen kennt. Deshalb schreibt man zwei oder mehr \emph{Grenzformeln} und verbindet sie mit dem Resonanzpfeil $\longleftrightarrow$. Die Grenzformeln sind ein Hilfsmittel der Darstellung, keine real existierenden Zustände. Das Molekül springt nicht zwischen ihnen hin und her, und es liegt auch keine Mischung (Gemisch) aus zwei Molekülsorten vor.
+\end{merke}
+
+\begin{ergaenzung}
+\textbf{Zur Wortwahl \enquote{Mischform}.} In der Vorlesung fiel der Begriff \emph{Mischform} \zeit{0:43}. Das war gemeint als Gegensatz zum \enquote{Hin-und-her-Oszillieren}. Der Begriff kann aber falsch verstanden werden, als gäbe es ein Gemisch von Molekülen oder einen Mittelwert aus zwei Zuständen. Fachlich genauer ist \emph{Resonanzhybrid}: ein einziger Zustand, dessen Wellenfunktion sich in der Valenzbindungstheorie als Überlagerung der Grenzstrukturen schreiben lässt,
+\[
+  \Psi \approx c_1\,\Psi_1 + c_2\,\Psi_2,
+\]
+mit $c_1=c_2$ beim Ozon. Das Skript verwendet deshalb im Folgenden den Begriff Resonanzhybrid. Er steht hier als Präzisierung einer Wendung aus der Vorlesung. Der Dozent hatte den Sinn richtig getroffen.
+\end{ergaenzung}
+
+\subsection{Messwerte: Vorlesung und Literatur}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Größe & Vorlesung \zeit{0:54} & Literatur \\
+  \midrule
+  Bindungswinkel \chem{O-O-O} & $116{,}49^\circ$ & $\approx 116{,}8^\circ$ \\
+  Bindungslänge \chem{O-O} & $1{,}278\angstrom$ & $\approx 1{,}272\angstrom$ \\
+  Vergleich \chem{O=O} in \chem{O_2} & $1{,}21\angstrom$ & $1{,}208\angstrom$ \\
+  Vergleich \chem{O-O} in \chem{H_2O_2} & $1{,}49\angstrom$ & $\approx 1{,}475\angstrom$ \\
+  Siedepunkt & $-110{,}5\,^\circ\mathrm{C}$ & $\approx -112\,^\circ\mathrm{C}$ \\
+  Schmelzpunkt & $-192{,}5\,^\circ\mathrm{C}$ & $\approx -192{,}5\,^\circ\mathrm{C}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Zahlen der Vorlesung und der Literatur stimmen bis auf kleine Unterschiede überein. Der Winkel sei kein Wert, den man sich merken muss \zeit{0:54}. Entscheidend ist: Die Länge von $1{,}27\angstrom$ liegt zwischen einer Einfachbindung ($1{,}49\angstrom$ in \chem{H_2O_2}) und einer Doppelbindung ($1{,}21\angstrom$ in \chem{O_2}) \zeit{0:55}. Man schreibt sie als \emph{1,5-fach-Bindung}. Das ist die einfache Darstellung dafür, dass eine Doppel- und eine Einfachbindung auf zwei Bindungen verteilt sind.
+
+\begin{ergaenzung}
+Das Ozonmolekül ist polar. Sein Dipolmoment beträgt etwa $0{,}53\,\mathrm{D}$. Das ist wegen der Formalladungen und des Winkels verständlich: Die beiden Endatome sind gleich, aber das mittlere Atom trägt ein Defizit an Elektronendichte.
+\end{ergaenzung}
+
+\section{Das \texorpdfstring{$\pi$}{pi}-System im Molekülorbitalbild}
+
+Die Folie der Vorlesung zeigt die Linearkombination der $p_\pi$-Orbitale \zeit{1:06} und das zugehörige Energieschema \zeit{1:05}.
+
+\foto{folie_pi_orbitale}{0.8}{Folie: Linearkombination der $p_\pi$-Orbitale im Ozon (antibindend, nichtbindend, bindend) und das zugehörige Energieschema mit den Elektronen.}{10:15}
+
+Der Dozent erklärte das Vorzeichen der Wellenfunktion \zeit{1:06}. Beim \emph{antibindenden} Orbital wechselt das Vorzeichen zwischen jedem Paar benachbarter Atome (\enquote{Plus Minus Plus}). Beim \emph{nichtbindenden} Orbital liegt das mittlere Atom auf einer Knotenfläche. Beim \emph{bindenden} Orbital haben alle drei Atome dasselbe Vorzeichen. Es sind die Linearkombinationen der $p_\pi$-Orbitale, die zu diesem besonderen Bindungszustand führen. Im bindenden und im nichtbindenden Orbital sitzen je zwei Elektronen \zeit{1:06}.
+
+\begin{ergaenzung}
+\textbf{Die Rechnung dazu (Hückel-Näherung).} Die drei $p_\pi$-Orbitale der Atome sind $\varphi_1$ (Ende), $\varphi_2$ (Mitte), $\varphi_3$ (Ende). Man setzt die Molekülorbitale an als
+\[
+  \psi = c_1\varphi_1 + c_2\varphi_2 + c_3\varphi_3 .
+\]
+Im einfachsten Modell (Hückel) sind alle Atomorbitale gleich energiereich ($\alpha$), die Überlappung wird vernachlässigt, und nur benachbarte Atome koppeln mit der Resonanzenergie $\beta<0$. Dann lautet die Säkulargleichung
+\[
+  \begin{pmatrix} \alpha-E & \beta & 0 \\ \beta & \alpha-E & \beta \\ 0 & \beta & \alpha-E \end{pmatrix}
+  \begin{pmatrix} c_1\\ c_2\\ c_3 \end{pmatrix} = 0 .
+\]
+Die Determinantenbedingung liefert drei Energien und die zugehörigen Koeffizienten:
+\begin{align*}
+  E_1 &= \alpha + \sqrt{2}\,\beta, & \psi_1 &= \tfrac12\,\varphi_1 + \tfrac{1}{\sqrt2}\,\varphi_2 + \tfrac12\,\varphi_3 &&\text{(bindend)}\\
+  E_2 &= \alpha, & \psi_2 &= \tfrac{1}{\sqrt2}\,\varphi_1 - \tfrac{1}{\sqrt2}\,\varphi_3 &&\text{(nichtbindend)}\\
+  E_3 &= \alpha - \sqrt{2}\,\beta, & \psi_3 &= \tfrac12\,\varphi_1 - \tfrac{1}{\sqrt2}\,\varphi_2 + \tfrac12\,\varphi_3 &&\text{(antibindend)}
+\end{align*}
+Weil $\beta<0$ ist, liegt $E_1$ am tiefsten.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \tikzset{vplus/.style={fill=red!60, draw=red!70!black}, vminus/.style={fill=blue!50, draw=blue!70!black}}
+  \draw[->] (-1.2,-0.7) -- (-1.2,4.6) node[above] {$E$};
+  % psi1 unten
+  \node[left] at (-0.2,0) {\small $\alpha+\sqrt2\beta$};
+  \draw[thick] (0,0) -- (3.4,0);
+  \draw[vplus] (0.4,0.9) circle (0.30); \draw[vplus] (1.7,0.9) circle (0.42); \draw[vplus] (3.0,0.9) circle (0.30);
+  \node at (1.7,0.15) {\small $\uparrow\downarrow$};
+  \node[right] at (3.5,0.6) {\small $\psi_1$ bindend};
+  % psi2 Mitte
+  \node[left] at (-0.2,1.9) {\small $\alpha$};
+  \draw[thick] (0,1.9) -- (3.4,1.9);
+  \draw[vplus] (0.4,2.8) circle (0.42); \draw[vminus] (3.0,2.8) circle (0.42);
+  \node at (1.7,2.05) {\small $\uparrow\downarrow$};
+  \node[right] at (3.5,2.5) {\small $\psi_2$ nichtbindend};
+  % psi3 oben
+  \node[left] at (-0.2,3.8) {\small $\alpha-\sqrt2\beta$};
+  \draw[thick] (0,3.8) -- (3.4,3.8);
+  \draw[vplus] (0.4,4.55) circle (0.30); \draw[vminus] (1.7,4.55) circle (0.42); \draw[vplus] (3.0,4.55) circle (0.30);
+  \node[right] at (3.5,4.35) {\small $\psi_3$ antibindend};
+\end{tikzpicture}
+\captionof{figure}{Die drei $\pi$-Orbitale von Ozon in der Hückel-Näherung. Die Kreisgröße ist proportional zum Betrag des Koeffizienten, rot und blau bezeichnen die Vorzeichen. Zwei Orbitale sind mit je zwei Elektronen besetzt.}
+\end{center}
+
+\textbf{Besetzung und Energie.} Die vier $\pi$-Elektronen füllen $\psi_1$ und $\psi_2$. Die $\pi$-Gesamtenergie ist $E_\pi = 2(\alpha+\sqrt2\beta) + 2\alpha = 4\alpha + 2\sqrt2\,\beta$. Eine lokalisierte Formel mit einer $\pi$-Bindung und einem freien Paar hätte $4\alpha + 2\beta$. Der Gewinn durch die Delokalisierung ist
+\[
+  E_\mathrm{Deloc} = 2(\sqrt2-1)\,|\beta| \approx 0{,}83\,|\beta| .
+\]
+Alle Elektronen sind gepaart, das Molekül hat eine geschlossene Schale und ist deshalb diamagnetisch.
+
+\textbf{Elektronenverteilung.} Die $\pi$-Elektronenpopulation $q_i=\sum_j n_j c_{ji}^2$ der Atome beträgt für die Endatome $2\cdot\tfrac14 + 2\cdot\tfrac12 = 1{,}5$ und für das Mittelatom $2\cdot\tfrac12=1{,}0$. Die Endatome tragen also im Mittel je ein halbes Elektron zu viel (Ladung $-\tfrac12$), das Mittelatom hat ein Elektron zu wenig (Ladung $+1$), denn es liefert zwei $\pi$-Elektronen. Das passt zu den Formalladungen der Grenzformeln, gemittelt über beide Formeln.
+
+\textbf{Bindungsordnung.} Die $\pi$-Bindungsordnung zwischen zwei Nachbaratomen ist $p_{12}=\sum_j n_j c_{j1}c_{j2} = 2\cdot\tfrac12\cdot\tfrac{1}{\sqrt2} = 0{,}71$. Die Resonanz-Formel liefert dagegen $0{,}5$, denn eine $\pi$-Bindung ist auf zwei Bindungen verteilt. Das Hückel-Modell überschätzt die Bindungsordnung etwas. Beide Modelle erklären, dass die Bindung zwischen Einfach- und Doppelbindung liegt. Die in der Vorlesung genannte \enquote{1,5-fach-Bindung} gehört zur Resonanz-Beschreibung.
+\end{ergaenzung}
+
+\begin{unsicher}
+Welche Orbitale in der Vorlesung gezeigt wurden, ist gut belegt (Folie). Die Hückel-Rechnung stammt nicht aus der Vorlesung und ist ein einfaches Modell. Genauere Rechnungen zeigen zusätzlich einen gewissen Diradikalcharakter des Ozons. Dabei bleibt der Grundzustand ein Singulett, und Ozon ist diamagnetisch.
+\end{unsicher}
+
+\section{Magnetismus: Ozon und Sauerstoff}
+
+Ozon ist \emph{diamagnetisch}, anders als \chem{O_2} \zeit{0:57}. Der Grund steht in Kapitel~\ref{chap:orbitale}: \chem{O_2} hat zwei ungepaarte Elektronen und ist paramagnetisch, in \chem{O_3} sind alle Elektronen gepaart.
+
+\section{Weitere Eigenschaften}
+
+\begin{itemize}
+  \item \textbf{Feststoff:} Festes Ozon neigt zur spontanen Detonation. Das Ausfrieren von Ozon ist potenziell gefährlich und sollte vermieden werden \zeit{0:57}.
+  \item \textbf{Oxidationsmittel:} Ozon ist ein sehr starkes Oxidationsmittel, eines der stärksten überhaupt \zeit{0:58}. Nur wenige Stoffe übertreffen es: Fluor \chem{F_2}, die Xenonsäure \chem{H_4XeO_6} und Kryptondifluorid \chem{KrF_2} \zeit{0:58}.
+  \item \textbf{Folgen:} Ozon zerstört Gummi, bleicht, tötet Bakterien ab \zeit{1:05} und ist ein starkes Atemgift \zeit{1:10}. Es greift die Lunge an, weil es so stark oxidiert \zeit{1:08}.
+\end{itemize}
+
+\subsection{Ozon zur Wasseraufbereitung}
+
+Ozon dient zur Entkeimung von Trinkwasser und Schwimmbadwasser \zeit{0:10}. Früher nahm man dafür Chlor. Es hat Vor- und Nachteile \zeit{0:12}:
+\begin{itemize}
+  \item Ozon zerfällt nach getaner Arbeit zu Sauerstoff. Es bleibt kein Geschmacksstoff zurück.
+  \item Chlor bleibt im Wasser viel länger. Ozon ist nicht stabil. Deshalb muss man das Wasser ständig umwälzen und immer wieder neu ozonisieren.
+\end{itemize}
+Der Dozent erwähnte ein neues Hallenbad in der Nähe, das mit Ozon arbeitet \zeit{0:11}.
+
+\section{Bildung von Ozon: Thermodynamik}
+\label{sec:ozonbildung}
+
+\foto{tafel_rechts}{0.98}{Rechte Tafel: Perchlorsäure und Perchlorat (Kapitel~\ref{chap:mesomerie}), \enquote{Stärkere Ox.-Mittel als} \chem{F_2}, \chem{H_4XeO_6}, \chem{KrF_2}, die Bildungsgleichungen für Ozon und darunter die Skizze des Ozonisators.}{10:18}
+
+Die Bildung von Ozon aus Sauerstoff erfolgt in zwei Schritten \zeit{0:59}. Zuerst wird ein \chem{O_2}-Molekül gespalten. Das kostet Energie. Dann lagern sich Sauerstoffatome an weiteres \chem{O_2} an. Das setzt Energie frei.
+\begin{align*}
+  \chem{O_2} &\longrightarrow 2\,\chem{O} & \Delta H &= +494\kJmol & &\text{(endotherm)}\\
+  2\,\chem{O} + 2\,\chem{O_2} &\longrightarrow 2\,\chem{O_3} & \Delta H &= -210\kJmol & &\text{(exotherm)}\\
+  \cline{1-5}
+  3\,\chem{O_2} &\rightleftharpoons 2\,\chem{O_3} & \Delta H &= +284\kJmol & &\text{(endotherm)}
+\end{align*}
+Die Summe ist positiv. Ein Gleichgewicht ist es auch \zeit{1:00}. Man muss ständig Energie einspeisen, damit der Prozess läuft und am Ende tatsächlich Ozon herauskommt \zeit{1:01}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=0.0045cm, >=stealth]
+  \draw[->] (0,-60) -- (0,560) node[above] {$H$};
+  \draw[thick] (0.5,0) -- (2.5,0) node[midway, below] {$3\,\chem{O_2}$};
+  \draw[thick] (4,494) -- (6,494) node[midway, above] {$2\,\chem{O} + 2\,\chem{O_2}$};
+  \draw[thick] (7.5,284) -- (9.5,284) node[midway, below] {$2\,\chem{O_3}$};
+  \draw[->, red!70!black] (1.5,0) -- (1.5,490) ;
+  \draw[->, blue!70!black] (5,490) -- (5,290);
+  \node[red!70!black, right] at (1.5,250) {$+494$};
+  \node[blue!70!black, right] at (5,390) {$-210$};
+  \draw[dashed] (2.5,0) -- (9.5,0);
+  \draw[<->] (9.9,0) -- (9.9,284) node[midway, right] {$+284$};
+\end{tikzpicture}
+\captionof{figure}{Enthalpiebilanz der Ozonbildung (Zahlen der Vorlesung, in $\mathrm{kJ\,mol^{-1}}$). Die Zwischenstufe liegt energetisch am höchsten.}
+\end{center}
+
+\begin{ergaenzung}
+\textbf{Vergleich mit Literaturwerten.} Die Standardbildungsenthalpie von Ozon beträgt $\Delta_\mathrm{f}H^\circ(\chem{O_3},\mathrm{g})\approx +142{,}7\kJmol$. Für die Gleichung der Vorlesung mit \emph{zwei} Mol Ozon ergibt das
+\[
+  2\cdot 142{,}7 = 285{,}4\kJmol,
+\]
+in guter Übereinstimmung mit $284\kJmol$. Die Spaltungsenthalpie von \chem{O_2} wird in Tabellen mit etwa $498\kJmol$ angegeben, die Vorlesung nannte $494\kJmol$. Der Unterschied ist klein.
+
+Die \emph{freie} Bildungsenthalpie ist ebenfalls positiv ($\Delta_\mathrm{f}G^\circ\approx +163\kJmol$). Daraus folgt thermodynamisch: Ozon ist gegenüber dem Zerfall in \chem{O_2} instabil. Dass man es trotzdem handhaben kann, liegt an der Kinetik. Bei kleinen Konzentrationen zerfällt es nur langsam. Festes oder flüssiges, konzentriertes Ozon kann dagegen explosionsartig zerfallen, was zur Warnung der Vorlesung passt.
+\end{ergaenzung}
+
+\section{Bildung von Ozon: Kinetik}
+
+\begin{ergaenzung}
+Die Gleichung $2\,\chem{O}+2\,\chem{O_2}\to 2\,\chem{O_3}$ ist die \emph{Summe} dessen, was passiert. Der Elementarschritt ist
+\[
+  \chem{O} + \chem{O_2} + \mathrm{M} \longrightarrow \chem{O_3} + \mathrm{M},
+\]
+mit einem dritten Stoßpartner M (zum Beispiel \chem{N_2} oder \chem{O_2}). M nimmt die frei werdende Energie von etwa $106\kJmol$ auf. Ohne ihn zerfiele das gerade gebildete \chem{O_3} sofort wieder, weil Energie und Impuls bei einem Zweierstoß nicht gleichzeitig abgegeben werden können. Die Reaktion hängt deshalb vom Druck ab.
+\end{ergaenzung}
+
+\section{Der Ozonisator}
+
+Die Energie zur Spaltung des \chem{O_2}-Moleküls kann auf zwei Wegen zugeführt werden \zeit{1:07}:
+\begin{enumerate}[label=\alph*)]
+  \item \textbf{Elektrisch} im \emph{Ozonisator} durch eine \emph{stille elektrische Entladung} in einem \chem{O_2}-Strom.
+  \item \textbf{Photochemisch} durch UV-Strahlung, zum Beispiel Sonnenlicht, UV-Lampen oder Laserlicht.
+\end{enumerate}
+
+\foto{folie_spaltung}{0.5}{Folie: Die zur Spaltung der \chem{O_2}-Moleküle erforderliche Energie kann elektrisch oder photochemisch zugeführt werden.}{10:16}
+
+Der Dozent zeigte vorab das Gerät im Versuchsaufbau \zeit{0:10}. Der Ozonisator steckt in einem Gehäuse. Er besteht aus zwei \emph{konzentrischen Röhren} \zeit{1:01}. Die eine ist positiv geladen, die andere negativ, mit einer Hochspannung. Unten wird Sauerstoff eingeleitet, oben kommt Ozon heraus \zeit{1:02}. Zwischen den Röhren brennt eine \emph{stille Entladung} \zeit{1:03}. Sie liefert die Energie, die man braucht, um den Sauerstoff zu zerlegen.
+
+\foto{tafel_ozonisator}{0.8}{Tafelskizze des Ozonisators: zwei konzentrische Röhren mit Elektroden $\ominus$ und $\oplus$, unten \chem{O_2} hinein, oben \chem{O_3} heraus, \enquote{= stille elektrische Entladung}.}{10:16}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[thick] (0,0) rectangle (1.6,3.2);
+  \draw[thick, fill=gray!15] (0.5,0.2) rectangle (1.1,3.0);
+  \draw (-0.9,1.6) -- (0,1.6) node[pos=0, left] {$\ominus$};
+  \draw (1.6,1.6) -- (2.5,1.6) node[right] {$\oplus$};
+  \draw[->, thick] (0.4,-0.9) -- (0.4,0.1) node[pos=0, below] {\chem{O_2}};
+  \draw[->, thick] (1.2,-0.9) -- (1.2,0.1) node[pos=0, below] {\chem{O_2}};
+  \draw[->, thick] (0.8,3.2) -- (0.8,4.0) node[above] {\chem{O_3}};
+  \node[font=\small, align=left] at (4.7,2.4) {stille elektrische\\Entladung zwischen\\den beiden Rohren};
+\end{tikzpicture}
+\captionof{figure}{Schema eines Ozonisators.}
+\end{center}
+
+Man kann \chem{O_3} auch mit \emph{UV-Strahlung} herstellen. Deshalb steigt im Sommer bei bestimmten Wetterlagen die Ozonkonzentration am Boden an \zeit{1:07}. Das gilt auch für andere Quellen, die Strahlung und Spannung liefern.
+
+\begin{ergaenzung}
+\textbf{Was in der Entladung passiert.} Die \enquote{stille} Entladung ist eine dielektrisch behinderte Entladung. Zwischen den Elektroden liegt eine Wechselspannung, und mindestens eine Elektrode ist durch ein Dielektrikum (Glas) bedeckt. Dadurch brennen nur sehr kurze, kleine Mikroentladungen, es entsteht kein Lichtbogen. Elektronen mit genügend Energie spalten \chem{O_2}:
+\[
+  \chem{O_2} + e^- \longrightarrow 2\,\chem{O} + e^- ,\qquad \chem{O} + \chem{O_2} + \mathrm{M}\longrightarrow \chem{O_3} + \mathrm{M}.
+\]
+Weil Ozon in der Wärme leicht wieder zerfällt, kühlt man technische Ozonisatoren. Das Prinzip geht auf Werner von Siemens (1857) zurück. Man nennt es auch Siemens'sche Ozonröhre.
+\end{ergaenzung}
+
+\section{Ozon in der Stratosphäre}
+
+\foto{folie_uv}{0.75}{Folie: In der Stratosphäre halten zwei photochemische Prozesse die Ozonkonzentration konstant. Unten die Eigenschaften von Ozon.}{10:18}
+
+In der oberen Atmosphäre halten zwei photochemische Prozesse die Ozonkonzentration konstant \zeit{1:09}. Beide benötigen UV-Licht:
+\begin{align*}
+  \text{a)}\quad & \lambda < 242\ \mathrm{nm}: & \chem{O_2} &\longrightarrow 2\,\chem{O}\\
+  \text{b)}\quad & \lambda < 310\ \mathrm{nm}: & \chem{O_3} &\longrightarrow \chem{O_2} + \chem{O}
+\end{align*}
+Das \chem{O}-Atom aus a) reagiert mit \chem{O_2} zu \chem{O_3}. Bei der anderen Wellenlänge zerfällt \chem{O_3} wieder \zeit{1:10}. Wenn nichts stört, ist das ein Gleichgewicht, bei dem sich Bildung und Abbau die Waage halten. Langwelligere UV-Strahlung wird nur absorbiert, wenn die Ozonschicht dick genug ist. Alle Radikale, zum Beispiel Chloratome oder \chem{NO}, bewirken den Zerfall des Ozons \zeit{1:10}.
+
+Laut Vorlesung erholt sich die Ozonschicht heute wieder, weil keine Fluorchlorkohlenwasserstoffe (FCKW) mehr in großem Maßstab freigesetzt werden \zeit{1:08}.
+
+\begin{ergaenzung}
+\textbf{Der Chapman-Zyklus.} Die Reaktionen in der Stratosphäre fasst man im Chapman-Zyklus zusammen:
+\begin{align*}
+  \chem{O_2} + h\nu\ (\lambda<242\,\mathrm{nm}) &\longrightarrow 2\,\chem{O} \\
+  \chem{O} + \chem{O_2} + \mathrm{M} &\longrightarrow \chem{O_3} + \mathrm{M} \\
+  \chem{O_3} + h\nu\ (\lambda<310\,\mathrm{nm}) &\longrightarrow \chem{O_2} + \chem{O} \\
+  \chem{O} + \chem{O_3} &\longrightarrow 2\,\chem{O_2}
+\end{align*}
+\textbf{Woher kommen die Wellenlängen?} Ein Photon spaltet das Molekül, wenn seine Energie mindestens die Spaltungsenergie beträgt. Für ein Mol Photonen gilt $E = N_\mathrm{A}\,h c/\lambda$. Daraus folgt
+\[
+  \lambda \le \frac{N_\mathrm{A}\,h c}{\Delta H} = \frac{119\,627\ \mathrm{kJ\,nm\,mol^{-1}}}{498\ \mathrm{kJ\,mol^{-1}}} \approx 240\ \mathrm{nm}.
+\]
+Das passt zu den $242\,\mathrm{nm}$ der Folie. Der Wert $310\,\mathrm{nm}$ bei \chem{O_3} gehört zur Bildung energiereicher Produkte (angeregter Sauerstoffatome und -moleküle). Die reine Abspaltung eines Atoms im Grundzustand braucht nur etwa $106\kJmol$, also Licht bis über $1000\,\mathrm{nm}$.
+
+\textbf{Katalytischer Abbau.} Radikale wirken als Katalysatoren des Abbaus. Für Chlor:
+\begin{align*}
+  \chem{Cl} + \chem{O_3} &\longrightarrow \chem{ClO} + \chem{O_2} \\
+  \chem{ClO} + \chem{O} &\longrightarrow \chem{Cl} + \chem{O_2} \\
+  \cline{1-2}
+  \chem{O_3} + \chem{O} &\longrightarrow 2\,\chem{O_2}
+\end{align*}
+Das Chloratom wird zurückgewonnen und kann sehr oft wieder reagieren. Das erklärt, warum kleine Mengen FCKW große Wirkung haben. Das Montreal-Protokoll von 1987 begrenzte deshalb die Herstellung dieser Stoffe.
+
+\textbf{Bodennahes Ozon.} Im Sommer entsteht Ozon auch in der Nähe des Bodens. Dort liefert die Photolyse von Stickstoffdioxid das nötige Sauerstoffatom: $\chem{NO_2} + h\nu \to \chem{NO} + \chem{O}$, danach $\chem{O}+\chem{O_2}+\mathrm{M}\to\chem{O_3}+\mathrm{M}$. Dort wirkt Ozon als Schadstoff.
+\end{ergaenzung}
+
+\section{Nachweis von Ozon}
+
+Wie man Ozon im Versuch nachweist, steht in Abschnitt~\ref{sec:ozonnachweis}.
