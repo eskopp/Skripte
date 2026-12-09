@@ -120,7 +120,25 @@ Prozess B ist die positive Rückkopplung. Er läuft über Radikale (Iodoxid $\ma
 \[
   \chem{IO_3^-} + \chem{HIO_2} + \chem{H^+} \longrightarrow 2\,\mathrm{IO_2^\bullet} + \chem{H_2O},
 \]
-bei dem das Zwischenprodukt \chem{HIO_2} sich selbst vermehrt. Prozess A verbraucht das Iod und liefert Iodid \chem{I^-}, das den Prozess B hemmt, denn Iodid fängt Zwischenstufen ab. Das ist die verzögerte negative Rückkopplung. Das System schaltet bei einer Schwelle der Iodidkonzentration hin und her.
+bei dem das Zwischenprodukt \chem{HIO_2} sich selbst vermehrt. Außerdem setzt Prozess B Iodid frei, über den Schritt $\chem{HOI}+\chem{H_2O_2}\to\chem{I^-}+\chem{O_2}+\chem{H^+}+\chem{H_2O}$.
+
+\textbf{Wo steckt in Prozess A das Iodid?} Die Bruttogleichung von A zeigt, dass A netto \emph{Iodid verbraucht}. Das wird beim Blick auf die Einzelschritte klar:
+\begin{align*}
+  \chem{IO_3^-} + \chem{I^-} + 2\,\chem{H^+} &\to \chem{HIO_2} + \chem{HOI} & &(\text{A1})\\
+  \chem{HIO_2} + \chem{I^-} + \chem{H^+} &\to 2\,\chem{HOI} & &(\text{A2})\\
+  \chem{HOI} + \chem{I^-} + \chem{H^+} &\to \chem{I_2} + \chem{H_2O} & &(\text{A3, dreimal})\\
+  \chem{I_2} + \chem{CH_2(COOH)_2} &\to \chem{ICH(COOH)_2} + \chem{I^-} + \chem{H^+} & &(\text{A4, dreimal})
+\end{align*}
+Die Schritte A1 bis A3 verbrauchen Iodid und bilden Iod. Der Schritt A4, die Iodierung der Malonsäure, verbraucht dieses Iod und setzt einen Teil des Iodids wieder frei. Zählt man A1 + A2 + 3\,A3 + 3\,A4 zusammen, heben sich \chem{HOI} und \chem{I_2} auf, und es bleibt die Bruttogleichung von A, in der zwei Iodid-Ionen netto verbraucht werden. (Die Einzelschritte sind ausgeglichen, Atome und Ladung stimmen.)
+
+\textbf{Wie das Umschalten funktioniert (vereinfacht).}
+\begin{itemize}
+  \item Ist die Iodidkonzentration \emph{hoch}, läuft Prozess A. Der Schritt A2 verbraucht \chem{HIO_2} sofort. Dadurch kann sich \chem{HIO_2} nicht lawinenartig vermehren, und Prozess B bleibt unterdrückt.
+  \item Prozess A verbraucht netto Iodid. Die Konzentration sinkt, bis sie eine Schwelle unterschreitet.
+  \item Dann springt die Autokatalyse von Prozess B an. Er bildet Iod und etwas Iodid, verbraucht \chem{H_2O_2} und setzt Sauerstoff frei.
+  \item Das Iod iodiert die Malonsäure und liefert dabei wieder Iodid (A4). Steigt es über die Schwelle, ist Prozess B gehemmt, und der Zyklus beginnt von vorn.
+\end{itemize}
+Das ist die verzögerte negative Rückkopplung. Das System schaltet bei einer Schwelle der Iodidkonzentration hin und her.
 
 \textbf{Die Farben.} Die Farben zeigen, was gerade im Becherglas überwiegt:
 \begin{itemize}
