@@ -1,0 +1,177 @@
+\chapter{Die Versuche der Vorlesung}
+\label{chap:versuche}
+
+In der Vorlesung liefen mehrere Versuche. Dieses Kapitel rekonstruiert jeden aus Aufnahme, Fotos und Video. Für jeden stehen Aufbau, Beobachtung, Reaktionsgleichung und Erklärung. Was die Quellen nicht hergeben, ist als solches gekennzeichnet.
+
+\begin{center}
+\begin{tabular}{@{}p{3.2cm}p{4.3cm}p{2.0cm}p{5.0cm}@{}}
+  \toprule
+  Versuch & Idee & Zeit & Wichtigste Gleichung \\
+  \midrule
+  Zigarette in flüssigem \chem{O_2} & Konzentration beschleunigt die Reaktion & \zeit{0:12} & Verbrennung \\
+  Ozonisator mit Waschflaschen & Ozon herstellen und nachweisen & \zeit{1:03} & $\chem{O_3}+2\,\chem{I^-}+\chem{H_2O}\to\chem{I_2}+\chem{O_2}+2\,\chem{OH^-}$ \\
+  Döbereiner-Feuerzeug & Katalysator senkt die Aktivierungsenergie & \zeit{1:11} & $2\,\chem{H_2}+\chem{O_2}\to 2\,\chem{H_2O}$ \\
+  Chromperoxid & Nachweis von Chrom mit \chem{H_2O_2} & \zeit{1:16} & $\chem{Cr_2O_7^{2-}}+4\,\chem{H_2O_2}+2\,\chem{H^+}\to 2\,\chem{CrO_5}+5\,\chem{H_2O}$ \\
+  Oszillierende Reaktion & Rückkopplung, Farbwechsel & \zeit{1:20} & Kapitel~\ref{chap:oszillationen} \\
+  \chem{KMnO_4} mit Glycerin & Oxidationsmittel gegen Reduktionsmittel & \zeit{1:22} & siehe unten \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Zigarette in flüssigem Sauerstoff}
+
+\textbf{Aufbau.} Eine Sauerstoffflasche liefert Gas, das zu flüssigem Sauerstoff verflüssigt wird \zeit{0:06}. \textbf{Durchführung.} Eine normale Filterzigarette wurde angezündet \zeit{0:12} und in den flüssigen Sauerstoff getaucht. \textbf{Beobachtung.} Die Reaktionsgeschwindigkeit steigt dramatisch. Die Zigarette verbrennt sehr schnell \zeit{0:14}. \textbf{Erklärung.} Die Konzentration von Sauerstoff ist in der Flüssigkeit rund 4000-mal so hoch wie in Luft (Rechnung in Kapitel~\ref{chap:einstieg}). Die Verbrennung ist eine Reaktion mit Sauerstoff, ihre Geschwindigkeit steigt mit der Konzentration.
+
+\begin{achtung}
+Der Dozent erinnerte an einen Unfall \zeit{0:14}, bei dem Sauerstoff mit organischem Material in Kontakt kam und sich spontan entzündete. Reiner Sauerstoff und Fett oder Öl bilden eine gefährliche Kombination.
+\end{achtung}
+
+\section{Ozon herstellen und nachweisen}
+\label{sec:ozonnachweis}
+
+\subsection{Aufbau}
+
+Eine Sauerstoffflasche mit Druckminderer liefert Sauerstoff an den Ozonisator (Kapitel~\ref{chap:ozon}). Hinter dem Gerät stehen mehrere Waschflaschen in einer Reihe, durch die das Gas nacheinander strömt \zeit{1:03}. Der Dozent sagte, man könne es theoretisch auch mit Luft machen, nehme aber zunächst Sauerstoff \zeit{1:03}.
+
+\foto{aufbau_gesamt}{0.9}{Gesamtaufbau des Versuchs: Ozonisator (links oben), vier Waschflaschen in einer Reihe auf einer Stativstange, Schlauchverbindungen und ein Fläschchen mit Pipette.}{10:40}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.5cm,
+    box/.style={draw, rounded corners, align=center, text width=2.3cm, minimum height=1.4cm, font=\footnotesize},
+    >=Stealth]
+  \node[box] (o2) {\chem{O_2}-Flasche};
+  \node[box, right=of o2] (gen) {Ozon\-generator};
+  \node[box, right=of gen] (w1) {Wasch\-flasche 1: blau};
+  \node[box, right=of w1] (w2) {Wasch\-flasche 2: \chem{KI}};
+  \node[box, right=of w2] (w3) {Wasch\-flasche 3: fängt Ozon ab};
+  \draw[->, thick] (o2) -- (gen);
+  \draw[->, thick] (gen) -- (w1);
+  \draw[->, thick] (w1) -- (w2);
+  \draw[->, thick] (w2) -- (w3);
+\end{tikzpicture}
+\captionof{figure}{Schema der Gasführung.}
+\end{center}
+
+\subsection{Die Waschflaschen und ihr Inhalt}
+
+\begin{itemize}
+  \item \textbf{Erste Flasche:} Sie war blau gefärbt. Wird die Farbe oxidiert, soll sie sich entfärben \zeit{1:03}.
+  \item \textbf{Zweite Flasche:} Sie enthält Kaliumiodid. Reagiert es mit Ozon, bildet sich Iod, und die Lösung wird braun \zeit{1:04}.
+  \item \textbf{Weitere Flasche:} Der Dozent erklärte, die letzte Waschflasche solle überschüssiges Ozon abfangen, damit es nicht in den Raum geblasen wird \zeit{1:04}.
+\end{itemize}
+
+\subsection{Beobachtungen}
+
+Nach dem Einschalten des Ozonisators reagierte die zweite Flasche zuerst: Die Iodidlösung färbte sich \zeit{1:04}. Die Entfärbung der blauen Flasche dauerte länger \zeit{1:04}. Auf dem Foto am Ende des Versuchs ist die erste Flasche klar, die zweite dunkelbraun, die dritte und vierte klar.
+
+\foto{waschflaschen}{0.85}{Die vier Waschflaschen am Versuchsende. Die zweite Flasche ist durch das gebildete Iod dunkel gefärbt, die übrigen sind klar.}{10:40}
+
+\subsection{Gleichungen und Erklärung}
+
+Ozon oxidiert Iodid zu Iod, das Iodid wird von $-1$ nach $0$ oxidiert, der Sauerstoff aus dem Ozon wird reduziert:
+\[
+  \chem{O_3} + 2\,\chem{I^-} + \chem{H_2O} \longrightarrow \chem{I_2} + \chem{O_2} + 2\,\chem{OH^-}.
+\]
+Das gebildete Iod löst sich in überschüssigem Iodid als braunes Triiodid auf: $\chem{I_2}+\chem{I^-}\rightleftharpoons\chem{I_3^-}$. Die Farbe der blauen Flasche verschwindet, weil Ozon den Farbstoff oxidativ zerstört. Das ist die Wirkung, die man beim Bleichen nutzt. Der Dozent erwähnte, dass Ozon auch Bakterien abtötet \zeit{1:05}.
+
+\begin{ergaenzung}
+Dass die Reaktion mit Iodid so leicht abläuft, sagen die Standardpotentiale: $E^\circ(\chem{O_3}/\chem{O_2})\approx +2{,}07\,\mathrm{V}$ (sauer) und $E^\circ(\chem{I_2}/\chem{I^-})\approx +0{,}54\,\mathrm{V}$. Der große Unterschied bedeutet eine große freie Reaktionsenthalpie. In der Praxis nutzt man die Iodid-Methode auch zur Bestimmung von Ozon, wenn man das gebildete Iod mit Thiosulfat titriert.
+\end{ergaenzung}
+
+\begin{unsicher}
+Nicht bekannt sind der Stoff in der ersten Flasche und der Stoff in der letzten Flasche. Aus der Aufnahme geht nur hervor, dass die erste Lösung blau ist und sich bei Oxidation entfärbt (das würde zu einem Indigo-Farbstoff passen), und dass die letzte Flasche Ozon abfangen soll. Das Transkript an dieser Stelle (\enquote{das andere ist ...}) ist unverständlich.
+\end{unsicher}
+
+\section{Das Döbereiner-Feuerzeug}
+\label{sec:doebereiner}
+
+\subsection{Idee}
+
+Wasserstoff und Sauerstoff reagieren stark exotherm zu Wasser. Man kennt das als Knallgas. Die Reaktion braucht aber eine Aktivierungsenergie und läuft bei Raumtemperatur nicht von selbst \zeit{1:11}. Ein Katalysator senkt diese Schwelle. Dafür ist \emph{Platin} sehr gut geeignet \zeit{1:12}.
+
+\subsection{Aufbau und Durchführung}
+
+\begin{itemize}
+  \item Ein Platinschwamm (hier auf Asbest) bietet wegen seiner porösen Struktur eine große Oberfläche. Zuerst muss man ihn ausglühen (\enquote{ausbrennen}), weil seine Oberfläche sonst mit Fremdstoffen belegt und deaktiviert ist \zeit{1:12}.
+  \item Wasserstoff strömt aus einem Behälter (der Dozent hatte ihn mitgebracht) auf den Schwamm \zeit{1:13}.
+\end{itemize}
+
+\foto{stahlzylinder}{0.85}{Experimentiertisch mit einem liegenden Edelstahlzylinder (vermutlich ein Gasbehälter), Reagenzglasständer, Spritzflasche, Brenner und Spülbecken.}{10:25}
+
+\begin{unsicher}
+Welcher Behälter der liegende Edelstahlzylinder ist, wurde nicht gesagt. Er lag auf dem Tisch, als der Wasserstoff für das Feuerzeug gebraucht wurde. Das macht es wahrscheinlich, dass er den Wasserstoff enthielt. Der Ablauf der Durchführung ist aus der Aufnahme nur grob zu erkennen: Zuerst strömte Wasserstoff aus, es passierte nichts, und er ließ sich anzünden. Danach wurde der Katalysator in den Gasstrom gebracht, und der Wasserstoff entzündete sich \zeit{1:13}.
+\end{unsicher}
+
+\subsection{Gleichung und Erklärung}
+
+\[
+  2\,\chem{H_2} + \chem{O_2} \longrightarrow 2\,\chem{H_2O},\qquad \Delta H \approx -572\kJmol \ (\text{für flüssiges Wasser}).
+\]
+
+\begin{ergaenzung}
+\textbf{Wie wirkt Platin?} Die Wasserstoffmoleküle werden auf der Platinoberfläche gebunden und in Atome gespalten (dissoziative Adsorption). Die Atome reagieren mit gebundenem Sauerstoff zu Wasser. Dabei wird Wärme frei, und der Schwamm erwärmt sich. Erreicht er die Zündtemperatur des Gasgemischs, glüht er und entzündet es. Die große Oberfläche macht den Katalysator wirksam. Der Katalysator wird dabei nicht verbraucht.
+\end{ergaenzung}
+
+\subsection{Geschichte: Döbereiner und sein Feuerzeug}
+
+Der Dozent erzählte \zeit{1:14}: Das Prinzip stammt von einem Chemiker in Jena. Die damaligen Döbereiner-Feuerzeuge waren teure, kunstvolle Geräte und galten als Prestigeobjekte der Wohlhabenden. Der Wasserstoff musste damals selbst hergestellt werden. Dafür taucht man Zink in Salzsäure, und das geschah im \emph{Kipp'schen Apparat}. Laut Dozent habe der Erfinder seine Arbeiten nie verkaufen wollen, sondern der Menschheit zur Verfügung gestellt. Seine Familie sei dadurch arm gewesen, und Goethe habe geholfen \zeit{1:15}.
+
+\begin{ergaenzung}
+Johann Wolfgang Döbereiner entdeckte die katalytische Wirkung von Platin auf die Knallgasreaktion 1823 und baute daraus das Feuerzeug. Der Kipp'sche Apparat ist ein Gerät zur Herstellung von Gasen. Sein Prinzip: Das entstehende Gas drückt die Säure vom Zink weg und stoppt die Reaktion von selbst, bei Entnahme sinkt der Druck, und die Säure steigt wieder:
+\[
+  \chem{Zn} + 2\,\chem{HCl} \longrightarrow \chem{ZnCl_2} + \chem{H_2}\uparrow.
+\]
+\end{ergaenzung}
+
+\section{Chromperoxid und der Nachweis von Chrom}
+\label{sec:chromperoxid}
+
+\subsection{Die Verbindung}
+
+Chromperoxid hat die Formel \chem{CrO_5} \zeit{1:17}. Es ist \emph{tiefblau} und wird zum Nachweis von Chrom in der Analyse verwendet \zeit{1:17}. Der Dozent nannte die Struktur eine \emph{Schmetterlingsstruktur}: \enquote{hier der Kopf und hier die Flügel} \zeit{1:17}. Die Oxidationszahl von Chrom ist $+6$, nicht $+10$, wie die einfache Rechnung nahelegt. Man braucht die Struktur, um sich nicht zu irren \zeit{1:18}.
+
+\begin{ergaenzung}
+\textbf{Struktur.} In \chem{CrO_5} sitzt Chrom(VI) im Zentrum. An ihm hängen ein doppelt gebundenes Oxo-Sauerstoffatom und zwei seitlich gebundene Peroxo-Gruppen $\eta^2\text{-}\chem{O_2}$. Von der Seite sieht man zwei \enquote{Flügel} (die Peroxo-Gruppen) und einen \enquote{Kopf} (das Oxo-Atom). Die Oxidationszahlen:
+\[
+  \text{Cr: } +6,\quad \text{Oxo-O: } -2,\quad 2\times\text{Peroxo-O}_2:\ 4\times(-1).
+\]
+Summe: $6 - 2 - 4 = 0$. In Wasser ist die Verbindung sehr instabil. Als Addukt mit einer Lewis-Base wie Diethylether ist sie länger haltbar, in organischer Lösung hält sie sich einige Zeit.
+\end{ergaenzung}
+
+\subsection{Versuch}
+
+\textbf{Durchführung.} Zu einer Lösung von Kaliumdichromat wurde Wasserstoffperoxid gegeben \zeit{1:18}. Zum Anreichern kann man mit Diethylether ausschütteln, die blaue Verbindung geht dann in die Etherphase \zeit{1:19}. \textbf{Beobachtung.} Der Dozent sagte zunächst: \enquote{Tut sich was? Ich sehe nichts.} Wegen der kleinen Mengen war die blaue Farbe im Hörsaal nur schwer zu erkennen \zeit{1:20}.
+
+\textbf{Gleichung.} In saurer Lösung bildet sich aus Dichromat und \chem{H_2O_2} das blaue Peroxid:
+\[
+  \chem{Cr_2O_7^{2-}} + 4\,\chem{H_2O_2} + 2\,\chem{H^+} \longrightarrow 2\,\chem{CrO_5} + 5\,\chem{H_2O}.
+\]
+Beachte: Chrom bleibt dabei bei $+6$. Es ist keine Redoxreaktion am Chrom. Die Oxidationszahlen der Sauerstoffatome ändern sich ($-1$ in den Peroxogruppen), denn \chem{H_2O_2} liefert die Peroxogruppen. In Wasser zerfällt das Peroxid bald unter Bildung von grünem Chrom(III) und Sauerstoff:
+\[
+  4\,\chem{CrO_5} + 12\,\chem{H^+} \longrightarrow 4\,\chem{Cr^{3+}} + 7\,\chem{O_2} + 6\,\chem{H_2O}.
+\]
+
+\section{Kaliumpermanganat und Glycerin}
+
+\textbf{Idee.} Kaliumpermanganat \chem{KMnO_4} enthält Mangan in der Oxidationsstufe $+7$ und \enquote{viel Sauerstoff} \zeit{1:22}. Es ist ein starkes Oxidationsmittel. Dazu braucht man einen Partner, der oxidiert werden kann: ein Reduktionsmittel. Der Dozent nannte \emph{Glycerin}, das \enquote{im Wein drin} ist und süß schmeckt \zeit{1:22}. Als ein Reduktionsmittel zum Permanganat gegeben wurde, passierte \enquote{schon mal etwas} \zeit{1:23}.
+
+\begin{ergaenzung}
+Bei der Reaktion von Kaliumpermanganat mit Glycerin tritt typischerweise nach einer Wartezeit (Induktionsperiode) eine starke Selbsterhitzung ein, die zu Rauch und einer Flamme führt. Die vereinfachte Gleichung lautet
+\[
+  14\,\chem{KMnO_4} + 4\,\chem{C_3H_5(OH)_3} \longrightarrow 7\,\chem{K_2CO_3} + 7\,\chem{Mn_2O_3} + 5\,\chem{CO_2} + 16\,\chem{H_2O}.
+\]
+Mangan wird von $+7$ nach $+3$ reduziert, Kohlenstoff wird oxidiert.
+\end{ergaenzung}
+
+\begin{unsicher}
+Die genaue Beobachtung im Hörsaal (Wartezeit, Rauch oder Flamme) geht aus der Aufnahme nicht hervor. Der Dozent sagte nur, dass \enquote{schon etwas passiert} \zeit{1:23}. Auch die Gleichung stammt aus der Literatur und wurde in der Vorlesung nicht genannt.
+\end{unsicher}
+
+\begin{achtung}
+Solche Reaktionen setzen viel Wärme frei und dürfen nur in der Laborumgebung vorgeführt werden. Konzentrierte Oxidationsmittel zusammen mit organischen Reduktionsmitteln sind gefährlich.
+\end{achtung}
+
+\section{Oszillierende Reaktion}
+
+Der Versuch mit dem Becherglas und dem Magnetrührer steht ausführlich in Kapitel~\ref{chap:oszillationen}, Abschnitt~\ref{sec:briggs}.

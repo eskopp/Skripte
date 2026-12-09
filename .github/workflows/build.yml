@@ -36,7 +36,7 @@ jobs:
               done
             )
             cp "$dir/$name.pdf" "dist/$(echo "${dir#./}" | tr '/' '_')_${name}.pdf"
-          done < <(find . -name '*.tex' -not -path './.git/*' | sort)
+          done < <(grep -rl --include='*.tex' '^\\documentclass' . | sort)
           ls -l dist
 
       - name: Upload the PDFs

@@ -1,0 +1,209 @@
+\chapter{Chemische Oszillationen}
+\label{chap:oszillationen}
+
+Am Ende der Vorlesung stand ein Versuch, bei dem sich die Farbe einer Lösung immer wieder änderte \zeit{1:21}. Der Dozent nannte ihn eine \emph{oszillierende Reaktion} und zeichnete ein Energiediagramm dazu \zeit{1:24}. Dieses Kapitel erklärt, was dahintersteckt. Der größte Teil ist ergänzt, denn die Vorlesung sparte den Mechanismus aus: \emph{Der Mechanismus ist kompliziert} \zeit{1:21}.
+
+\section{Was die Vorlesung zeigte}
+
+In einem Becherglas auf einem Magnetrührer wurden drei Lösungen, A, B und C, zusammengegeben \zeit{1:20}. \enquote{Einfach alles rein, da kann man nicht viel falsch machen.} Danach sollte die Lösung immer wieder zwischen \emph{blau} und \emph{wasserhell} wechseln \zeit{1:21}. Dem Dozenten fiel auf, dass die Zyklen im Lauf der Zeit kürzer werden. Später wurde der Versuch \enquote{richtig gut} \zeit{1:24}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{becherglas_zyklus}
+  \caption{Einzelbilder aus dem Video des Versuchs (35 Sekunden). Von links: dunkelblau, blau, fast farblos, gelblich, wieder dunkelblau. Die Bilder liegen etwa 20, 24, 28 und 32 Sekunden nach Beginn der Aufnahme, das erste Bild bei $0\,\mathrm{s}$. \emph{Eigene Aufnahme in der Vorlesung, kurz vor 10:40 Uhr.}}
+\end{figure}
+
+\foto{becherglas_blau}{0.35}{Das Becherglas auf dem Magnetrührer, dunkelblau gefärbt.}{10:37}
+
+Als Merkmal einer oszillierenden Reaktion nannte der Dozent \zeit{1:24}: Man braucht einen Stoff, der \emph{bei seiner Entstehung die Rückreaktion wieder anstößt} und so den Kreislauf in Gang hält.
+
+\section{Das Gerüst: Rückkopplung}
+
+\begin{ergaenzung}
+Zwei Zutaten machen eine chemische Reaktion zu einem Oszillator:
+\begin{enumerate}
+  \item \textbf{Positive Rückkopplung} (Autokatalyse): Ein Zwischenprodukt X beschleunigt seine eigene Bildung, zum Beispiel durch Schritte der Form $\chem{A} + \mathrm{X} \to 2\,\mathrm{X}$. Die Konzentration von X wächst dann lawinenartig.
+  \item \textbf{Verzögerte negative Rückkopplung:} Ein zweites Zwischenprodukt Y, das mit der Zeit entsteht, bremst X wieder ab oder verbraucht es. Wegen der Verzögerung schießt das System über sein Ziel hinaus, und der Zyklus beginnt von vorn.
+\end{enumerate}
+Mathematisch sind das gekoppelte, \emph{nichtlineare} Differentialgleichungen für die Konzentrationen. Nichtlinear heißt: Terme wie $x^2y$ treten auf (Produkte von Konzentrationen), die Geschwindigkeit hängt nicht einfach proportional von den Konzentrationen ab.
+\end{ergaenzung}
+
+\section{Ein einfaches Modell: der Brusselator}
+
+\begin{ergaenzung}
+Das einfachste Modell, das die Idee zeigt, ist der \emph{Brusselator}. Er besteht aus vier Schritten. Die Ausgangsstoffe A und B und die Endprodukte D und E haben feste Konzentrationen, X und Y sind die veränderlichen Zwischenprodukte:
+\begin{align*}
+  \mathrm{A} &\longrightarrow \mathrm{X} \\
+  \mathrm{B} + \mathrm{X} &\longrightarrow \mathrm{Y} + \mathrm{D} \\
+  2\,\mathrm{X} + \mathrm{Y} &\longrightarrow 3\,\mathrm{X} \quad\text{(autokatalytisch)}\\
+  \mathrm{X} &\longrightarrow \mathrm{E}
+\end{align*}
+Mit dimensionslosen Konzentrationen $x=[\mathrm{X}]$, $y=[\mathrm{Y}]$ und Geschwindigkeitskonstanten gleich eins lauten die Gleichungen
+\begin{align*}
+  \frac{\mathrm{d}x}{\mathrm{d}t} &= A + x^2 y - (B+1)\,x, \\
+  \frac{\mathrm{d}y}{\mathrm{d}t} &= B\,x - x^2 y .
+\end{align*}
+Das ist ein gekoppeltes System nichtlinearer gewöhnlicher Differentialgleichungen. Der einzige stationäre Zustand ist $(x^*,y^*)=(A,\,B/A)$. Ob er stabil ist, zeigt die Jacobi-Matrix an dieser Stelle:
+\[
+  J = \begin{pmatrix} B-1 & A^2 \\ -B & -A^2 \end{pmatrix},\qquad
+  \operatorname{Sp}J = B-1-A^2,\qquad \det J = A^2 > 0 .
+\]
+Solange die Spur negativ ist, ist der stationäre Zustand stabil: Störungen klingen ab. Wird die Spur positiv, also für
+\[
+  B > B_\mathrm{c} = 1 + A^2,
+\]
+wird er instabil. Dabei entsteht eine \emph{Hopf-Bifurkation}: Das System läuft auf einen \emph{Grenzzyklus} zu, eine geschlossene Bahn im Phasenraum, die es dauerhaft durchläuft. Die Konzentrationen schwingen dann periodisch.
+
+Die folgenden Bilder zeigen eine numerische Lösung für $A=1$ und $B=3$. Dort ist $B_\mathrm{c}=2$, also $B>B_\mathrm{c}$. Die Lösung wurde mit einem Runge-Kutta-Verfahren vierter Ordnung gerechnet. Die Periode beträgt etwa $7$ Zeiteinheiten.
+
+\begin{center}
+\begin{tikzpicture}[x=0.19cm, y=0.8cm, >=Stealth]
+  \draw[->] (0,0) -- (31,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,5.2) node[above] {$x,\,y$};
+  \draw[thick, red!70!black] plot[smooth] coordinates {(0.0,0.474) (0.25,0.509) (0.5,0.557) (0.75,0.627) (1.0,0.742) (1.25,0.97) (1.5,1.586) (1.75,3.36) (2.0,3.551) (2.25,2.89) (2.5,2.305) (2.75,1.821) (3.0,1.424) (3.25,1.103) (3.5,0.852) (3.75,0.668) (4.0,0.541) (4.25,0.461) (4.5,0.413) (4.75,0.387) (5.0,0.374) (5.25,0.371) (5.5,0.373) (5.75,0.379) (6.0,0.388) (6.25,0.4) (6.5,0.415) (6.75,0.433) (7.0,0.457) (7.25,0.486) (7.5,0.525) (7.75,0.579) (8.0,0.662) (8.25,0.807) (8.5,1.123) (8.75,2.098) (9.0,3.734) (9.25,3.307) (9.5,2.659) (9.75,2.114) (10.0,1.664) (10.25,1.296) (10.5,1.001) (10.75,0.776) (11.0,0.615) (11.25,0.507) (11.5,0.44) (11.75,0.401) (12.0,0.381) (12.25,0.372) (12.5,0.371) (12.75,0.374) (13.0,0.382) (13.25,0.392) (13.5,0.405) (13.75,0.421) (14.0,0.441) (14.25,0.467) (14.5,0.499) (14.75,0.543) (15.0,0.606) (15.25,0.706) (15.5,0.893) (15.75,1.353) (16.0,2.847) (16.25,3.688) (16.5,3.056) (16.75,2.444) (17.0,1.936) (17.25,1.518) (17.5,1.178) (17.75,0.91) (18.0,0.709) (18.25,0.569) (18.5,0.478) (18.75,0.423) (19.0,0.392) (19.25,0.377) (19.5,0.371) (19.75,0.372) (20.0,0.377) (20.25,0.385) (20.5,0.396) (20.75,0.411) (21.0,0.428) (21.25,0.45) (21.5,0.478) (21.75,0.514) (22.0,0.563) (22.25,0.637) (22.5,0.761) (22.75,1.012) (23.0,1.721) (23.25,3.535) (23.5,3.477) (23.75,2.816) (24.0,2.243) (24.25,1.77) (24.5,1.382) (24.75,1.07) (25.0,0.827) (25.25,0.65) (25.5,0.53) (25.75,0.454) (26.0,0.409) (26.25,0.385) (26.5,0.374) (26.75,0.371) (27.0,0.373) (27.25,0.379) (27.5,0.389) (27.75,0.401) (28.0,0.417) (28.25,0.436) (28.5,0.46) (28.75,0.49) (29.0,0.53) (29.25,0.587) (29.5,0.675) (29.75,0.831) (30.0,1.185)};
+  \draw[thick, blue!70!black] plot[smooth] coordinates {(0.0,4.527) (0.25,4.62) (0.5,4.689) (0.75,4.722) (1.0,4.687) (1.25,4.499) (1.5,3.828) (1.75,1.707) (2.0,0.853) (2.25,0.958) (2.5,1.147) (2.75,1.367) (3.0,1.61) (3.25,1.867) (3.5,2.124) (3.75,2.37) (4.0,2.596) (4.25,2.802) (4.5,2.991) (4.75,3.168) (5.0,3.336) (5.25,3.496) (5.5,3.652) (5.75,3.802) (6.0,3.947) (6.25,4.087) (6.5,4.22) (6.75,4.345) (7.0,4.461) (7.25,4.564) (7.5,4.649) (7.75,4.707) (8.0,4.719) (8.25,4.643) (8.5,4.342) (8.75,3.239) (9.0,1.091) (9.25,0.871) (9.5,1.024) (9.75,1.225) (10.0,1.455) (10.25,1.704) (10.5,1.963) (10.75,2.218) (11.0,2.457) (11.25,2.675) (11.5,2.874) (11.75,3.058) (12.0,3.231) (12.25,3.396) (12.5,3.555) (12.75,3.708) (13.0,3.857) (13.25,4.0) (13.5,4.137) (13.75,4.267) (14.0,4.39) (14.25,4.501) (14.5,4.598) (14.75,4.674) (15.0,4.718) (15.25,4.705) (15.5,4.571) (15.75,4.09) (16.0,2.355) (16.25,0.883) (16.5,0.918) (16.75,1.095) (17.0,1.308) (17.25,1.546) (17.5,1.8) (17.75,2.059) (18.0,2.309) (18.25,2.54) (18.5,2.751) (18.75,2.944) (19.0,3.124) (19.25,3.294) (19.5,3.456) (19.75,3.613) (20.0,3.764) (20.25,3.91) (20.5,4.052) (20.75,4.186) (21.0,4.314) (21.25,4.432) (21.5,4.539) (21.75,4.629) (22.0,4.695) (22.25,4.722) (22.5,4.675) (22.75,4.457) (23.0,3.674) (23.25,1.46) (23.5,0.853) (23.75,0.978) (24.0,1.171) (24.25,1.394) (24.5,1.639) (24.75,1.897) (25.0,2.154) (25.25,2.398) (25.5,2.621) (25.75,2.825) (26.0,3.013) (26.25,3.188) (26.5,3.355) (26.75,3.515) (27.0,3.669) (27.25,3.819) (27.5,3.964) (27.75,4.103) (28.0,4.235) (28.25,4.359) (28.5,4.474) (28.75,4.575) (29.0,4.657) (29.25,4.711) (29.5,4.716) (29.75,4.624) (30.0,4.276)};
+  \node[red!70!black, font=\small] at (24.5,4.6) {$x(t)$};
+  \node[blue!70!black, font=\small] at (27.5,0.45) {$y(t)$};
+  \foreach \v in {1,2,3,4} \draw (0,\v) -- (-0.4,\v) node[left, font=\scriptsize] {\v};
+  \foreach \v in {10,20,30} \draw (\v,0) -- (\v,-0.1) node[below, font=\scriptsize] {\v};
+\end{tikzpicture}
+\captionof{figure}{Zeitverlauf der Konzentrationen im Brusselator ($A=1$, $B=3$): $x$ (rot) und $y$ (blau) schwingen gegeneinander versetzt.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm, y=0.9cm, >=Stealth]
+  \draw[->] (0,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,5.2) node[above] {$y$};
+  \draw[thick, green!40!black] plot[smooth] coordinates {(0.474,4.527) (0.509,4.62) (0.557,4.689) (0.627,4.722) (0.742,4.687) (0.97,4.499) (1.586,3.828) (3.36,1.707) (3.551,0.853) (2.89,0.958) (2.305,1.147) (1.821,1.367) (1.424,1.61) (1.103,1.867) (0.852,2.124) (0.668,2.37) (0.541,2.596) (0.461,2.802) (0.413,2.991) (0.387,3.168) (0.374,3.336) (0.371,3.496) (0.373,3.652) (0.379,3.802) (0.388,3.947) (0.4,4.087) (0.415,4.22) (0.433,4.345) (0.457,4.461) (0.486,4.564) (0.525,4.649) (0.579,4.707) (0.662,4.719) (0.807,4.643) (1.123,4.342) (2.098,3.239) (3.734,1.091) (3.307,0.871) (2.659,1.024) (2.114,1.225) (1.664,1.455) (1.296,1.704) (1.001,1.963) (0.776,2.218) (0.615,2.457) (0.507,2.675) (0.44,2.874) (0.401,3.058) (0.381,3.231) (0.372,3.396) (0.371,3.555) (0.374,3.708) (0.382,3.857) (0.392,4.0) (0.405,4.137) (0.421,4.267) (0.441,4.39) (0.467,4.501) (0.499,4.598) (0.543,4.674) (0.606,4.718) (0.706,4.705) (0.893,4.571) (1.353,4.09) (2.847,2.355) (3.688,0.883) (3.056,0.918) (2.444,1.095) (1.936,1.308) (1.518,1.546) (1.178,1.8) (0.91,2.059) (0.709,2.309) (0.569,2.54) (0.478,2.751) (0.423,2.944) (0.392,3.124) (0.377,3.294) (0.371,3.456) (0.372,3.613) (0.377,3.764) (0.385,3.91) (0.396,4.052) (0.411,4.186) (0.428,4.314) (0.45,4.432) (0.478,4.539) (0.514,4.629) (0.563,4.695) (0.637,4.722) (0.761,4.675) (1.012,4.457) (1.721,3.674) (3.535,1.46) (3.477,0.853) (2.816,0.978) (2.243,1.171) (1.77,1.394) (1.382,1.639) (1.07,1.897) (0.827,2.154) (0.65,2.398) (0.53,2.621) (0.454,2.825) (0.409,3.013) (0.385,3.188) (0.374,3.355) (0.371,3.515) (0.373,3.669) (0.379,3.819) (0.389,3.964) (0.401,4.103) (0.417,4.235) (0.436,4.359) (0.46,4.474) (0.49,4.575) (0.53,4.657) (0.587,4.711) (0.675,4.716) (0.831,4.624) (1.185,4.276)};
+  \fill (1,3) circle (0.05);
+  \node[right, font=\small] at (1.05,3.1) {stationärer Punkt $(A, B/A)$};
+  \foreach \v in {1,2,3} \draw (\v,0) -- (\v,-0.1) node[below, font=\scriptsize] {\v};
+  \foreach \v in {1,2,3,4} \draw (0,\v) -- (-0.1,\v) node[left, font=\scriptsize] {\v};
+\end{tikzpicture}
+\captionof{figure}{Phasenporträt: Die Bahn läuft auf eine geschlossene Kurve zu, den Grenzzyklus. Der stationäre Punkt ist instabil.}
+\end{center}
+\end{ergaenzung}
+
+\begin{unsicher}
+Der Brusselator ist ein \emph{Modell}. Er beschreibt keine wirkliche Reaktion im Detail, sondern zeigt, welche Eigenschaften genügen, um Schwingungen zu erzeugen. Reale Oszillatoren wie die Belousov-Zhabotinsky-Reaktion werden mit komplizierteren Modellen beschrieben, zum Beispiel dem Oregonator. Für die Briggs-Rauscher-Reaktion gibt es eigene Modelle mit mehr als einem Dutzend Schritten.
+\end{unsicher}
+
+\section{Die Briggs-Rauscher-Reaktion}
+\label{sec:briggs}
+
+Bis zur Vorlesung wurde der Name der Reaktion nicht genannt. Nach dem Versuchsablauf (Lösungen A, B und C, Farbwechsel zwischen Blau und wasserhell, Hinweis auf Iod \zeit{1:21}) ist es sehr wahrscheinlich die \emph{Briggs-Rauscher-Reaktion}. Das ist aber eine Rekonstruktion.
+
+\begin{unsicher}
+\textbf{Was gesichert ist und was nicht.} Gesichert sind: drei Lösungen, ein Farbwechsel zwischen dunkelblau, blau, fast farblos und gelblich (Fotos, Video), und die Bemerkung des Dozenten, es handle sich um eine Iod-Reaktion (die Aufnahme ist an dieser Stelle undeutlich). Nicht gesichert sind der Name und die genauen Stoffe der Lösungen. Die folgenden Angaben stammen aus der Literatur über die Briggs-Rauscher-Reaktion und passen zu den Beobachtungen.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Zusammensetzung (Literatur).} Die übliche Vorführung nutzt drei Lösungen:
+\begin{itemize}
+  \item \textbf{A:} Kaliumiodat \chem{KIO_3} in verdünnter Schwefelsäure,
+  \item \textbf{B:} Malonsäure \chem{CH_2(COOH)_2} und Mangan(II)-sulfat \chem{MnSO_4}, dazu Stärke als Indikator,
+  \item \textbf{C:} Wasserstoffperoxid \chem{H_2O_2}.
+\end{itemize}
+Man mischt sie unter Rühren. Die Rezepte unterscheiden sich in den Konzentrationen. Die Mischung wird nacheinander farblos, bernsteinfarben und dunkelblau, und das wiederholt sich viele Male. Am Ende bleibt die Lösung dauerhaft dunkelblau, wenn die Malonsäure aufgebraucht ist. Dazu kommt Sauerstoff, der als Gas entweicht.
+
+\textbf{Die Bruttogleichung.} Insgesamt wird Iodat von \chem{H_2O_2} reduziert, und Malonsäure wird iodiert:
+\[
+  \chem{IO_3^-} + 2\,\chem{H_2O_2} + \chem{CH_2(COOH)_2} + \chem{H^+} \longrightarrow \chem{ICH(COOH)_2} + 2\,\chem{O_2} + 3\,\chem{H_2O}.
+\]
+
+\textbf{Die beiden Teilprozesse.} Das Verhalten lässt sich mit zwei Teilprozessen beschreiben, zwischen denen das System umschaltet:
+\begin{align*}
+  \text{Prozess A (langsam):}\quad & \chem{IO_3^-} + 2\,\chem{I^-} + 3\,\chem{H^+} + 3\,\chem{CH_2(COOH)_2} \to 3\,\chem{ICH(COOH)_2} + 3\,\chem{H_2O} \\
+  \text{Prozess B (schnell, autokatalytisch):}\quad & 2\,\chem{IO_3^-} + 2\,\chem{H^+} + 5\,\chem{H_2O_2} \to \chem{I_2} + 5\,\chem{O_2} + 6\,\chem{H_2O}
+\end{align*}
+Prozess B ist die positive Rückkopplung. Er läuft über Radikale (Iodoxid $\mathrm{IO_2^\bullet}$) und wird durch das Mangan katalysiert, das zwischen Mn(II) und Mn(III) wechselt. Schlüsselschritt ist
+\[
+  \chem{IO_3^-} + \chem{HIO_2} + \chem{H^+} \longrightarrow 2\,\mathrm{IO_2^\bullet} + \chem{H_2O},
+\]
+bei dem das Zwischenprodukt \chem{HIO_2} sich selbst vermehrt. Prozess A verbraucht das Iod und liefert Iodid \chem{I^-}, das den Prozess B hemmt, denn Iodid fängt Zwischenstufen ab. Das ist die verzögerte negative Rückkopplung. Das System schaltet bei einer Schwelle der Iodidkonzentration hin und her.
+
+\textbf{Die Farben.} Die Farben zeigen, was gerade im Becherglas überwiegt:
+\begin{itemize}
+  \item \emph{Farblos:} Es ist nur wenig Iod vorhanden. Die Malonsäure hat es gerade verbraucht.
+  \item \emph{Bernsteinfarben (gelblich):} Prozess B bildet freies Iod \chem{I_2}, aber noch kaum Iodid. Der Stärke-Komplex bildet sich nicht.
+  \item \emph{Dunkelblau:} Iod und Iodid sind gleichzeitig vorhanden. Beide bilden mit der Stärke einen tiefblauen Komplex.
+\end{itemize}
+Die Abfolge Farblos, Bernstein, Dunkelblau, dann wieder Farblos wiederholt sich. Die Fotos und das Video zeigen dieselben Farben.
+\end{ergaenzung}
+
+\foto{becherglas_gelb}{0.4}{Das Becherglas in einer gelblichen, fast farblosen Phase des Zyklus.}{10:38}
+
+\section{Thermodynamik und Oszillationen}
+
+\subsection{Verstößt das gegen den zweiten Hauptsatz?}
+
+\begin{ergaenzung}
+Man könnte meinen, schwingende Konzentrationen widersprächen dem zweiten Hauptsatz, denn ein System strebt ins Gleichgewicht. Das ist kein Widerspruch:
+\begin{itemize}
+  \item Das System ist \emph{weit vom Gleichgewicht} entfernt. Die Brutto-Reaktion ist stark begünstigt ($\Delta G<0$). Die freie Enthalpie des Gesamtsystems sinkt \emph{monoton}, die Entropieproduktion ist positiv. Nur die Konzentrationen der \emph{Zwischenprodukte} schwingen, während die Ausgangsstoffe stetig verbraucht werden.
+  \item In einem \emph{geschlossenen} Becherglas (wie bei der Vorführung) sind die Schwingungen deshalb vorübergehend und klingen ab, wenn die Ausgangsstoffe aufgebraucht sind. Das passt zur Beobachtung, dass die Lösung am Ende dauerhaft blau bleibt.
+  \item Dauerhafte Schwingungen braucht einen \emph{offenen} Reaktor, in den ständig frische Ausgangsstoffe fließen (kontinuierlich durchströmter Rührkessel). Dann hält ein stationärer Zufluss das System fern vom Gleichgewicht.
+\end{itemize}
+\end{ergaenzung}
+
+\subsection{Die Skizze der Vorlesung}
+
+Der Dozent erklärte die Reaktion an einem Energiediagramm \zeit{1:24}. Er zeichnete zuerst eine normale Reaktion: Auf der Achse $E$ gegen die \emph{Reaktionskoordinate} liegen die Ausgangsstoffe oben und die Produkte unten, es ist eine exotherme Reaktion. Die Kurve läuft über einen Berg, dessen Höhe die \emph{Aktivierungsenergie} ist \zeit{1:25}. Das ist die normale chemische Reaktion. Dann sagte er: \enquote{Wenn Sie eine oszillierende Reaktion haben, dann geht das so.} Die Kurve \emph{oszilliert um den gesamten Reaktionsverlauf herum} \zeit{1:25}. Irgendwann seien auch hier die Produkte erreicht, aber das könne dauern \zeit{1:26}.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0) -- (0,3.6) node[above] {$E$};
+  \draw[->] (0,0) -- (7,0) node[right] {Reaktionskoordinate $R$};
+  \draw[thick, blue!70!black] plot[smooth] coordinates {(0.3,2.3) (1.2,2.5) (2,3.2) (2.8,2.5) (3.8,1.1) (5,0.7) (6.8,0.6)};
+  \draw[thick, red!70!black] plot[domain=2.6:6.8, samples=120, smooth] (\x, {2.9 - 0.55*(\x-2.6) + 0.35*sin(3.4*\x r)*exp(-0.15*(\x-2.6))});
+  \node[blue!70!black, font=\small] at (1.4,3.2) {normal};
+  \node[red!70!black, font=\small] at (5.6,2.3) {oszillierend};
+  \draw[<->] (2,2.3) -- (2,3.2) node[midway, right, font=\scriptsize] {Aktivierungs-};
+  \node[font=\scriptsize, right] at (2.05,2.55) {energie};
+\end{tikzpicture}
+\captionof{figure}{Die Tafelskizze der Vorlesung, nachgezeichnet nach der Mitschrift (nicht maßstäblich und nicht als Modell gemeint).}
+\end{center}
+
+\begin{unsicher}
+Die Skizze ist nach der Mitschrift und der Beschreibung auf der Aufnahme nachgezeichnet. Das Originalbild an der Tafel liegt nicht als Foto vor. Deshalb steht hier die Form, nicht die genaue Zeichnung.
+\end{unsicher}
+
+\subsection{Bewertung und korrekte Darstellung}
+
+\begin{ergaenzung}
+Die Skizze erklärt anschaulich, dass es bei einer oszillierenden Reaktion \enquote{schwingt}. Als Energiediagramm ist sie aber irreführend. Das aus drei Gründen:
+\begin{enumerate}
+  \item \textbf{Die Reaktionskoordinate ist keine Zeit.} Ein Energiediagramm zeigt den energetisch günstigsten Weg über die Energiefläche für \emph{einen Elementarschritt}. Ein Reaktionsnetzwerk mit vielen Stoffen hat keine einzelne Koordinate.
+  \item \textbf{Die freie Enthalpie schwingt nicht.} Die Energie des Gesamtsystems sinkt stetig. Es schwingen die \emph{Konzentrationen der Zwischenprodukte} als Funktion der Zeit.
+  \item \textbf{Die Produkte werden stetig erreicht.} Der Fortschritt der Gesamtreaktion, die Reaktionslaufzahl $\xi$, wächst monoton. Nur die \emph{Geschwindigkeit} $\mathrm{d}\xi/\mathrm{d}t$ schwankt, zum Beispiel die Rate der Sauerstoffentwicklung.
+\end{enumerate}
+
+Eine korrekte Darstellung hat deshalb zwei Teile: Die Gesamtreaktion läuft in der freien Enthalpie bergab wie eine gewöhnliche Reaktion (links), und die Konzentrationen der Zwischenprodukte schwingen als Funktion der Zeit (rechts, vgl.\ das Bild des Brusselators).
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, x=1cm, y=1cm]
+  \begin{scope}
+    \draw[->] (0,0) -- (0,3.4) node[above] {$G$};
+    \draw[->] (0,0) -- (4.6,0) node[right] {$\xi$};
+    \draw[thick, blue!70!black] plot[smooth] coordinates {(0.2,3.0) (1.0,2.9) (1.8,2.4) (2.6,1.6) (3.4,0.9) (4.2,0.5)};
+    \node[font=\small] at (2.3,-0.55) {(a) Gesamtreaktion};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \draw[->] (0,0) -- (0,3.4) node[above] {$c$};
+    \draw[->] (0,0) -- (4.6,0) node[right] {$t$};
+    \draw[thick, red!70!black] plot[domain=0.2:4.4, samples=100, smooth] (\x, {1.6+0.9*sin(5.2*\x r)*exp(-0.08*\x)});
+    \node[font=\small] at (2.3,-0.55) {(b) Zwischenprodukt};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Korrekte Darstellung: (a) die freie Enthalpie der Gesamtreaktion fällt monoton, (b) die Konzentration eines Zwischenprodukts schwingt in der Zeit.}
+\end{center}
+\end{ergaenzung}
+
+\begin{merke}
+\begin{itemize}
+  \item Chemische Oszillatoren brauchen eine positive Rückkopplung und eine verzögerte negative Rückkopplung.
+  \item Sie werden durch gekoppelte, nichtlineare Differentialgleichungen beschrieben. Eine Hopf-Bifurkation führt zu einem Grenzzyklus.
+  \item Es schwingen Konzentrationen von Zwischenprodukten in der Zeit. Die Gesamtenergie sinkt stetig, der zweite Hauptsatz bleibt gewahrt.
+  \item Im geschlossenen Gefäß sind die Schwingungen vorübergehend, im offenen Reaktor dauerhaft möglich.
+\end{itemize}
+\end{merke}

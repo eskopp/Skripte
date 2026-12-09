@@ -1,0 +1,154 @@
+\chapter{Grundlagen: Thermodynamik, Kinetik und Oxidationszahlen}
+\label{chap:grundlagen}
+
+Dieses Kapitel stellt die Begriffe bereit, die in der Vorlesung immer wieder vorkamen und oft vermischt werden. Es ist ergänzt und steht so nicht in der Vorlesung, ist aber nötig, um \emph{Aktivierungsenergie}, \emph{exotherm}, \emph{metastabil} und \emph{katalysiert} sauber zu trennen.
+
+\section{Thermodynamik und Kinetik}
+\label{sec:kinetik}
+
+Zwei Fragen müssen getrennt werden:
+\begin{enumerate}
+  \item \textbf{Thermodynamik:} Läuft eine Reaktion \emph{von sich aus} in eine Richtung, und wie weit?
+  \item \textbf{Kinetik:} Wie \emph{schnell} läuft sie?
+\end{enumerate}
+Eine Reaktion kann thermodynamisch stark begünstigt und trotzdem so langsam sein, dass man nichts sieht.
+
+\subsection{Thermodynamik: Energie und Gleichgewicht}
+
+Die Reaktionsenthalpie $\Delta H$ gibt die bei konstantem Druck ausgetauschte Wärme an. Ist $\Delta H<0$, ist die Reaktion \emph{exotherm}, ist $\Delta H>0$, ist sie \emph{endotherm}. Ob eine Reaktion freiwillig abläuft, entscheidet die freie Enthalpie
+\[
+  \Delta G = \Delta H - T\,\Delta S.
+\]
+Bei $\Delta G<0$ läuft sie freiwillig in Richtung der Produkte. Im Gleichgewicht ist $\Delta G=0$. Die Gleichgewichtskonstante $K$ hängt mit der Standardgröße zusammen:
+\[
+  \Delta G^\circ = -RT\ln K.
+\]
+
+\begin{merke}
+Die Thermodynamik sagt nur etwas über \emph{Anfangs- und Endzustand}. Sie sagt nichts über die Geschwindigkeit und nichts über den Weg.
+\end{merke}
+
+\subsection{Kinetik: Aktivierungsenergie und Katalyse}
+
+Damit eine Reaktion startet, müssen die Teilchen einen Zustand höherer Energie durchlaufen, den \emph{Übergangszustand}. Die dafür nötige Energie heißt \emph{Aktivierungsenergie} $E_\mathrm{A}$. Die Geschwindigkeitskonstante folgt der Arrhenius-Gleichung
+\[
+  k = A\,\exp\!\left(-\frac{E_\mathrm{A}}{RT}\right).
+\]
+Eine kleine Aktivierungsenergie bedeutet eine große Geschwindigkeitskonstante.
+
+Ein \emph{Katalysator} bietet einen anderen Reaktionsweg mit kleinerem $E_\mathrm{A}$ an. Er wird dabei nicht verbraucht. Er ändert aber weder $\Delta H$ noch $\Delta G$ und auch nicht die Lage des Gleichgewichts. Er beschleunigt Hin- und Rückreaktion gleich.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  \draw[->] (0,0) -- (0,3.6) node[above] {$G$};
+  \draw[->] (0,0) -- (7.4,0) node[right] {Reaktionsfortschritt};
+  \draw[thick, blue!70!black] plot[smooth] coordinates {(0.3,2.2) (1.3,2.3) (2.4,3.3) (3.4,2.3) (4.6,0.9) (6.8,0.6)};
+  \draw[thick, red!70!black, dashed] plot[smooth] coordinates {(0.3,2.2) (1.3,2.3) (2.4,2.85) (3.4,2.1) (4.6,0.9) (6.8,0.6)};
+  \draw[dotted] (0.3,2.2) -- (7,2.2);
+  \draw[dotted] (6.8,0.6) -- (7.2,0.6);
+  \draw[<->] (7.2,0.6) -- (7.2,2.2) node[midway, right, font=\small] {$\Delta G$};
+  \draw[<->] (2.4,2.2) -- (2.4,3.3) node[midway, right, font=\small] {$E_\mathrm{A}$};
+  \node[blue!70!black, font=\small] at (2.5,3.65) {ohne Katalysator};
+  \node[red!70!black, font=\small] at (4.9,2.95) {mit Katalysator};
+\end{tikzpicture}
+\captionof{figure}{Eine exotherme Reaktion. Der Katalysator senkt die Barriere, die Energie von Edukten und Produkten bleibt gleich.}
+\end{center}
+
+\begin{ergaenzung}
+\textbf{Beispiel: Zerfall von Wasserstoffperoxid.} Die Zerfallsreaktion
+\[
+  2\,\chem{H_2O_2(l)} \longrightarrow 2\,\chem{H_2O(l)} + \chem{O_2(g)}
+\]
+ist stark exotherm. Aus den Standardbildungsenthalpien $\Delta_\mathrm{f}H^\circ(\chem{H_2O_2},\mathrm{l})\approx -187{,}8\kJmol$ und $\Delta_\mathrm{f}H^\circ(\chem{H_2O},\mathrm{l})\approx -285{,}8\kJmol$ folgt
+\[
+  \Delta H = 2\,(-285{,}8) - 2\,(-187{,}8) = -196\kJmol \quad(\text{je Formelumsatz}),
+\]
+also etwa $-98\kJmol$ je Mol \chem{H_2O_2}. Thermodynamisch ist \chem{H_2O_2} deshalb instabil. In reiner Form oder verdünnt hält es sich trotzdem lange, weil die Aktivierungsbarriere hoch ist. Man nennt das \emph{metastabil}. Ein Katalysator wie \chem{MnO_2} senkt die Barriere, und die Reaktion läuft schnell und heftig ab.
+
+\textbf{Beispiel: Knallgas.} Wasserstoff und Sauerstoff reagieren zu Wasser mit etwa $-286\kJmol$ je Mol flüssigem Wasser. Trotzdem passiert bei Raumtemperatur nichts, bis ein Funke oder ein Katalysator wie Platin die Reaktion in Gang bringt (Abschnitt~\ref{sec:doebereiner}).
+\end{ergaenzung}
+
+\section{Oxidationszahlen}
+
+Die Oxidationszahl (Oxidationsstufe) ist ein Buchführungsmittel. Sie sagt nicht, dass ein Atom wirklich so geladen ist. Man ordnet die Bindungselektronen nach festen Regeln zu \zeit{0:21}:
+
+\begin{enumerate}[label=\roman*)]
+  \item Bindungselektronen einer polaren Bindung gehören \emph{ganz} dem elektronegativeren Partner. Der Grenzfall sind die Ionen, bei denen die Elektronen praktisch vollständig übertragen sind.
+  \item Bei einer Bindung zwischen zwei gleichen Atomen teilt man das Bindungselektronenpaar genau in der Mitte \zeit{0:22}.
+  \item Freie Elektronenpaare gehören dem Atom, an dem sie sitzen.
+\end{enumerate}
+
+Die Oxidationszahl ist die Differenz zwischen den Valenzelektronen des freien Atoms und der Zahl der zugeordneten Elektronen.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Atom in & zugeordnete Elektronen & Valenzelektronen frei & Oxidationszahl \\
+  \midrule
+  O in \chem{H_2O} & 8 & 6 & $-2$ \\
+  O in \chem{H_2O_2} & $4+2+1=7$ & 6 & $-1$ \\
+  O in \chem{O_2} & 6 & 6 & $0$ \\
+  H in \chem{H_2O_2} & 0 & 1 & $+1$ \\
+  Cl in \chem{HClO_4} & 0 & 7 & $+7$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Beispiel \chem{H_2O_2}}
+
+Sauerstoff ist elektronegativer als Wasserstoff. Das Elektronenpaar der \chem{O-H}-Bindung gehört also dem Sauerstoff. Das Elektronenpaar der \chem{O-O}-Bindung wird geteilt, jedes Atom bekommt ein Elektron \zeit{0:22}. Ein Sauerstoffatom zählt:
+\[
+  \underbrace{4}_{\text{zwei freie Paare}} + \underbrace{2}_{\text{O--H-Bindung}} + \underbrace{1}_{\text{halbe O--O-Bindung}} = 7.
+\]
+Ein Atom der 6.~Hauptgruppe hat sechs Valenzelektronen. Mit sieben ist es einfach negativ gezählt: Oxidationszahl $-1$ \zeit{0:23}. Der Wasserstoff hat $+1$.
+
+\subsection{Beispiel \chem{HClO_4}}
+
+Alle Bindungselektronen gehören den Sauerstoffatomen. Die Sauerstoffatome haben $-2$, Wasserstoff hat $+1$. Damit die Verbindung neutral ist, muss Chlor $+7$ haben. Dem Chlor, einem Element der 7.~Hauptgruppe, bleibt kein Valenzelektron: Es hat die maximale Oxidationszahl $+7$ \zeit{0:49}.
+
+\subsection{Beispiel \chem{CrO_5}}
+
+Eine einfache Rechnung würde fünf Sauerstoffatome zu je $-2$ ansetzen und käme auf Chrom $+10$. Das ist unmöglich, denn Chrom hat nur sechs Valenzelektronen. Die Struktur von \chem{CrO_5} enthält zwei Peroxogruppen ($\chem{O_2^{2-}}$, Sauerstoff mit $-1$) und ein Oxo-Sauerstoffatom ($-2$). Dann ergibt sich
+\[
+  \text{Cr: } +6, \qquad 2\cdot(2\cdot(-1)) + (-2) = -6.
+\]
+Man braucht also die Struktur, um die Oxidationszahl richtig zu bestimmen \zeit{1:17}.
+
+\subsection{Formalladung und Oxidationszahl}
+
+Oft wird beides verwechselt. Beide sind Zählregeln, aber verschieden:
+
+\begin{center}
+\begin{tabular}{@{}p{5.5cm}p{4.5cm}p{4.5cm}@{}}
+  \toprule
+   & Oxidationszahl & Formalladung \\
+  \midrule
+  Bindungselektronen gehen & ganz an das elektronegativere Atom & zur Hälfte an jedes Atom \\
+  Zweck & Redoxreaktionen buchhalten & günstigste Lewis-Formel wählen \\
+  Beispiel \chem{O_3}, jedes O & $0$ & $+1$, $0$, $-1$ (je nach Atom) \\
+  Beispiel \chem{H_2O_2}, jedes O & $-1$ & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+Beim Ozon hat \emph{jedes} Sauerstoffatom die Oxidationszahl $0$, denn Bindungen zwischen gleichen Atomen werden geteilt. Die Formalladungen $+1$ und $-1$ in den Lewis-Formeln sind etwas anderes. Sie gehören zur Beschreibung der Elektronenverteilung (Kapitel~\ref{chap:ozon}).
+\end{merke}
+
+\section{Redoxreaktionen und Disproportionierung}
+
+Bei einer Redoxreaktion gibt ein Stoff Elektronen ab (er wird \emph{oxidiert}, die Oxidationszahl steigt) und ein anderer nimmt sie auf (er wird \emph{reduziert}, die Oxidationszahl sinkt). Ein Stoff, der einen anderen oxidiert, heißt \emph{Oxidationsmittel}. Dabei wird er selbst reduziert.
+
+Sauerstoff kommt in drei wichtigen Stufen vor:
+\[
+  \underbrace{\chem{H_2O}}_{-2} \quad\leftarrow\quad \underbrace{\chem{H_2O_2}}_{-1} \quad\rightarrow\quad \underbrace{\chem{O_2}}_{0}.
+\]
+Wasserstoffperoxid steht in der Mitte. Es kann zu $-2$ reduziert werden (dann ist es Oxidationsmittel) oder zu $0$ oxidiert werden (dann ist es Reduktionsmittel). Man nennt das \emph{redox-amphoter}. Beim Zerfall
+\[
+  2\,\chem{H_2O_2} \longrightarrow 2\,\chem{H_2O} + \chem{O_2}
+\]
+geschieht beides gleichzeitig am selben Stoff: Ein Teil wird zu Wasser reduziert, der andere zu \chem{O_2} oxidiert. Das heißt \emph{Disproportionierung}.
+
+\begin{ergaenzung}
+Die Standardpotentiale (sauer) sind etwa $E^\circ(\chem{H_2O_2}/\chem{H_2O})\approx +1{,}78\,\mathrm{V}$ und $E^\circ(\chem{O_2}/\chem{H_2O_2})\approx +0{,}70\,\mathrm{V}$. Weil das erste Potential größer ist als das zweite, ist die Disproportionierung thermodynamisch begünstigt. Ob sie schnell abläuft, ist wieder eine Frage der Kinetik.
+\end{ergaenzung}
