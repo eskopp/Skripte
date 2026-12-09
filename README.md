@@ -15,7 +15,7 @@ cd Grundlagen-der-Chemie/2026-12-09-Wasserstoffperoxid-und-Ozon
 pdflatex skript.tex   # run it three times for the table of contents
 ```
 
-The packages come with a normal TeX Live installation (`texlive-latex-extra`, `texlive-pictures` and `texlive-lang-german` on Debian and Ubuntu). PDFs are not stored in the repository. The workflow `Build` builds every `.tex` file and attaches the PDFs to the run as the artifact `pdfs`.
+The packages come with a normal TeX Live installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` and `lmodern` on Debian and Ubuntu). PDFs are not stored in the repository. The workflow `Build` builds every `.tex` file and attaches the PDFs to the run as the artifact `pdfs`.
 
 ## What is not here
 
