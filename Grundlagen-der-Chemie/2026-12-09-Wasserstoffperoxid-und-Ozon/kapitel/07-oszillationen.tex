@@ -54,7 +54,7 @@ Solange die Spur negativ ist, ist der stationäre Zustand stabil: Störungen kli
 \]
 wird er instabil. Dabei entsteht eine \emph{Hopf-Bifurkation}: Das System läuft auf einen \emph{Grenzzyklus} zu, eine geschlossene Bahn im Phasenraum, die es dauerhaft durchläuft. Die Konzentrationen schwingen dann periodisch.
 
-Die folgenden Bilder zeigen eine numerische Lösung für $A=1$ und $B=3$. Dort ist $B_\mathrm{c}=2$, also $B>B_\mathrm{c}$. Die Lösung wurde mit einem Runge-Kutta-Verfahren vierter Ordnung gerechnet. Die Periode beträgt etwa $7$ Zeiteinheiten.
+Die folgenden Bilder zeigen eine numerische Lösung für $A=1$ und $B=3$. Dort ist $B_\mathrm{c}=2$, also $B>B_\mathrm{c}$. Die Lösung wurde mit einem Runge-Kutta-Verfahren vierter Ordnung gerechnet. Schrittweite $\Delta t=0{,}002$, Anfangswerte $(x,y)=(1{,}2;\,3{,}1)$. Die ersten $20$ Zeiteinheiten (Einschwingen) sind nicht gezeigt, die Bilder beginnen danach bei $t=0$ und geben alle $0{,}25$ Zeiteinheiten einen Punkt an. Die Periode beträgt etwa $7$ Zeiteinheiten.
 
 \begin{center}
 \begin{tikzpicture}[x=0.19cm, y=0.8cm, >=Stealth]
@@ -120,7 +120,25 @@ Prozess B ist die positive Rückkopplung. Er läuft über Radikale (Iodoxid $\ma
 \[
   \chem{IO_3^-} + \chem{HIO_2} + \chem{H^+} \longrightarrow 2\,\mathrm{IO_2^\bullet} + \chem{H_2O},
 \]
-bei dem das Zwischenprodukt \chem{HIO_2} sich selbst vermehrt. Prozess A verbraucht das Iod und liefert Iodid \chem{I^-}, das den Prozess B hemmt, denn Iodid fängt Zwischenstufen ab. Das ist die verzögerte negative Rückkopplung. Das System schaltet bei einer Schwelle der Iodidkonzentration hin und her.
+bei dem das Zwischenprodukt \chem{HIO_2} sich selbst vermehrt. Außerdem setzt Prozess B Iodid frei, über den Schritt $\chem{HOI}+\chem{H_2O_2}\to\chem{I^-}+\chem{O_2}+\chem{H^+}+\chem{H_2O}$.
+
+\textbf{Wo steckt in Prozess A das Iodid?} Die Bruttogleichung von A zeigt, dass A netto \emph{Iodid verbraucht}. Das wird beim Blick auf die Einzelschritte klar:
+\begin{align*}
+  \chem{IO_3^-} + \chem{I^-} + 2\,\chem{H^+} &\to \chem{HIO_2} + \chem{HOI} & &(\text{A1})\\
+  \chem{HIO_2} + \chem{I^-} + \chem{H^+} &\to 2\,\chem{HOI} & &(\text{A2})\\
+  \chem{HOI} + \chem{I^-} + \chem{H^+} &\to \chem{I_2} + \chem{H_2O} & &(\text{A3, dreimal})\\
+  \chem{I_2} + \chem{CH_2(COOH)_2} &\to \chem{ICH(COOH)_2} + \chem{I^-} + \chem{H^+} & &(\text{A4, dreimal})
+\end{align*}
+Die Schritte A1 bis A3 verbrauchen Iodid und bilden Iod. Der Schritt A4, die Iodierung der Malonsäure, verbraucht dieses Iod und setzt einen Teil des Iodids wieder frei. Zählt man A1 + A2 + 3\,A3 + 3\,A4 zusammen, heben sich \chem{HOI} und \chem{I_2} auf, und es bleibt die Bruttogleichung von A, in der zwei Iodid-Ionen netto verbraucht werden. (Die Einzelschritte sind ausgeglichen, Atome und Ladung stimmen.)
+
+\textbf{Wie das Umschalten funktioniert (vereinfacht).}
+\begin{itemize}
+  \item Ist die Iodidkonzentration \emph{hoch}, läuft Prozess A. Der Schritt A2 verbraucht \chem{HIO_2} sofort. Dadurch kann sich \chem{HIO_2} nicht lawinenartig vermehren, und Prozess B bleibt unterdrückt.
+  \item Prozess A verbraucht netto Iodid. Die Konzentration sinkt, bis sie eine Schwelle unterschreitet.
+  \item Dann springt die Autokatalyse von Prozess B an. Er bildet Iod und etwas Iodid, verbraucht \chem{H_2O_2} und setzt Sauerstoff frei.
+  \item Das Iod iodiert die Malonsäure und liefert dabei wieder Iodid (A4). Steigt es über die Schwelle, ist Prozess B gehemmt, und der Zyklus beginnt von vorn.
+\end{itemize}
+Das ist die verzögerte negative Rückkopplung. Das System schaltet bei einer Schwelle der Iodidkonzentration hin und her.
 
 \textbf{Die Farben.} Die Farben zeigen, was gerade im Becherglas überwiegt:
 \begin{itemize}
@@ -140,7 +158,7 @@ Die Abfolge Farblos, Bernstein, Dunkelblau, dann wieder Farblos wiederholt sich.
 \begin{ergaenzung}
 Man könnte meinen, schwingende Konzentrationen widersprächen dem zweiten Hauptsatz, denn ein System strebt ins Gleichgewicht. Das ist kein Widerspruch:
 \begin{itemize}
-  \item Das System ist \emph{weit vom Gleichgewicht} entfernt. Die Brutto-Reaktion ist stark begünstigt ($\Delta G<0$). Die freie Enthalpie des Gesamtsystems sinkt \emph{monoton}, die Entropieproduktion ist positiv. Nur die Konzentrationen der \emph{Zwischenprodukte} schwingen, während die Ausgangsstoffe stetig verbraucht werden.
+  \item Das System ist \emph{weit vom Gleichgewicht} entfernt. Die Brutto-Reaktion ist stark begünstigt ($\Delta G<0$). In einem \emph{geschlossenen} System bei konstanter Temperatur und konstantem Druck sinkt die freie Enthalpie $G$ des Gesamtsystems \emph{monoton}, die Entropieproduktion ist positiv. (Die innere Energie ist dagegen nicht die richtige Größe: Sie bleibt in einem abgeschlossenen System konstant.) Nur die Konzentrationen der \emph{Zwischenprodukte} schwingen, während die Ausgangsstoffe stetig verbraucht werden.
   \item In einem \emph{geschlossenen} Becherglas (wie bei der Vorführung) sind die Schwingungen deshalb vorübergehend und klingen ab, wenn die Ausgangsstoffe aufgebraucht sind. Das passt zur Beobachtung, dass die Lösung am Ende dauerhaft blau bleibt.
   \item Dauerhafte Schwingungen braucht einen \emph{offenen} Reaktor, in den ständig frische Ausgangsstoffe fließen (kontinuierlich durchströmter Rührkessel). Dann hält ein stationärer Zufluss das System fern vom Gleichgewicht.
 \end{itemize}
@@ -174,7 +192,7 @@ Die Skizze ist nach der Mitschrift und der Beschreibung auf der Aufnahme nachgez
 Die Skizze erklärt anschaulich, dass es bei einer oszillierenden Reaktion \enquote{schwingt}. Als Energiediagramm ist sie aber irreführend. Das aus drei Gründen:
 \begin{enumerate}
   \item \textbf{Die Reaktionskoordinate ist keine Zeit.} Ein Energiediagramm zeigt den energetisch günstigsten Weg über die Energiefläche für \emph{einen Elementarschritt}. Ein Reaktionsnetzwerk mit vielen Stoffen hat keine einzelne Koordinate.
-  \item \textbf{Die freie Enthalpie schwingt nicht.} Die Energie des Gesamtsystems sinkt stetig. Es schwingen die \emph{Konzentrationen der Zwischenprodukte} als Funktion der Zeit.
+  \item \textbf{Die freie Enthalpie schwingt nicht.} In einem geschlossenen System bei konstanter Temperatur und konstantem Druck sinkt die freie Enthalpie $G$ des Gesamtsystems stetig. Es schwingen die \emph{Konzentrationen der Zwischenprodukte} als Funktion der Zeit.
   \item \textbf{Die Produkte werden stetig erreicht.} Der Fortschritt der Gesamtreaktion, die Reaktionslaufzahl $\xi$, wächst monoton. Nur die \emph{Geschwindigkeit} $\mathrm{d}\xi/\mathrm{d}t$ schwankt, zum Beispiel die Rate der Sauerstoffentwicklung.
 \end{enumerate}
 
@@ -195,7 +213,7 @@ Eine korrekte Darstellung hat deshalb zwei Teile: Die Gesamtreaktion läuft in d
     \node[font=\small] at (2.3,-0.55) {(b) Zwischenprodukt};
   \end{scope}
 \end{tikzpicture}
-\captionof{figure}{Korrekte Darstellung: (a) die freie Enthalpie der Gesamtreaktion fällt monoton, (b) die Konzentration eines Zwischenprodukts schwingt in der Zeit.}
+\captionof{figure}{Korrekte Darstellung: (a) die freie Enthalpie der Gesamtreaktion fällt monoton (geschlossenes System, konstante $T$ und $p$), (b) die Konzentration eines Zwischenprodukts schwingt in der Zeit.}
 \end{center}
 \end{ergaenzung}
 
@@ -203,7 +221,7 @@ Eine korrekte Darstellung hat deshalb zwei Teile: Die Gesamtreaktion läuft in d
 \begin{itemize}
   \item Chemische Oszillatoren brauchen eine positive Rückkopplung und eine verzögerte negative Rückkopplung.
   \item Sie werden durch gekoppelte, nichtlineare Differentialgleichungen beschrieben. Eine Hopf-Bifurkation führt zu einem Grenzzyklus.
-  \item Es schwingen Konzentrationen von Zwischenprodukten in der Zeit. Die Gesamtenergie sinkt stetig, der zweite Hauptsatz bleibt gewahrt.
+  \item Es schwingen Konzentrationen von Zwischenprodukten in der Zeit. Im geschlossenen Gefäß bei konstanter Temperatur und konstantem Druck sinkt die freie Enthalpie des Gesamtsystems stetig, der zweite Hauptsatz bleibt gewahrt.
   \item Im geschlossenen Gefäß sind die Schwingungen vorübergehend, im offenen Reaktor dauerhaft möglich.
 \end{itemize}
 \end{merke}
