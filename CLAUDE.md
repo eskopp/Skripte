@@ -7,3 +7,5 @@
 - Mark anything that is not certain in a box "Noch nicht sicher". Do not guess facts.
 - Never name other people (lecturers, fellow students) and never add contact data.
 - Build locally with `pdflatex` three times before every commit.
+- Changes go through pull requests with auto-merge (squash). The PR title becomes the commit title. The check `build` must pass before GitHub merges.
+- Dependabot updates the GitHub Actions weekly. Patch and minor updates merge on their own, major updates need a manual review.
