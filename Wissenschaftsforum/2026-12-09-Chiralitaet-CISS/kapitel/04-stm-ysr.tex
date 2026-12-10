@@ -2,16 +2,17 @@
 \label{chap:stm}
 
 \section{Das Rastertunnelmikroskop}
+\label{sec:stm-voraussetzung}
 
 Der Trick ist ein supraleitender Rastertunnelkontakt mit funktionalisierter Spitze \zeit{19:28}. Als Probe dient ein einkristallines Stück Blei, ein konventioneller Supraleiter. Auch die Spitze ist aus Blei, beide befinden sich im supraleitenden Zustand. Zusätzlich bringt man an der Spitze eine magnetische Verunreinigung an \zeit{19:28}. Das kann ein magnetisches Atom sein, ein Cluster magnetischer Atome oder ein einzelnes Molekül \zeit{19:52}. Warum, erklärte der Referent gleich \zeit{19:56}. Der Aufbau verbindet \emph{Supraleitung} und \emph{Quantenmagnetismus}, das gehört zu den Lieblingsthemen der Gruppe \zeit{19:59}.
 
 \subsection*{Prinzip}
 
-Der Referent ging davon aus, dass die meisten das Rastertunnelmikroskop kennen, und gab eine kurze Einführung \zeit{20:10}. Man hat eine \emph{Spitze} und eine \emph{Probe} und legt zwischen ihnen eine Spannung $V$ an, die die Fermi-Niveaus von Spitze und Probe gegeneinander verschiebt \zeit{20:30}. Üblicherweise nimmt man für die Spitze eine konstante Zustandsdichte an \zeit{20:40}. Die Probe hat eine Zustandsdichte, die sich mit der Energie ändert, und man möchte sie als Funktion der Energie kennen. Deshalb betrachtet man die \emph{Ableitung der Strom-Spannungs-Kennlinie} \zeit{20:49}.
+Der Referent ging davon aus, dass die meisten das Rastertunnelmikroskop kennen, und gab eine kurze Einführung \zeit{20:10}. Man hat eine \emph{Spitze} und eine \emph{Probe} und legt zwischen ihnen eine Spannung $V$ an, die die Fermi-Niveaus von Spitze und Probe gegeneinander verschiebt \zeit{20:30}. Üblicherweise nimmt man für die Spitze eine konstante Zustandsdichte an \zeit{20:40}. Die Probe hat eine Zustandsdichte, die sich mit der Energie ändert, und man möchte sie als Funktion der Energie kennen. Deshalb betrachtet man die \emph{Ableitung der Strom-Spannungs-Kennlinie}, die unter geeigneten Voraussetzungen die Zustandsdichte liefert \zeit{20:49}.
 
 Legt man die Spannung an, fließt ein Nettostrom \emph{Tunnelstrom} von besetzten Zuständen der Spitze zu unbesetzten Zuständen der Probe \zeit{21:13}. Man misst also nur die Strom-Spannungs-Kennlinie des Tunnelkontakts, und alles ist darin enthalten \zeit{21:13}.
 
-\foto{stm}{0.6}{stm}{Folie: Energieschema eines Tunnelkontakts mit Spitze (Zustandsdichte links) und Probe (rechts), verschoben um $eV$. $\Phi_\mathrm{t}$ und $\Phi_\mathrm{s}$ sind die Austrittsarbeiten, $E_\mathrm{F,t}$ und $E_\mathrm{F,s}$ die Fermi-Energien, $z$ der Abstand. Die rote Aufschrift sagt: Gemessen wird die Strom-Spannungs-Kennlinie des Tunnelkontakts. Die Zustandsdichte der Probe ist proportional zu $\mathrm{d}I/\mathrm{d}V$.}{21:34}
+\foto{stm}{0.6}{stm}{Folie: Energieschema eines Tunnelkontakts mit Spitze (Zustandsdichte links) und Probe (rechts), verschoben um $eV$. $\Phi_\mathrm{t}$ und $\Phi_\mathrm{s}$ sind die Austrittsarbeiten, $E_\mathrm{F,t}$ und $E_\mathrm{F,s}$ die Fermi-Energien, $z$ der Abstand. Die rote Aufschrift sagt: Gemessen wird die Strom-Spannungs-Kennlinie des Tunnelkontakts. Die Zustandsdichte der Probe ist unter den Voraussetzungen der folgenden Ergänzung proportional zu $\mathrm{d}I/\mathrm{d}V$.}{21:34}
 
 \begin{ergaenzung}
 \textbf{Formel.} Bei kleiner Temperatur und konstanter Tunnelwahrscheinlichkeit gilt für den Tunnelstrom
@@ -22,7 +23,14 @@ mit den Zustandsdichten $\rho_\mathrm{t}$ der Spitze und $\rho_\mathrm{s}$ der P
 \[
   \frac{\mathrm{d}I}{\mathrm{d}V}\ \propto\ \rho_\mathrm{s}(eV).
 \]
-Die Ableitung der Kennlinie zeigt also direkt die Zustandsdichte der Probe bei der Energie $eV$. Im Experiment dieses Vortrags ist die Spitze selbst supraleitend, ihre Zustandsdichte ist nicht konstant, und die gemessene Kurve ist eine Faltung beider Zustandsdichten.
+Die Ableitung der Kennlinie zeigt dann die Zustandsdichte der Probe bei der Energie $eV$. Das gilt nur unter Voraussetzungen:
+\begin{itemize}
+  \item Der Tunnelstrom wird in der Näherung schwacher Kopplung beschrieben, mit einem Matrixelement, das nicht von Energie und Spannung abhängt.
+  \item Die Zustandsdichte der Spitze ist im betrachteten Energiebereich konstant, zum Beispiel bei einer normalleitenden Metallspitze.
+  \item Die Temperatur ist klein gegen die Breite der Strukturen, sonst verschmiert die Fermi-Funktion das Spektrum.
+  \item Die Spannung ist klein gegen die Energie, bei der sich die Tunnelbarriere merklich ändert, und es gibt keine inelastischen Beiträge.
+\end{itemize}
+Im Experiment dieses Vortrags sind Spitze und Probe supraleitend, und die Spitze trägt YSR-Zustände. Die Zustandsdichte der Spitze ist daher nicht konstant, und $\mathrm{d}I/\mathrm{d}V$ ist eine Faltung der beiden Zustandsdichten. Man liest die Zustandsdichte der Probe also nicht direkt ab. Die scharfe Lücke der Probe wirkt eher wie ein Energiefilter, durch den man die Zustände der Spitze bei $eV=\pm(\Delta+\varepsilon)$ sieht. Bei der Temperatur des Experiments kommen thermische Repliken hinzu (Abschnitt~\ref{sec:replika}).
 \end{ergaenzung}
 
 Der Referent betonte \zeit{21:34}, dass die Anregungen bei sehr kleiner Energie zugänglich sein müssen. Das macht die Sache komplizierter. Man muss im Ultrahochvakuum arbeiten, bei tiefer Temperatur und mit wenig elektronischem Rauschen. Das ist ein sehr aufwändiges Experiment, das der Gruppe aber gelingt \zeit{21:54}.
@@ -88,6 +96,7 @@ Die Folien zeichnen die beiden YSR-Zustände rot und blau. Dass Rot und Blau die
 \end{unsicher}
 
 \subsection*{Thermische Repliken}
+\label{sec:replika}
 
 Hinzu kommen die sogenannten \emph{thermischen Repliken} (englisch \emph{thermal replica}) \zeit{25:20}. Die Gruppe arbeitet bei endlicher Temperatur, leider knapp unter $5\,\mathrm{K}$ \zeit{25:28}. Dann gibt es thermisch angeregte Elektronen \zeit{25:35}. Auch bei kleineren positiven Spannungen kann man einen Tunnelstrom haben (Abbildung~\ref{fig:replika}) \zeit{25:43}. Für das M7H ist es in dieser Richtung der Spin down, der nicht bevorzugt wird. Beim P ist der Strom stark \zeit{25:54}. Deshalb muss man zur Auswertung die \emph{thermischen Repliken und die YSR-Zustände selbst} betrachten \zeit{25:54}.
 
