@@ -1,0 +1,112 @@
+\chapter{Hauptachsen und Kreiselarten}
+\label{chap:hauptachsen}
+
+\section{Das Hauptachsensystem}
+
+Der Trägheitstensor hat im Allgemeinen neun Einträge, sechs davon verschieden. Man fragt sich \zeit{0:34}: Gibt es ein Koordinatensystem im Körper, in dem die Matrix eine sehr einfache Gestalt hat? Einfach wäre eine Matrix, bei der alle Nebendiagonalelemente null sind und nur noch auf der Hauptdiagonalen etwas steht \zeit{0:34}.
+
+Die Antwort ist ja. Man geht von den Koordinaten $(x,y,z)$ zu neuen Koordinaten $(\xi,\eta,\zeta)$ über, deren Achsen mit den Achsen des Trägheitsellipsoids zusammenfallen (Folie 55, Abbildung~\ref{fig:tafel-hauptachsen}). Die Vorlesung nennt sie auch $a$, $b$, $c$ \zeit{0:35}. Dieses Koordinatensystem heißt \emph{Hauptachsensystem}, und der Übergang dazu heißt \emph{Hauptachsentransformation} \zeit{0:36}.
+
+\foto{tafel_hauptachsen}{0.95}{tafel-hauptachsen}{Tafel zu 5.4.2 Hauptträgheitsmomente. Im Hauptachsensystem steht der Trägheitstensor in Diagonalgestalt, daneben $W_\mathrm{rot}$ und $\vect{L}=\tens{I}\vect{\omega}$ mit den Hauptträgheitsmomenten.}{13:41}
+
+Im Hauptachsensystem hat der Trägheitstensor die Form (Folie 55, Tafel)
+\[
+  \tens{I}=\begin{pmatrix}I_a&0&0\\0&I_b&0\\0&0&I_c\end{pmatrix}.
+\]
+Die Diagonaleinträge heißen jetzt nicht mehr einfach Trägheitsmomente, sondern \emph{Hauptträgheitsmomente} \zeit{0:35}. Als Konvention gilt (Folie 56)
+\[
+  I_a\le I_b\le I_c .
+\]
+Der Dozent sagte \zeit{0:36}:
+\begin{itemize}
+  \item Man kennt das Verfahren aus der Mathematik: Die Hauptachsentransformation ist eine Diagonalisierung, und die Hauptträgheitsmomente sind die Eigenwerte des Tensors. Ein Mathematikbuch erklärt es schön.
+  \item In der Experimentalphysik rechnet man die Transformation meist \emph{nicht} explizit durch, weder in den Übungen noch in Prüfungen \zeit{0:36}.
+  \item Man geht meist so vor, dass man sagt: Wir haben ein Hauptachsensystem, und darin ist der Tensor diagonal \zeit{0:37}. Man muss aber wissen, was die Begriffe bedeuten.
+\end{itemize}
+
+\subsection*{Drehimpuls und Energie im Hauptachsensystem}
+
+Weil die Komponenten der Winkelgeschwindigkeit im neuen System $\omega_a$, $\omega_b$, $\omega_c$ heißen, wird alles einfacher \zeit{0:38}:
+\[
+  \vect{L}=\tens{I}\,\vect{\omega}=\begin{pmatrix}I_a\,\omega_a\\I_b\,\omega_b\\I_c\,\omega_c\end{pmatrix},
+  \qquad
+  W_\mathrm{rot}=\tfrac12\bigl(I_a\,\omega_a^{2}+I_b\,\omega_b^{2}+I_c\,\omega_c^{2}\bigr)=\frac{L_a^{2}}{2I_a}+\frac{L_b^{2}}{2I_b}+\frac{L_c^{2}}{2I_c}.
+\]
+Ein Beispiel für die Umrechnung: $L_a=I_a\omega_a$ eingesetzt ergibt $\tfrac12 I_a\omega_a^{2}=L_a^{2}/(2I_a)$ \zeit{0:39}. Die letzte Schreibweise wird später bei den Erhaltungsgrößen des Kreisels gebraucht.
+
+Außerdem gilt (Folie 57) für das Trägheitsmoment um eine beliebige Achse, die mit den Hauptachsen die Winkel $\alpha,\beta,\gamma$ bildet:
+\[
+  I=I_a\cos^{2}\alpha+I_b\cos^{2}\beta+I_c\cos^{2}\gamma .
+\]
+Das ist die Formel aus Kapitel~\ref{chap:energie} ohne die gemischten Terme, denn im Hauptachsensystem sind die Trägheitsprodukte null.
+
+\begin{ergaenzung}
+\textbf{Warum es immer ein Hauptachsensystem gibt.} Der Trägheitstensor ist symmetrisch ($I_{xy}=I_{yx}$ usw.). Nach dem Spektralsatz der linearen Algebra hat jede reelle symmetrische Matrix drei reelle Eigenwerte und dazu drei zueinander senkrechte Eigenvektoren. Die Eigenwerte sind die Hauptträgheitsmomente, die Eigenvektoren die Hauptachsen. Bei Körpern mit Symmetrieachsen oder Symmetrieebenen liegen die Hauptachsen auf diesen Achsen und senkrecht zu diesen Ebenen.
+\end{ergaenzung}
+
+\section{Kreiselarten}
+
+Je nachdem, wie die drei Hauptträgheitsmomente zueinander stehen, spricht man von verschiedenen Kreiseln \zeit{0:40}. Das gilt für beliebige starre Körper, auch für Moleküle.
+
+\subsection*{Asymmetrischer Kreisel}
+
+Alle Hauptträgheitsmomente sind verschieden: $I_a\neq I_b\neq I_c\neq I_a$ \zeit{0:40}. Auf der Hauptdiagonalen stehen wirklich drei verschiedene Zahlen. Beispiele (Folie 58, Abbildung~\ref{fig:folie-asymmetrisch}) sind das $\mathrm{NO_2}$-Molekül, das drei Hauptachsen $a$, $b$, $c$ mit unterschiedlichen Massenverteilungen hat \zeit{0:40}, und ein Quader mit drei verschiedenen Kantenlängen.
+
+\foto{folie_asymmetrisch}{0.7}{folie-asymmetrisch}{Folie 58: Asymmetrischer Kreisel mit $\mathrm{NO_2}$-Molekül und Quader.}{13:41}
+
+\subsection*{Symmetrischer Kreisel}
+
+Zwei Hauptträgheitsmomente sind gleich \zeit{0:41}. Der Dozent fragte, wie man an der Figur erkennt, welche gleich sind. Bei dem Körper auf Folie 59 sind die Achsen $b$ und $c$ gleichwertig. Dreht man den Körper um $b$ oder um $c$, so dreht sich derselbe Körper mit der gleichen Massenverteilung \zeit{0:42}. Man unterscheidet zwei Arten und den Sonderfall (Folie 60, Abbildung~\ref{fig:folie-symmetrisch}):
+
+\begin{description}
+  \item[Prolater symmetrischer Kreisel:] $I_a<I_b=I_c$. Das Trägheitsellipsoid ist gestreckt, wie eine Zigarre.
+  \item[Oblater symmetrischer Kreisel:] $I_a=I_b<I_c$. Das Trägheitsellipsoid ist zusammengedrückt, wie eine Scheibe.
+  \item[Sphärischer Kreisel:] $I_a=I_b=I_c$. Das Trägheitsellipsoid ist eine Kugel. Beispiele sind Kugel und Würfel.
+\end{description}
+
+\foto{folie_symmetrisch}{0.7}{folie-symmetrisch}{Folie 60: Prolater, oblater und sphärischer Kreisel mit den Halbachsen $1/\sqrt{I_a}$, $1/\sqrt{I_b}$, $1/\sqrt{I_c}$ ihrer Trägheitsellipsoide.}{13:43}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.95]
+    \begin{scope}
+      \draw[thick, blue!60!black] (0,0) ellipse (0.8 and 1.5);
+      \draw[dashed, blue!60!black] (-0.8,0) arc[start angle=180, end angle=360, x radius=0.8, y radius=0.25];
+      \draw[blue!60!black] (-0.8,0) arc[start angle=180, end angle=0, x radius=0.8, y radius=0.25];
+      \draw[->] (0,0) -- (0,1.9) node[above] {$a$};
+      \node at (0,-2.2) {prolat};
+      \node[font=\small] at (0,-2.7) {$I_a<I_b=I_c$};
+    \end{scope}
+    \begin{scope}[xshift=5cm]
+      \draw[thick, blue!60!black] (0,0) ellipse (1.6 and 0.7);
+      \draw[dashed, blue!60!black] (-1.6,0) arc[start angle=180, end angle=360, x radius=1.6, y radius=0.2];
+      \draw[blue!60!black] (-1.6,0) arc[start angle=180, end angle=0, x radius=1.6, y radius=0.2];
+      \draw[->] (0,0) -- (0,1.2) node[above] {$c$};
+      \node at (0,-2.2) {oblat};
+      \node[font=\small] at (0,-2.7) {$I_a=I_b<I_c$};
+    \end{scope}
+    \begin{scope}[xshift=10cm]
+      \draw[thick, blue!60!black] (0,0) circle (1.1);
+      \draw[dashed, blue!60!black] (-1.1,0) arc[start angle=180, end angle=360, x radius=1.1, y radius=0.25];
+      \draw[blue!60!black] (-1.1,0) arc[start angle=180, end angle=0, x radius=1.1, y radius=0.25];
+      \node at (0,-2.2) {sphärisch};
+      \node[font=\small] at (0,-2.7) {$I_a=I_b=I_c$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Trägheitsellipsoide der drei symmetrischen Kreisel. Das prolate Ellipsoid ist in Richtung der Symmetrieachse lang, das oblate flach. (Eigene Zeichnung nach Folie 60.)}
+  \label{fig:kreiselarten}
+\end{figure}
+
+\subsection*{Trägheitssymmetrie ist nicht Körpersymmetrie}
+
+Der Dozent machte eine wichtige Unterscheidung \zeit{0:42}: Ein Körper mit kugelförmigem \emph{Trägheitsellipsoid} muss selbst keine Kugel sein. Ein Würfel hat ein kugelförmiges Trägheitsellipsoid, ist aber keine Kugel \zeit{0:42}. Nicht jedes symmetrische Trägheitsellipsoid überträgt also die gleiche Symmetrie auf den Körper. Folie 61 sagt dazu:
+
+\begin{merke}
+Jeder rotationssymmetrische Körper ist ein symmetrischer Kreisel. Das gilt nicht umgekehrt: Eine quadratische Säule ist ebenfalls ein symmetrischer Kreisel, aber nicht rotationssymmetrisch. Bei einem asymmetrischen Kreisel sind $\vect{L}$ und $\vect{\omega}$ im Allgemeinen nicht parallel.
+\end{merke}
+
+\begin{ergaenzung}
+\textbf{Prolat und oblat auf Folie 52 und Folie 60.} Folie 52 schreibt für den \enquote{verlängerten (prolaten)} Kreisel $I_a=I_b>I_c$ und für den \enquote{abgeplatteten (oblaten)} $I_a=I_b<I_c$. Folie 60 schreibt für den prolaten Kreisel $I_a<I_b=I_c$. Das ist kein Widerspruch in der Physik, sondern eine andere Achsenbenennung: Auf Folie 52 heißt die Symmetrieachse immer $c$, auf Folie 60 die Achse des kleinsten Trägheitsmoments $a$. Folie 60 folgt der Konvention $I_a\le I_b\le I_c$ von Folie 56. In diesem Skript gilt deshalb für den prolaten Kreisel $I_a<I_b=I_c$. In Kapitel~\ref{chap:kreisel} ist die Figurenachse wieder $c$, und es gilt $I_a=I_b\neq I_c$ ohne Festlegung, ob $I_c$ größer oder kleiner ist.
+
+\textbf{Beispiele.} Für einen homogenen Quader mit Masse $M$ und Kantenlängen $\ell_1,\ell_2,\ell_3$ ist das Trägheitsmoment um die Achse parallel zur Kante $\ell_1$ gleich $M(\ell_2^{2}+\ell_3^{2})/12$ und entsprechend für die anderen. Für einen Würfel mit Kante $\ell$ folgt $I=M\ell^{2}/6$ für jede Achse durch den Mittelpunkt. Er ist ein sphärischer Kreisel, obwohl er keine Kugel ist.
+\end{ergaenzung}

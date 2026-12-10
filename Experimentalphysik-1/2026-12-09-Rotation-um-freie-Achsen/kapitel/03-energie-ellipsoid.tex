@@ -1,0 +1,117 @@
+\chapter{Rotationsenergie und Trägheitsellipsoid}
+\label{chap:energie}
+
+\section{Rotationsenergie bei freier Achse}
+
+Bei fester Achse gilt $W_\mathrm{rot}=\tfrac12 I\omega^{2}$. Die Frage ist, was sich ändert, wenn die Achse frei ist \zeit{0:17}. Man startet wieder bei der kinetischen Energie der Massenelemente \zeit{0:17}:
+\[
+  W_\mathrm{rot}=\sum_i \tfrac12\,\Delta m_i\,v_i^{2}
+  \qquad\text{mit}\qquad \vect{v}_i=\vect{\omega}\times\vect{r}_i .
+\]
+Damit steht im Quadrat ein Skalarprodukt aus zwei Kreuzprodukten, $v_i^{2}=(\vect{\omega}\times\vect{r}_i)\cdot(\vect{\omega}\times\vect{r}_i)$. Dafür gibt es eine Identität, die der Dozent \emph{Lagrange-Identität} nannte und nicht bewies \zeit{0:19}:
+\[
+  (\vect{a}\times\vect{b})\cdot(\vect{c}\times\vect{d})=(\vect{a}\cdot\vect{c})(\vect{b}\cdot\vect{d})-(\vect{a}\cdot\vect{d})(\vect{b}\cdot\vect{c}).
+\]
+Wer will, kann sie an einem Beispiel überprüfen oder allgemein nachrechnen \zeit{0:19}. Mit $\vect{a}=\vect{c}=\vect{\omega}$ und $\vect{b}=\vect{d}=\vect{r}_i$ folgt
+\[
+  W_\mathrm{rot}=\sum_i \tfrac12\,\Delta m_i\Bigl(\omega^{2}r_i^{2}-(\vect{\omega}\cdot\vect{r}_i)^{2}\Bigr)
+  =\int\Bigl(\tfrac12\,\omega^{2}r^{2}-\tfrac12\,(\vect{\omega}\cdot\vect{r})^{2}\Bigr)\dd m .
+\]
+Der erste Summand ist die bekannte Form $\tfrac12\omega^2\cdot r^2$. Der zweite Summand ist neu \zeit{0:21}. Bei einer festen Drehachse steht der Ortsvektor immer senkrecht auf $\vect{\omega}$, also ist $\vect{\omega}\cdot\vect{r}=0$ und der Term verschwindet. Bei einer freien Achse ist er nicht null und \enquote{macht die ganze Komplexität aus} \zeit{0:21}.
+
+Multipliziert man alles aus, so entsteht (Folie 50)
+\[
+  W_\mathrm{rot}=\tfrac12\bigl(\omega_x^{2}I_{xx}+\omega_y^{2}I_{yy}+\omega_z^{2}I_{zz}\bigr)+\omega_x\omega_y I_{xy}+\omega_x\omega_z I_{xz}+\omega_y\omega_z I_{yz}.
+\]
+Das lässt sich kurz mit dem Trägheitstensor schreiben \zeit{0:22}:
+\[
+  \boxed{\;W_\mathrm{rot}=\tfrac12\,\vect{\omega}^{\mathsf T}\,\tens{I}\,\vect{\omega}\;}
+  =\tfrac12\,(\omega_x,\omega_y,\omega_z)\begin{pmatrix}I_{xx}&I_{xy}&I_{xz}\\I_{yx}&I_{yy}&I_{yz}\\I_{zx}&I_{zy}&I_{zz}\end{pmatrix}\begin{pmatrix}\omega_x\\\omega_y\\\omega_z\end{pmatrix}.
+\]
+Das hochgestellte $\mathsf T$ bedeutet \emph{transponiert}: Aus dem Spaltenvektor wird ein Zeilenvektor \zeit{0:22}. Der Dozent sagte, dass man dieses Ausmultiplizieren selbst einmal gezeigt haben sollte.
+
+\begin{ergaenzung}
+\textbf{Kontrolle am Beispiel.} Für die Hantel aus Abschnitt~\ref{sec:hantel} sei $\vect{\omega}=\omega\,\vect{e}_x$. Dann ist $W_\mathrm{rot}=\tfrac12 I_{xx}\omega^2=\tfrac12\,m\,l^2\sin^2\varphi\;\omega^2$. Das ist plausibel: Der Abstand der Massen von der $x$-Achse ist $l\sin\varphi$, also ist das Trägheitsmoment um diese Achse $m\,l^2\sin^2\varphi$.
+\end{ergaenzung}
+
+\section{Vereinfachte Schreibweise mit Richtungswinkeln}
+
+Der Dozent zeigte eine vereinfachte Schreibweise \zeit{0:23}. Man legt den Vektor $\vect{\omega}$ in das körperfeste System mit $S$ als Ursprung. Er schließt mit den Achsen die Winkel $\alpha$, $\beta$, $\gamma$ ein \zeit{0:24}. Seine Komponenten sind dann
+\[
+  \omega_x=\omega\cos\alpha,\qquad
+  \omega_y=\omega\cos\beta,\qquad
+  \omega_z=\omega\cos\gamma .
+\]
+In der Vorlesung bemerkte der Dozent, dass die Winkel zuerst falsch beschriftet waren, und korrigierte sie \zeit{0:25}. Die Tafel (Abbildung~\ref{fig:tafel-vereinfachung}) zeigt die korrigierte Fassung.
+
+\foto{tafel_vereinfachung}{0.95}{tafel-vereinfachung}{Tafel: Rotationsenergie mit Tensor und die \enquote{Vereinfachung der Schreibweise}. $\vect{\omega}$ schließt mit den Achsen des körperfesten Systems die Winkel $\alpha,\beta,\gamma$ ein.}{13:27}
+
+Setzt man das in die Rotationsenergie ein, sieht sie genauso aus wie bei der festen Achse \zeit{0:27}:
+\[
+  W_\mathrm{rot}=\tfrac12\,I\,\omega^{2},
+\]
+mit einem Trägheitsmoment $I$ um die momentane Drehachse:
+\[
+  I=\cos^{2}\!\alpha\,I_{xx}+\cos^{2}\!\beta\,I_{yy}+\cos^{2}\!\gamma\,I_{zz}
+  +2\cos\alpha\cos\beta\,I_{xy}+2\cos\alpha\cos\gamma\,I_{xz}+2\cos\beta\cos\gamma\,I_{yz}.
+\]
+Die Schreibweise ist einfach, \enquote{nur hinter dem $I$ steckt eben was ganz schön Fettes} \zeit{0:28}.
+
+\begin{achtung}
+In diesem Kapitel sind $\alpha,\beta,\gamma$ die Winkel zwischen der Drehachse und den \emph{Koordinatenachsen}. In Kapitel~\ref{chap:kreisel} bedeuten $\alpha$ und $\beta$ etwas anderes, nämlich Winkel zwischen Figurenachse und Drehimpuls beziehungsweise Drehachse. Die Vorlesung verwendet die gleichen Buchstaben für beides.
+\end{achtung}
+
+\section{Das Trägheitsellipsoid}
+
+Nun kommt ein wichtiger Schritt, der das \emph{Trägheitsellipsoid} motiviert \zeit{0:28}. Der Dozent nannte es für die praktische Ausbildung \enquote{richtig wichtig}.
+
+Es gibt zwei Ausdrücke für dieselbe Energie: $\tfrac12 I\omega^{2}$ im körperfesten System und $\tfrac12\vect{\omega}^{\mathsf T}\tens{I}\vect{\omega}$ im Allgemeinen \zeit{0:29}. Setzt man sie gleich und schreibt $\vect{\omega}=\omega\,\hat{\vect{\omega}}$ mit dem Einheitsvektor $\hat{\vect{\omega}}=\vect{\omega}/\omega$, so kürzt sich $\omega^2$ weg. Es bleibt
+\[
+  I=\hat{\vect{\omega}}^{\mathsf T}\,\tens{I}\,\hat{\vect{\omega}} .
+\]
+Das ist das Trägheitsmoment um die Achse in Richtung $\hat{\vect{\omega}}$. Der Dozent teilte nun durch dieses $I$ und verteilte den Faktor $1/I$ symmetrisch auf die beiden $\hat{\vect{\omega}}$ \zeit{0:30}. Das führt auf
+\[
+  \boxed{\;1=\vect{\varrho}^{\mathsf T}\,\tens{I}\,\vect{\varrho}\;}
+  \qquad\text{mit}\qquad
+  \vect{\varrho}=\frac{\hat{\vect{\omega}}}{\sqrt I}=\frac{\vect{\omega}}{\omega\sqrt{I}} .
+\]
+\begin{achtung}
+Der Dozent bemerkte, dass an der Tafel zuerst eine Wurzel vergessen war \zeit{0:31}. Richtig ist $\vect{\varrho}=\hat{\vect{\omega}}/\sqrt{I}$ und nicht $\hat{\vect{\omega}}/I$. Die Folie 51 schreibt es richtig: $\varrho=\hat\omega/I^{1/2}$.
+\end{achtung}
+
+Die Gleichung beschreibt eine Fläche im Raum, und zwar ein Ellipsoid \zeit{0:32}, das \emph{Trägheitsellipsoid} (Folie 51, Abbildung~\ref{fig:folie-ellipsoid}).
+
+\foto{folie_ellipsoid}{0.75}{folie-ellipsoid}{Folie 51: Das Trägheitsellipsoid, definiert durch $1=\vect{\varrho}^{\mathsf T}\tens{I}\vect{\varrho}$. $1,2,3$ sind die Hauptträgheitsachsen, $P$ der Massenmittelpunkt.}{13:32}
+
+Was man daran ablesen kann:
+\begin{itemize}
+  \item Der Vektor $\vect{\varrho}$ zeigt in Richtung der momentanen Drehachse $\vect{\omega}$ und hat die Länge $1/\sqrt I$.
+  \item Seine Spitze liegt auf einer Fläche zweiter Ordnung, dem Trägheitsellipsoid.
+  \item Kennt man das Ellipsoid, so kann man \emph{für jede Drehachsenrichtung} das zugehörige Trägheitsmoment am Achsenabschnitt $1/\sqrt I$ ablesen \zeit{0:32}.
+\end{itemize}
+
+\begin{merke}
+Das Trägheitsellipsoid fasst das ganze Trägheitsverhalten eines starren Körpers in einer Fläche zusammen. Eine lange Halbachse bedeutet ein \emph{kleines} Trägheitsmoment um diese Richtung, eine kurze Halbachse ein \emph{großes}, denn die Länge ist $1/\sqrt I$.
+\end{merke}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.2]
+    \begin{scope}[rotate=25]
+      \draw[thick, blue!60!black] (0,0) ellipse (2.4 and 1.2);
+      \draw[dashed, gray] (-2.7,0) -- (2.7,0);
+      \draw[dashed, gray] (0,-1.5) -- (0,1.5);
+    \end{scope}
+    \fill (0,0) circle (0.05) node[below left] {$S$};
+    \coordinate (P) at ({2.4*cos(25)*cos(40)-1.2*sin(25)*sin(40)},{2.4*sin(25)*cos(40)+1.2*cos(25)*sin(40)});
+    \draw[->, thick, red!70!black] (0,0) -- (P) node[above right] {$\vect{\varrho}$};
+    \draw[->, thick, green!40!black] (0,0) -- ($1.5*(P)$) node[above] {$\vect{\omega}$};
+    \node[blue!60!black] at (-2.3,-1.6) {Ellipsoid $1=\vect{\varrho}^{\mathsf T}\tens{I}\vect{\varrho}$};
+  \end{tikzpicture}
+  \caption{Schnitt durch ein Trägheitsellipsoid. Der Vektor $\vect{\varrho}$ zeigt in Richtung der Drehachse $\vect{\omega}$ und endet auf der Fläche. Seine Länge $|\vect{\varrho}|=1/\sqrt I$ gibt das Trägheitsmoment um diese Achse an. (Eigene Zeichnung.)}
+  \label{fig:ellipsoid-skizze}
+\end{figure}
+
+\begin{ergaenzung}
+\textbf{Warum es wirklich ein Ellipsoid ist.} Eine Fläche $\vect{\varrho}^{\mathsf T}\tens{I}\vect{\varrho}=1$ ist nur dann ein Ellipsoid, wenn die Zahl $\hat{\vect{\omega}}^{\mathsf T}\tens{I}\hat{\vect{\omega}}$ für jede Richtung positiv ist. Das ist hier der Fall, denn sie ist ein Trägheitsmoment, also eine Summe $\sum\Delta m_i\,r_{\perp i}^{2}$ von Quadraten. Es sei denn, alle Massen liegen auf der Drehachse selbst. Beim Hantelbeispiel ist das für die Verbindungslinie der Fall. Dort ist das Trägheitsmoment null, und das Ellipsoid wird in dieser Richtung unendlich lang, also zu einem Zylinder. Das wird in den Übungen aufgegriffen.
+\end{ergaenzung}

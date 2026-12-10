@@ -8,6 +8,11 @@ Grundlagen-der-Chemie/
     skript.tex        Hauptdatei
     kapitel/          ein Kapitel je Datei
     bilder/           Fotos aus der Vorlesung (Ausschnitte)
+Experimentalphysik-1/
+  2026-12-09-Rotation-um-freie-Achsen/
+    skript.tex
+    kapitel/
+    bilder/
 ```
 
 ## PDF erstellen
