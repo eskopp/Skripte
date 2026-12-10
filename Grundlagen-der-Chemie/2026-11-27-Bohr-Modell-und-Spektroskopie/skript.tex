@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Chemische Formeln und Einheiten
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn etwa 9:08 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3 \emph{Eigene Aufnahme in der Vorlesung, #4 Uhr.}}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.4em]\Large Skript zur Vorlesung vom 27.~November 2026\\[0.2em]Bohrsches Atommodell, Strahlung, Spektroskopie und Welle-Teilchen-Dualismus}
+\author{Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 27.~November 2026 nach. Es beginnt mit dem Bohrschen Atommodell (Bahnradius, Geschwindigkeit und Energie des Elektrons) und geht dann über die elektromagnetische Strahlung, die Relativitätstheorie und die Anregungsarten von Molekülen zu den Linienspektren und zum Welle-Teilchen-Dualismus. Die Vorlesung endet an der Schwelle zur Quantenmechanik. Grundlage sind Tafelbilder, Folien, die eigene Mitschrift und die Tonaufnahme. Zahlenwerte wurden nachgerechnet und mit der Literatur verglichen. Wo die Vorlesung und die Literatur abweichen, steht beides.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von drei Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind fachliche Ergänzungen aus der Literatur. Sie standen nicht in der Vorlesung und sind zum Verstehen und zum Prüfen der Zahlen gedacht.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Aussagen, die ich nicht belegen kann, oder Stellen, an denen die Aufnahme nicht zu verstehen war.
+\end{itemize}
+
+Blaue Kästen enthalten Merksätze, rote Kästen Sicherheitshinweise.
+
+\textbf{Zeitangaben.} Die Aufnahme dauert 84 Minuten. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn. Aus den Uhrzeiten der Fotos ergibt sich ein Beginn gegen 9:08 Uhr, der Stempel entspricht dann etwa 10:20 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme.
+
+\textbf{Abweichungen von der Vorlesung.} In wenigen Fällen weicht das Skript bewusst ab, weil eine Aussage der Vorlesung vereinfacht war oder nicht zur Literatur passt. Das ist jeweils ausdrücklich vermerkt. Die Vorlesung selbst kennzeichnete spekulative Teile als Spekulation. Das übernimmt das Skript.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Fotos, Mitschrift, Aufnahme und die benutzte Literatur. Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme und die automatisch erzeugte Zusammenfassung. Zahlen daraus habe ich nur übernommen, wenn sie mit den Fotos oder der Literatur übereinstimmen.
+
+\input{kapitel/01-bohr}
+\input{kapitel/02-strahlung}
+\input{kapitel/03-anregung}
+\input{kapitel/04-linienspektren}
+\input{kapitel/05-dualismus}
+\input{kapitel/06-uebungen}
+\input{kapitel/07-anhang}
+
+\end{document}

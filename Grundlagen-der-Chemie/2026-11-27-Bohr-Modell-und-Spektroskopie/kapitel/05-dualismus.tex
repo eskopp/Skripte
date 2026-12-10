@@ -1,0 +1,86 @@
+\chapter{Welle-Teilchen-Dualismus und Ausblick auf die Quantenmechanik}
+\label{chap:dualismus}
+
+\section{Licht als Welle und als Teilchen}
+
+Der Dozent kam auf eine Beobachtung, die man \enquote{fast schon beunruhigend} nennen könne \zeit{1:07}: Licht kann man als elektromagnetische Welle beschreiben und als Strom von Teilchen (Photonen). Welche der beiden Seiten man findet, entscheidet die Art des Experiments. Sucht man nach Teilchen, findet man Teilchen, sucht man nach einer Welle, findet man eine Welle \zeit{1:08}. Man spricht vom \emph{Welle-Teilchen-Dualismus}.
+
+Im Bohrschen Modell haben wir das Elektron als kleines Teilchen auf einer Bahn behandelt. Im wellenmechanischen Modell, das jetzt folgt, betrachtet man das Elektron als \emph{Welle}, manche sagen auch \emph{Materiewelle}. Die \emph{Schrödinger-Gleichung} ist eine Wellengleichung \zeit{1:08}. Damit leitete der Dozent schon am Anfang der Stunde über \zeit{0:27}: Wir können uns jetzt auf den Weg zum quantenmechanischen Modell machen.
+
+\section{Herleitung der de-Broglie-Beziehung}
+
+An der Tafel (Abbildung~\ref{fig:dualismus}) steht die Herleitung in wenigen Zeilen \zeit{1:15}. Sie verbindet die Beziehungen aus Kapitel~\ref{chap:strahlung}:
+
+\begin{align}
+  c &= \lambda\cdot\nu &&\Rightarrow\quad \nu = \frac{c}{\lambda}, \label{eq:d1}\\
+  E &= h\cdot\nu &&\Rightarrow\quad E = h\,\frac{c}{\lambda}, \label{eq:d2}\\
+  E &= m\cdot c^2 = h\,\frac{c}{\lambda} &&\Rightarrow\quad \lambda = \frac{h}{m\cdot c}. \label{eq:d3}
+\end{align}
+
+Das gilt für Licht, das sich mit $c$ bewegt \zeit{1:16}. Der Dozent verallgemeinerte es für beliebige Geschwindigkeiten \zeit{1:17}:
+\begin{equation}
+  \lambda = \frac{h}{m\cdot v}.
+  \label{eq:debroglie}
+\end{equation}
+Das Produkt $m\cdot v$ ist der \emph{Impuls} $p$ \zeit{1:18}. Daraus folgt der wichtige Satz: \emph{Jedes bewegte Objekt kann als Welle beschrieben werden.} Der Umrechnungsfaktor ist wieder das Plancksche Wirkungsquantum \zeit{1:19}. Die Tafel hat dafür ein rotes Kreuz, denn das sei so grundlegend, dass man es wissen muss \zeit{1:19}.
+
+\foto{tafel_dualismus.jpg}{0.5}{Tafel zum Welle-Teilchen-Dualismus (das Foto wurde hochkant aufgenommen). Oben die Herleitung, unten der Satz: Jedes bewegte Objekt kann als Welle beschrieben werden.\label{fig:dualismus}}{10:28}
+
+\begin{merke}
+Zu jedem Teilchen mit Impuls $p=mv$ gehört eine Wellenlänge
+\[
+  \lambda = \frac{h}{p}.
+\]
+Je größer der Impuls, desto kleiner die Wellenlänge.
+\end{merke}
+
+\begin{ergaenzung}
+\label{sec:impuls-photon}
+\textbf{Impuls des Photons.} Die Herleitung \eqref{eq:d1} bis \eqref{eq:d3} benutzt $E=mc^2$ für ein Photon, obwohl das Photon keine Ruhemasse hat. Sauber geht es so: Für Licht gilt $E=pc$ (Kapitel~\ref{chap:strahlung}). Mit $E=h\nu=hc/\lambda$ folgt $p=h/\lambda$. Das ist dasselbe wie Gleichung~\eqref{eq:d3}, wenn man $p=mc$ mit der \enquote{Masse} $m=E/c^2$ setzt. Die Vorlesung schreibt also den Impuls $p=h/\lambda$ des Photons. De Broglie hat 1924 vorgeschlagen, dass dieselbe Beziehung für Teilchen mit Masse gilt \cite{debroglie1925}. Das wurde später durch Beugungsversuche mit Elektronen bestätigt.
+\end{ergaenzung}
+
+\section{Beispiele}
+
+\begin{ergaenzung}
+Wie groß sind die Wellenlängen? Mit $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Objekt & Impuls & Wellenlänge \\
+  \midrule
+  Elektron auf der ersten Bohrschen Bahn ($v=2{,}19\cdot10^6\,\mathrm{m/s}$) & $2{,}0\cdot10^{-24}\,\mathrm{kg\,m/s}$ & $0{,}332\nm$ \\
+  Elektron nach $100\,\mathrm V$ Beschleunigung & $5{,}4\cdot10^{-24}\,\mathrm{kg\,m/s}$ & $0{,}123\nm$ \\
+  Photon mit $500\nm$ & $1{,}3\cdot10^{-27}\,\mathrm{kg\,m/s}$ & $500\nm$ \\
+  Ball ($0{,}145\,\mathrm{kg}$, $40\,\mathrm{m/s}$) & $5{,}8\,\mathrm{kg\,m/s}$ & $1{,}1\cdot10^{-34}\,\mathrm m$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Beim Ball ist die Wellenlänge viel zu klein, um eine Wirkung zu haben. Beim Elektron im Atom ist sie dagegen so groß wie das Atom selbst, und der Wellencharakter bestimmt das Verhalten.
+
+\textbf{Brücke zum Bohrschen Modell.} Die Wellenlänge des Elektrons auf der ersten Bohrschen Bahn ist $0{,}332\nm$. Der Umfang der Bahn ist $2\pi r_1 = 2\pi\cdot0{,}0529\nm=0{,}332\nm$, also genau eine Wellenlänge. Allgemein passen auf die Bahn $n$ genau $n$ Wellenlängen:
+\[
+  n\lambda = 2\pi r_n \quad\Longleftrightarrow\quad m v r_n = n\,\frac{h}{2\pi}.
+\]
+Das ist die Quantenbedingung \eqref{eq:drehimpuls} von Bohr. Die Welle muss sich nach einem Umlauf selbst überlagern, sonst löscht sie sich aus. So bekommt Bohrs Bedingung eine Erklärung, die seine eigene Rechnung nicht liefern konnte.
+\end{ergaenzung}
+
+\section{Ausblick: Unschärferelation und Determinismus}
+
+Zum Schluss kündigte der Dozent die Heisenbergsche Unschärferelation an und sagte, dass sie uns eine tiefe Einsicht gebe \zeit{1:09}. Es gehöre zur Allgemeinbildung, ihre Bedeutung zu kennen \zeit{1:09}. Er führte sie noch nicht ein, sondern stellte vorab eine Frage \zeit{1:20}.
+
+Was wäre, wenn wir zu einem Zeitpunkt von allen Teilchen des Universums Ort und Geschwindigkeit (mit Richtung) kennen würden? Mit den Regeln der klassischen Physik könnten wir dann voraussagen, wo alle Teilchen eine Sekunde später sind, und so weiter \zeit{1:21}. Das Schicksal des Universums wäre damit festgelegt, auch unser eigenes \zeit{1:22}. Das hätte Folgen für unser Bild vom freien Menschen. Dürfte man jemanden verurteilen, der einen Menschen getötet hat, wenn er nicht anders handeln konnte? Eine Verantwortung für unser Leben gäbe es nicht mehr \zeit{1:22}. Die Unschärferelation gebe uns die Handlungsfreiheit zurück, und warum, werde in der nächsten Stunde besprochen \zeit{1:23}.
+
+\begin{unsicher}
+Die Vorlesung hat die Unschärferelation \emph{nicht} behandelt. Sie wurde nur angekündigt. Das gilt auch für die Schrödinger-Gleichung. Die automatisch erzeugte Zusammenfassung stellt es so dar, als sei beides schon besprochen worden. Das stimmt nicht.
+
+Ob aus der Quantenmechanik Willensfreiheit folgt, ist eine philosophische Frage, die hier offen bleibt. Das Skript bewertet diese Aussage nicht. Mehrere Deutungen der Quantenmechanik sind deterministisch.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Was kommt.} Die Heisenbergsche Unschärferelation lautet
+\[
+  \Delta x\cdot\Delta p \;\ge\; \frac{\hbar}{2},\qquad \hbar=\frac{h}{2\pi}.
+\]
+Man kann Ort und Impuls eines Teilchens nicht gleichzeitig beliebig genau festlegen. Damit fällt die Voraussetzung der Gedankenrechnung weg, dass man \emph{alle} Orte und Geschwindigkeiten genau kennen kann. Das Bild des Elektrons auf einer festen Bahn mit festem Ort und Impuls ist dann nicht mehr haltbar. Im Orbitalmodell tritt an seine Stelle eine Aufenthaltswahrscheinlichkeit. Die genaue Behandlung gehört zur nächsten Stunde und wird dort nachgetragen.
+\end{ergaenzung}

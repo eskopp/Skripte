@@ -1,0 +1,146 @@
+\chapter{Das Bohrsche Atommodell}
+\label{chap:bohr}
+
+\section{Rückblick: Bahnen, Kräfte und das Postulat}
+
+Die Vorlesung nahm das Bild der letzten Stunde wieder auf \zeit{0:00}. Im Wasserstoffatom steht ein Proton im Zentrum, und ein Elektron läuft auf einer \emph{Bohrschen Bahn} um den Kern. Zwei Kräfte wirken zwischen beiden \zeit{0:00}:
+
+\begin{itemize}
+  \item die elektrische Anziehung zwischen dem negativen Elektron und dem positiven Kern,
+  \item die Zentrifugalkraft, die der Anziehung entgegensteht.
+\end{itemize}
+
+Setzt man beide Kräfte gleich und fordert, dass nur bestimmte Bahnen erlaubt sind, die durch eine ganze Zahl $n=1,2,3,\dots$ (die \emph{Quantenzahl}) gekennzeichnet sind, dann folgen Radius, Geschwindigkeit und Energie. Die Vorlesung hatte den Radius schon in der letzten Stunde berechnet \zeit{0:01}.
+
+\begin{ergaenzung}
+\textbf{Die Herleitung in vier Zeilen.} Die Anziehung (Coulomb-Kraft) liefert die Kraft, die das Elektron auf der Kreisbahn hält. Dazu kommt die Bedingung, dass der Drehimpuls ein ganzes Vielfaches von $h/2\pi$ ist (Bohrs Quantenbedingung \cite{bohr1913}):
+\begin{align}
+  \frac{e^2}{4\pi\varepsilon_0 r^2} &= \frac{m v^2}{r}, \label{eq:kraft}\\
+  m v r &= n\,\frac{h}{2\pi}. \label{eq:drehimpuls}
+\end{align}
+Aus \eqref{eq:drehimpuls} folgt $v = nh/(2\pi m r)$. Setzt man das in \eqref{eq:kraft} ein und löst nach $r$ auf, erhält man den Radius, danach mit \eqref{eq:drehimpuls} die Geschwindigkeit:
+\begin{align}
+  r_n &= \frac{\varepsilon_0 h^2}{\pi m e^2}\,n^2, &
+  v_n &= \frac{1}{n}\,\frac{e^2}{2\varepsilon_0 h}.
+\end{align}
+Hier ist $m$ die Elektronenmasse, $e$ die Elementarladung, $h$ das Plancksche Wirkungsquantum und $\varepsilon_0$ die elektrische Feldkonstante. Genau diese Gleichungen stehen an der Tafel (Abbildung~\ref{fig:tafel-bohr}).
+
+\textbf{Zentrifugalkraft oder Zentripetalkraft?} Genau genommen ist die Kraft in Gleichung~\eqref{eq:kraft} die \emph{Zentripetalkraft}, die zum Kern zeigt. Die Zentrifugalkraft ist die Scheinkraft im mitbewegten System. Beide Beschreibungen führen auf dieselbe Gleichung.
+\end{ergaenzung}
+
+\foto{tafel_bohr_planck.jpg}{0.95}{Tafel zum Bohrschen Modell (oben): Geschwindigkeit des Elektrons, Energie des Elektrons und Radius. Unten steht der Beginn der Strahlung (Kapitel~\ref{chap:strahlung}).\label{fig:tafel-bohr}}{10:01}
+
+\section{Die strahlungslose Bahn}
+
+Ein bewegtes Elektron ist eine beschleunigte Ladung. Nach der klassischen Elektrodynamik müsste es deshalb ständig Energie abstrahlen, dem Kern immer näher kommen und auf einer Spirale im Kern enden \zeit{0:02}. So etwas beobachtet man nie. Bohr half sich mit einem Postulat: Auf den erlaubten Bahnen strahlt das Elektron \emph{nicht} \zeit{0:01}.
+
+Der Dozent sagte dazu klar, dass das nicht befriedigend ist \zeit{0:02}. Ein Modell, das man nur retten kann, indem man gegen ein Grundprinzip verstößt, spricht nicht für das Modell. Trotzdem kommt man mit dem Postulat weit und kann viele Größen richtig berechnen. Irgendwann stößt man an die Grenze. So gehe es in der Wissenschaft oft zu: Ein Modell erklärt einen Teil, einen anderen Teil muss man anders erklären \zeit{0:03}.
+
+\begin{merke}
+Das Bohrsche Modell ist ein Rechenmodell. Es liefert für das Wasserstoffatom gute Zahlen, auch wenn sein Postulat der strahlungslosen Bahnen der klassischen Physik widerspricht. Die vollständige Erklärung liefert die Quantenmechanik (Kapitel~\ref{chap:dualismus}).
+\end{merke}
+
+\section{Bahnradien}
+
+Der Radius der ersten Bahn beträgt $r_1 = 0{,}053\nm$ \zeit{0:04}. Für die weiteren Bahnen wächst er mit dem Quadrat der Quantenzahl, $r_n = n^2\cdot 0{,}053\nm$. Für $n=2$ ist der Radius also das Vierfache.
+
+Der Dozent sprach hier von \enquote{4 mal 0,3 Nanometer}. Das ist ein Versprecher, gemeint ist $4\cdot0{,}053\nm=0{,}21\nm$.
+
+\section{Geschwindigkeit des Elektrons}
+
+Aus dem Gleichgewicht der Kräfte kann man auch die Geschwindigkeit des Elektrons berechnen. Die Masse des Elektrons ist bekannt, damit ist das \enquote{gar nicht so schwierig} \zeit{0:04}. Ergebnis (Tafel, \zeit{0:05}):
+\[
+  v = \frac{1}{n}\cdot\frac{e^2}{2h\varepsilon_0}.
+\]
+Die Gleichung kommt aus $v = nh/(2\pi m r)$ mit $r=\dfrac{h^2\varepsilon_0}{\pi m e^2}\,n^2$ \zeit{0:06}. Setzt man die Konstanten ein, ergibt sich
+\[
+  v = \frac{1}{n}\cdot 2{,}18\cdot10^{6}\,\mathrm{m\,s^{-1}} \qquad \zeit{0:08}.
+\]
+Zur Anschauung rechnete der Dozent um \zeit{0:08}: Das sind etwa $2\,000\,000\,\mathrm{m/s}=2000\,\mathrm{km/s}$, also $7\,200\,000\,\mathrm{km/h}$. Zum Vergleich steht die Lichtgeschwindigkeit an der Tafel. Das Elektron ist also schnell, aber noch weit von der Lichtgeschwindigkeit entfernt \zeit{0:12}.
+
+Die Umrechnung von Sekunden in Stunden sorgte in der Vorlesung kurz für Verwirrung \zeit{0:10}. Sie stimmt: $2000\,\mathrm{km/s}\cdot3600\,\mathrm{s/h}=7{,}2\cdot10^{6}\,\mathrm{km/h}$.
+
+\begin{ergaenzung}
+\textbf{Genauere Zahlen.} Mit den Werten der Naturkonstanten (CODATA) ergibt sich
+\[
+  v_1 = \frac{e^2}{2h\varepsilon_0} = 2{,}1877\cdot10^{6}\,\mathrm{m\,s^{-1}},\qquad
+  \frac{v_1}{c} = 0{,}0073 \approx \frac{1}{137}.
+\]
+Das Elektron auf der ersten Bahn hat also knapp $0{,}73\,\%$ der Lichtgeschwindigkeit. Die Tafel rundet auf $2\cdot10^6\,\mathrm{m/s}$ ab. Mit dem genaueren Wert wären es $7{,}9\cdot10^{6}\,\mathrm{km/h}$ statt $7{,}2\cdot10^{6}\,\mathrm{km/h}$. Auch die automatisch erzeugte Zusammenfassung verbindet $2{,}18\cdot10^6\,\mathrm{m/s}$ mit $7{,}2$ Millionen Kilometern pro Stunde. Das passt nicht zusammen, denn $7{,}2$ Millionen gehören zu der gerundeten Zahl.
+
+Die Zahl $1/137$ heißt \emph{Feinstrukturkonstante} $\alpha$. Sie ist das Verhältnis $v_1/c$ im Bohrschen Modell.
+
+\textbf{Lichtgeschwindigkeit.} Der Wert an der Tafel ist $299\,792\,\mathbf{6}58\,\mathrm{m/s}$. Der festgelegte Wert lautet $299\,792\,458\,\mathrm{m/s}$. Die Tafel enthält hier einen Zahlendreher in der vorletzten Ziffer.
+\end{ergaenzung}
+
+\section{Abhängigkeit von der Quantenzahl}
+
+Für $n=2$ ist das Elektron nur halb so schnell, für $n=3$ ein Drittel so schnell und so weiter \zeit{0:13}. Die Geschwindigkeit und damit die Bewegungsenergie nehmen nach außen ab.
+
+\section{Die Energie des Elektrons}
+
+Die Energie des Elektrons auf der Bahn $n$ steht ebenfalls an der Tafel \zeit{0:14}:
+\[
+  E_n = -\frac{m e^4}{8\varepsilon_0^2 h^2}\cdot\frac{1}{n^2}.
+\]
+Entscheidend ist der Faktor $1/n^2$: Je höher die Quantenzahl, desto kleiner ist der Betrag der Energie \zeit{0:15}. Weil die Energie negativ ist, heißt das: Das Elektron ist auf höheren Bahnen \emph{weniger stark gebunden}. Die Energie nähert sich von unten dem Wert null.
+
+\begin{ergaenzung}
+\textbf{Zahlen.} Für $n=1$ ist $E_1=-2{,}18\cdot10^{-18}\,\mathrm{J}=-13{,}6\eV$. Umgerechnet auf ein Mol Atome sind das $-1313\kJmol$. Das ist zugleich die Energie, die man braucht, um das Elektron aus dem Grundzustand ganz zu entfernen (\emph{Ionisierungsenergie} von Wasserstoff). Der gemessene Wert beträgt $13{,}598\eV$.
+
+\textbf{Warum die Energie halb so groß ist wie die potentielle.} Aus Gleichung~\eqref{eq:kraft} folgt $m v^2 = e^2/(4\pi\varepsilon_0 r)$. Die Bewegungsenergie ist also $E_\mathrm{kin} = \tfrac12 m v^2 = \tfrac12 \cdot e^2/(4\pi\varepsilon_0 r)$, die potentielle Energie ist $E_\mathrm{pot} = -e^2/(4\pi\varepsilon_0 r)$. Die Summe ist $E=-E_\mathrm{kin}=\tfrac12 E_\mathrm{pot}$. Das ist ein Spezialfall des Virialsatzes für $1/r$-Kräfte.
+\end{ergaenzung}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+  \toprule
+  $n$ & Radius $r_n$ in $\mathrm{nm}$ & Geschwindigkeit $v_n$ in $\mathrm{km/s}$ & Energie $E_n$ in $\mathrm{eV}$ \\
+  \midrule
+  1 & 0{,}053 & 2188 & $-13{,}61$ \\
+  2 & 0{,}212 & 1094 & $-3{,}40$ \\
+  3 & 0{,}476 & 729 & $-1{,}51$ \\
+  4 & 0{,}847 & 547 & $-0{,}85$ \\
+  $\infty$ & $\infty$ & 0 & 0 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Tabelle ist nachgerechnet und gehört nicht zur Vorlesung. Sie zeigt, dass die Bahnen nach außen weit auseinanderrücken, während die Energien dicht zusammenrücken.
+
+\section{Abstände der Bahnen und der Energieniveaus}
+
+Eine Grafik der Vorlesung zeigte beide Abstände nebeneinander \zeit{0:16}:
+
+\begin{itemize}
+  \item Der \emph{räumliche} Abstand benachbarter Bahnen wächst mit der Quantenzahl deutlich.
+  \item Der \emph{energetische} Abstand der Niveaus schrumpft dagegen. Zwischen $n=1$ und $n=2$ ist er groß, weiter außen immer kleiner \zeit{0:17}.
+\end{itemize}
+
+Für $n\to\infty$ erreicht man die \emph{Seriengrenze}. Dort hat das Elektron die Energie null, es ist aus dem Atom herausgelöst, und es gibt kein weiteres Niveau mehr. Oberhalb davon kann das Elektron beliebige Energien haben (Kontinuum) \zeit{0:17}.
+
+Die Grafik wurde nicht fotografiert und ist deshalb nicht abgebildet.
+
+\section{Warum das äußere Elektron zuerst geht}
+
+Aus der Abnahme der Energie folgt etwas Praktisches \zeit{0:13}. Bei einem Atom mit mehreren Elektronen wird das \emph{äußere} Elektron zuerst abgegeben, nicht das innere am Kern. Der Dozent nannte zwei Erklärungen: Man kann sagen, der Kern liege eben näher am inneren Elektron. Oder man argumentiert über die Energie: Das äußere Elektron hat die höhere Energie und lässt sich am leichtesten entfernen \zeit{0:14}.
+
+\begin{unsicher}
+Die zweite Erklärung ist im Transkript sehr lückenhaft (\zeit{0:14}). Ich habe sie sinngemäß so zusammengefasst, wie sie zu den Formeln passt: höhere Energie bedeutet geringere Bindung. Für Atome mit mehreren Elektronen stimmt die Aussage nur mit Einschränkungen, weil sich die Elektronen gegenseitig abschirmen. Das wurde nicht besprochen.
+\end{unsicher}
+
+\section{Vergleich mit Satelliten}
+
+Die Rechnung ist nichts Besonderes, sagte der Dozent \zeit{0:18}. Es ist \enquote{Küchenmathematik}: Man braucht Division und Potenzen, kein Integral. Wer sich an die Regeln der klassischen Physik hält, bekommt solche Ergebnisse. Genauso rechnet man bei einem Satelliten um die Erde \zeit{0:20}:
+
+\begin{itemize}
+  \item Die anziehende Kraft ist dort die Gravitation und keine elektrische Kraft. Die Gleichungen sind sonst gleich aufgebaut.
+  \item Auf einer geostationären Bahn muss die Umlaufzeit genau einem Erdtag entsprechen. Bei anderen Höhen ist das nicht so.
+  \item Satelliten verlieren mit der Zeit Energie, das Bahnniveau sinkt, und sie geraten in die äußere Atmosphäre. Dort werden sie weiter gebremst und verglühen \zeit{0:21}.
+\end{itemize}
+
+Einen solchen Energieverlust gibt es im Bohrschen Atom nicht, das ist das Postulat der strahlungslosen Bahn. Bei Satelliten gibt es ihn sehr wohl.
+
+\begin{ergaenzung}
+Für die geostationäre Bahn gilt $r\approx 42\,164\,\mathrm{km}$ vom Erdmittelpunkt und $v\approx 3{,}07\,\mathrm{km/s}$. Das ist rund 700-mal langsamer als das Elektron auf der ersten Bohrschen Bahn. Der Zusammenhang $v\propto1/\sqrt r$ gilt bei der Gravitation. Beim Bohrschen Atom gilt $v\propto1/n$ und $r\propto n^2$, also ebenfalls $v\propto1/\sqrt r$. Bei beiden folgt das aus einer Kraft, die mit $1/r^2$ abnimmt.
+\end{ergaenzung}
