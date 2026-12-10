@@ -49,6 +49,9 @@
 \newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
 \newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
 \newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
 \newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
 
 \title{Grundlagen der Chemie\\[0.4em]\Large Skript zur Vorlesung vom 27.~November 2026\\[0.2em]Bohrsches Atommodell, Strahlung, Spektroskopie und Welle-Teilchen-Dualismus}
@@ -77,6 +80,14 @@
 
 Blaue Kästen enthalten Merksätze, rote Kästen Sicherheitshinweise.
 
+\textbf{Violette Kästen} mit dem Titel \enquote{Besonders wichtig} enthalten Inhalte, die ausdrücklich hervorgehoben wurden. Unter jedem Kasten steht, \emph{von wem} die Hervorhebung stammt:
+\begin{itemize}
+  \item \textbf{Dozent:} ein rotes Kreuz oder ein Rahmen an der Tafel, ein Ausrufezeichen oder eine ausdrückliche Aussage in der Aufnahme (zum Beispiel \enquote{das merken Sie sich}).
+  \item \textbf{Eigene Mitschrift:} gelbe Markierung, Kreuz, Unterstreichung oder Randnotiz in meiner handschriftlichen Mitschrift. Das ist meine eigene Gewichtung und keine Aussage des Dozenten.
+  \item \textbf{Eigene Empfehlung:} ein Inhalt, den ich zum Lernen für sinnvoll halte, den aber weder der Dozent noch meine Mitschrift hervorgehoben hat.
+\end{itemize}
+Der Dozent hat in dieser Vorlesung \emph{nichts} ausdrücklich als prüfungsrelevant bezeichnet. Deshalb steht im Skript nirgends \enquote{prüfungsrelevant}. Er sagte aber zu den Gleichungen mit rotem Kreuz, sie seien so grundlegend, dass man sie einfach wissen müsse (\zeit{1:19}). Eine Übersicht aller hervorgehobenen Inhalte steht in Kapitel~\ref{chap:uebersicht}.
+
 \textbf{Zeitangaben.} Die Aufnahme dauert 84 Minuten. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn. Aus den Uhrzeiten der Fotos ergibt sich ein Beginn gegen 9:08 Uhr, der Stempel entspricht dann etwa 10:20 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme.
 
 \textbf{Abweichungen von der Vorlesung.} In wenigen Fällen weicht das Skript bewusst ab, weil eine Aussage der Vorlesung vereinfacht war oder nicht zur Literatur passt. Das ist jeweils ausdrücklich vermerkt. Die Vorlesung selbst kennzeichnete spekulative Teile als Spekulation. Das übernimmt das Skript.
@@ -89,6 +100,7 @@ Blaue Kästen enthalten Merksätze, rote Kästen Sicherheitshinweise.
 \input{kapitel/04-linienspektren}
 \input{kapitel/05-dualismus}
 \input{kapitel/06-uebungen}
-\input{kapitel/07-anhang}
+\input{kapitel/07-uebersicht}
+\input{kapitel/08-anhang}
 
 \end{document}
