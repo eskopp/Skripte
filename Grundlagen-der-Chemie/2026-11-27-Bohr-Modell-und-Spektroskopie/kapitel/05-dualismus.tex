@@ -27,16 +27,19 @@ Das Produkt $m\cdot v$ ist der \emph{Impuls} $p$ \zeit{1:18}. Daraus folgt der w
 \foto{tafel_dualismus.jpg}{0.5}{Tafel zum Welle-Teilchen-Dualismus (das Foto wurde hochkant aufgenommen). Oben die Herleitung, unten der Satz: Jedes bewegte Objekt kann als Welle beschrieben werden.\label{fig:dualismus}}{10:28}
 
 \begin{merke}
-Zu jedem Teilchen mit Impuls $p=mv$ gehört eine Wellenlänge
+Zu jedem Teilchen mit Impuls $p$ gehört eine Wellenlänge
 \[
   \lambda = \frac{h}{p}.
 \]
-Je größer der Impuls, desto kleiner die Wellenlänge.
+Je größer der Impuls, desto kleiner die Wellenlänge. Für Geschwindigkeiten weit unter $c$ ist $p=mv$ und damit $\lambda\approx h/(mv)$, so wie es die Tafel schreibt. Allgemein, auch nahe $c$, gilt $p=\gamma m_0 v$ und
+\[
+  \lambda=\frac{h}{\gamma m_0 v},\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}.
+\]
 \end{merke}
 
 \begin{ergaenzung}
 \label{sec:impuls-photon}
-\textbf{Impuls des Photons.} Die Herleitung \eqref{eq:d1} bis \eqref{eq:d3} benutzt $E=mc^2$ für ein Photon, obwohl das Photon keine Ruhemasse hat. Sauber geht es so: Für Licht gilt $E=pc$ (Kapitel~\ref{chap:strahlung}). Mit $E=h\nu=hc/\lambda$ folgt $p=h/\lambda$. Das ist dasselbe wie Gleichung~\eqref{eq:d3}, wenn man $p=mc$ mit der \enquote{Masse} $m=E/c^2$ setzt. Die Vorlesung schreibt also den Impuls $p=h/\lambda$ des Photons. De Broglie hat 1924 vorgeschlagen, dass dieselbe Beziehung für Teilchen mit Masse gilt \cite{debroglie1925}. Das wurde später durch Beugungsversuche mit Elektronen bestätigt.
+\textbf{Impuls des Photons.} Die Herleitung \eqref{eq:d1} bis \eqref{eq:d3} benutzt $E=mc^2$ für ein Photon, obwohl das Photon keine Ruhemasse hat, und der Schritt von $c$ zu $v$ in \eqref{eq:debroglie} ist kein Beweis, sondern eine Verallgemeinerung. Sauber geht es so: Für Licht gilt $E=pc$ (Kapitel~\ref{chap:strahlung}). Mit $E=h\nu=hc/\lambda$ folgt $p=h/\lambda$. Das ist dasselbe wie Gleichung~\eqref{eq:d3}, wenn man $p=mc$ mit der \enquote{Masse} $m=E/c^2$ setzt. Die Vorlesung schreibt also den Impuls $p=h/\lambda$ des Photons. De Broglie hat 1924 vorgeschlagen, dass dieselbe Beziehung für Teilchen mit Masse gilt \cite{debroglie1925}. Das wurde später durch Beugungsversuche mit Elektronen bestätigt. Für schnelle Teilchen gilt $\lambda=h/p$ mit dem relativistischen Impuls $p=\gamma m_0 v$. Bei den Elektronen in den Beispielen unten ist der Unterschied zu $h/(m_0v)$ kleiner als $0{,}1\,\%$ (bei $100\,\mathrm V$) und beim Elektron im Atom noch geringer.
 \end{ergaenzung}
 
 \section{Beispiele}
@@ -64,6 +67,26 @@ Beim Ball ist die Wellenlänge viel zu klein, um eine Wirkung zu haben. Beim Ele
 \]
 Das ist die Quantenbedingung \eqref{eq:drehimpuls} von Bohr. Die Welle muss sich nach einem Umlauf selbst überlagern, sonst löscht sie sich aus. So bekommt Bohrs Bedingung eine Erklärung, die seine eigene Rechnung nicht liefern konnte.
 \end{ergaenzung}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{scope}
+      \draw[gray, dashed] (0,0) circle (1.8);
+      \draw[thick, blue!60!black, domain=0:360, samples=361, smooth, variable=\t]
+        plot ({(1.8+0.2*cos(3*\t))*cos(\t)}, {(1.8+0.2*cos(3*\t))*sin(\t)});
+      \node[font=\small, align=center] at (0,-2.7) {$n=3$: $3$ Wellenlängen\\passen auf die Bahn};
+    \end{scope}
+    \begin{scope}[xshift=6cm]
+      \draw[gray, dashed] (0,0) circle (1.8);
+      \draw[thick, red!70!black, domain=0:360, samples=361, smooth, variable=\t]
+        plot ({(1.8+0.2*cos(2.5*\t))*cos(\t)}, {(1.8+0.2*cos(2.5*\t))*sin(\t)});
+      \node[font=\small, align=center] at (0,-2.7) {$n=2{,}5$: die Welle\\schließt sich nicht};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Bohrs Bedingung $2\pi r_n=n\lambda$ als Ganzzahligkeitsbedingung für eine stehende Welle auf dem Bahnumfang (eigene schematische Zeichnung, die Wellenhöhe ist stark übertrieben). Die Zeichnung zeigt kein reales Bahnbild des Elektrons, im quantenmechanischen Modell gibt es keine festen Bahnen.}
+  \label{fig:materiewelle}
+\end{figure}
 
 \section{Ausblick: Unschärferelation und Determinismus}
 

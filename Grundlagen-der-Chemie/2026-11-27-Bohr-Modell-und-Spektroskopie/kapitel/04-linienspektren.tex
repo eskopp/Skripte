@@ -13,7 +13,7 @@ Die Folie in Abbildung~\ref{fig:serien} zeigt die Übergänge für Wasserstoff \
   \item \textbf{Paschen-Serie:} Rückfall auf die dritte Bahn ($n=3$), im Infrarot.
 \end{itemize}
 
-Auf der Folie stehen noch zwei weitere Serien, die Brackett-Serie ($n=4$) und die Pfund-Serie ($n=5$), beide im Infrarot. Der Dozent erwähnte sie in der Aufnahme nicht ausdrücklich. Für jede Serie ist es egal, von welcher höheren Bahn das Elektron startet. Die Länge des Pfeils entspricht der Energie, also der Farbe des Lichts \zeit{1:11}. An diesen Linien kann man Wasserstoff erkennen \zeit{1:11}.
+Auf der Folie stehen noch zwei weitere Serien, die Brackett-Serie ($n=4$) und die Pfund-Serie ($n=5$), beide im Infrarot. Der Dozent erwähnte sie in der Aufnahme nicht ausdrücklich. Für jede Serie ist es egal, von welcher höheren Bahn das Elektron startet. Der Dozent sagte, die Länge des Pfeils entspreche der Energie, also der Farbe des Lichts \zeit{1:11}. Die Zeichnung auf der Folie ist aber schematisch und nicht maßstäblich, die Bahnabstände dort entsprechen nicht den Energien (siehe Abbildung~\ref{fig:serien-energie}). An diesen Linien kann man Wasserstoff erkennen \zeit{1:11}.
 
 \foto{folie_serien_wasserstoff.jpg}{0.9}{Folie: Emissionsübergänge der fünf Serien des Wasserstoffatoms. Die Zahlen $1$ bis $6$ kennzeichnen die Bahnen.\label{fig:serien}}{10:18}
 
@@ -43,6 +43,36 @@ Setzt man die Zahlen ein, ergibt sich (Wellenlängen im Vakuum):
 Die ersten vier Linien der Balmer-Serie liegen bei $656{,}5\nm$ (rot), $486{,}3\nm$ (blaugrün), $434{,}2\nm$ und $410{,}3\nm$ (violett). Das passt zur Aussage der Vorlesung, dass die Balmer-Serie sichtbar ist. Die Seriengrenze entspricht der Ionisierungsenergie: Für die Lyman-Serie sind das $91{,}2\nm$ oder $1313\kJmol$.
 \end{ergaenzung}
 
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    \draw[->] (0,-5.6) -- (0,0.6) node[above] {$E$};
+    \draw[dashed] (0,0) -- (9,0) node[right, font=\scriptsize] {$E=0$};
+    \foreach \n in {1,2,3,4,5,6} {
+      \pgfmathsetmacro{\y}{-5.4/(\n*\n)}
+      \draw (0,\y) -- (8,\y);
+      \ifnum\n<4 \node[font=\scriptsize, left] at (0,\y) {$n=\n$};\fi
+    }
+    \foreach \n/\x in {2/0.8,3/1.2,4/1.6,5/2.0,6/2.4} {
+      \pgfmathsetmacro{\ya}{-5.4/(\n*\n)}
+      \draw[->, violet!80!black, thick] (\x,\ya) -- (\x,-5.4);
+    }
+    \foreach \n/\x in {3/3.6,4/4.0,5/4.4,6/4.8} {
+      \pgfmathsetmacro{\ya}{-5.4/(\n*\n)}
+      \draw[->, red!75!black, thick] (\x,\ya) -- (\x,-1.35);
+    }
+    \foreach \n/\x in {4/6.2,5/6.6,6/7.0} {
+      \pgfmathsetmacro{\ya}{-5.4/(\n*\n)}
+      \draw[->, brown!80!black, thick] (\x,\ya) -- (\x,-0.6);
+    }
+    \node[violet!80!black, font=\scriptsize, align=center] at (1.6,-5.8) {Lyman\\UV};
+    \node[red!75!black, font=\scriptsize, align=center] at (4.2,-5.8) {Balmer\\sichtbar};
+    \node[brown!80!black, font=\scriptsize, align=center] at (6.6,-5.8) {Paschen\\IR};
+  \end{tikzpicture}
+  \caption{Energieniveaus des Wasserstoffatoms mit Übergängen der Lyman-, Balmer- und Paschen-Serie. Die Höhen sind maßstäblich nach $E_n\propto-1/n^2$ gezeichnet, die Pfeillänge entspricht deshalb der Energie (eigene Zeichnung). Brackett- und Pfund-Serie enden bei $n=4$ und $n=5$ und sind der Übersicht halber weggelassen.}
+  \label{fig:serien-energie}
+\end{figure}
+
 \section{Alkalimetalle}
 
 Auch andere Elemente haben Linienspektren, die für sie typisch sind \zeit{1:11}. Bei den Alkalimetallen ist es komplizierter als beim Wasserstoff, weil sie mehr als ein Elektron haben \zeit{1:12}. Die Folie in Abbildung~\ref{fig:alkali} zeigt die \emph{Hauptserie} (englisch \emph{principal series}) von Lithium bis Caesium. Die Linien sind über der Wellenzahl in $\mathrm{cm^{-1}}$ aufgetragen, die nach links wächst \zeit{1:12}. Die auffälligen farbigen Linien sind die, die man bei der \emph{Flammenfärbung} sieht, wenn man eine Probe in die Flamme hält \zeit{1:12}.
@@ -63,7 +93,7 @@ Die gelbe Natriumlinie ist so intensiv, dass man früher \emph{Natriumdampflampe
 Mit einem Spektroskop kann man die einzelnen Linien auseinanderhalten und so die Elemente sicher bestimmen \zeit{1:14}.
 
 \begin{ergaenzung}
-\textbf{Zahlen zur Folie.} Die auffälligen Linien der Hauptserie sind die Übergänge vom ersten angeregten Zustand in den Grundzustand (beim Natrium $3\mathrm p\to3\mathrm s$). Die Linien sind Dubletts, weil der Elektronenspin mit der Bahnbewegung koppelt (Spin-Bahn-Kopplung). Die Folie zeigt die Aufspaltung deshalb übertrieben groß. Lehrbuchwerte:
+\textbf{Zahlen zur Folie.} Die auffälligen Linien der Hauptserie sind die Übergänge vom ersten angeregten Zustand in den Grundzustand (beim Natrium $3\mathrm p\to3\mathrm s$). Die Linien sind Dubletts, weil der Elektronenspin mit der Bahnbewegung koppelt (Spin-Bahn-Kopplung). Die Folie zeigt die Aufspaltung deshalb übertrieben groß. Lehrbuchwerte (Wellenlängen in Luft, auf $0{,}1\nm$ gerundet; ich habe sie nicht Zeile für Zeile mit den NIST-Tabellen verglichen):
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
