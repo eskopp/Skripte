@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Formeln und Einheiten
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\kB}{k_\mathrm{B}}
+\newcommand{\meV}{\,\mathrm{meV}}
+\newcommand{\ueV}{\,\mu\mathrm{eV}}
+
+% Zeitstempel der Aufnahme (Minuten:Sekunden seit Beginn, Beginn 17:01:50 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Folie mit Bildunterschrift: Datei, Breite, Marke, Beschriftung, Zeit der Aufnahme
+\newcommand{\foto}[5]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Standbild aus dem Video des Vortrags, Aufn.~#5.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus dem Vortrag), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Wissenschaftsforum\\[0.4em]\Large Skript zum Vortrag vom 9.~Dezember 2026\\[0.2em]Chiralitätsinduzierte Spinselektivität in supraleitenden Einzelmolekül-Kontakten}
+\author{Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet einen Vortrag im Wissenschaftsforum vom 9.~Dezember 2026 nach. Der Vortrag gehört zu keinem Modul. Er stellte Forschungsarbeiten einer Arbeitsgruppe vor und wurde größtenteils auf Englisch gehalten. Er behandelte Chiralität und ihre Folgen, die chiralitätsinduzierte Spinselektivität (CISS) und ein Experiment, das CISS an einzelnen Molekülen mit einem supraleitenden Rastertunnelmikroskop misst. Das Skript folgt dem Gang des Vortrags, erklärt die physikalischen Begriffe in einfachen Worten und schließt mit Übungsaufgaben und Lösungen ab. Grundlage sind die Folien, die im Video des Vortrags zu sehen sind, und die Tonaufnahme mit automatischem Transkript. Wo die Aufnahme unklar ist oder eine Aussage nicht geprüft werden konnte, steht das im Text.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von drei Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt des Vortrags wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{12:09} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen aus der Literatur oder eigene Rechnungen. Sie standen nicht im Vortrag und sind zum Verstehen und zum Prüfen gedacht.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Unsicheres. Hier war die Aufnahme nicht zu verstehen, oder ich konnte eine Aussage nicht prüfen.
+\end{itemize}
+
+Blaue Kästen enthalten Merksätze, rote Kästen Warnungen vor typischen Fehlern.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 17:01:50 Uhr. Ein Stempel \zeit{12:09} bedeutet 12~Minuten und 9~Sekunden nach Beginn. Das Video des Vortrags ist gekürzt und hat andere Zeiten, deshalb beziehen sich alle Stempel auf die Tonaufnahme.
+
+\textbf{Sprache.} Der Vortrag war englisch, die anschließende Diskussion teils deutsch. Zitate sind sinngemäß ins Deutsche übertragen. Englische Fachbegriffe stehen in Klammern, wenn man sie in der Literatur braucht.
+
+\textbf{Abbildungen.} Die Abbildungen sind Standbilder von Folien aus dem Video des Vortrags, zugeschnitten und ohne Personen. Die Folien gehören dem Referenten und den Autoren der dort zitierten Arbeiten. Die Beschriftungen und Zitate auf den Bildern stammen von den Folien.
+
+\textbf{Personen.} Das Skript nennt weder den Referenten noch Mitglieder der Arbeitsgruppe. Sie heißen \enquote{der Referent} und \enquote{die Gruppe}. Historische Personen der Physik und der Chemie und Preisträger sind genannt, wo es der Vortrag tat.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Aufnahme und die auf den Folien zitierten Arbeiten. Zwei Quellen sind fehleranfällig: das automatische Transkript und die automatisch erzeugte Zusammenfassung. Zahlen daraus habe ich nur übernommen, wenn sie mit den Folien übereinstimmen.
+
+\input{kapitel/01-chiralitaet}
+\input{kapitel/02-ciss}
+\input{kapitel/03-heptahelicen}
+\input{kapitel/04-stm-ysr}
+\input{kapitel/05-messung}
+\input{kapitel/06-deutung}
+\input{kapitel/07-diskussion}
+\input{kapitel/08-anhang}
+\input{kapitel/09-uebungen}
+
+\end{document}

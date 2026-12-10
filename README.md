@@ -13,6 +13,11 @@ Experimentalphysik-1/
     skript.tex
     kapitel/
     bilder/
+Wissenschaftsforum/
+  2026-12-09-Chiralitaet-CISS/
+    skript.tex
+    kapitel/
+    bilder/           Standbilder von Folien aus dem Video des Vortrags
 ```
 
 ## PDF erstellen
@@ -26,7 +31,7 @@ Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`
 
 ## Fotos und Rechte
 
-Die Skripte enthalten Ausschnitte von Fotos aus der Vorlesung (Folien, Tafelbilder, Versuche). Es sind keine Personen zu sehen, und die Metadaten (zum Beispiel der Aufnahmeort) sind entfernt. Die Inhalte der Folien und Tafelbilder stammen vom Dozenten. Die MIT-Lizenz gilt für den selbst geschriebenen Text und die selbst gezeichneten Abbildungen, nicht für Rechte Dritter an den abgebildeten Vorlesungsinhalten.
+Die Skripte enthalten Ausschnitte von Fotos aus der Vorlesung (Folien, Tafelbilder, Versuche). Es sind keine Personen zu sehen, und die Metadaten (zum Beispiel der Aufnahmeort) sind entfernt. Die Inhalte der Folien und Tafelbilder stammen vom Dozenten. Beim Wissenschaftsforum sind es Standbilder von Folien aus einem Video des Vortrags. Sie gehören dem Referenten und den Autoren der dort zitierten Arbeiten. Die MIT-Lizenz gilt für den selbst geschriebenen Text und die selbst gezeichneten Abbildungen, nicht für Rechte Dritter an den abgebildeten Vorlesungsinhalten.
 
 Nicht enthalten sind Tonaufnahmen und Transkripte.
 
