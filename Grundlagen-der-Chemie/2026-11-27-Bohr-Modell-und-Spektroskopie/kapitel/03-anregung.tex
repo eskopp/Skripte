@@ -67,7 +67,7 @@ Die Feinstruktur einer Schwingungsbande kommt von der Rotation \zeit{0:56}. Ein 
 
 \subsection{Elektronische Anregung}
 
-Die elektronische Anregung ist die energiereichste Art \zeit{1:03}. Hier wird ein Elektron aus der Bindung in einen höheren Zustand gebracht, man braucht ultraviolettes Licht (UV) mit sehr kurzer Wellenlänge, hoher Frequenz und deshalb hoher Energie. Stoffe, die weiß sind, absorbieren im UV. Das Auge sieht UV ebenso wenig wie Infrarot \zeit{1:03}.
+Die elektronische Anregung ist die energiereichste Art \zeit{1:03}. Hier wird ein Elektron aus der Bindung in einen höheren Zustand gebracht, man braucht ultraviolettes Licht (UV) mit sehr kurzer Wellenlänge, hoher Frequenz und deshalb hoher Energie. Stoffe, die weiß sind, absorbieren im UV. Das Auge sieht UV ebenso wenig wie Infrarot \zeit{1:03}. Elektronische Anregung braucht nicht immer UV: Bei farbigen Stoffen genügt sichtbares Licht (Tabelle oben).
 
 \begin{achtung}
 UV-Strahlung kann Bindungen zerstören \zeit{1:04}. Der Dozent erklärte das so: Wenn man ein Elektron aus einer Bindung herausholt, ist die Bindung gebrochen. In der DNA führt das zu Schäden. Ein Sonnenbrand ist ein Strahlenschaden durch UV-Strahlung. Haut und Zellen \enquote{merken sich} solche Ereignisse, und nach vielen Jahren kann daraus Hautkrebs entstehen \zeit{1:04}. Wichtig seien Sonnenschutz und ein vorsichtiger Umgang mit der Mittagssonne \zeit{1:05}. Noch energiereichere Strahlung sei noch schädlicher \zeit{1:05}. Das Transkript nennt sie nicht eindeutig, gemeint ist wohl Röntgenstrahlung.
@@ -85,12 +85,36 @@ Die Schwingungsanregung nutzt man in der Schwingungsspektroskopie. Es gibt zwei 
 
 \textbf{Infrarotspektroskopie.} Man strahlt Infrarotlicht durch die Probe. Hinter der Probe misst man, was fehlt, weil die Probe es absorbiert hat \zeit{1:00}.
 
-\textbf{Raman-Spektroskopie.} Sie ist nach einem indischen Physiker benannt \zeit{0:59}. Man strahlt Licht ein und misst das gestreute Licht \emph{senkrecht} zur Einstrahlrichtung \zeit{1:00}. Der Effekt ist sehr klein. Er hängt, so der Dozent, mit der \emph{Polarisierbarkeit} des Moleküls zusammen. Für bestimmte Arten von Molekülen eignet sich das eine Verfahren besser, für andere das andere \zeit{1:00}.
+\textbf{Raman-Spektroskopie.} Sie ist nach einem indischen Physiker benannt \zeit{0:59}. Man strahlt Licht ein und misst das gestreute Licht \emph{senkrecht} zur Einstrahlrichtung \zeit{1:00} (Abbildung~\ref{fig:ir-raman}). Der Effekt ist sehr klein. Er hängt, so der Dozent, mit der \emph{Polarisierbarkeit} des Moleküls zusammen. Für bestimmte Arten von Molekülen eignet sich das eine Verfahren besser, für andere das andere \zeit{1:00}.
 
 Einen großen Aufschwung erlebte die Raman-Spektroskopie, als starke Lichtquellen zur Verfügung standen, nämlich Laser, denn ohne sie ist das gestreute Licht viel zu schwach \zeit{1:00}. Wichtig ist außerdem die Empfindlichkeit der Detektoren. Früher hatte man Laser mit hoher Leistung und hat dabei die Probe leicht zerstört. Heute nutzt man viel kleinere Leistungen mit empfindlicheren Detektoren \zeit{1:01}.
 
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, font=\small]
+    \begin{scope}
+      \node[draw, rounded corners, minimum width=1.6cm, minimum height=0.9cm] (q) at (0,0) {Quelle};
+      \node[draw, minimum width=1.2cm, minimum height=1.2cm, fill=blue!8] (p) at (3.2,0) {Probe};
+      \node[draw, rounded corners, minimum width=1.6cm, minimum height=0.9cm] (d) at (6.4,0) {Detektor};
+      \draw[->, thick, red!70!black] (q) -- node[above, font=\scriptsize] {IR} (p);
+      \draw[->, thick, red!70!black] (p) -- node[above, font=\scriptsize] {Rest} (d);
+      \node at (3.2,-1.3) {Infrarot: Messung der Absorption};
+    \end{scope}
+    \begin{scope}[xshift=8.6cm]
+      \node[draw, rounded corners, minimum width=1.6cm, minimum height=0.9cm] (l) at (0,0) {Laser};
+      \node[draw, minimum width=1.2cm, minimum height=1.2cm, fill=blue!8] (p2) at (3.2,0) {Probe};
+      \node[draw, rounded corners, minimum width=1.6cm, minimum height=0.9cm] (d2) at (3.2,2.4) {Detektor};
+      \draw[->, thick, green!50!black] (l) -- node[above, font=\scriptsize] {Licht} (p2);
+      \draw[->, thick, green!50!black, decay/.style={}] (p2) -- node[right, font=\scriptsize] {Streulicht} (d2);
+      \node at (3.2,-1.3) {Raman: Streulicht, hier unter $90^\circ$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Messprinzip von IR- und Raman-Spektroskopie (schematische eigene Zeichnung). Beim Raman-Verfahren ist $90^\circ$ nur eine mögliche Messgeometrie.}
+  \label{fig:ir-raman}
+\end{figure}
+
 \begin{ergaenzung}
-\textbf{Auswahlregeln.} Ein Molekül absorbiert Infrarotstrahlung nur dann, wenn sich bei der Schwingung sein Dipolmoment ändert. Ein Raman-Signal gibt es nur, wenn sich die Polarisierbarkeit ändert. Das zweite hat der Dozent genannt, das erste steht nur in der Zusammenfassung und in der Literatur. Bei Molekülen mit Inversionszentrum schließen sich beide Verfahren aus (Alternativverbot). Dann ergänzen sie sich: Was im IR zu sehen ist, fehlt im Raman-Spektrum und umgekehrt. Die Raman-Streuung wurde 1928 entdeckt \cite{raman1928}. Dabei verliert oder gewinnt das Licht bei der Streuung Energie, die der Schwingungsenergie des Moleküls entspricht (inelastische Streuung).
+\textbf{Auswahlregeln.} Ein Molekül absorbiert Infrarotstrahlung nur dann, wenn sich bei der Schwingung sein Dipolmoment ändert. Ein Raman-Signal gibt es nur, wenn sich die Polarisierbarkeit ändert. Das zweite hat der Dozent genannt, das erste steht nur in der Zusammenfassung und in der Literatur. Bei Molekülen mit Inversionszentrum schließen sich beide Verfahren aus (Alternativverbot). Dann ergänzen sie sich: Was im IR zu sehen ist, fehlt im Raman-Spektrum und umgekehrt. Senkrecht ist nur eine übliche Messgeometrie. Man kann das Streulicht auch unter anderen Winkeln messen, häufig sogar zurück in Richtung der Lichtquelle (Rückstreuung, zum Beispiel unter dem Mikroskop). Die Raman-Streuung wurde 1928 entdeckt \cite{raman1928}. Dabei verliert oder gewinnt das Licht bei der Streuung Energie, die der Schwingungsenergie des Moleküls entspricht (inelastische Streuung).
 \end{ergaenzung}
 
 \begin{unsicher}
@@ -104,5 +128,5 @@ Die Vorlesung nannte noch einen schönen Nutzen der Spektroskopie \zeit{0:56}: B
 Dadurch sehen die Spektren überraschend einfach aus, es gibt nur wenige verschiedene Schwingungen \zeit{0:58}. Je niedriger die Symmetrie, desto mehr verschiedene Schwingungen findet man. Stellt man ein Derivat von \chem{C_{60}} her, \enquote{explodiert} die Zahl der Banden, weil die Symmetrie zerstört wurde. Das ist ein gängiger Nachweis für eine Derivatisierung \zeit{0:58}.
 
 \begin{ergaenzung}
-\textbf{Zahlen für C\texorpdfstring{$_{60}$}{60}.} Das Molekül hat $3\cdot60-6=174$ Schwingungsfreiheitsgrade. Wegen der Symmetrie sind viele davon gleich. Nur $4$ Schwingungen (Rasse $T_{1u}$) sind im Infrarot aktiv und nur $10$ (zwei der Rasse $A_g$, acht der Rasse $H_g$) im Raman-Spektrum. Das erste IR-Spektrum von festem \chem{C_{60}} fand genau vier Linien \cite{kraetschmer1990}. Im festen Zustand und bei Verunreinigungen treten schwache zusätzliche Banden auf, weil die Symmetrie nicht perfekt ist.
+\textbf{Zahlen für C\texorpdfstring{$_{60}$}{60}.} Das Molekül hat $3\cdot60-6=174$ Schwingungsfreiheitsgrade. Wegen der Symmetrie sind viele davon gleich. Nur $4$ Schwingungen (irreduzible Darstellung $T_{1u}$) sind im Infrarot aktiv und nur $10$ (zwei der Darstellung $A_g$, acht der Darstellung $H_g$) im Raman-Spektrum. Alle übrigen Schwingungen sind in \emph{beiden} Verfahren verboten (\enquote{stumm}). Ein Molekül kann also Schwingungen haben, die weder im IR noch im Raman-Spektrum erscheinen. Das erste IR-Spektrum von festem \chem{C_{60}} fand genau vier Linien \cite{kraetschmer1990}. Im festen Zustand und bei Verunreinigungen treten schwache zusätzliche Banden auf, weil die Symmetrie nicht perfekt ist.
 \end{ergaenzung}
