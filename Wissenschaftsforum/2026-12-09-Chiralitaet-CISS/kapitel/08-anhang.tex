@@ -9,10 +9,38 @@
   \item Eine Anwendung ist die Sauerstoffreduktion: Eine chirale Schicht kann die Entartung des Triplett-Grundzustands von $\mathrm{O_2}$ aufheben und passende Spins liefern.
   \item Frühere Zwei-Kontakt-Messungen auf ferromagnetischen Substraten kehren die Magnetisierung um. Dabei ändert sich auch das Kontaktpotential, und das kann CISS nachahmen.
   \item Die Gruppe misst deshalb ohne Magnetisierungsumkehr: mit einem supraleitenden Rastertunnelkontakt (Blei) und einer Spitze mit Cobaltocen als Spin-$\tfrac12$-Sonde. Die Sonde erzeugt ein Paar spinpolarisierter YSR-Zustände in der Energielücke.
-  \item Aus dem Spektrum bestimmt man einen Parameter $\alpha$, der die Spinpolarisation des Tunnelstroms angibt. Die Heptahelicene $M$ und $P$ bilden enantiomerenreine Domänen auf Pb(111).
+  \item Aus dem Spektrum bestimmt man einen Parameter $\alpha$, der die Spinpolarisation des Tunnelstroms beschreibt (im einfachsten Fall ist $\alpha$ gleich der Polarisation $P$). Die Heptahelicene $M$ und $P$ bilden enantiomerenreine Domänen auf Pb(111).
   \item Ergebnis: Schon bei $B=0$ ist $\alpha$ endlich (rund $0{,}1$). Im Magnetfeld wird $\alpha$ beim $M$ kleiner und beim $P$ größer. Die Gruppe deutet das mit einem inneren Austauschfeld, das die Spinpolarisation am Molekülende auf das Cobaltocen überträgt.
-  \item Offene Fragen: Braucht CISS Nichtgleichgewicht? Ist eine Gleichgewichts-Spinpolarisation in chiraler Materie erlaubt? Das hängt an den Onsager-Casimir-Relationen.
+  \item Offene Fragen: Braucht CISS Nichtgleichgewicht? Ist eine Gleichgewichts-Spinpolarisation in chiraler Materie erlaubt? Die Onsager-Casimir-Relationen schränken die Aussagen im linearen Transport ein. Wie weit, hängt von der Messanordnung ab, und die Fachliteratur ist sich darüber nicht einig.
 \end{enumerate}
+
+\section{Was gesagt, gemessen, berechnet und offen ist}
+
+Die Tabelle trennt, was der Referent im Vortrag \emph{sagte}, was als \emph{Experiment} berichtet oder veröffentlicht ist, was eine \emph{Rechnung oder Deutung} ist und was als \emph{offene Frage} bleibt. Die Spalte \enquote{Quelle} nennt, wo ich die Aussage gefunden habe.
+
+\small
+\begin{longtable}{p{0.34\textwidth}p{0.25\textwidth}p{0.33\textwidth}}
+\toprule
+\textbf{Aussage} & \textbf{Einordnung} & \textbf{Quelle, Bemerkung}\\
+\midrule
+\endhead
+CISS existiert: Die bevorzugte Spinrichtung hängt von der Händigkeit ab & Experiment (veröffentlicht) & Erstveröffentlichung 1999, für Helicene Photoelektronenspektroskopie 2018\\[0.3em]
+Mikroskopischer Ursprung von CISS & offene Forschungsfrage & Referent: nach 27 Jahren ungeklärt. Theorieüberblick in der Literatur\\[0.3em]
+Spulenbild und Spin-Bahn-Kopplung & anschauliches Modell & Referent: \enquote{hand-waving}, kein endgültiger Mechanismus\\[0.3em]
+Magnetfeld von etwa $0{,}3\,\mathrm{T}$ bei kurzen Molekülen & Rechnung (Theorie) & Folie mit zitierter Arbeit von 2026, keine Messung\\[0.3em]
+Kramers-Entartung wird bei Strom aufgehoben & Aussage des Vortrags, Theorie & von mir nicht geprüft\\[0.3em]
+Sauerstoffreduktion mit chiraler Schicht & veröffentlichte Arbeit von 2022 & Art der Belege (Experiment und Rechnung) von mir nicht geprüft; Zahlenangaben des Referenten unklar\\[0.3em]
+Einwand: Umkehr der Magnetisierung ändert das Kontaktpotential & Einwand aus der Literatur (Mechanismus) & zitierte Arbeit von 2024, dem Titel nach ein Mechanismus ohne Spinselektivität\\[0.3em]
+YSR-Zustände einer Spin-$\tfrac12$-Verunreinigung & etablierte Theorie, in STM-Experimenten beobachtet & Übersichtsarbeit von 2018\\[0.3em]
+Cobaltocen behält nach der Adsorption seinen Spin-Dublett-Zustand & Aussage des Referenten & zwei andere Gruppen hätten es gezeigt, von mir nicht geprüft\\[0.3em]
+Messwerte von $\alpha$ und Histogramme & Experiment der Gruppe, im Vortrag vorgestellt & von mir nicht gegen eine Veröffentlichung geprüft\\[0.3em]
+Berechnete Spinpolarisation an den Molekülenden bei Strom & Rechnung eines Theoretikers & zitierte Arbeit von 2026\\[0.3em]
+Inneres Austauschfeld erklärt $\alpha\neq0$ bei $B=0$ und die Änderung im Feld & Deutung der Gruppe (\enquote{unsere Idee}) & nicht bestätigt\\[0.3em]
+Ergebnisse mit einem Mangancluster an der Spitze & veröffentlicht (Phys. Rev. Lett. 2026) & Referent: konsistent mit dem Molekül\\[0.3em]
+Braucht CISS Nichtgleichgewicht? Ist Gleichgewichts-Spinpolarisation erlaubt? & offene Forschungsfrage & Onsager-Casimir-Relationen schränken ein, aber nicht pauschal (Kapitel~\ref{chap:diskussion})\\
+\bottomrule
+\end{longtable}
+\normalsize
 
 \section{Glossar}
 
@@ -21,7 +49,8 @@
   \item[Enantiomere] Die beiden spiegelbildlichen Formen eines chiralen Objekts, hier $M$ und $P$ oder $R$ und $S$.
   \item[Racemat] Gemisch aus beiden Enantiomeren zu gleichen Teilen, optisch inaktiv.
   \item[Homochiralität] Nur eine Händigkeit liegt vor.
-  \item[Helizität] Vorzeichen der Projektion des Spins auf die Bewegungsrichtung.
+  \item[Helizität] Vorzeichen der Projektion des Spins auf die Bewegungsrichtung. Nur bei masselosen Teilchen unabhängig vom Bezugssystem.
+  \item[Chiralität (Teilchenphysik)] Eigenschaft eines Feldes bei Lorentztransformationen. Die schwache Wechselwirkung koppelt nur an die linkshändige Chiralität. Sie ist von der Chiralität der Chemie zu unterscheiden.
   \item[Parität] Verhalten bei Spiegelung. Die schwache Wechselwirkung verletzt sie.
   \item[CISS] Chiralitätsinduzierte Spinselektivität.
   \item[Spin-Bahn-Kopplung] Kopplung des Elektronenspins an seine Bahnbewegung.
@@ -31,11 +60,11 @@
   \item[YSR-Zustände] Gebundene, spinpolarisierte Zustände (Yu-Shiba-Rusinov) einer magnetischen Verunreinigung in der Energielücke eines Supraleiters. Sie treten paarweise bei $\pm\varepsilon$ auf.
   \item[Austauschwechselwirkung $J$] Kopplung zwischen den Spins zweier Systeme über das Pauli-Prinzip und die Coulomb-Wechselwirkung.
   \item[STM, STS] Rastertunnelmikroskopie und Rastertunnelspektroskopie.
-  \item[$\mathrm{d}I/\mathrm{d}V$] Ableitung der Strom-Spannungs-Kennlinie, proportional zur Zustandsdichte.
+  \item[$\mathrm{d}I/\mathrm{d}V$] Ableitung der Strom-Spannungs-Kennlinie. Sie ist proportional zur Zustandsdichte der Probe, wenn die Spitze eine konstante Zustandsdichte hat und die Temperatur klein ist (Abschnitt~\ref{sec:stm-voraussetzung}).
   \item[Thermische Replik] Schwächere Kopie einer Resonanz bei endlicher Temperatur, hier bei $eV=\Delta-\varepsilon$.
   \item[Metallocen] Molekül mit einem Metallatom zwischen zwei Fünfringen, zum Beispiel Cobaltocen.
   \item[Heptahelicen] Schraubenförmiges Molekül aus sieben Kohlenstoffringen.
-  \item[Onsager-Casimir-Relationen] Symmetriebeziehungen der Transportkoeffizienten bei Umkehr eines Magnetfelds.
+  \item[Onsager-Casimir-Relationen] Symmetriebeziehungen der Transportkoeffizienten bei Umkehr eines Magnetfelds. Sie schränken Messungen im linearen Transportbereich ein, zum Beispiel den Magnetwiderstand in Zwei-Kontakt-Anordnungen. Ein pauschales Verbot von CISS folgt daraus nicht.
 \end{description}
 
 \section{Quellenverzeichnis}
@@ -50,21 +79,31 @@
 
 \subsection{Auf den Folien zitierte Arbeiten}
 
+Titel, Zeitschrift, Band, Seiten und DOI habe ich am 10.~Dezember 2026 bei Crossref geprüft. Die Zuordnung der Folienangaben von Upadhyay und Fransson erfolgte über Zeitschrift, Band, Artikelnummer und Autorennamen.
+
 \begin{itemize}
-  \item L.~Pasteur: \emph{Comptes rendus de l'Académie des sciences} \textbf{26}, 535 (1848).
-  \item C.-S.~Wu et al.: \emph{Physical Review} \textbf{105}, 1413 (1957).
-  \item M.~Goldhaber, L.~Grodzins, A.~W.~Sunyar: Helicity of Neutrinos. \emph{Physical Review} \textbf{109}, 1015 (1958).
-  \item K.~Ray, S.~P.~Ananthavel, D.~H.~Waldeck, R.~Naaman: Asymmetric Scattering of Polarized Electrons by Organized Organic Films of Chiral Molecules. \emph{Science} \textbf{283}, 814 (1999).
-  \item R.~Naaman et al.: \emph{Nature Reviews Chemistry} \textbf{3}, 250 (2019).
-  \item S.~Upadhyay et al.: \emph{APL Computational Physics} \textbf{2}, 016103 (2026).
-  \item Sang et al.: \emph{PNAS} \textbf{119}, e2202650119 (2022).
-  \item Kettner et al.: \emph{Journal of Physical Chemistry Letters} \textbf{9}, 2025 (2018).
-  \item Safari et al.: \emph{Small} \textbf{20}, 2308233 (2024).
-  \item S.~H.~Tirion, B.~J.~van Wees: \emph{ACS Nano} \textbf{18}, 6028 (2024).
-  \item B.~W.~Heinrich et al.: \emph{Progress in Surface Science} \textbf{93}, 1 (2018).
-  \item J.~Fransson: \emph{APL Computational Physics} \textbf{2}, 016111 (2026).
-  \item \enquote{Single-Enantiomer Spin Polarizers in Superconducting Junctions}, \emph{Physical Review Letters} \textbf{136}, 226201 (2026). Das ist die Arbeit der Gruppe mit dem Mangancluster an der Spitze.
+  \item L.~Pasteur: \emph{Comptes rendus de l'Académie des sciences} \textbf{26}, 535 (1848). Kein DOI.
+  \item C.~S.~Wu et al.: Experimental Test of Parity Conservation in Beta Decay. \emph{Physical Review} \textbf{105}, 1413--1415 (1957). \href{https://doi.org/10.1103/PhysRev.105.1413}{doi:10.1103/PhysRev.105.1413}
+  \item M.~Goldhaber, L.~Grodzins, A.~W.~Sunyar: Helicity of Neutrinos. \emph{Physical Review} \textbf{109}, 1015--1017 (1958). \href{https://doi.org/10.1103/PhysRev.109.1015}{doi:10.1103/PhysRev.109.1015}
+  \item K.~Ray, S.~P.~Ananthavel, D.~H.~Waldeck, R.~Naaman: Asymmetric Scattering of Polarized Electrons by Organized Organic Films of Chiral Molecules. \emph{Science} \textbf{283}, 814--816 (1999). \href{https://doi.org/10.1126/science.283.5403.814}{doi:10.1126/science.283.5403.814}
+  \item R.~Naaman, Y.~Paltiel, D.~H.~Waldeck: Chiral molecules and the electron spin. \emph{Nature Reviews Chemistry} \textbf{3}, 250--260 (2019). \href{https://doi.org/10.1038/s41570-019-0087-1}{doi:10.1038/s41570-019-0087-1}
+  \item S.~Upadhyay et al.: Chirality-driven magnetization emerges from relativistic four-current dynamics. \emph{APL Computational Physics} \textbf{2}, 016103 (2026). \href{https://doi.org/10.1063/5.0313445}{doi:10.1063/5.0313445}
+  \item Sang et al.: Chirality enhances oxygen reduction. \emph{Proceedings of the National Academy of Sciences} \textbf{119}, e2202650119 (2022). \href{https://doi.org/10.1073/pnas.2202650119}{doi:10.1073/pnas.2202650119}
+  \item Kettner et al.: Chirality-Dependent Electron Spin Filtering by Molecular Monolayers of Helicenes. \emph{Journal of Physical Chemistry Letters} \textbf{9}, 2025--2030 (2018). \href{https://doi.org/10.1021/acs.jpclett.8b00208}{doi:10.1021/acs.jpclett.8b00208}
+  \item Safari et al.: Spin-Selective Electron Transport Through Single Chiral Molecules. \emph{Small} \textbf{20}, 2308233 (2024). \href{https://doi.org/10.1002/smll.202308233}{doi:10.1002/smll.202308233}
+  \item S.~H.~Tirion, B.~J.~van Wees: Mechanism for Electrostatically Generated Magnetoresistance in Chiral Systems without Spin Selectivity. \emph{ACS Nano} \textbf{18}, 6028--6037 (2024). \href{https://doi.org/10.1021/acsnano.3c12925}{doi:10.1021/acsnano.3c12925}
+  \item B.~W.~Heinrich, J.~I.~Pascual, K.~J.~Franke: Single magnetic adsorbates on s-wave superconductors. \emph{Progress in Surface Science} \textbf{93}, 1--19 (2018). \href{https://doi.org/10.1016/j.progsurf.2018.01.001}{doi:10.1016/j.progsurf.2018.01.001}
+  \item J.~Fransson: Breaking of time-reversal symmetry and Onsager reciprocity in chiral molecule interfaced with an environment. \emph{APL Computational Physics} \textbf{2}, 016111 (2026). \href{https://doi.org/10.1063/5.0312951}{doi:10.1063/5.0312951}
+  \item Single-Enantiomer Spin Polarizers in Superconducting Junctions. \emph{Physical Review Letters} \textbf{136}, 226201 (2026). \href{https://doi.org/10.1103/pgs4-4nds}{doi:10.1103/pgs4-4nds}. Das ist die Arbeit der Gruppe mit dem Mangancluster an der Spitze.
   \item Eine Dissertation (TU Ilmenau, 2027), aus der das Energieschema des Tunnelkontakts stammt (Abbildung~\ref{fig:stm}).
+\end{itemize}
+
+\subsection{Weitere Literatur für die Ergänzungen}
+
+\begin{itemize}
+  \item M.~Evers et al.: Theory of Chirality Induced Spin Selectivity: Progress and Challenges. \emph{Advanced Materials} \textbf{34}, 2106629 (2022). \href{https://doi.org/10.1002/adma.202106629}{doi:10.1002/adma.202106629}
+  \item X.~Yang, C.~H.~van der Wal, B.~J.~van Wees: Detecting Chirality in Two-Terminal Electronic Nanodevices. \emph{Nano Letters} \textbf{20}, 6148--6154 (2020). \href{https://doi.org/10.1021/acs.nanolett.0c02417}{doi:10.1021/acs.nanolett.0c02417}
+  \item X.~Yang, B.~J.~van Wees: Linear-response magnetoresistance effects in chiral systems. \emph{Physical Review B} \textbf{104}, 155420 (2021). \href{https://doi.org/10.1103/PhysRevB.104.155420}{doi:10.1103/PhysRevB.104.155420}
 \end{itemize}
 
 \subsection{Webquellen zur Überprüfung (abgerufen am 10.~Dezember 2026)}
@@ -72,19 +111,22 @@
 \begin{itemize}
   \item Nobelpreis für Chemie 2026: \url{https://www.nobelprize.org/prizes/chemistry/2026/prize-announcement/} und \url{https://www.chemistryworld.com/news/the-nobel-prize-in-chemistry-2026-as-it-happened/4024303.article}
   \item Pasteurs Trennung der Weinsäurekristalle: \url{https://openstax.org/books/organic-chemistry/pages/5-4-pasteurs-discovery-of-enantiomers} und \url{https://en.wikipedia.org/wiki/Racemic_acid}
+  \item Wu-Experiment (Feldumkehr, Asymmetrie): \url{https://www.aps.org/apsnews/2001/12/fall-parity-conservation-1956}
+  \item Helizität und Chiralität bei massiven Neutrinos: \url{https://en.wikipedia.org/wiki/Chirality_(physics)} und die Übersichten \url{https://arxiv.org/pdf/hep-ph/0012312} und \url{https://arxiv.org/pdf/1712.06675}
   \item YSR-Energie für einen klassischen Spin: \url{https://arxiv.org/pdf/1705.03672}
-  \item Erstveröffentlichung zu CISS (Science, 1999): \url{https://scilit.com/publications/be5253bb83f21c057cf236308fabae19}
+  \item Atomare Einheit der elektrischen Feldstärke (CODATA): \url{https://physics.nist.gov/cuu/pdf/nonsi_2018.pdf}
+  \item Onsager-Reziprozität und Magnetwiderstand in chiralen Systemen: \url{https://arxiv.org/abs/1912.09085} und \url{https://arxiv.org/pdf/2106.08586}
 \end{itemize}
 
 \begin{unsicher}
-\textbf{Grenzen der Überprüfung.} Ich habe das Nobelpreis-Jahr und die Namen, die Jahreszahl und den Titel der Erstveröffentlichung zu CISS und die Form der YSR-Energie im Netz geprüft, bei der Erstveröffentlichung nur anhand der Zusammenfassung. Die Messwerte, die Zahlen zu $\alpha$ und das Modell der Gruppe stammen allein von den Folien und aus der Aufnahme. Sie sind nicht gegen die Veröffentlichung der Gruppe geprüft. Die Angaben der Autoren der zitierten Arbeiten stehen so, wie sie auf den Folien zu lesen waren. Vor dem Zitieren in einer Arbeit sind sie in den Originalen nachzuschlagen.
+\textbf{Grenzen der Überprüfung.} Ich habe die Literaturangaben bei Crossref geprüft. Titel, Jahr und DOI stimmen mit den Folien überein. Die Aussagen zu Helizität und Chiralität, zum Wu-Experiment, zu den Onsager-Casimir-Relationen und zur atomaren Einheit habe ich anhand der oben genannten Übersichten, Zusammenfassungen und Webseiten geprüft. Die Originalarbeiten und Lehrbücher habe ich nicht vollständig gelesen. Die Messwerte, die Zahlen zu $\alpha$ und das Modell der Gruppe stammen allein von den Folien und aus der Aufnahme und sind nicht gegen eine Veröffentlichung der Gruppe geprüft. Vor dem Zitieren in einer Arbeit sind die Aussagen in den Originalen nachzuschlagen.
 \end{unsicher}
 
 \section{Offene Fragen}
 
 \begin{itemize}
   \item Was bedeuten die Farben (rot, blau) der YSR-Zustände auf den Folien genau?
-  \item Welche Umrechnung gilt für das berechnete Feld (\enquote{0{,}01 atomare Einheiten}) in Volt?
+  \item Welche Größe meinte der Referent mit \enquote{ungefähr einem Volt} beim berechneten Feld: eine Feldstärke, ein Potential oder eine Spannung über einer bestimmten Strecke?
   \item Was ist mit \enquote{100\,\% Effizienz} bei der Sauerstoffreduktion gemeint?
   \item Sind die Werte \enquote{$\pm$} bei $\alpha$ Standardabweichungen oder Fehler der Mittelwerte?
   \item Warum haben bei $B=0$ beide Enantiomere ein positives $\alpha$?
