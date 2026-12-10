@@ -54,7 +54,7 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \subsection*{Zu Aufgabe 1}
 
-Bei fester Achse hat $\vect{\omega}$ immer die gleiche Richtung, und es gibt nur eine Zahl $I$ mit $L=I\omega$. Bei einer freien Achse kann $\vect{\omega}$ in jede Richtung zeigen. Jede Richtung hat ein anderes Verhältnis von Drehimpuls zu Winkelgeschwindigkeit, und die Nebendiagonalelemente koppeln die Komponenten. Man braucht dann eine Matrix, den Trägheitstensor. $\vect{L}$ und $\vect{\omega}$ sind parallel, wenn die Drehachse eine \emph{Hauptachse} ist, und beim sphärischen Kreisel für jede Achse.
+Bei fester Achse hat $\vect{\omega}$ immer die gleiche Richtung, und es gibt nur eine Zahl $I$ mit $L_\parallel=I\omega$ für die Komponente entlang der Achse. Bei einer freien Achse kann $\vect{\omega}$ in jede Richtung zeigen. Jede Richtung hat ein anderes Verhältnis von Drehimpuls zu Winkelgeschwindigkeit, und die Nebendiagonalelemente koppeln die Komponenten. Man braucht dann eine Matrix, den Trägheitstensor. $\vect{L}$ und $\vect{\omega}$ sind parallel, wenn die Drehachse eine \emph{Hauptachse} ist, und beim sphärischen Kreisel für jede Achse. Auch bei einer festen Achse ist $\vect{L}$ nur dann parallel zu ihr, wenn sie eine Hauptachse ist. Sonst hat $\vect{L}$ senkrechte Anteile $I_{xz}\omega$ und $I_{yz}\omega$, und das Lager muss ein Drehmoment aufnehmen.
 
 \subsection*{Zu Aufgabe 2}
 
@@ -112,7 +112,7 @@ Mit $M_a=M_b=M_c=0$ und $I_a=I_b$ lauten die Gleichungen
   I_a\dot\omega_b-(I_c-I_a)\omega_a\omega_c=0,\quad
   I_c\dot\omega_c=0 .
 \]
-Die dritte Gleichung gibt $\omega_c=C$. Mit $\Omega=(I_c-I_a)\,C/I_a$ folgt $\dot\omega_a=-\Omega\omega_b$ und $\dot\omega_b=\Omega\omega_a$. Ableiten und Einsetzen ergibt $\ddot\omega_a=-\Omega\dot\omega_b=-\Omega^{2}\omega_a$ und $\ddot\omega_b=\Omega\dot\omega_a=-\Omega^{2}\omega_b$. Das sind Schwingungsgleichungen mit der Lösung $\omega_a=A\cos\Omega t$, $\omega_b=A\sin\Omega t$ (mit passender Phase). Der Betrag ist $|\vect{\omega}|=\sqrt{A^{2}\cos^{2}\Omega t+A^{2}\sin^{2}\Omega t+C^{2}}=\sqrt{A^{2}+C^{2}}$, also konstant.
+Die dritte Gleichung gibt $\omega_c=C$. Mit $\Omega=(I_c-I_a)\,C/I_a$ folgt $\dot\omega_a=-\Omega\omega_b$ und $\dot\omega_b=\Omega\omega_a$. Ableiten und Einsetzen ergibt $\ddot\omega_a=-\Omega\dot\omega_b=-\Omega^{2}\omega_a$ und $\ddot\omega_b=\Omega\dot\omega_a=-\Omega^{2}\omega_b$. Das sind Schwingungsgleichungen mit der allgemeinen Lösung $\omega_a=A\cos(\Omega t+\varphi_0)$, $\omega_b=A\sin(\Omega t+\varphi_0)$ mit einer Anfangsphase $\varphi_0$. Die Vorlesung setzt $\varphi_0=0$. Der Betrag ist $|\vect{\omega}|=\sqrt{A^{2}\cos^{2}\Omega t+A^{2}\sin^{2}\Omega t+C^{2}}=\sqrt{A^{2}+C^{2}}$, also konstant.
 
 \subsection*{Zu Aufgabe 9}
 
