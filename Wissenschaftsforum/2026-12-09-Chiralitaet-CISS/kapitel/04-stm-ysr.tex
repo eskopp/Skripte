@@ -1,0 +1,113 @@
+\chapter{Rastertunnelmikroskopie, Supraleiter und YSR-Zustände}
+\label{chap:stm}
+
+\section{Das Rastertunnelmikroskop}
+
+Der Trick ist ein supraleitender Rastertunnelkontakt mit funktionalisierter Spitze \zeit{19:28}. Als Probe dient ein einkristallines Stück Blei, ein konventioneller Supraleiter. Auch die Spitze ist aus Blei, beide befinden sich im supraleitenden Zustand. Zusätzlich bringt man an der Spitze eine magnetische Verunreinigung an \zeit{19:28}. Das kann ein magnetisches Atom sein, ein Cluster magnetischer Atome oder ein einzelnes Molekül \zeit{19:52}. Warum, erklärte der Referent gleich \zeit{19:56}. Der Aufbau verbindet \emph{Supraleitung} und \emph{Quantenmagnetismus}, das gehört zu den Lieblingsthemen der Gruppe \zeit{19:59}.
+
+\subsection*{Prinzip}
+
+Der Referent ging davon aus, dass die meisten das Rastertunnelmikroskop kennen, und gab eine kurze Einführung \zeit{20:10}. Man hat eine \emph{Spitze} und eine \emph{Probe} und legt zwischen ihnen eine Spannung $V$ an, die die Fermi-Niveaus von Spitze und Probe gegeneinander verschiebt \zeit{20:30}. Üblicherweise nimmt man für die Spitze eine konstante Zustandsdichte an \zeit{20:40}. Die Probe hat eine Zustandsdichte, die sich mit der Energie ändert, und man möchte sie als Funktion der Energie kennen. Deshalb betrachtet man die \emph{Ableitung der Strom-Spannungs-Kennlinie} \zeit{20:49}.
+
+Legt man die Spannung an, fließt ein Nettostrom \emph{Tunnelstrom} von besetzten Zuständen der Spitze zu unbesetzten Zuständen der Probe \zeit{21:13}. Man misst also nur die Strom-Spannungs-Kennlinie des Tunnelkontakts, und alles ist darin enthalten \zeit{21:13}.
+
+\foto{stm}{0.6}{stm}{Folie: Energieschema eines Tunnelkontakts mit Spitze (Zustandsdichte links) und Probe (rechts), verschoben um $eV$. $\Phi_\mathrm{t}$ und $\Phi_\mathrm{s}$ sind die Austrittsarbeiten, $E_\mathrm{F,t}$ und $E_\mathrm{F,s}$ die Fermi-Energien, $z$ der Abstand. Die rote Aufschrift sagt: Gemessen wird die Strom-Spannungs-Kennlinie des Tunnelkontakts. Die Zustandsdichte der Probe ist proportional zu $\mathrm{d}I/\mathrm{d}V$.}{21:34}
+
+\begin{ergaenzung}
+\textbf{Formel.} Bei kleiner Temperatur und konstanter Tunnelwahrscheinlichkeit gilt für den Tunnelstrom
+\[
+  I(V)\ \propto\ \int \rho_\mathrm{t}(E-eV)\,\rho_\mathrm{s}(E)\,\bigl[f(E-eV)-f(E)\bigr]\dd E ,
+\]
+mit den Zustandsdichten $\rho_\mathrm{t}$ der Spitze und $\rho_\mathrm{s}$ der Probe und der Fermi-Funktion $f$. Ist $\rho_\mathrm{t}$ konstant, folgt bei $T=0$
+\[
+  \frac{\mathrm{d}I}{\mathrm{d}V}\ \propto\ \rho_\mathrm{s}(eV).
+\]
+Die Ableitung der Kennlinie zeigt also direkt die Zustandsdichte der Probe bei der Energie $eV$. Im Experiment dieses Vortrags ist die Spitze selbst supraleitend, ihre Zustandsdichte ist nicht konstant, und die gemessene Kurve ist eine Faltung beider Zustandsdichten.
+\end{ergaenzung}
+
+Der Referent betonte \zeit{21:34}, dass die Anregungen bei sehr kleiner Energie zugänglich sein müssen. Das macht die Sache komplizierter. Man muss im Ultrahochvakuum arbeiten, bei tiefer Temperatur und mit wenig elektronischem Rauschen. Das ist ein sehr aufwändiges Experiment, das der Gruppe aber gelingt \zeit{21:54}.
+
+\section{Supraleiter und magnetische Verunreinigungen}
+
+Warum braucht man Supraleiter und magnetische Verunreinigungen \zeit{21:59}? Eine magnetische Verunreinigung an der Spitze hat eine magnetische \emph{Austauschwechselwirkung} mit dem Kondensat der Cooper-Paare \zeit{22:15}. Dabei konkurrieren zwei Energieskalen \zeit{22:15}:
+\begin{itemize}
+  \item $J$ ist die magnetische Austauschwechselwirkung der Verunreinigung mit dem Cooper-Paar-Kondensat.
+  \item $\Delta$ hält die beiden Elektronen eines Cooper-Paares zusammen \zeit{22:41}.
+\end{itemize}
+
+\begin{merke}
+Ein \emph{Cooper-Paar} ist ein Paar von Elektronen in einem Supraleiter, das durch eine Wechselwirkung gebunden ist. Die \emph{BCS-Energielücke} $\Delta$ ist die kleinste Energie, mit der man den Supraleiter anregen kann (ein Paar aufzubrechen kostet $2\Delta$). Im Spektrum eines reinen Supraleiters gibt es innerhalb der Lücke von $-\Delta$ bis $+\Delta$ keine Zustände.
+\end{merke}
+
+Dieses Zusammenspiel führt bei einer Verunreinigung mit Spin $\tfrac12$ zu einem einzelnen Paar von \emph{Yu-Shiba-Rusinov-Zuständen} (YSR-Zuständen) \zeit{22:41}. Auf der Folie (Abbildung~\ref{fig:ysr}) liegen sie in der Lücke, daneben stehen die Reste der BCS-Lücke \zeit{23:02}.
+
+\foto{ysr}{0.55}{ysr}{Folie: Yu-Shiba-Rusinov-Zustände einer Spin-$\tfrac12$-Verunreinigung. Das magnetische Atom koppelt mit $J$ an den Supraleiter mit der Lücke $\Delta$. In der Lücke von $-\Delta$ bis $+\Delta$ liegt ein Paar gebundener Zustände bei $\pm\varepsilon$.}{23:02}
+
+Der Referent hob zwei Dinge hervor, die man sich merken soll \zeit{23:21}:
+\begin{itemize}
+  \item Es gibt ein \emph{einzelnes Paar} gebundener Zustände innerhalb der supraleitenden Energielücke. Sie treten paarweise auf, wegen der Elektron-Loch-Symmetrie des Supraleiters \zeit{23:02}.
+  \item Diese Zustände sind \emph{spinpolarisiert} \zeit{23:30}. Sie werden im Experiment gebraucht.
+\end{itemize}
+
+Die Zustände wurden vor langer Zeit theoretisch entdeckt \zeit{23:02}.
+
+\begin{ergaenzung}
+\textbf{Energie der YSR-Zustände.} Für einen klassischen Spin ergibt die Theorie die Energie
+\[
+  \varepsilon=\Delta\,\frac{1-\kappa^{2}}{1+\kappa^{2}} ,
+\]
+wobei die dimensionslose Kopplung $\kappa$ proportional zu $J\,S$ und zur Zustandsdichte des Supraleiters im Normalzustand ist. Die genaue Konvention für $\kappa$ ist in der Literatur nicht einheitlich. Für schwache Kopplung ($\kappa\to0$) liegt der Zustand an der Kante der Lücke, $\varepsilon\to\Delta$. Für $\kappa=1$ liegt er bei null Energie. Der Buchstabe $\alpha$ wird im Vortrag für die Spinpolarisation benutzt (Kapitel~\ref{chap:messung}), deshalb steht hier $\kappa$.
+\end{ergaenzung}
+
+\section{Die Grundidee des Experiments}
+
+Nun kommt die Grundidee \zeit{23:39}. Die Folie (Abbildung~\ref{fig:tip-plus}, links) zeigt die energieaufgelöste Zustandsdichte der Spitze mit der BCS-Lücke des Supraleiters und dem einzelnen Paar YSR-Zustände \zeit{23:45}. Gegenüber, auf der anderen Seite der Tunnelbarriere, steht die Zustandsdichte der Probe, mit nur der BCS-Lücke \zeit{24:01}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{tip_m_plus}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{tip_m_minus}
+  \end{minipage}
+  \caption{Folien: Zustandsdichte der Spitze mit dem Paar von YSR-Zuständen (rot und blau) und der Probe mit der BCS-Lücke, links bei positiver Spannung ($eV=\Delta+\varepsilon$), rechts bei negativer Spannung ($eV=-(\Delta+\varepsilon)$). In der Mitte steht jeweils das $(M)$-[7]H, der Pfeil zeigt die Stromrichtung. \emph{Standbilder aus dem Video des Vortrags, Aufn.~24:11 und 24:28.}}
+  \label{fig:tip-plus}
+\end{figure}
+
+Der Referent nahm an, dass das M7H gern Spin-up-Elektronen überträgt \zeit{24:11}. Dann hat man bei positiver Spannung einen hohen Strom. Kehrt man die Spannung um, fließt der Strom von der Probe zur Spitze \zeit{24:28}. Wegen des CISS-Effekts passt in dieser Stromrichtung bevorzugt das Spin-down-Elektron durch das Molekül \zeit{24:33}. Für das P-Enantiomer ist es gerade umgekehrt \zeit{24:45}: Bei positiver Spannung ist der Strom klein, weil das P Spin-down-Elektronen in dieser Richtung bevorzugt. Bei negativer Spannung ist der Strom ebenfalls klein \zeit{24:58}.
+
+\begin{merke}
+Bei $M$ und positiver Spannung (Strom von der Spitze zur Probe) ist der Strom hoch. Bei negativer Spannung (Strom von der Probe zur Spitze) wird bevorzugt die andere Spinrichtung transportiert. Für $P$ ist es in beiden Richtungen umgekehrt. Aus der \emph{Amplitude der YSR-Zustände} im Spektrum kann man ablesen, ob CISS wirkt \zeit{25:03}.
+\end{merke}
+
+\begin{unsicher}
+Die Folien zeichnen die beiden YSR-Zustände rot und blau. Dass Rot und Blau die beiden Spinrichtungen bedeuten, ist eine naheliegende Deutung, wurde in der Aufnahme aber nicht gesagt. Auch welcher Zustand bei welchem Vorzeichen der Spannung im Spektrum sichtbar ist, habe ich nur aus den Folien abgelesen.
+\end{unsicher}
+
+\subsection*{Thermische Repliken}
+
+Hinzu kommen die sogenannten \emph{thermischen Repliken} (englisch \emph{thermal replica}) \zeit{25:20}. Die Gruppe arbeitet bei endlicher Temperatur, leider knapp unter $5\,\mathrm{K}$ \zeit{25:28}. Dann gibt es thermisch angeregte Elektronen \zeit{25:35}. Auch bei kleineren positiven Spannungen kann man einen Tunnelstrom haben (Abbildung~\ref{fig:replika}) \zeit{25:43}. Für das M7H ist es in dieser Richtung der Spin down, der nicht bevorzugt wird. Beim P ist der Strom stark \zeit{25:54}. Deshalb muss man zur Auswertung die \emph{thermischen Repliken und die YSR-Zustände selbst} betrachten \zeit{25:54}.
+
+\foto{replika}{0.55}{replika}{Folie: Thermal-replica-Tunneln. Die Resonanz liegt bei der kleineren Spannung $eV=\Delta-\varepsilon$ statt bei $eV=\Delta+\varepsilon$.}{25:35}
+
+\begin{ergaenzung}
+\textbf{Was eine thermische Replik ist.} Bei endlicher Temperatur ist der gebundene YSR-Zustand der Spitze mit einer gewissen Wahrscheinlichkeit besetzt, obwohl er über der Fermi-Energie liegt. Ein Elektron aus diesem Zustand kann schon bei einer kleineren Spannung tunneln. Dadurch erscheint im Spektrum eine zweite, schwächere Struktur bei $eV=\Delta-\varepsilon$ neben der Hauptresonanz bei $eV=\Delta+\varepsilon$. Die Besetzung des Zustands bei der Energie $\varepsilon$ ist ungefähr durch die Fermi-Funktion $1/(e^{\varepsilon/\kB T}+1)$ gegeben. Für $\varepsilon=1\meV$ und $T=5\,\mathrm{K}$ sind das etwa $9\,\%$. Die Zahlen sind eigene Beispielwerte.
+\end{ergaenzung}
+
+\section{Cobaltocen als Spin-$\tfrac12$-Sonde}
+\label{sec:cobaltocen}
+
+Alles bisher gilt für ein System mit Spin $\tfrac12$ \zeit{26:10}. Die Frage ist, ob man ein solches System hat. Die Gruppe hat eines gefunden, das Molekül \emph{Cobaltocen} \zeit{26:21}.
+
+\begin{merke}
+\emph{Cobaltocen} gehört zu den \emph{Metallocenen}: Ein einzelnes Metallatom, hier Kobalt, sitzt wie in einem Sandwich zwischen zwei Kohlenstoff-Fünfringen \zeit{26:26}.
+\end{merke}
+
+Berechnet man die elektronische Struktur in der Gasphase, so findet man einen Spin-Dublett-Grundzustand \zeit{26:40}. Die Folie (Abbildung~\ref{fig:cobaltocen}) zeigt die Energieniveaus des Kobaltatoms, die im Ligandenfeld des Moleküls nicht mehr entartet sind. Das oberste Niveau trägt das Spin-Dublett. Es sollte, wie erklärt, ein einzelnes Paar von YSR-Zuständen erzeugen \zeit{27:10}, wenn das Molekül nach der Adsorption an Spitze oder Probe den Spin-Dublett-Grundzustand behält. Das haben zwei Gruppen gezeigt, eine in Frankreich und eine in den USA, und es funktioniert \zeit{27:13}.
+
+\foto{cobaltocen}{0.7}{cobaltocen}{Folie: Auf der Suche nach einer $S=\tfrac12$-Verunreinigung: Cobaltocen mit seinem Spin-Dublett-Grundzustand. Rechts der Aufbau mit Blei-Spitze, Cobaltocen am Ende der Spitze und Pb(111)-Probe.}{26:26}
+
+Es bleibt also, das Cobaltocen an die Spitze zu bekommen und damit Spektroskopie an den beiden Enantiomeren zu machen \zeit{27:30}. Die Experimente führte ein Mitglied der Gruppe mit großem experimentellen Geschick aus \zeit{27:42}.
