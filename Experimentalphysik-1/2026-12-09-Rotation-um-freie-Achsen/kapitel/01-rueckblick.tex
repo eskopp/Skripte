@@ -1,0 +1,82 @@
+\chapter{Rückblick und Ziel: Von der festen zur freien Achse}
+\label{chap:rueckblick}
+
+\section{Was bisher galt}
+
+Die Vorlesung begann mit einem Rückblick auf die Woche davor \zeit{0:00}. Die Tafel zeigt, was schon bekannt war (Abbildung~\ref{fig:rueckblick}).
+
+\foto{tafel_rueckblick}{0.95}{rueckblick}{Tafel mit dem Rückblick auf die bisherigen Inhalte.}{13:08}
+
+\subsection*{Kraft, Kräftepaar und Drehmoment}
+
+Wirkt auf einen starren Körper eine Kraft, so hat das zwei Folgen: Der Schwerpunkt wird beschleunigt, und der Körper beginnt, um eine Achse durch den Schwerpunkt zu rotieren \zeit{0:00}. Das ist der Satz von Chasles, der auch auf der Tafel steht. Ein Kräftepaar besteht aus zwei entgegengesetzt gleich großen Kräften. Es beschleunigt den Schwerpunkt nicht, es dreht nur.
+
+Für die Drehwirkung genügt die Kraft allein nicht. Es kommt auch auf den Angriffspunkt der Kraft relativ zur Drehachse an \zeit{0:01}. Die Größe, die beides erfasst, ist das \emph{Drehmoment}.
+
+\subsection*{Trägheitsmoment und Rotationsenergie}
+
+Bei der Translation ist die träge Masse der Widerstand gegen eine Änderung der Bewegung. Bei der Drehung eines starren Körpers übernimmt diese Rolle das \emph{Trägheitsmoment} \zeit{0:02}. Es hängt nicht nur von der Masse ab, sondern auch davon, wie die Masse um die Drehachse verteilt ist. Zerlegt man den Körper in kleine Massenelemente $\Delta m_i$ mit senkrechtem Abstand $r_{\perp i}$ zur Drehachse, so gilt
+\[
+  I=\sum_{i=1}^{N}\Delta m_i\,r_{\perp i}^{2},
+  \qquad
+  W_\mathrm{rot}=\tfrac12\,I\,\omega^{2}.
+\]
+Die Rotationsenergie sieht aus wie die kinetische Energie $\tfrac12 mv^2$ der Translation, ist aber anders zu deuten: $I$ steht für $m$ und $\omega$ für $v$ \zeit{0:03}.
+
+\subsection*{Feste Drehachse}
+
+Bei einer \emph{festen} Drehachse ist alles einfach \zeit{0:03}. Der Drehimpuls ist parallel zur Drehachse, und der Proportionalitätsfaktor ist das Trägheitsmoment. Die Bewegungsgleichung der Rotation ist das Gegenstück zur Newtonschen Gleichung:
+\[
+  L=I\,\omega,
+  \qquad
+  M=I\,\ddot\varphi=\dot L.
+\]
+
+Der \emph{Satz von Steiner} verknüpft das Trägheitsmoment $I_S$ um eine Achse durch den Schwerpunkt mit dem Trägheitsmoment $I_B$ um eine dazu parallele Achse im Abstand $a$ \zeit{0:04}:
+\[
+  I_B=I_S+m\,a^{2}.
+\]
+Die meisten Tabellen geben nur $I_S$ an, deshalb kommt der Satz ständig vor. Der Dozent betonte, dass man ihn kennen muss.
+
+\subsection*{Beispiele und Statik}
+
+Als Anwendungen der Bewegungsgleichung der Rotation wurden das Torsionspendel, die Maxwell-Scheibe und das physikalische Pendel genannt \zeit{0:05}. Beim physikalischen Pendel muss man die Massenverteilung des ausgedehnten Körpers und damit sein Trägheitsmoment berücksichtigen. Das Reversionspendel dient zur Bestimmung der Erdbeschleunigung $g$ und soll in einem Praktikumsversuch vorkommen \zeit{0:06}.
+
+Ein starrer Körper ist im Gleichgewicht, wenn die Summe aller Kräfte und die Summe aller Drehmomente verschwinden \zeit{0:06}:
+\[
+  \sum_i \vect{F}_i=\vect{0}
+  \quad\wedge\quad
+  \sum_i \vect{M}_i=\vect{0}.
+\]
+Das Hebelgesetz ist ein Beispiel dafür.
+
+\begin{unsicher}
+Der Dozent nannte auch verschiedene Gleichgewichtsarten und sagte, dazu fehle noch eine Aufgabe \zeit{0:06}. Welche Arten er meinte, ist in der Aufnahme nicht eindeutig zu verstehen. In der Literatur unterscheidet man stabiles, labiles und indifferentes Gleichgewicht.
+\end{unsicher}
+
+\section{Das neue Problem}
+
+Bisher hatte die Rotation feste Achsen \zeit{0:07}. Jetzt beginnt Kapitel~5.4 der Vorlesung: Die Rotation um \emph{freie} Achsen. Eine Achse heißt frei, wenn sie ihre Richtung im Körper oder im Raum ändern darf. Die Folie zeigt das Ziel (Abbildung~\ref{fig:folie-freie-achsen}).
+
+\foto{folie_freie_achsen}{0.8}{folie-freie-achsen}{Folie 45: Rotation um freie Achsen. Drehimpuls $\vect{L}$, momentane Drehachse $\vect{\omega}$ und Figurenachse bilden verschiedene Richtungen. Es entstehen drei Kegel.}{12:57}
+
+Die Komplikation ist \zeit{0:07}:
+
+\begin{merke}
+Bei einer festen Achse sind Drehimpuls und Drehachse parallel. Bei einer freien Achse sind sie im Allgemeinen \emph{nicht} mehr parallel:
+\[
+  \vect{L}\ \not\parallel\ \vect{\omega}.
+\]
+Drehimpuls, Drehachse und Figurenachse zeigen dann in drei verschiedene Richtungen.
+\end{merke}
+
+Der Dozent kündigte an, dass es dadurch \enquote{ein bisschen strapaziös} wird \zeit{0:07}. Das Ziel der Vorlesung ist, diese Komplikation mathematisch in den Griff zu bekommen:
+
+\begin{enumerate}
+  \item Das skalare Trägheitsmoment wird zum \emph{Trägheitstensor} (Kapitel~\ref{chap:tensor}).
+  \item Die Rotationsenergie und das \emph{Trägheitsellipsoid} lassen sich damit anschaulich beschreiben (Kapitel~\ref{chap:energie}).
+  \item In einem passend gewählten Koordinatensystem, dem \emph{Hauptachsensystem}, wird der Tensor einfach (Kapitel~\ref{chap:hauptachsen}).
+  \item Daraus folgen \emph{freie Achsen} und das \emph{Wuchten} (Kapitel~\ref{chap:wuchten}).
+  \item Die Bewegungsgleichungen heißen \emph{Eulersche Gleichungen} (Kapitel~\ref{chap:euler}).
+  \item Sie lassen sich für den drehmomentfreien symmetrischen Kreisel lösen (Kapitel~\ref{chap:kreisel}).
+\end{enumerate}

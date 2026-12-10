@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Vektoren, Tensoren, Ableitungen
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 13:00 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Marke, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[5]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Eigene Aufnahme in der Vorlesung, #5 Uhr.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Experimentalphysik 1\\[0.4em]\Large Skript zur Vorlesung vom 9.~Dezember 2026\\[0.2em]Rotation starrer Körper um freie Achsen: Trägheitstensor, Hauptachsen und Kreisel}
+\author{Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 9.~Dezember 2026 nach. Sie behandelte die Rotation eines starren Körpers um eine freie Achse. Dabei sind Drehimpuls und Drehachse im Allgemeinen nicht mehr parallel, und aus dem Trägheitsmoment wird der Trägheitstensor. Das Skript folgt dem Gang der Vorlesung: Trägheitstensor, Rotationsenergie, Trägheitsellipsoid, Hauptachsen, Wuchten, Eulersche Gleichungen und der drehmomentfreie symmetrische Kreisel mit seiner Nutationsbewegung. Grundlage sind Folien, Tafelbilder, eigene Mitschrift und die Tonaufnahme. Alle Rechnungen wurden nachgerechnet. Wo die Folien einen Fehler enthalten oder die Aufnahme unklar ist, steht das im Text.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von drei Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen aus der Literatur oder eigene Rechnungen. Sie standen nicht in der Vorlesung und sind zum Verstehen und zum Prüfen gedacht.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Unsicheres. Hier war die Aufnahme nicht zu verstehen, oder ich konnte eine Aussage nicht prüfen.
+\end{itemize}
+
+Blaue Kästen enthalten Merksätze, rote Kästen Warnungen vor typischen Fehlern.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 13:00 Uhr. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn, also 14:12 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme. Zwischen 0:56 und 1:00 ist in der Aufnahme eine Lücke, in der der Dozent die Tafel wischte.
+
+\textbf{Abweichungen von den Folien.} Die Folien enthalten an einzelnen Stellen Schreibfehler oder uneinheitliche Bezeichnungen. Das ist jeweils ausdrücklich vermerkt, ebenso kleine Korrekturen, die der Dozent in der Vorlesung selbst gemacht hat.
+
+\textbf{Schreibweise.} Vektoren stehen fett ($\vect{L}$, $\vect{\omega}$), der Trägheitstensor als fetter Großbuchstabe ($\tens{I}$), seine Zahlenwerte und die Trägheitsmomente als normale Buchstaben ($I$, $I_{xx}$, $I_a$). Der Schwerpunkt heißt auch Massenmittelpunkt und wird mit $S$ bezeichnet. Die Achsen des Hauptachsensystems heißen $a$, $b$, $c$ (auf den Folien auch $\xi$, $\eta$, $\zeta$).
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Fotos, Mitschrift, Aufnahme und Literatur. Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme und die automatisch erzeugte Zusammenfassung. Formeln daraus habe ich nur übernommen, wenn sie mit den Tafelfotos oder einer eigenen Rechnung übereinstimmen.
+
+\input{kapitel/01-rueckblick}
+\input{kapitel/02-traegheitstensor}
+\input{kapitel/03-energie-ellipsoid}
+\input{kapitel/04-hauptachsen}
+\input{kapitel/05-freie-achsen-wuchten}
+\input{kapitel/06-euler}
+\input{kapitel/07-kreisel}
+\input{kapitel/08-anhang}
+\input{kapitel/09-uebungen}
+
+\end{document}

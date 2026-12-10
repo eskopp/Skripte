@@ -1,0 +1,91 @@
+\chapter{Anhang}
+\label{chap:anhang}
+
+\section{Zusammenfassung der wichtigsten Formeln}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.5\textwidth}@{}}
+\toprule
+\textbf{Größe} & \textbf{Formel}\\
+\midrule
+Drehimpuls bei freier Achse & $\vect{L}=\tens{I}\,\vect{\omega}$, im Allgemeinen $\vect{L}\not\parallel\vect{\omega}$\\[0.3em]
+Trägheitstensor & $I_{xx}=\int(y^2+z^2)\dd m$, $I_{xy}=-\int xy\dd m$ usw., symmetrisch\\[0.3em]
+Rotationsenergie & $W_\mathrm{rot}=\tfrac12\,\vect{\omega}^{\mathsf T}\tens{I}\,\vect{\omega}$\\[0.3em]
+Trägheitsellipsoid & $1=\vect{\varrho}^{\mathsf T}\tens{I}\,\vect{\varrho}$, $\vect{\varrho}=\hat{\vect{\omega}}/\sqrt I$\\[0.3em]
+Hauptachsensystem & $\tens{I}=\mathrm{diag}(I_a,I_b,I_c)$, $I_a\le I_b\le I_c$\\[0.3em]
+Energie, Hauptachsen & $W_\mathrm{rot}=\tfrac12(I_a\omega_a^2+I_b\omega_b^2+I_c\omega_c^2)=\sum L_i^2/(2I_i)$\\[0.3em]
+Trägheitsmoment um beliebige Achse & $I=I_a\cos^2\alpha+I_b\cos^2\beta+I_c\cos^2\gamma$\\[0.3em]
+Wuchten & $M=2\,d\,F_\mathrm{TZ}$ bei zwei Massen\\[0.3em]
+Eulersche Gleichungen (vektoriell) & $\vect{M}=\tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}$\\[0.3em]
+Eulersche Gleichungen (Komponenten) & $I_a\dot\omega_a+(I_c-I_b)\omega_b\omega_c=M_a$ und zyklisch\\[0.3em]
+Symmetrischer Kreisel, $M=0$ & $\omega_c=C$, $\omega_a=A\cos\Omega t$, $\omega_b=A\sin\Omega t$, $\Omega=\frac{I_c-I_a}{I_a}\omega_c$\\[0.3em]
+Winkel & $\tan\alpha=\frac{I_a}{I_c}\frac{A}{\omega_c}$, $\ \sin\beta=\frac{A}{\omega}$\\[0.3em]
+Kegelöffnungen & Nutationskegel $2\alpha$, Raumkegel $2(\beta-\alpha)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Organisatorisches}
+
+Der Dozent kündigte eine Probeklausur für Montag an, die in der üblichen Übung stattfinden soll \zeit{1:28}. Das Themengebiet sei etwas größer als bisher \zeit{1:28}. Die schriftliche Ankündigung aus den Vorlesungsunterlagen nennt als Termin den 14.~Dezember 2026 von 15:00 bis 16:30 Uhr. Erlaubt sind Kugelschreiber, Lineal, Geodreieck, ein Taschenrechner ohne Internetzugang und eine selbst erstellte Formelsammlung (DIN A4, Vorder- und Rückseite). Klausurbögen (DIN A4, kariert) muss man mitbringen. Für die folgende Woche kündigte der Dozent viele Experimente an \zeit{1:02}.
+
+\begin{unsicher}
+Der Dozent nannte die Probeklausur \enquote{eine Klausur mit einem Test}. Was das genau heißt, ist in der Aufnahme nicht eindeutig zu verstehen. Ob die Hauptachsentransformation selbst geprüft wird, sagte er nicht. Er erwähnte nur, dass er sie in Übungen und Prüfungen eher selten erwartet \zeit{0:36}.
+\end{unsicher}
+
+\section{Aufgaben des Dozenten zur Nachbereitung}
+
+Der Dozent stellte mehrere Nachbereitungsaufgaben. Sie sind hier mit den Stellen im Skript verknüpft:
+\begin{itemize}
+  \item $I_{xx}$ für zwei Punktmassen nachrechnen \zeit{0:15}: Abschnitt~\ref{sec:hantel}.
+  \item Die übrigen Einträge des Trägheitstensors dieses Beispiels berechnen \zeit{0:16}: Abschnitt~\ref{sec:hantel} und Aufgabe~2.
+  \item Die Lagrange-Identität an einem Beispiel prüfen \zeit{0:19}: Kapitel~\ref{chap:energie}.
+  \item Die Beziehung zwischen den Zeitableitungen im Labor- und im rotierenden System an einer Kreisbewegung zeigen \zeit{0:52}: Kapitel~\ref{chap:euler}, Ergänzung \enquote{Nachvollziehen am Kreis}.
+  \item Die Eulerschen Gleichungen für $I_a=I_b$ und $M=0$ einsetzen und die Bewegung herleiten: Kapitel~\ref{chap:kreisel} und Aufgabe~8.
+  \item Zur Statik fehlt noch eine Aufgabe \zeit{0:06}.
+\end{itemize}
+
+\section{Hinweise zur Übungsserie 10}
+\label{sec:serie10}
+
+Die Übungsserie~10 gehört dem Dozenten und ist hier nicht abgedruckt. Die Aufgaben~1 und~2 tragen einen Stern, der vermutlich bewertete Aufgaben kennzeichnet (nicht sicher). Deshalb gibt es hier nur Hinweise, welche Teile des Skripts helfen, und keine Lösungen:
+\begin{itemize}
+  \item \textbf{Schwingende Stange.} Das Stück Energieerhaltung aus der Mechanik und der Satz von Steiner (Kapitel~\ref{chap:rueckblick}) genügen. Die Rotationsenergie bei fester Achse ist $\tfrac12 I\omega^{2}$.
+  \item \textbf{Rotierende Hantel.} Das ist das Beispiel aus Abschnitt~\ref{sec:hantel}, nur mit der Drehachse als $z$-Achse und der Hantel unter einem festen Winkel zu ihr. Man berechnet $\vect{L}=\sum m_i\,\vect{r}_i\times\vect{v}_i$ und das Drehmoment aus $\dot{\vect{L}}$ im Laborsystem. Teil~(d) fragt nach dem Drehmoment auf die Lager (Kapitel~\ref{chap:wuchten}).
+  \item \textbf{Kollergang.} Die Abrollbedingung des Mahlsteins verknüpft seine Drehung mit der Drehung der Mühle. Die Drehimpulsänderung bei sich drehender Drehimpulsrichtung führt auf $\mathrm{d}\vect{L}/\mathrm{d}t=\vect{\omega}\times\vect{L}$ (Kapitel~\ref{chap:euler}).
+\end{itemize}
+
+\section{Quellenverzeichnis}
+
+\subsection{Material aus der Vorlesung}
+
+\begin{enumerate}
+  \item Folien der Vorlesung \enquote{Starrer Körper} vom 9.~Dezember 2026 (Folien 45 bis 71). Sie gehören dem Dozenten und sind nicht im Repository.
+  \item Fotos der Vorlesung vom 9.~Dezember 2026 (eigene Aufnahmen). Gezeigt sind Ausschnitte von Folien und Tafel.
+  \item Handschriftliche Mitschrift der Vorlesung (sieben Seiten).
+  \item Tonaufnahme der Vorlesung (etwa 88 Minuten) mit automatischem Transkript. Das Transkript enthält viele Erkennungsfehler und ist nur mit Vorsicht zu benutzen. Es ist die Quelle für die Zeitstempel.
+  \item Automatisch erzeugte Zusammenfassung der Aufnahme. Sie wurde nur zum Abgleich benutzt, nicht als Quelle für Aussagen.
+  \item Übungsserie~10 und die Ankündigung der Probeklausur aus den Vorlesungsunterlagen.
+\end{enumerate}
+
+\subsection{Literatur, auf die die Folien verweisen}
+
+\begin{itemize}
+  \item W.~Demtröder: \emph{Experimentalphysik 1}. Springer, 2013.
+  \item R.~Gross, A.~Marx: \emph{Physik 1}. Vorlesungsskript, TU München, WS 1999/2000.
+  \item F.~Scheck: \emph{Mechanics}. Springer, 1999.
+\end{itemize}
+
+\begin{unsicher}
+\textbf{Grenzen der Überprüfung.} Die grünen Kästen stammen aus Standardwissen der klassischen Mechanik (Spektralsatz, Trägheitsmomente des Quaders, Stabilität der Drehung um Hauptachsen, Nutationsfrequenz im Laborsystem). Die Rechnungen habe ich mit einem Computeralgebrasystem und mit Zahlenbeispielen nachgerechnet. Die Lehrbücher habe ich dafür nicht aufgeschlagen. Vor dem Zitieren in einer Arbeit sollten die Formeln in einem Lehrbuch gegengeprüft werden.
+\end{unsicher}
+
+\section{Offene Fragen}
+
+\begin{itemize}
+  \item Welche Gleichgewichtsarten nannte der Dozent bei der Statik, und welche Aufgabe fehlt dazu?
+  \item Was bedeutet \enquote{eine Klausur mit einem Test}?
+  \item Wie viel vom Stoff dieses Kapitels (Hauptachsentransformation, Eulersche Gleichungen) wird in der Probeklausur verlangt?
+  \item Welches Experiment zeigt der Dozent in der nächsten Woche zu den freien Achsen?
+\end{itemize}

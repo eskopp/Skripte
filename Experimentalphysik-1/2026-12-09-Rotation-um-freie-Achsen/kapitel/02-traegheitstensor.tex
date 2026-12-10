@@ -1,0 +1,128 @@
+\chapter{Der Trägheitstensor}
+\label{chap:tensor}
+
+\section{Drehimpuls bei beliebiger Drehachse}
+
+Die Vorlesung betrachtet die Bewegung eines Körpers um eine beliebige Achse durch seinen Schwerpunkt $S$ (Folie 46). Die Achse ist frei, darf also ihre Richtung wechseln. Der Körper wird in Massenelemente $\Delta m_i$ zerlegt. Das Element $i$ liegt am Ortsvektor $\vect{r}_i$ von $S$ aus und hat wegen der Drehung die Bahngeschwindigkeit $\vect{v}_i=\vect{\omega}\times\vect{r}_i$.
+
+Der gesamte Drehimpuls ist (Folie 47)
+\[
+  \vect{L}=\int \bigl(r^{2}\,\vect{\omega}-(\vect{r}\cdot\vect{\omega})\,\vect{r}\bigr)\dd m .
+\]
+
+\begin{ergaenzung}
+\textbf{Woher der Ausdruck kommt.} Der Drehimpuls eines Massenelements ist $\Delta m_i\,\vect{r}_i\times\vect{v}_i$. Mit $\vect{v}_i=\vect{\omega}\times\vect{r}_i$ und der Entwicklungsformel für das doppelte Kreuzprodukt
+\[
+  \vect{a}\times(\vect{b}\times\vect{c})=\vect{b}\,(\vect{a}\cdot\vect{c})-\vect{c}\,(\vect{a}\cdot\vect{b})
+\]
+folgt
+\[
+  \vect{r}_i\times(\vect{\omega}\times\vect{r}_i)=\vect{\omega}\,r_i^{2}-\vect{r}_i\,(\vect{r}_i\cdot\vect{\omega}).
+\]
+Summiert man über alle Massenelemente, ergibt sich die Formel der Folie.
+\end{ergaenzung}
+
+Schreibt man die beiden Terme in Komponenten aus, so ist
+\[
+  r^{2}\vect{\omega}=\begin{pmatrix}(x^2+y^2+z^2)\,\omega_x\\(x^2+y^2+z^2)\,\omega_y\\(x^2+y^2+z^2)\,\omega_z\end{pmatrix},
+  \qquad
+  (\vect{r}\cdot\vect{\omega})\,\vect{r}=\begin{pmatrix}(x\omega_x+y\omega_y+z\omega_z)\,x\\(x\omega_x+y\omega_y+z\omega_z)\,y\\(x\omega_x+y\omega_y+z\omega_z)\,z\end{pmatrix}.
+\]
+Die $x$-Komponente des Drehimpulses ist die Differenz der ersten Zeilen:
+\[
+  L_x=\int (r^{2}-x^{2})\dd m\;\omega_x-\int xy\dd m\;\omega_y-\int xz\dd m\;\omega_z .
+\]
+Die drei Integrale haben Namen: Das erste ist $I_{xx}$, das zweite $I_{xy}$, das dritte $I_{xz}$ (Folie 47). Für $L_y$ und $L_z$ gilt \enquote{analog} \zeit{0:08}.
+
+\section{Die Matrix $\tens{I}$}
+
+Zusammengefasst ergibt sich (Folie 48, Tafel in Abbildung~\ref{fig:tafel-tensor}):
+\begin{align*}
+  L_x&=I_{xx}\,\omega_x+I_{xy}\,\omega_y+I_{xz}\,\omega_z,\\
+  L_y&=I_{yx}\,\omega_x+I_{yy}\,\omega_y+I_{yz}\,\omega_z,\\
+  L_z&=I_{zx}\,\omega_x+I_{zy}\,\omega_y+I_{zz}\,\omega_z .
+\end{align*}
+Das ist eine Matrix-Vektor-Multiplikation \zeit{0:09}:
+\[
+  \boxed{\;\vect{L}=\tens{I}\,\vect{\omega}\;}
+  \qquad\text{mit}\qquad
+  \tens{I}=\begin{pmatrix}I_{xx}&I_{xy}&I_{xz}\\I_{yx}&I_{yy}&I_{yz}\\I_{zx}&I_{zy}&I_{zz}\end{pmatrix}.
+\]
+Die Einträge sind
+\begin{align*}
+  I_{xx}&=\int (r^{2}-x^{2})\dd m=\int (y^{2}+z^{2})\dd m, & I_{xy}&=I_{yx}=-\int xy\dd m,\\
+  I_{yy}&=\int (r^{2}-y^{2})\dd m=\int (x^{2}+z^{2})\dd m, & I_{yz}&=I_{zy}=-\int yz\dd m,\\
+  I_{zz}&=\int (r^{2}-z^{2})\dd m=\int (x^{2}+y^{2})\dd m, & I_{xz}&=I_{zx}=-\int xz\dd m .
+\end{align*}
+
+\foto{tafel_tensor}{0.95}{tafel-tensor}{Tafel: $L_x=I_{xx}\omega_x+I_{xy}\omega_y+I_{xz}\omega_z$, $\vect{L}=\tens{I}\vect{\omega}$. Rot hervorgehoben sind die Diagonalelemente (Trägheitsmomente), darunter stehen die Nebendiagonalelemente (Deviationsmomente, Trägheitsprodukte).}{13:12}
+
+\begin{achtung}
+\textbf{Abweichung von Folie 48.} Die Folie schreibt $I_{xy}=-I_{yx}=-\int xy\dd m$. Das ist ein Schreibfehler. Das Integral $\int xy\dd m$ hängt nicht davon ab, ob man $x$ und $y$ vertauscht, also gilt $I_{xy}=I_{yx}$. Der Trägheitstensor ist \emph{symmetrisch}. Das passt zum Beispiel der Vorlesung (Abschnitt~\ref{sec:hantel}), bei dem beide gemischten Einträge gleich herauskommen \zeit{0:17}.
+\end{achtung}
+
+\subsection*{Namen der Elemente}
+
+Der Dozent unterschied \zeit{0:10}:
+\begin{itemize}
+  \item Die \emph{Diagonalelemente} $I_{xx}$, $I_{yy}$, $I_{zz}$ heißen \emph{Trägheitsmomente}. Sie gehören zur Drehung um die Koordinatenachsen. Der Koordinatenursprung ist der Schwerpunkt.
+  \item Die \emph{Nebendiagonalelemente} heißen \emph{Deviationsmomente} oder \emph{Trägheitsprodukte} \zeit{0:11}.
+\end{itemize}
+
+\begin{merke}
+$\tens{I}$ heißt \emph{Trägheitstensor}. Ein Tensor 0.~Stufe ist ein Skalar, ein Tensor 1.~Stufe ein Vektor und ein Tensor 2.~Stufe eine Matrix. Im Allgemeinen gilt $\vect{L}\not\parallel\vect{\omega}$, weil die Matrix den Vektor $\vect{\omega}$ nicht nur streckt, sondern auch dreht. Alles hängt damit zusammen, dass die Drehachse nicht mehr fest ist \zeit{0:11}.
+\end{merke}
+
+Die Nebendiagonalelemente koppeln die Komponenten. Eine Drehung um die $x$-Achse allein ($\omega_y=\omega_z=0$) erzeugt dann auch Drehimpuls in $y$- und $z$-Richtung, sobald $I_{yx}$ oder $I_{zx}$ nicht null sind.
+
+\section{Beispiel: Zwei Punktmassen}
+\label{sec:hantel}
+
+Zum Üben rechnete der Dozent ein einfaches Beispiel vor \zeit{0:11}. Zwei gleiche Punktmassen $m_1=m_2=m/2$ sind starr miteinander verbunden. Ihr Abstand beträgt $2l$, und der Schwerpunkt $S$ liegt in der Mitte \zeit{0:12}. Die Drehachse geht durch $S$ und schließt mit der Verbindungslinie der Massen einen Winkel ein. Betrachtet wird nur die Rotation in zwei Dimensionen, beide Massen liegen in der $xy$-Ebene, die $z$-Koordinaten sind null \zeit{0:13}. Die Abbildung~\ref{fig:hantel} zeigt die Anordnung.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.1, >=Stealth]
+    \draw[->] (-3,0) -- (3.2,0) node[right] {$x$};
+    \draw[->] (0,-2.2) -- (0,2.4) node[above] {$y$};
+    \coordinate (S) at (0,0);
+    \coordinate (M1) at (-2.2,-1.27);
+    \coordinate (M2) at (2.2,1.27);
+    \draw[thick] (M1) -- (M2);
+    \fill[blue!60!black] (M1) circle (0.12) node[below left] {$m_1=\frac m2$};
+    \fill[blue!60!black] (M2) circle (0.12) node[above right] {$m_2=\frac m2$};
+    \fill (S) circle (0.05) node[below right] {$S$};
+    \draw (0.9,0) arc[start angle=0, end angle=30, radius=0.9];
+    \node at (1.15,0.2) {$\varphi$};
+    \draw[<->, gray] ($(M1)+(0.35,-0.6)$) -- ($(M2)+(0.35,-0.6)$) node[midway, below right, sloped] {$2l$};
+  \end{tikzpicture}
+  \caption{Zwei gleiche Punktmassen im Abstand $2l$. Der Winkel $\varphi$ legt die Lage in der $xy$-Ebene fest. (Eigene Zeichnung nach der Tafel der Vorlesung.)}
+  \label{fig:hantel}
+\end{figure}
+
+Die Koordinaten sind (Tafel, \zeit{0:13})
+\[
+  m_1:\ (-l\cos\varphi,\,-l\sin\varphi,\,0),
+  \qquad
+  m_2:\ (\ l\cos\varphi,\ \ l\sin\varphi,\,0).
+\]
+Für das Element $I_{xx}$ gilt $I_{xx}=\sum_i m_i\,(y_i^{2}+z_i^{2})$. Hier tragen nur die $y$-Koordinaten bei:
+\[
+  I_{xx}=\frac m2\,l^{2}\sin^{2}\varphi+\frac m2\,l^{2}\sin^{2}\varphi=m\,l^{2}\sin^{2}\varphi .
+\]
+Die übrigen Einträge rechnet man genauso. Der Dozent gab sie als Ergebnis an und forderte auf, sie selbst nachzurechnen \zeit{0:16}:
+\[
+  \tens{I}=m\,l^{2}\begin{pmatrix}\sin^{2}\varphi&-\sin\varphi\cos\varphi&0\\-\sin\varphi\cos\varphi&\cos^{2}\varphi&0\\0&0&1\end{pmatrix}.
+\]
+
+\begin{ergaenzung}
+\textbf{Nachgerechnet.} Mit $I_{yy}=\sum m_i(x_i^2+z_i^2)=m\,l^{2}\cos^{2}\varphi$, $I_{zz}=\sum m_i(x_i^2+y_i^2)=m\,l^{2}$ und $I_{xy}=-\sum m_i x_i y_i=-m\,l^{2}\sin\varphi\cos\varphi$ ergibt sich genau diese Matrix. Die Zeilen und Spalten mit $z$ enthalten sonst nur Nullen, weil alle $z_i=0$ sind. Die Spur ist $I_{xx}+I_{yy}+I_{zz}=2\,m\,l^{2}$, unabhängig von $\varphi$.
+
+\textbf{Zwei Fälle zur Anschauung} (für $\varphi=30^{\circ}$):
+\begin{itemize}
+  \item Dreht der Körper um die $z$-Achse, also $\vect{\omega}=\omega\,\vect{e}_z$, so ist $\vect{L}=m\,l^{2}\,\omega\,\vect{e}_z$. Drehimpuls und Drehachse sind parallel.
+  \item Dreht er um die $x$-Achse, so ist $\vect{L}=m\,l^{2}\,\omega\,(\tfrac14,\,-\tfrac{\sqrt3}{4},\,0)$. Das zeigt nicht in $x$-Richtung. Hier ist $\vect{L}\not\parallel\vect{\omega}$.
+\end{itemize}
+\end{ergaenzung}
+
+Der Dozent wies auf die Symmetrie hin: Die beiden gemischten Einträge sind gleich \zeit{0:17}. Er versprach, solche Beispiele in der Vorlesung immer wieder zu rechnen \zeit{0:17}.

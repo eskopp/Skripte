@@ -1,0 +1,235 @@
+\chapter{Der drehmomentfreie symmetrische Kreisel}
+\label{chap:kreisel}
+
+Beispiele sind wichtig, sagte der Dozent \zeit{1:02}, und begann mit Abschnitt 5.4.4.1, dem drehmomentfreien symmetrischen Kreisel. Er kündigte an, dass in der nächsten Woche \enquote{richtig viele Experimente} dazu kommen.
+
+\section{Was \enquote{drehmomentfrei} bedeutet}
+
+Ein symmetrischer Kreisel ist ein Kreisel, bei dem zwei Hauptträgheitsmomente gleich sind \zeit{1:03}. Die Vorlesung nimmt $I_a=I_b\neq I_c$ an. Die $c$-Achse ist die \emph{Figurenachse}, also die Symmetrieachse des Körpers (Folie 67, Abbildung~\ref{fig:folie-kreisel}) \zeit{1:05}. Bei einem rotationssymmetrischen Körper ist sie die Rotationssymmetrieachse des Trägheitsellipsoids.
+
+\foto{folie_kreisel}{0.65}{folie-kreisel}{Folie 67: Der drehmomentfreie symmetrische Kreisel mit der Figurenachse $c$ und $I_a=I_b\neq I_c$.}{14:04}
+
+Der Dozent machte auf einen häufigen Sprachfehler aufmerksam \zeit{1:03}:
+
+\begin{achtung}
+In Lehrbüchern liest man oft vom \enquote{kräftefreien} Kreisel, und der Dozent sagt es selbst manchmal so. Das ist nicht korrekt. Der Kreisel ist \emph{drehmomentfrei}, nicht kräftefrei \zeit{1:03}. Es dürfen durchaus Kräfte wirken, nur ihr Drehmoment um den Schwerpunkt muss null sein.
+\end{achtung}
+
+Wie man das experimentell erreicht: Man unterstützt den Massenmittelpunkt, hängt ihn also auf \zeit{1:04}. Dann übt die Gewichtskraft kein Drehmoment aus, in jeder Lage. Man nennt ihn dann (ungenau) kräftefrei, korrekt ist drehmomentfrei \zeit{1:04}.
+
+\section{Erhaltungsgrößen und Schnittkurve}
+
+Im Laborsystem ist das äußere Drehmoment null \zeit{1:06}. Aus $\vect{M}=\dot{\vect{L}}=\vect{0}$ folgt \zeit{1:06}:
+\begin{itemize}
+  \item Der Drehimpuls $\vect{L}$ ist nach Betrag \emph{und Richtung} konstant.
+  \item Die Rotationsenergie ist konstant, denn ohne äußere Drehmomente ändert sie sich nicht \zeit{1:07}.
+\end{itemize}
+
+Für die Komponenten im Hauptachsensystem gilt (Tafel)
+\[
+  |\vect{L}|=\text{konst.}\ \Longleftrightarrow\ L_a^{2}+L_b^{2}+L_c^{2}=C_1=\text{konst.},
+\]
+\[
+  W_\mathrm{rot}=\text{konst.}\ \Longleftrightarrow\ \frac{L_a^{2}}{I_a}+\frac{L_b^{2}}{I_b}+\frac{L_c^{2}}{I_c}=C_2=\text{konst.}
+\]
+Der Faktor $\tfrac12$ steckt dabei in der Konstanten $C_2$ \zeit{1:07}. Das sind zwei Flächen im dreidimensionalen Raum der Komponenten $(L_a,L_b,L_c)$ \zeit{1:08}. Die erste ist eine Kugel mit Radius $\sqrt{C_1}$, die zweite ein Ellipsoid, auf der Folie \enquote{zigarrenförmig}. Beide Bedingungen müssen gleichzeitig erfüllt sein. Die Spitze von $\vect{L}$ liegt deshalb auf der \emph{Schnittkurve} der beiden Flächen \zeit{1:09}.
+
+\foto{folie_schnittkurve}{0.7}{folie-schnittkurve}{Folie 69: Die Spitze von $\vect{L}$ liegt auf der Schnittkurve aus Kugel ($|\vect{L}|=\text{konst.}$) und Ellipsoid ($W_\mathrm{rot}=\text{konst.}$).}{14:09}
+
+Dafür gibt es nur bestimmte Lösungen. Der Dozent schaute sie sich anschließend an \zeit{1:09}.
+
+\begin{ergaenzung}
+Beim symmetrischen Kreisel besteht die Schnittkurve aus zwei Kreisen um die $c$-Achse, einem für positives und einem für negatives $L_c$. Das passt zur Lösung weiter unten: $L_c=I_c\omega_c$ ist konstant, und $L_a^{2}+L_b^{2}=I_a^{2}A^{2}$ ist ebenfalls konstant.
+\end{ergaenzung}
+
+\section{Lösung der Eulerschen Gleichungen}
+
+Nun werden die Eulerschen Gleichungen angewendet \zeit{1:09}. Man setzt $M_a=M_b=M_c=0$ und $I_a=I_b$ ein \zeit{1:10}. Aus den Gleichungen von Kapitel~\ref{chap:euler} wird:
+\begin{align*}
+  I_a\,\dot\omega_a+(I_c-I_a)\,\omega_b\,\omega_c&=0,\\
+  I_a\,\dot\omega_b-(I_c-I_a)\,\omega_a\,\omega_c&=0,\\
+  I_c\,\dot\omega_c&=0 .
+\end{align*}
+Die dritte Gleichung sagt: $\omega_c$ ist konstant, $\omega_c=C$. Mit der Abkürzung
+\[
+  \Omega:=\frac{I_c-I_a}{I_a}\,\omega_c
+\]
+lauten die beiden ersten Gleichungen \zeit{1:10}
+\[
+  \dot\omega_a+\Omega\,\omega_b=0,
+  \qquad
+  \dot\omega_b-\Omega\,\omega_a=0,
+  \qquad
+  \omega_c=C=\text{konst.}
+\]
+Die Gleichungen sind gekoppelt, \enquote{aber sehr einfach gekoppelt} \zeit{1:11}. Man leitet die erste Gleichung nach der Zeit ab und setzt $\dot\omega_b$ aus der zweiten ein, und umgekehrt \zeit{1:11}:
+\[
+  \ddot\omega_a+\Omega\dot\omega_b=\ddot\omega_a+\Omega^{2}\omega_a=0,
+  \qquad
+  \ddot\omega_b-\Omega\dot\omega_a=\ddot\omega_b+\Omega^{2}\omega_b=0 .
+\]
+Das sind zwei Schwingungsgleichungen \zeit{1:13}, wie beim harmonischen Oszillator, die Lösungen sind Sinus und Kosinus \zeit{1:13}:
+\[
+  \boxed{\ \omega_a=A\cos(\Omega t),\qquad \omega_b=A\sin(\Omega t)\ }
+\]
+mit einer Konstanten $A$ \zeit{1:13}. Die Tafel (Abbildung~\ref{fig:tafel-nutation}) zeigt die Rechnung.
+
+\foto{tafel_nutation}{0.95}{tafel-nutation}{Tafel: Anwendung der Eulerschen Gleichungen auf $M=0$ und $I_a=I_b$. Es folgt $\omega_a=A\cos\Omega t$, $\omega_b=A\sin\Omega t$, $\omega_c=C$ und \enquote{Nutationsbewegung mit $\Omega$}.}{14:17}
+
+\begin{ergaenzung}
+\textbf{Probe.} Setzt man die Lösung ein, so ist $\dot\omega_a=-A\Omega\sin\Omega t=-\Omega\,\omega_b$ und $\dot\omega_b=A\Omega\cos\Omega t=\Omega\,\omega_a$. Beide Gleichungen sind erfüllt. Die Konstante $A$ ist der Betrag des Anteils der Winkelgeschwindigkeit senkrecht zur Figurenachse. Sie ergibt sich aus den Anfangswerten.
+\end{ergaenzung}
+
+\subsection*{Was die Lösung bedeutet}
+
+Der Betrag der Winkelgeschwindigkeit ist
+\[
+  |\vect{\omega}|=\omega=\sqrt{\omega_a^{2}+\omega_b^{2}+\omega_c^{2}}=\sqrt{A^{2}+C^{2}}=\text{konst.}
+\]
+Setzt man $\omega_a$ und $\omega_b$ ein, kommt eine Konstante heraus \zeit{1:14}. Bringt man einen symmetrischen drehmomentfreien Kreisel einmal zum Drehen, so bleibt die Drehgeschwindigkeit abgesehen von Reibung gleich: \emph{Der Betrag von $\vect{\omega}$ ist konstant} \zeit{1:14}.
+
+Aber der Vektor selbst ändert sich mit der Zeit \zeit{1:15}, denn $\omega_a=\omega_a(t)$ und $\omega_b=\omega_b(t)$. Die Spitze von $\vect{\omega}$ läuft im Körpersystem auf einem Kreis um die $c$-Achse. Diese Bewegung nennt man \emph{Nutationsbewegung} \zeit{1:15}, eine Art Nickbewegung \zeit{1:15}, \enquote{mit der Kreisfrequenz $\Omega$} \zeit{1:16}. In $\Omega$ stecken die Trägheitsmomente $I_c$ und $I_a$.
+
+\begin{ergaenzung}
+\textbf{Nutation und Präzession.} In der Literatur nennt man die Bewegung der Figurenachse um den festen Drehimpuls beim drehmomentfreien Kreisel oft auch \enquote{freie Präzession}. Die Vorlesung und die Folien sagen Nutation. Die automatische Zusammenfassung der Aufnahme sagt Präzession. Gemeint ist dieselbe Bewegung.
+
+\textbf{Zwei verschiedene Frequenzen.} Die Frequenz $\Omega=\frac{I_c-I_a}{I_a}\,\omega_c$ beschreibt, wie schnell sich $\vect{\omega}$ im Körpersystem um die Figurenachse dreht. Im Laborsystem läuft die Figurenachse um den festen Drehimpuls $\vect{L}$ mit der Kreisfrequenz $\omega_N=|\vect{L}|/I_a$. Beide Frequenzen hängen zusammen: Mit den Eulerwinkeln gilt $\omega_c=\dot\psi+\omega_N\cos\alpha$, und wegen $L\cos\alpha=L_c=I_c\omega_c$ folgt $\dot\psi=\omega_c-I_c\omega_c/I_a=-\Omega$. Die Drehung des Körpers um seine Figurenachse gegenüber dem mitlaufenden System hat also die Rate $-\Omega$.
+\end{ergaenzung}
+
+\section{Nutationskegel, Raumkegel und Körperkegel}
+
+Die Bewegung lässt sich mit drei Kegeln beschreiben (Folie 70, Abbildung~\ref{fig:folie-nutation}) \zeit{1:16}.
+
+\foto{folie_nutation}{0.8}{folie-nutation}{Folie 70: Nutationsbewegung eines symmetrischen drehmomentfreien Kreisels mit Nutationskegel, Raumkegel und Körperkegel.}{14:17}
+
+\begin{description}
+  \item[Nutationskegel:] Die Figurenachse $FA$ läuft auf ihm ab. Seine Symmetrieachse ist der feste Drehimpuls $\vect{L}$. Man kann sich das am Rad auf Folie 67 vorstellen: Die Achse des Rades saust auf einem Nutationskegel herum, mit der Nutationskreisfrequenz \zeit{1:16}.
+  \item[Raumkegel] (auch \emph{Rastpolkegel} oder \emph{Herpolhodiekegel}): Die momentane Drehachse $\vect{\omega}$ läuft auf ihm ab. Wie der Nutationskegel hat er $\vect{L}=\text{konst.}$ als Symmetrieachse \zeit{1:17}.
+  \item[Körperkegel] (auch \emph{Gangpolkegel} oder \emph{Polhodiekegel}): Seine Symmetrieachse ist die Figurenachse $FA$. Er rollt auf dem Raumkegel ab und berührt ihn längs der momentanen Drehachse $\vect{\omega}$ \zeit{1:17}.
+\end{description}
+
+Die Nutationsbewegung entsteht, indem der Körperkegel auf dem Raumkegel abrollt \zeit{1:17}. Der Dozent räumte ein, dass die Zeichnung abstrakt ist, und sagte, man müsse sie sich mehrmals überlegen und ansehen \zeit{1:18}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    \def\ang{20}
+    \def\bet{34}
+    \def\gam{14}
+    \coordinate (O) at (0,0);
+    \draw[->, thick, blue!60!black] (0,0) -- (0,5.0) node[above] {$\vect{L}=\text{konst.}$};
+    \pgfmathsetmacro{\hn}{4.2}
+    \pgfmathsetmacro{\rn}{\hn*tan(\ang)}
+    \pgfmathsetmacro{\rny}{0.22*\rn}
+    \draw[yellow!60!black, thick] (0,0) -- (-\rn,\hn);
+    \draw[yellow!60!black, thick] (0,0) -- (\rn,\hn);
+    \draw[yellow!60!black, thick] (0,\hn) ellipse [x radius=\rn cm, y radius=\rny cm];
+    \draw[->, very thick, red!70!black] (0,0) -- (-\rn,\hn) node[above left] {$FA$};
+    \pgfmathsetmacro{\hr}{3.6}
+    \pgfmathsetmacro{\rr}{\hr*tan(\gam)}
+    \pgfmathsetmacro{\rry}{0.22*\rr}
+    \draw[green!40!black] (0,0) -- (-\rr,\hr);
+    \draw[green!40!black] (0,0) -- (\rr,\hr);
+    \draw[green!40!black] (0,\hr) ellipse [x radius=\rr cm, y radius=\rry cm];
+    \draw[->, very thick, green!40!black] (0,0) -- (\rr,\hr) node[above right] {$\vect{\omega}$};
+    \begin{scope}[rotate=\ang]
+      \pgfmathsetmacro{\lk}{3.08}
+      \pgfmathsetmacro{\rk}{\lk*tan(\bet)}
+      \pgfmathsetmacro{\rky}{0.22*\rk}
+      \draw[violet] (0,0) -- (-\rk,\lk);
+      \draw[violet] (0,0) -- (\rk,\lk);
+      \draw[violet] (0,\lk) ellipse [x radius=\rk cm, y radius=\rky cm];
+    \end{scope}
+    \fill (0,0) circle (0.06);
+    \node[yellow!50!black, font=\small, align=left] at (3.6,4.6) {Nutationskegel\\(Öffnungswinkel $2\alpha$)};
+    \node[green!40!black, font=\small, align=left] at (3.0,2.2) {Raumkegel\\(Öffnungswinkel $2(\beta-\alpha)$)};
+    \node[violet, font=\small, align=left] at (-3.9,1.2) {Körperkegel\\(Achse $FA$,\\Öffnungswinkel $2\beta$)};
+    \draw (0,1.2) arc[start angle=90, end angle=110, radius=1.2];
+    \node at (-0.45,1.5) {$\alpha$};
+  \end{tikzpicture}
+  \caption{Schema der Nutationsbewegung in der Ebene, die $\vect{L}$, Figurenachse $FA$ und $\vect{\omega}$ enthält. Der Körperkegel mit der Figurenachse als Achse rollt auf dem Raumkegel ab. Die Winkel sind nur zur Anschauung gewählt ($\alpha=20^\circ$, $\beta=34^\circ$). (Eigene Zeichnung nach Folie 70.)}
+  \label{fig:nutationskegel-skizze}
+\end{figure}
+
+\section{Die Öffnungswinkel der Kegel}
+
+Zur genaueren Beschreibung führt der Dozent Winkel ein \zeit{1:18}. Die Figurenachse beschreibt einen Kegel um das feste $\vect{L}$ mit dem Öffnungswinkel $2\alpha$ \zeit{1:19}. Er zeichnete dazu ein Diagramm \zeit{1:20}:
+
+\begin{itemize}
+  \item Die Achse $c$ ist die Figurenachse. Die Achsen $a$ und $b$ liegen senkrecht dazu, dort sind die Trägheitsmomente gleich \zeit{1:20}.
+  \item Der Drehimpuls $\vect{L}$ und die Winkelgeschwindigkeit $\vect{\omega}$ sind eingezeichnet. $\vect{\omega}$ muss nicht mehr parallel zu $\vect{L}$ sein, denn es ist eine freie Achse \zeit{1:21}.
+  \item $\vect{\omega}$ wird in eine Komponente \emph{parallel} zur $c$-Achse und eine \emph{senkrechte} Komponente zerlegt \zeit{1:22}.
+\end{itemize}
+
+\foto{tafel_skizze}{0.9}{tafel-skizze}{Tafel: $\vect{\omega}=\vect{\omega}_c+\vect{\omega}_\perp$ mit $\vect{\omega}_c\parallel c$ und $\vect{\omega}_\perp\perp c$. Links die Skizze mit $\vect{L}$, $\vect{\omega}$ und den Winkeln.}{14:25}
+
+Mit den Bezeichnungen der Tafel (Abbildung~\ref{fig:tafel-skizze}) gilt \zeit{1:23}
+\[
+  \vect{\omega}=\vect{\omega}_c+\vect{\omega}_\perp,
+  \qquad
+  \omega_c=\omega_\parallel,
+  \qquad
+  |\vect{\omega}_\perp|=\omega_\perp=\sqrt{\omega_a^{2}+\omega_b^{2}}=A .
+\]
+Der Betrag $\omega_\perp$ ist also gerade die Konstante $A$ aus der Lösung. Der senkrechte Anteil $\vect{\omega}_\perp=(\omega_a,\omega_b,0)$ liegt in der $ab$-Ebene \zeit{1:24}.
+
+Der Drehimpuls ergibt sich als Matrix mal Winkelgeschwindigkeit \zeit{1:24}. Wegen $I_a=I_b$ ist
+\[
+  \vect{L}=\tens{I}\,\vect{\omega}=\begin{pmatrix}I_a&0&0\\0&I_a&0\\0&0&I_c\end{pmatrix}\begin{pmatrix}\omega_a\\\omega_b\\\omega_c\end{pmatrix}=I_a\,\vect{\omega}_\perp+I_c\,\vect{\omega}_c .
+\]
+Das heißt, $\vect{L}$ hat den Anteil $I_a\,\omega_\perp$ senkrecht und $I_c\,\omega_c$ parallel zur Figurenachse (Abbildung~\ref{fig:vektordiagramm}).
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    \draw[->] (0,0) -- (0,4.7) node[above] {$c$};
+    \draw[->] (0,0) -- (4.2,0) node[right] {$a,b$};
+    \draw[->, thick, green!40!black] (0,0) -- (2.7,3.6) node[above right] {$\vect{\omega}$};
+    \draw[->, thick, red!70!black] (0,0) -- (1.35,3.6) node[above left] {$\vect{L}$};
+    \draw[dashed, gray] (2.7,0) -- (2.7,3.6) -- (0,3.6);
+    \draw[dashed, gray] (1.35,0) -- (1.35,3.6);
+    \node[below] at (2.7,0) {$\omega_\perp$};
+    \node[below] at (1.1,0) {$I_a\omega_\perp$};
+    \node[left] at (0,3.6) {$\omega_c,\ I_c\omega_c$};
+    \draw (0,1.2) arc[start angle=90, end angle=69.4, radius=1.2];
+    \node at (0.28,1.45) {$\alpha$};
+    \draw (0,2.0) arc[start angle=90, end angle=53.1, radius=2.0];
+    \node at (0.95,2.35) {$\beta$};
+  \end{tikzpicture}
+  \caption{Zerlegung von $\vect{\omega}$ und $\vect{L}$ in Anteile parallel zur Figurenachse $c$ und senkrecht dazu. Hier ist $I_c>I_a$ gezeichnet. (Eigene Zeichnung nach Folie 68.)}
+  \label{fig:vektordiagramm}
+\end{figure}
+
+\subsection*{Der Winkel $\alpha$}
+
+Der Winkel $\alpha$ ist der kleinere Winkel zwischen der Figurenachse $c$ und dem Drehimpuls $\vect{L}$ \zeit{1:25}. Er ist der halbe Öffnungswinkel des Nutationskegels. Aus dem Diagramm folgt
+\[
+  \boxed{\ \tan\alpha=\frac{I_a\,\omega_\perp}{I_c\,\omega_c}=\frac{I_a}{I_c}\,\frac{\sqrt{\omega_a^{2}+\omega_b^{2}}}{\omega_c}=\frac{I_a}{I_c}\,\frac{A}{\omega_c}=\text{konst.}\ }
+\]
+Das stand an der Tafel (Abbildung~\ref{fig:tafel-winkel}) \zeit{1:26}. Wenn man die Größen kennt, kann man auch den Öffnungswinkel des Nutationskegels bestimmen \zeit{1:26}.
+
+\foto{tafel_winkel}{0.95}{tafel-winkel}{Tafel: $\vect{L}=\tens{I}\vect{\omega}=I_a\vect{\omega}_\perp+I_c\vect{\omega}_c$, $\alpha:=\angle(c,\vect{L})=\text{konst.}$ mit $\tan\alpha=\frac{I_a}{I_c}\frac{A}{\omega_c}$, und $\beta:=\angle(\vect{\omega},\text{Figurenachse})$ mit $\sin\beta=\omega_\perp/\omega=A/\omega=\text{konst.}$}{14:28}
+
+\subsection*{Der Winkel $\beta$}
+
+Der Winkel $\beta$ ist der Winkel zwischen $\vect{\omega}$ und der Figurenachse \zeit{1:27}. Aus dem Diagramm folgt
+\[
+  \boxed{\ \sin\beta=\frac{\omega_\perp}{\omega}=\frac{A}{\omega}=\text{konst.}\ }
+\]
+Auch dieser Winkel bleibt während der Nutationsbewegung konstant \zeit{1:27}. Folie 71 fasst zusammen:
+
+\begin{merke}
+Die Figurenachse wandert auf dem Nutationskegel mit dem Öffnungswinkel $2\alpha$ um die raumfeste Drehimpulsachse. Die momentane Drehachse läuft auf dem Rastpolkegel (Herpolhodiekegel) mit dem Öffnungswinkel $2(\beta-\alpha)$ um die raumfeste Drehimpulsachse.
+\end{merke}
+
+\begin{ergaenzung}
+\textbf{Zusammenhang der beiden Winkel.} Aus $\tan\beta=\omega_\perp/\omega_c$ und $\tan\alpha=(I_a/I_c)\,\omega_\perp/\omega_c$ folgt
+\[
+  \tan\alpha=\frac{I_a}{I_c}\,\tan\beta .
+\]
+Ist $I_c>I_a$ (oblater Kreisel, zum Beispiel eine Scheibe), so ist $\alpha<\beta$, und der Winkel zwischen $\vect{L}$ und $\vect{\omega}$ ist $\beta-\alpha$. Das entspricht Folie 71. Ist dagegen $I_c<I_a$ (prolater Kreisel, zum Beispiel eine Zigarre), so ist $\alpha>\beta$, und der Winkel zwischen $\vect{L}$ und $\vect{\omega}$ ist $\alpha-\beta$. Dann liegt $\vect{\omega}$ auf derselben Seite von $\vect{L}$ wie die Figurenachse. Für den sphärischen Kreisel ($I_a=I_c$) ist $\alpha=\beta$ und $\Omega=0$: $\vect{L}$ und $\vect{\omega}$ sind parallel, und es gibt keine Nutation.
+\end{ergaenzung}
+
+\begin{unsicher}
+Die Aufnahme ist an den Stellen, an denen der Dozent die Winkel $\alpha$ und $\beta$ definiert, schlecht zu verstehen. Die automatische Zusammenfassung nennt die Formel für den Kegelöffnungswinkel deshalb \enquote{nicht zuverlässig lesbar}. Die Formeln in diesem Kapitel stammen vom Tafelfoto (Abbildung~\ref{fig:tafel-winkel}), nicht aus dem Transkript. Sie stimmen mit der eigenen Herleitung aus dem Vektordiagramm überein.
+\end{unsicher}

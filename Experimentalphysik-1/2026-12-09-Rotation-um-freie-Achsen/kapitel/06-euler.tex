@@ -1,0 +1,87 @@
+\chapter{Die Eulerschen Gleichungen}
+\label{chap:euler}
+
+\section{Die Aufgabe}
+
+Es geht darum, die Bewegungsgleichung eines starren Körpers mit freier Drehachse zu lösen \zeit{0:47}. Im Laborsystem gilt die einfache Gleichung
+\[
+  \vect{M}=\left(\frac{\mathrm{d}\vect{L}}{\mathrm{d}t}\right)_{\!\mathrm{Labor}} .
+\]
+Der Haken liegt im Trägheitstensor \zeit{0:48}. Der Körper dreht sich, also ändern sich im Laborsystem alle seine Einträge mit der Zeit. Man müsste $\vect{L}=\tens{I}(t)\,\vect{\omega}$ ableiten, und das ergibt eine \enquote{richtig komplizierte Gleichung} \zeit{0:48}. Die erste Idee ist deshalb, in ein \emph{körperfestes} System zu wechseln \zeit{0:50}. Dort ist der Trägheitstensor zeitlich konstant. Wählt man außerdem das Hauptachsensystem, hat er die Diagonalform \zeit{0:51}. Das körperfeste System nennt der Dozent $K$, das Laborsystem $L$.
+
+\section{Zeitableitung im rotierenden Bezugssystem}
+
+Dazu braucht man die Beziehung zwischen den Zeitableitungen in beiden Systemen \zeit{0:51}. Für den Ortsvektor einer Bewegung gilt, wenn man vom Laborsystem in ein mit $\vect{\omega}$ rotierendes System geht \zeit{0:52}:
+\[
+  \frac{\mathrm{d}\vect{r}'}{\mathrm{d}t}\bigg|_{K}=\frac{\mathrm{d}\vect{r}}{\mathrm{d}t}\bigg|_{L}-\vect{\omega}\times\vect{r} .
+\]
+Die Gleichung gilt für jeden Vektor $\vect{A}$, dessen Zeitableitung existiert \zeit{0:52}, insbesondere für den Drehimpuls \zeit{0:53}:
+\[
+  \left(\frac{\mathrm{d}\vect{A}}{\mathrm{d}t}\right)_{\!L}=\left(\frac{\mathrm{d}\vect{A}}{\mathrm{d}t}\right)_{\!K}+\vect{\omega}\times\vect{A} .
+\]
+Der Dozent zeigte die Herleitung nicht. Er gab sie als Übungsaufgabe für eine Kreisbewegung auf \zeit{0:52}. Auf der Tafel steht die Gleichung (Abbildung~\ref{fig:tafel-koerperfest}), das iPad des Dozenten zeigt sie ebenfalls (Abbildung~\ref{fig:ipad-koerperfest}).
+
+\foto{tafel_koerperfest}{0.9}{tafel-koerperfest}{Tafel: Allgemeine Beschreibung der Rotation eines starren Körpers im körperfesten System. $\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_K=\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_L-\vect{\omega}\times\vect{L}$ und daraus $\vect{M}=\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_K+\vect{\omega}\times\vect{L}$.}{13:56}
+
+\foto{ipad_koerperfest}{0.85}{ipad-koerperfest}{Das iPad des Dozenten mit derselben Herleitung. Unterklammert: $\mathrm{d}\vect{L}/\mathrm{d}t$ \enquote{in $K$} und $\vect{\omega}\times\vect{L}$ \enquote{Koordinaten in $L$}.}{13:58}
+
+\begin{ergaenzung}
+\textbf{Nachvollziehen am Kreis.} Ein Punkt bewegt sich auf einem Kreis mit Radius $R$ in der $xy$-Ebene, $\vect{r}(t)=R(\cos\omega t,\ \sin\omega t,\ 0)$, die Winkelgeschwindigkeit sei $\vect{\omega}=\omega\,\vect{e}_z$. Im Laborsystem ist
+\[
+  \left(\frac{\mathrm{d}\vect{r}}{\mathrm{d}t}\right)_{\!L}=R\omega(-\sin\omega t,\ \cos\omega t,\ 0).
+\]
+Das System, das mit dem Punkt mitdreht, sieht den Punkt ruhen, $\left(\mathrm{d}\vect{r}/\mathrm{d}t\right)_K=\vect{0}$. Das Kreuzprodukt ist $\vect{\omega}\times\vect{r}=\omega R(-\sin\omega t,\ \cos\omega t,\ 0)$. Beide Seiten der Beziehung stimmen also überein: $\left(\mathrm{d}\vect{r}/\mathrm{d}t\right)_L=\left(\mathrm{d}\vect{r}/\mathrm{d}t\right)_K+\vect{\omega}\times\vect{r}$.
+\end{ergaenzung}
+
+\section{Die Eulerschen Gleichungen in vektorieller Form}
+
+Setzt man $\vect{A}=\vect{L}$ ein und benutzt $\vect{M}=(\mathrm{d}\vect{L}/\mathrm{d}t)_L$, so ergibt sich (Folie 65)
+\[
+  \boxed{\;\vect{M}=\left(\frac{\mathrm{d}\vect{L}}{\mathrm{d}t}\right)_{\!K}+\vect{\omega}\times\vect{L}\;}
+\]
+Das sind die \emph{Eulerschen Gleichungen} in vektorieller Form (Abbildung~\ref{fig:tafel-koerperfest}, benannt nach Leonhard Euler). Drehmoment $\vect{M}$, Winkelgeschwindigkeit $\vect{\omega}$ und Drehimpuls $\vect{L}$ sind im Laborsystem angegeben, und $\mathrm{d}\vect{L}/\mathrm{d}t$ im körperfesten System \zeit{0:53}.
+
+Der Dozent nannte einen Nachteil \zeit{0:54}: In der Gleichung treten Größen aus beiden Systemen auf, solche im Laborsystem ($\vect{\omega}$, $\vect{L}$) und eine im körperfesten System $(\mathrm{d}\vect{L}/\mathrm{d}t)_K$. Das gefällt ihm \enquote{noch nicht so richtig} \zeit{0:54}.
+
+Auf Folie 66 steht der Ausweg: Es ist zeigbar, dass die Eulerschen Gleichungen im körperfesten System \emph{allein} lauten
+\[
+  \boxed{\;\vect{M}=\tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}\;}
+\]
+Auf den Beweis ging der Dozent nicht ein \zeit{0:55}. Die Folie verweist auf ein Lehrbuch der Mechanik (F.~Scheck, \emph{Mechanics}, Springer 1999). Alle Größen sind dabei Komponenten im körperfesten System. Mit dieser Form wird gerechnet \zeit{0:55}.
+
+\begin{ergaenzung}
+\textbf{Warum das im Körpersystem stimmt.} Im Hauptachsensystem ist $\vect{L}=\tens{I}\vect{\omega}$ mit konstanter Matrix $\tens{I}$. Dann ist $(\mathrm{d}\vect{L}/\mathrm{d}t)_K=\tens{I}\,\dot{\vect{\omega}}$. Zudem ist $\dot{\vect{\omega}}$ in beiden Systemen gleich, denn $\vect{\omega}\times\vect{\omega}=\vect{0}$. Setzt man das in die vektorielle Form ein, entsteht die Gleichung der Folie 66. Das ist der Grund, warum man im Körpersystem rechnet: Der Tensor ist dort konstant.
+\end{ergaenzung}
+
+\section{Die Gleichungen in Komponenten}
+
+Man schreibt die Gleichung komponentenweise auf, und zwar in den Komponenten $a,b,c$ des Hauptachsensystems \zeit{1:00}. Im Hauptachsensystem ist $\vect{L}=(I_a\omega_a,\ I_b\omega_b,\ I_c\omega_c)$, und das Kreuzprodukt hat die Komponenten
+\[
+  (\vect{\omega}\times\vect{L})_a=\omega_b L_c-\omega_c L_b=(I_c-I_b)\,\omega_b\,\omega_c,
+\]
+und entsprechend für $b$ und $c$. Weil im Körpersystem der Trägheitstensor zeitlich konstant ist, braucht man keine Zeitableitungen der $I$ zu bilden \zeit{1:01}. Es ergibt sich (Tafel um 14:03 Uhr):
+\begin{align*}
+  I_a\,\dot\omega_a+(I_c-I_b)\,\omega_b\,\omega_c&=M_a,\\
+  I_b\,\dot\omega_b+(I_a-I_c)\,\omega_c\,\omega_a&=M_b,\\
+  I_c\,\dot\omega_c+(I_b-I_a)\,\omega_a\,\omega_b&=M_c .
+\end{align*}
+Das ist dieselbe Gleichung, nur in Komponenten im körperfesten System \zeit{1:02}.
+
+
+\begin{merke}
+Die drei Eulerschen Gleichungen sind im Allgemeinen \emph{gekoppelt}: Jede enthält die Winkelgeschwindigkeiten der beiden anderen Achsen. Das macht die Rechnung schwierig. Mit dieser Komponentenform wird in den folgenden Kapiteln gerechnet. Sind zwei Hauptträgheitsmomente gleich, vereinfacht sich das System stark (Kapitel~\ref{chap:kreisel}).
+\end{merke}
+
+\begin{ergaenzung}
+\textbf{Wann ist eine Drehung um eine Hauptachse stabil?} Ohne äußeres Drehmoment ($M_a=M_b=M_c=0$) dreht der Körper gleichmäßig um die Achse $a$, also $\omega_a=\Omega_0$, $\omega_b=\omega_c=0$. Gibt man kleine Störungen $\omega_b,\omega_c$ dazu, so folgt aus den Eulerschen Gleichungen in erster Ordnung
+\[
+  I_b\,\dot\omega_b=(I_c-I_a)\,\Omega_0\,\omega_c,
+  \qquad
+  I_c\,\dot\omega_c=(I_a-I_b)\,\Omega_0\,\omega_b .
+\]
+Daraus ergibt sich
+\[
+  \ddot\omega_b=\frac{(I_c-I_a)(I_a-I_b)}{I_b\,I_c}\,\Omega_0^{2}\;\omega_b .
+\]
+Das ist eine Schwingungsgleichung (stabil), wenn der Vorfaktor negativ ist, also wenn $(I_c-I_a)(I_a-I_b)<0$. Das gilt genau dann, wenn $I_a$ das größte oder das kleinste der drei Hauptträgheitsmomente ist. Ist $I_a$ das mittlere, ist der Vorfaktor positiv, und die Störung wächst exponentiell an. Das erklärt das Umkippen des Tennisschlägers um die mittlere Achse. Die Rechnung wurde mit einem Computeralgebrasystem kontrolliert.
+\end{ergaenzung}

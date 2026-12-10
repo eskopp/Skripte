@@ -1,0 +1,76 @@
+\chapter{Freie Achsen und Wuchten}
+\label{chap:wuchten}
+
+\section{Freie Achsen}
+
+Der Abschnitt 5.4.3 der Vorlesung ist kurz. Die Tafel nennt ihn \enquote{Freie Achsen}, und der Dozent kündigte dazu für die nächste Woche ein Experiment an \zeit{0:43}. Die Definition steht in einem roten Rahmen auf Folie 62:
+
+\begin{merke}
+Man nennt die Hauptträgheitsachsen $a$, $b$, $c$ eines Körpers \emph{freie Achsen}, weil sie auch ohne Lagerung im Fall der Abwesenheit eines äußeren Drehmoments raumfest sind \zeit{0:44}.
+\end{merke}
+
+Dreht man den Körper um eine solche Achse, so ist das eine \enquote{stabile Drehung}, und es \enquote{fällt kaum etwas ab} \zeit{0:44}. Das zeichnet die Hauptträgheitsachsen aus. Der Grund ist einfach: Dreht der Körper um eine Hauptachse, dann stehen im Hauptachsensystem zwei der drei Komponenten von $\vect{\omega}$ auf null, und $\vect{L}=\tens{I}\vect{\omega}$ ist parallel zu $\vect{\omega}$. Es gibt keine Nebendiagonalkopplung, die den Drehimpuls aus der Achse herauszieht.
+
+\begin{ergaenzung}
+\textbf{Stabil ist nicht gleichbedeutend mit \enquote{bleibt von selbst so}.} Ob eine kleine Störung anwächst, hängt davon ab, um welche Hauptachse gedreht wird. Dreht der Körper um die Achse des \emph{größten} oder des \emph{kleinsten} Hauptträgheitsmoments, bleibt die Bewegung bei kleinen Störungen in der Nähe. Dreht er um die Achse des \emph{mittleren} Hauptträgheitsmoments, wächst die Störung an, und der Körper kippt um. Man kann das an einem Buch oder einem Tennisschläger ausprobieren, den man um die drei Achsen wirft. Die Herleitung folgt in Kapitel~\ref{chap:euler}.
+\end{ergaenzung}
+
+\section{Statisches Wuchten}
+
+Nun kann es sein, dass eine feste Drehachse nicht durch den Schwerpunkt, den Massenmittelpunkt, geht \zeit{0:44}. Stellt man sich so einen Körper vor und lässt die Achse montieren, dann \enquote{wackelt} die Achse, und das Lager muss sie festhalten \zeit{0:44}. Das Lager muss Kräfte aufnehmen \zeit{0:45}.
+
+Man spricht von \emph{statischem Wuchten}, wenn man die Achse so legt, dass keine Kräfte auf das Drehlager wirken \zeit{0:45}. Auf Folie 63 steht:
+
+\begin{merke}
+Will man einen Körper bei fester Drehachse so rotieren lassen, dass keine Kräfte auf das Drehlager wirken, dann muss die Drehachse notwendigerweise durch den Schwerpunkt verlaufen. Man sagt, der Körper muss \emph{statisch gewuchtet} sein.
+\end{merke}
+
+\section{Dynamisches Wuchten}
+
+Die Bedingung genügt nicht. Das zeigt die Situation auf Folie 64 (Abbildung~\ref{fig:folie-wuchten}). Da sind zwei gleiche Massen $m$, die links oben und rechts unten an der Drehachse sitzen, genau wie im Beispiel der zwei Punktmassen \zeit{0:45}. Die Drehachse geht durch den Massenmittelpunkt $CM$. Trotzdem gibt es beim Drehen ein endliches Drehmoment \zeit{0:46}.
+
+\foto{folie_wuchten}{0.75}{folie-wuchten}{Folie 64: Dynamisches Wuchten. Zwei Massen $m$ im Abstand $d$ über beziehungsweise unter dem Massenmittelpunkt rotieren um die Achse $\vect{\omega}$. Die Zentrifugalkräfte $\vect{F}_\mathrm{TZ}$ ergeben das Drehmoment $M=2\,d\,F_\mathrm{TZ}$.}{13:46}
+
+Man berechnet es leicht mit den Zentrifugalkräften $\vect{F}_\mathrm{TZ}$ \zeit{0:46}. Sie liegen gegenüber, wirken in entgegengesetzte Richtungen und sind um $2d$ gegeneinander versetzt. Das Drehmoment beträgt
+\[
+  M=2\,d\,F_\mathrm{TZ} .
+\]
+Es \enquote{sucht die Drehachse zu kippen}. Das Lager, das auf der Folie gelb gezeichnet ist, muss dieses Drehmoment aufnehmen \zeit{0:46}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.1]
+    \draw[very thick] (0,-2.4) -- (0,2.4);
+    \draw[fill=yellow!70] (-0.25,2.0) rectangle (0.25,2.4);
+    \draw[fill=yellow!70] (-0.25,-2.4) rectangle (0.25,-2.0);
+    \draw[->, green!40!black, thick] (0,2.4) -- (0,3.0) node[above] {$\vect{\omega}$};
+    \fill (0,0) circle (0.06) node[right=2pt] {$CM$};
+    \coordinate (A) at (-1.6,1.0);
+    \coordinate (B) at (1.6,-1.0);
+    \fill[blue!60!black] (A) circle (0.18) node[above=3pt] {$m$};
+    \fill[blue!60!black] (B) circle (0.18) node[below=3pt] {$m$};
+    \draw[dashed, gray] (A) -- (0,1.0);
+    \draw[dashed, gray] (B) -- (0,-1.0);
+    \draw[<->, gray] (0.4,0) -- (0.4,1.0) node[midway, right] {$d$};
+    \draw[<->, gray] (-0.4,0) -- (-0.4,-1.0) node[midway, left] {$d$};
+    \draw[->, thick, red!70!black] (A) -- ++(-1.1,0) node[left] {$\vect{F}_\mathrm{TZ}$};
+    \draw[->, thick, red!70!black] (B) -- ++(1.1,0) node[right] {$\vect{F}_\mathrm{TZ}$};
+    \draw[dashed, blue!60!black] (A) -- (B);
+  \end{tikzpicture}
+  \caption{Zwei gleiche Massen sitzen auf einer Linie durch den Massenmittelpunkt, aber schräg zur Drehachse. Der Körper ist statisch gewuchtet. Die beiden Zentrifugalkräfte bilden ein Kräftepaar und wollen die Achse kippen. (Eigene Zeichnung nach Folie 64.)}
+  \label{fig:wuchten-skizze}
+\end{figure}
+
+Der Ausweg ist das \emph{dynamische Wuchten} \zeit{0:46}. Auf Folie 64 steht:
+
+\begin{merke}
+Rotiert der Körper um eine der drei Hauptträgheitsachsen, dann verschwindet das Drehmoment. Beim dynamischen Wuchten verändert man so lange die Massenverteilung, bis die Drehachse mit einer Hauptträgheitsachse übereinstimmt.
+\end{merke}
+
+Man muss dazu zusätzliche Massen anbringen, damit die Drehachse zur freien Achse, also zur Hauptachse, wird \zeit{0:46}. Das kennt man von Autoreifen \zeit{0:46}. Dort sieht man kleine Gewichtsstücke an der Felge. In der Werkstatt wird genau dieses dynamische Wuchten ausgeführt. Dann bildet die Drehachse des Rades eine Hauptdrehachse, und das Auto \enquote{rüttelt} nicht \zeit{0:47}.
+
+\begin{ergaenzung}
+\textbf{Rechenbeispiel.} Zwei Massen von je $m=50\,\mathrm{g}$ sitzen im Abstand $\rho=10\,\mathrm{cm}$ von der Drehachse und $d=5\,\mathrm{cm}$ über beziehungsweise unter dem Massenmittelpunkt, wie in Abbildung~\ref{fig:wuchten-skizze}. Die Achse dreht mit $1200$ Umdrehungen pro Minute, also $\omega=2\pi\cdot 20\,\mathrm{s^{-1}}\approx125{,}7\,\mathrm{s^{-1}}$. Jede Masse erfährt die Zentrifugalkraft $F_\mathrm{TZ}=m\,\omega^{2}\rho\approx 79\,\mathrm{N}$. Das Kräftepaar erzeugt das Drehmoment $M=2\,d\,F_\mathrm{TZ}\approx 7{,}9\,\mathrm{N\,m}$, das die Lager halten müssen. Es wächst mit dem Quadrat der Drehzahl. Verdoppelt man die Drehzahl, vervierfacht sich das Lagerdrehmoment.
+\end{ergaenzung}
+
+Der Dozent sagte, dass er zu freien Achsen und Wuchten zunächst nicht mehr sagt. Er kommt darauf zurück, sobald die Eulerschen Gleichungen behandelt sind \zeit{0:47}.
