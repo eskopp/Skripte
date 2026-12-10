@@ -8,6 +8,10 @@ Grundlagen-der-Chemie/
     skript.tex        Hauptdatei
     kapitel/          ein Kapitel je Datei
     bilder/           Fotos aus der Vorlesung (Ausschnitte)
+  2026-11-27-Bohr-Modell-und-Spektroskopie/
+    skript.tex
+    kapitel/
+    bilder/
 Experimentalphysik-1/
   2026-12-09-Rotation-um-freie-Achsen/
     skript.tex

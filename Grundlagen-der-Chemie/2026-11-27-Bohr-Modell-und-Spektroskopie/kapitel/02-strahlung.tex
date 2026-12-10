@@ -1,0 +1,166 @@
+\chapter{Relativitätstheorie, Strahlung und Lichtquanten}
+\label{chap:strahlung}
+
+Dieses Kapitel fasst mehrere Teile der Vorlesung zusammen, die zeitlich ineinander übergehen: einen Exkurs zur Relativitätstheorie (zuerst als Anwendung, später mit Kosmologie) und die Grundgrößen der elektromagnetischen Strahlung.
+
+\section{Warum Relativitätstheorie hier vorkommt}
+
+Der Dozent kam beim Vergleich mit den Satelliten auf die Relativitätstheorie \zeit{0:21}. Zur Zeit ihrer Entstehung hielt man die spezielle und die allgemeine Relativitätstheorie für ein Spezialgebiet ohne praktischen Nutzen. Niemand dachte damals an eine Anwendung \zeit{0:25}.
+
+Heute sind sehr viele Satelliten im Raum. Ein Teil davon bildet das \emph{Global Positioning System} (GPS), das im Navigationsgerät des Autos und im Telefon steckt \zeit{0:25}. Die Satelliten senden Signale, mit denen das Gerät seinen Ort bestimmt (Triangulation).
+
+Für die Genauigkeit von etwa einem Meter muss man zwei Effekte berücksichtigen \zeit{0:26}:
+
+\begin{itemize}
+  \item Die Satelliten sind weit oben und deshalb nicht mehr im vollen Schwerefeld der Erde. Die Gravitation nimmt mit dem Abstand ab.
+  \item Sie bewegen sich mit hoher Geschwindigkeit. Dadurch werden relativistische Effekte merklich.
+\end{itemize}
+
+Der Raum wird durch die Masse der Erde gekrümmt und gedehnt, und das muss man in der Rechnung berücksichtigen. Ohne die spezielle und die allgemeine Relativitätstheorie bekommt man keine genauen Ergebnisse \zeit{0:27}.
+
+\begin{ergaenzung}
+\textbf{Wie groß sind die Effekte?} Die Uhren in den GPS-Satelliten laufen für einen Beobachter auf der Erde aus zwei Gründen anders:
+\begin{itemize}
+  \item \emph{Spezielle Relativitätstheorie:} Der Satellit hat eine Bahngeschwindigkeit von rund $3{,}87\,\mathrm{km/s}$. Seine Uhr geht dadurch langsamer, und zwar um $-v^2/(2c^2)$ im Verhältnis. Das sind etwa $-7\,\mu\mathrm{s}$ pro Tag.
+  \item \emph{Allgemeine Relativitätstheorie:} In der Höhe ist die Gravitation schwächer. Die Uhr geht dadurch schneller, um etwa $+46\,\mu\mathrm{s}$ pro Tag.
+\end{itemize}
+Zusammen laufen die Uhren pro Tag um rund $38\,\mu\mathrm{s}$ zu schnell. Das passt zu den Angaben in der Literatur (etwa $38$ bis $39\,\mu\mathrm{s}$). Multipliziert man mit der Lichtgeschwindigkeit, würde sich der Ort in einem Tag um etwa $11\,\mathrm{km}$ verschieben, wenn man die Effekte nicht berücksichtigt. Die Uhren der Satelliten sind deshalb schon im Voraus so eingestellt, dass sie auf der Erde richtig gehen \cite{ashby2003}.
+\end{ergaenzung}
+
+\section{Grundlagenforschung und Anwendung}
+
+Der Dozent nahm das GPS-Beispiel zum Anlass für einen Gedanken \zeit{0:22}: Fast alle bedeutenden Entdeckungen seien aus Neugier und aus dem freien Ausprobieren entstanden, nicht aus dem Wunsch nach einem bestimmten Ergebnis. Eine wirklich neue Entwicklung komme meist von Experimenten, die niemand mit einem Zweck begonnen habe. Anwendungen kämen oft erst später und seien zu Beginn nicht absehbar \zeit{0:24}.
+
+\begin{unsicher}
+Die Passage \zeit{0:22} bis \zeit{0:25} ist im Transkript stark gestört. Mehrere Wörter sind falsch erkannt, ein Teil ergibt keinen Sinn. Ich habe nur die Hauptaussage übernommen. Eine genannte Anekdote über einen Politiker, der Grundlagenforschung kritisiert haben soll, lasse ich weg, weil ich sie nicht belegen kann.
+\end{unsicher}
+
+\section{Elektromagnetische Strahlung}
+
+Danach ging die Vorlesung zur elektromagnetischen Strahlung über. Sie ist das Werkzeug, mit dem man Informationen aus Atomen und Molekülen bekommt \zeit{0:32}. Der Zusammenhang mit dem Bohrschen Modell: Ein Elektron kann durch Energiezufuhr auf eine höhere Bahn gebracht werden. Fällt es zurück, gibt es eine bestimmte Menge Energie ab. Diese Energie kann man als Strahlung messen \zeit{0:32}.
+
+Die Strahlung wird durch drei Größen beschrieben (Tafel, Abbildung~\ref{fig:tafel-bohr}, untere Hälfte):
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Größe & Zeichen & Einheit \\
+  \midrule
+  Wellenlänge & $\lambda$ & $\mathrm{m}$ \\
+  Lichtgeschwindigkeit & $c$ & $\mathrm{m\,s^{-1}}$ \\
+  Frequenz & $\nu$ & $\mathrm{s^{-1}}=\mathrm{Hz}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Sie hängen zusammen über die Gleichung \zeit{0:48}
+\begin{equation}
+  c = \lambda\cdot\nu .
+  \label{eq:c-lambda-nu}
+\end{equation}
+Der Dozent bat, sie sich zu merken, weil man damit zwischen Frequenz und Wellenlänge umrechnet \zeit{0:48}. Man kann die Gleichung beliebig umstellen, je nachdem, was man berechnen will.
+
+\begin{ergaenzung}
+\textbf{Wellenzahl.} In der Spektroskopie gibt man statt der Wellenlänge oft die \emph{Wellenzahl} $\tilde\nu = 1/\lambda$ in $\mathrm{cm^{-1}}$ an (Anzahl der Wellen pro Zentimeter). Sie ist proportional zur Energie, denn $E = hc\tilde\nu$. Beispiel: Gelbes Licht mit $\lambda=589\nm$ hat $\tilde\nu = 1/(589\cdot10^{-7}\,\mathrm{cm})=16\,978\wz$. Auf der Folie in Abbildung~\ref{fig:alkali} sind die Linien in dieser Einheit aufgetragen.
+\end{ergaenzung}
+
+\section{Lichtgeschwindigkeit}
+
+Wenn man \enquote{Lichtgeschwindigkeit} ohne Zusatz sagt, meint man die im Vakuum \zeit{0:34}. In Materie ist Licht langsamer. Der Dozent stellte die Frage, ob es eine Geschwindigkeit oberhalb der Lichtgeschwindigkeit gibt \zeit{0:34}. Die Antwort hängt davon ab, was man meint. Er nannte drei Fälle.
+
+\subsection{Teilchen schneller als Licht in Materie}
+
+In einem Stoff, in dem sich Licht langsam ausbreitet, können Teilchen wie Elektronen schneller sein als das Licht in diesem Stoff. Das ist eine Überlichtgeschwindigkeit im Medium, aber keine oberhalb der Vakuumlichtgeschwindigkeit \zeit{0:35}.
+
+\begin{ergaenzung}
+Dieser Effekt heißt \emph{Tscherenkow-Effekt}. Ein geladenes Teilchen, das schneller als das Licht im Medium ist, sendet ein bläuliches Licht aus. Man sieht es zum Beispiel im Wasserbecken eines Kernreaktors \cite{cerenkov1937}. Dass der Dozent den Namen nannte, lässt sich aus dem Transkript nicht erkennen.
+\end{ergaenzung}
+
+\subsection{Der Lichtfleck auf dem Mond}
+
+Ein Gedankenexperiment \zeit{0:36}: Man strahlt mit einem starken Laser auf den Mond und erzeugt dort einen Lichtfleck. Schwenkt man den Laser schnell, wandert der Fleck über den Mond. Die Geschwindigkeit des Flecks kann größer sein als die Lichtgeschwindigkeit, wenn man schnell genug schwenkt, wegen der großen Entfernung \zeit{0:36}. Es wird dabei aber keine Information vom einen Punkt zum anderen übertragen \zeit{0:37}.
+
+\begin{merke}
+Die Vakuumlichtgeschwindigkeit ist die höchste Geschwindigkeit, mit der \emph{Information} übertragen werden kann. Ein wandernder Lichtfleck oder ein Schatten überträgt keine Information von Ort zu Ort und kann deshalb schneller sein.
+\end{merke}
+
+\begin{ergaenzung}
+\textbf{Wie schnell muss man schwenken?} Die Entfernung zum Mond beträgt $d\approx384\,400\,\mathrm{km}$. Der Fleck, der senkrecht zum Strahl wandert, hat die Geschwindigkeit $v=\omega d$ mit der Winkelgeschwindigkeit $\omega$ des Lasers. Er ist schneller als $c$, wenn
+\[
+  \omega > \frac{c}{d} = \frac{299\,792\,\mathrm{km/s}}{384\,400\,\mathrm{km}} \approx 0{,}78\,\mathrm{s^{-1}} \approx 45^\circ\!/\mathrm{s}.
+\]
+Man muss den Laser also mit etwa einer Achtelumdrehung pro Sekunde schwenken. Das ist leicht möglich.
+\end{ergaenzung}
+
+\subsection{Das beobachtbare Universum und die Ausdehnung des Raumes}
+
+Der dritte Fall betrifft wirklich Geschwindigkeiten oberhalb von $c$ \zeit{0:37}. Der Dozent sprach vom \enquote{Einstein-Universum}. Gemeint ist das \emph{beobachtbare Universum}, die Kugel, aus der uns Licht erreichen kann. Himmelskörper außerhalb dieser Kugel entfernen sich mit Überlichtgeschwindigkeit, ihr Licht erreicht uns nicht \zeit{0:37}. Das widerspricht der Grenzgeschwindigkeit nicht, denn die Grenze gilt nur in einem Inertialsystem für Körper, die sich im Raum bewegen \zeit{0:38}. Hier dehnt sich der \emph{Raum selbst} aus, und diese Ausdehnung unterliegt der Grenze nicht \zeit{0:39}. Je weiter weg eine Galaxie ist, desto schneller entfernt sie sich.
+
+\begin{ergaenzung}
+\textbf{Genauer gesagt.} Die Aussage \enquote{am Rand des beobachtbaren Universums verschwinden Galaxien, weil sie schneller als das Licht sind} ist vereinfacht. Zwei Dinge sind zu unterscheiden:
+\begin{itemize}
+  \item Die \emph{Hubble-Kugel} ist der Abstand, in dem die Fluchtgeschwindigkeit gleich $c$ ist. Heute liegt sie bei etwa $14$ Milliarden Lichtjahren.
+  \item Der \emph{Teilchenhorizont} ist die Grenze des beobachtbaren Universums. Er liegt heute bei etwa $46$ Milliarden Lichtjahren, also weit \emph{außerhalb} der Hubble-Kugel.
+\end{itemize}
+Wir sehen also auch Galaxien, die sich heute schneller als $c$ von uns entfernen, denn das Licht, das wir empfangen, wurde ausgesandt, als sie noch näher waren oder die Fluchtgeschwindigkeit kleiner war. Das ist ein verbreitetes Missverständnis \cite{davis2004}.
+\end{ergaenzung}
+
+\section{Raumzeit und die Zukunft des Universums}
+
+Zu den Kernaussagen der allgemeinen Relativitätstheorie gehört: Die Raumzeit ist vierdimensional und wird durch Masse gekrümmt \zeit{0:39}. Raum, Zeit und Materie bedingen einander. Ohne Materie gäbe es keinen Raum und keine Zeit. Dagegen stand die ältere Vorstellung, es gebe einen leeren Raum und die Materie bewege sich darin \zeit{0:40}. Zeit gibt es erst, wenn etwas passiert: Wo nichts geschieht, gibt es kein Davor und kein Danach \zeit{0:40}.
+
+Der Dozent entwickelte daraus zwei Gedankenspiele, die er ausdrücklich nicht als gesichert bezeichnete \zeit{0:41}:
+
+\begin{itemize}
+  \item Das Universum dehnt sich immer weiter aus, bis der Abstand zwischen zwei Elementarteilchen so groß ist wie das heutige beobachtbare Universum. Dann gäbe es keine Wechselwirkung mehr, und die Zeit stünde still.
+  \item Wahrscheinlicher sei eine Umkehr der Ausdehnung. Das hänge von der Menge an Dunkler Materie und von der kosmologischen Konstante ab \zeit{0:41}. Das Universum fiele dann in eine Singularität zusammen, aus der es entstanden sein soll. Es könnte ein zyklisches Geschehen sein, vielleicht mit Paralleluniversen \zeit{0:43}.
+\end{itemize}
+
+Dazu passt die Gleichung von Einstein \zeit{0:42}
+\begin{equation}
+  E = m\cdot c^2 .
+  \label{eq:emc2}
+\end{equation}
+Energie und Materie sind gleichwertig. Man kann Materie in Energie umwandeln, etwa bei Kernspaltung und Kernfusion, wo Materie \enquote{zerstrahlt} wird. Das erklärt die enormen Energien. Die umgekehrte Richtung, aus Energie Materie zu machen, ist schwieriger, aber nach Vorstellung des Dozenten in der Natur offenbar möglich \zeit{0:43}.
+
+Auch von zusätzlichen Dimensionen war die Rede. Manche Theorien nehmen mehr als vier an, \enquote{um bestimmte Theorien besser rechnen zu können}. Der Dozent nannte das Theorie oder auch Spekulation \zeit{0:44}.
+
+\begin{unsicher}
+Die kosmologischen Aussagen sind spekulativ, und der Dozent sagte selbst, er glaube die Theorie vom Zusammenfall nicht \zeit{0:41}. Auch eine Bemerkung zur kosmologischen Konstante (\enquote{immer wieder verändert, damit es zur Theorie passt}) ist eine persönliche Einschätzung. Das Transkript ist an diesen Stellen lückenhaft, einzelne Namen (eine \enquote{Rodeln-Matrix-Situation}) lassen sich nicht deuten. Ich habe sie weggelassen.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Stand der Forschung.} Beobachtungen an Supernovae haben Ende der 1990er Jahre gezeigt, dass sich die Ausdehnung des Universums \emph{beschleunigt} \cite{riess1998}. Man erklärt das mit der \emph{Dunklen Energie}, die in der einfachsten Form der kosmologischen Konstante entspricht. In diesem Standardmodell dehnt sich das Universum weiter aus. Ein Zusammenfall gilt als unwahrscheinlich, ist aber nicht endgültig ausgeschlossen, weil man die Natur der Dunklen Energie nicht kennt.
+
+\textbf{$E=mc^2$ und Photonen.} Ein Photon hat keine Ruhemasse. Gleichung~\eqref{eq:emc2} gilt für Teilchen in Ruhe. Für bewegte Teilchen lautet die vollständige Beziehung $E^2=(pc)^2+(m_0c^2)^2$. Für ein Photon ($m_0=0$) ergibt sich $E=pc$. Die Vorlesung nutzt die Schreibweise $E=mc^2$ mit $m=E/c^2$ als \enquote{Masse}, die der Energie entspricht (Abschnitt~\ref{sec:impuls-photon}).
+\end{ergaenzung}
+
+\section{Reisen zwischen den Sternen}
+
+Bei der Lichtgeschwindigkeit als Grenze kam der Dozent auf Science-Fiction \zeit{0:44}. Man müsse sich dort etwas einfallen lassen, um die Grenze zu überwinden:
+
+\begin{itemize}
+  \item \emph{Wurmlöcher} als Abkürzung zwischen zwei Punkten im Universum, bekannt aus Serien wie Star Trek. Ob es sie gibt, wisse man nicht \zeit{0:44}.
+  \item \emph{Generationenschiffe}: Ein großes Raumschiff, das autark funktioniert, auf dem viele Generationen leben, während es zu einer anderen Galaxie unterwegs ist \zeit{0:45}.
+  \item Eine eigene \emph{Raumblase} um das Raumschiff, in der man die Grenze umgehen soll \zeit{0:46}.
+  \item Ein \emph{Strukturintegritätsfeld}, das das Schiff bei den riesigen Beschleunigungen zusammenhält. Das sei erfunden, aber manchmal gar nicht so unklug gedacht \zeit{0:47}.
+\end{itemize}
+
+Diese Überlegungen entsprechen nicht der Realität, liegen aber manchmal nahe an den wirklichen Fakten \zeit{0:46}.
+
+\begin{ergaenzung}
+Der nächste Stern, Alpha Centauri, ist etwa $4{,}4$ Lichtjahre entfernt, das Licht braucht also $4{,}4$ Jahre. Mit der Geschwindigkeit der Raumsonde Voyager~1 ($17\,\mathrm{km/s}$) dauerte der Flug rund $77\,000$ Jahre. Die Angabe im Transkript (\enquote{Millionen Jahre}, \zeit{0:45}) ist zu hoch, wahrscheinlich ein Erkennungsfehler oder eine grobe Schätzung.
+\end{ergaenzung}
+
+\section{Lichtquanten: die Hypothese von Planck}
+
+Der Dozent stellte \emph{Max Planck} vor \zeit{0:49}. Planck erkannte um das Jahr 1900, dass ein System, das Strahlung aussendet, die Energie nicht kontinuierlich abgibt, sondern in kleinsten Energiepaketen, den \emph{Quanten} \zeit{0:49}. Man nennt sie \emph{Lichtquanten} oder \emph{Photonen} \zeit{0:51}. Die Tafel (Abbildung~\ref{fig:tafel-bohr}) hält das als Zitat fest. Die Energie eines Quants ist
+\begin{equation}
+  E = h\cdot\nu .
+  \label{eq:planck}
+\end{equation}
+Dabei ist $h = 6{,}626\cdot10^{-34}\,\mathrm{J\,s}$ das Plancksche Wirkungsquantum \zeit{0:51}. Neben Gleichung~\eqref{eq:planck} steht an der Tafel die Einstein-Gleichung~\eqref{eq:emc2}. Beide hat die Vorlesung mit einem roten Kreuzchen als besonders wichtig markiert.
+
+\begin{ergaenzung}
+\textbf{Wer hat was entdeckt?} Planck führte die Quanten 1900 für die Energie ein, die die Wand eines Hohlraums mit der Strahlung austauscht. Dass das \emph{Licht selbst} aus Quanten besteht, schlug erst Einstein 1905 vor, um den lichtelektrischen Effekt zu erklären \cite{einstein1905}. Der Name \enquote{Photon} kam später. Gleichung~\eqref{eq:planck} heißt deshalb \emph{Planck-Einstein-Beziehung}. Die automatisch erzeugte Zusammenfassung nennt sie \enquote{Plancksches Strahlungsgesetz}. Das ist falsch, denn das Strahlungsgesetz ist die Formel für die Spektralverteilung der Wärmestrahlung.
+\end{ergaenzung}
