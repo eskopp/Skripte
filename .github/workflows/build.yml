@@ -44,3 +44,21 @@ jobs:
         with:
           name: pdfs
           path: dist/*.pdf
+
+      - name: Upload the PDFs to Nextcloud
+        if: github.event_name == 'push'
+        env:
+          NEXTCLOUD_URL: ${{ secrets.NEXTCLOUD_URL }}
+          NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
+          NEXTCLOUD_APP_PASSWORD: ${{ secrets.NEXTCLOUD_APP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          base="$NEXTCLOUD_URL/remote.php/dav/files/$NEXTCLOUD_USER/Skripte"
+          # MKCOL answers 405 when the folder exists; a real error shows up in the PUT below
+          curl --silent --user "$NEXTCLOUD_USER:$NEXTCLOUD_APP_PASSWORD" -X MKCOL "$base/" > /dev/null || true
+          for pdf in dist/*.pdf; do
+            curl --fail --silent --show-error \
+              --user "$NEXTCLOUD_USER:$NEXTCLOUD_APP_PASSWORD" \
+              --upload-file "$pdf" "$base/$(basename "$pdf")"
+            echo "Uploaded $(basename "$pdf")"
+          done
