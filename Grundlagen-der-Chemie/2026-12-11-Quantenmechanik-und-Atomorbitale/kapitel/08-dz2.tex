@@ -1,0 +1,152 @@
+\chapter{Konstruktion des $3d_{z^2}$-Orbitals}
+\label{chap:dz2}
+
+\section{Was der Dozent gezeigt hat}
+\label{sec:dz2}
+
+Der Dozent wollte zeigen, \enquote{wie wir von diesen trigonometrischen Funktionen auf eine wirkliche Orbitalgestalt kommen} \zeit{0:54}. Er wählte das $3d_{z^2}$-Orbital, \enquote{einfach deswegen, weil sie so schön aussehen}, es sei \enquote{das bekannteste} \zeit{0:51}. Der Winkelanteil ist nach der Tafel
+\begin{equation}
+  f(\theta)=5\cdot\bigl(3\cos^2\theta-1\bigr).
+  \label{eq:fdz2}
+\end{equation}
+Die Zahl $5$ ist \enquote{der Maßstabsfaktor} \zeit{0:54}. Dann ging er so vor:
+\begin{enumerate}
+  \item Er rechnete für eine Reihe von Winkeln $\theta$ den Wert $r=f(\theta)$ aus (Wertetabelle, Abbildung~\ref{fig:tafel-dz2}).
+  \item Er trug die Werte in ein Polarkoordinatensystem ein: Zu jedem Winkel zeichnete er einen Strahl der Länge $\abs{r}$ \zeit{0:58} (Abbildung~\ref{fig:polar-dz2}).
+  \item Er spiegelte das Bild an den Achsen \zeit{0:58} und gab \enquote{das vollständige Orbital} zusammen \zeit{1:01}.
+  \item Er las die Vorzeichen ab: Der Ring ist negativ, oben und unten ist es positiv \zeit{1:01}.
+\end{enumerate}
+
+\foto{tafel_3dz2.jpg}{0.9}{Die Tafel mit der Wertetabelle des $3d_{z^2}$-Orbitals: oben $5\cdot(3\cos^2\Theta-1)$, links die Quantenzahlen für $n=3$, in der Mitte die Werte für $\Theta=0$ bis $54$ Grad, rechts für $60$ bis $90$ Grad.\label{fig:tafel-dz2}}{10:08}
+
+\foto{folie_polar.jpg}{0.8}{Folie: das fertige Polardiagramm der Funktion mit Plus und Minus. Rot gezeichnet: die oberen und unteren Lappen mit Plus, die beiden schmalen seitlichen Lappen mit Minus. Gradzahlen am Rand.\label{fig:polar-dz2}}{10:09}
+
+\begin{wichtig}{Dozent: Aufnahme \zeit{1:02}: \enquote{Außerdem wird niemand verlangen, dass Sie es ausrechnen} (Transkript lückenhaft), \enquote{Aber ich werde es eh nie machen.} Meine Mitschrift hat neben der Wertetabelle einen Vermerk mit Smiley, sinngemäß: kommt laut Dozent nicht in der Prüfung dran. Beides gilt für das \emph{Ausrechnen} der Tabelle, nicht für die Aussage, dass die Form aus dem Winkelanteil folgt.}
+\textbf{Das Ausrechnen einer solchen Wertetabelle und das Zeichnen des Orbitals daraus ist nicht Prüfungsstoff.} Was man verstehen soll \zeit{1:02}: wie man aus dem Produktansatz und den trigonometrischen Funktionen zu einer Orbitalgestalt kommt. Der Maßstabsfaktor spielt keine Rolle, \enquote{man kann genauso gut 2 nehmen}, denn die äußere Kontur eines Orbitals setzt immer die Beschränkung auf einen bestimmten Prozentsatz der Aufenthaltswahrscheinlichkeit voraus \zeit{1:03}.
+\end{wichtig}
+
+\section{Die Wertetabelle: Original und Nachrechnung}
+
+Die Tabelle der Tafel (Abbildung~\ref{fig:tafel-dz2}), ergänzt durch die exakten Werte von $f(\theta)=5\,(3\cos^2\theta-1)$. Ich habe jeden Wert nachgerechnet.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}rrrrl@{}}
+  \toprule
+  $\theta$ & $\cos^2\theta$ & $f(\theta)$ exakt & Tafel $r$ & Bemerkung \\
+  \midrule
+  $0^\circ$ & $1{,}0000$ & $10{,}000$ & $10$ & \\
+  $10^\circ$ & $0{,}9698$ & $9{,}548$ & $9{,}5$ & Tafel auf halbe Einheiten gerundet \\
+  $20^\circ$ & $0{,}8830$ & $8{,}245$ & $8{,}25$ & \\
+  $30^\circ$ & $0{,}7500$ & $6{,}250$ & $6{,}25$ & \\
+  $40^\circ$ & $0{,}5868$ & $3{,}802$ & $3{,}8$ & \\
+  $50^\circ$ & $0{,}4132$ & $1{,}198$ & $1{,}2$ & \\
+  $54^\circ$ & $0{,}3455$ & $0{,}182$ & $0$ & nicht null, nur nahe null \\
+  $54{,}74^\circ$ & $0{,}3333$ & $0{,}000$ & fehlt & Nullstelle (Abschnitt unten) \\
+  $60^\circ$ & $0{,}2500$ & $-1{,}250$ & $-1{,}25$ & \\
+  $70^\circ$ & $0{,}1170$ & $-3{,}245$ & $-3{,}25$ & \\
+  $80^\circ$ & $0{,}0302$ & $-4{,}548$ & $-4{,}5$ & Tafel abgerundet, genauer $-4{,}55$ \\
+  $90^\circ$ & $0{,}0000$ & $-5{,}000$ & $-5$ & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Das Ergebnis der Nachrechnung:
+\begin{itemize}
+  \item Alle Werte der Tafel stimmen im Rahmen der Rundung. Die Tafelwerte sind teils auf $0{,}25$ oder $0{,}5$ gerundet.
+  \item Bei $54^\circ$ steht an der Tafel genau $0$. Der Dozent sagt dazu: \enquote{Da wäre das nämlich 0} \zeit{0:56}. Das stimmt nur gerundet, denn der Funktionswert ist $0{,}182$. Die echte Nullstelle liegt bei $54{,}7356^\circ$.
+  \item In meiner Mitschrift steht bei $90^\circ$ der Wert $-5{,}5$ statt $-5$. Das ist ein Schreibfehler von mir, die Tafel hat $-5$.
+\end{itemize}
+
+\begin{ergaenzung}
+\textbf{Die Nullstellen exakt.} $f(\theta)=0$ bedeutet $3\cos^2\theta=1$, also $\cos\theta=\pm\dfrac1{\sqrt3}$. Im Bereich $0^\circ\le\theta\le180^\circ$ gibt es zwei Lösungen:
+\begin{equation}
+  \theta_1=\arccos\frac1{\sqrt3}=\arctan\sqrt2\approx54{,}7356^\circ,\qquad
+  \theta_2=180^\circ-\theta_1\approx125{,}2644^\circ.
+  \label{eq:magic}
+\end{equation}
+Die Umformung mit dem Arkustangens folgt aus $\tan^2\theta_1=\dfrac{1-\cos^2\theta_1}{\cos^2\theta_1}=\dfrac{2/3}{1/3}=2$. Der Winkel $54{,}7356^\circ$ ist der \enquote{magische Winkel}. Er kommt in der Physik an vielen Stellen vor, etwa in der Festkörper-NMR.
+\end{ergaenzung}
+
+\section{Das Polardiagramm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  % Gitter
+  \foreach \rr in {2.5,5,7.5,10} \draw[gray!50] (0,0) circle (\rr);
+  \foreach \t in {0,30,...,330} \draw[gray!50] (0,0) -- ({10.6*sin(\t)},{10.6*cos(\t)});
+  % Flächen: positive Lappen (oben/unten)
+  \fill[rotvz!30] plot[domain=-54.7356:54.7356, samples=80] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[rotvz!30] plot[domain=125.2644:234.7356, samples=80] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  % negative Lappen (Ring im Schnitt)
+  \fill[blauvz!30] plot[domain=54.7356:125.2644, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[blauvz!30] plot[domain=-125.2644:-54.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \draw[rotvz!80!black, thick, domain=-54.7356:54.7356, samples=80] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  \draw[rotvz!80!black, thick, domain=125.2644:234.7356, samples=80] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  \draw[blauvz!80!black, thick, domain=54.7356:125.2644, samples=60] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  \draw[blauvz!80!black, thick, domain=-125.2644:-54.7356, samples=60] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  % Achsen
+  \draw[->] (0,-11) -- (0,11.6) node[above] {$z$};
+  \draw[->] (-11,0) -- (11.6,0) node[right] {$x$};
+  % Knotenlinien (Kegel)
+  \draw[dashed, thick] (0,0) -- ({11*sin(54.7356)},{11*cos(54.7356)}) node[right] {\scriptsize $54{,}74^\circ$};
+  \draw[dashed, thick] (0,0) -- ({-11*sin(54.7356)},{11*cos(54.7356)});
+  \draw[dashed, thick] (0,0) -- ({11*sin(54.7356)},{-11*cos(54.7356)});
+  \draw[dashed, thick] (0,0) -- ({-11*sin(54.7356)},{-11*cos(54.7356)});
+  % Punkte der Wertetabelle
+  \foreach \t in {0,10,20,30,40,50} {
+    \pgfmathsetmacro{\rr}{abs(5*(3*(cos(\t))^2-1))}
+    \fill[rotvz!80!black] ({\rr*sin(\t)},{\rr*cos(\t)}) circle (3.5pt);
+    \fill[rotvz!80!black] ({-\rr*sin(\t)},{\rr*cos(\t)}) circle (3.5pt);
+  }
+  \foreach \t in {60,70,80,90} {
+    \pgfmathsetmacro{\rr}{abs(5*(3*(cos(\t))^2-1))}
+    \fill[blauvz!80!black] ({\rr*sin(\t)},{\rr*cos(\t)}) circle (3.5pt);
+    \fill[blauvz!80!black] ({-\rr*sin(\t)},{\rr*cos(\t)}) circle (3.5pt);
+  }
+  \node[rotvz!80!black] at (1.9,6.0) {$+$}; \node[rotvz!80!black] at (1.9,-6.0) {$+$};
+  \node[blauvz!80!black] at (4.5,0.9) {$-$}; \node[blauvz!80!black] at (-4.5,0.9) {$-$};
+  \node[font=\scriptsize,right] at (10.4,0.4) {$r=5$};
+  \node[font=\scriptsize,right] at (0.3,10.4) {$r=10$};
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: Polardiagramm von $f(\theta)=5\,(3\cos^2\theta-1)$ in einer Ebene, die die $z$-Achse enthält. Der Abstand vom Ursprung ist der \emph{Betrag} $\abs{f(\theta)}$, die Farbe das \emph{Vorzeichen} (rot positiv, blau negativ). Die Punkte sind die Werte der Wertetabelle. Die gestrichelten Linien sind die Nullstellen bei $54{,}74^\circ$ und $125{,}26^\circ$ (jeweils zur positiven und negativen $x$-Seite). Es ist ein Schnitt, nicht die räumliche Form.}
+\end{center}
+
+\textbf{Warum man nur einen Teil rechnen muss.} Die Funktion hängt nur von $\cos^2\theta$ ab. Deshalb ist $f(-\theta)=f(\theta)$ und $f(180^\circ-\theta)=f(\theta)$: Das Bild ist spiegelsymmetrisch zur $z$-Achse und zur $xy$-Ebene. Der Dozent rechnete nur $0^\circ$ bis $90^\circ$ aus und spiegelte den Rest \zeit{0:58}. Die Funktion hängt außerdem nicht vom Winkel $\varphi$ ab, das $d_{z^2}$-Orbital ist \emph{rotationssymmetrisch um die $z$-Achse}.
+
+\section{Vom Schnitt zum Körper: Rotation um die $z$-Achse}
+
+Weil $f$ nicht von $\varphi$ abhängt, entsteht die räumliche Form durch Drehen des Schnitts um die $z$-Achse:
+\begin{itemize}
+  \item Die beiden positiven Lappen oben und unten werden zu zwei \textbf{Keulen} (Rotationskörper) entlang der $z$-Achse.
+  \item Die beiden schmalen negativen Lappen links und rechts werden zu einem \textbf{Ring} (Torus) in der $xy$-Ebene um die $z$-Achse. Das ist der \enquote{Saturnring} des Dozenten.
+\end{itemize}
+Die Nullstellen bei $54{,}7356^\circ$ und $125{,}2644^\circ$ werden dabei zu zwei \textbf{Kegeln}, die Keulen und Ring trennen (Kapitel~\ref{chap:knoten}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  % Keulen als Rotationskörper (Seitenansicht)
+  \fill[rotvz!30] plot[domain=-54.7356:54.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[rotvz!30] plot[domain=125.2644:234.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \draw[rotvz!80!black, thick, domain=-54.7356:54.7356, samples=60] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  \draw[rotvz!80!black, thick, domain=125.2644:234.7356, samples=60] plot ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)});
+  % Ringes in der xy-Ebene als Ellipse (schräg gesehen)
+  \draw[blauvz!80!black, very thick] (0,0) ellipse (4.4 and 1.3);
+  \draw[blauvz!80!black, thick] (0,0) ellipse (5.2 and 1.7);
+  \draw[blauvz!80!black, thick] (0,0) ellipse (3.6 and 0.9);
+  % Achse und Pfeil der Drehung
+  \draw[->] (0,-11) -- (0,11.6) node[above] {$z$};
+  \draw[->, thick, gray] (3.3,8.6) arc (-30:-150:3.3 and 1.0) ;
+  \node[gray] at (0,10.3) {\scriptsize Drehung um $z$};
+  \node[rotvz!80!black] at (2.2,6.5) {$+$};
+  \node[blauvz!80!black] at (6.2,-1.9) {$-$ (Ring)};
+\end{tikzpicture}
+\captionof{figure}{Eigene Skizze: Aus dem Schnitt der vorigen Abbildung entsteht durch Drehen um die $z$-Achse eine Form aus zwei Keulen (rot, $+$) und einem Ring um die Mitte (blau, $-$). Der Ring ist nur angedeutet, nicht maßstäblich.}
+\end{center}
+
+Das passt zum Modell im Hörsaal (Abbildung~\ref{fig:modell-pult}, das gelbe Modell auf dem grauen Sockel) und zur Aussage des Dozenten, solche Modelle seien Rotationskörper und könnten auf der Drehbank hergestellt werden \zeit{0:02}.
+
+\begin{achtung}
+\textbf{Ein Polarplot der Winkelfunktion ist keine 97-Prozent-Wahrscheinlichkeitskontur.} Das Polardiagramm zeigt nur $\abs{f(\theta)}$, also die Abhängigkeit von der \emph{Richtung}. Die Wahrscheinlichkeitsdichte ist $\abs{\psi}^2=R_{32}(r)^2\,\abs{Y}^2$ und hängt auch vom Abstand $r$ ab (Abschnitt~\ref{sec:97}). Eine echte Kontur ist die Fläche, die 97\,\% der Aufenthaltswahrscheinlichkeit einschließt. Sie ist \emph{dicker} und hat andere Proportionen als das Polardiagramm, weil das Quadrat der Funktion und der Radialteil eingehen. Auch deshalb ist der \enquote{Maßstabsfaktor} egal. Das Polardiagramm der Vorlesung gibt die richtigen Winkel, die Nullstellen und die Vorzeichen wieder, aber nicht die Größe des Orbitals.
+\end{achtung}

@@ -1,0 +1,134 @@
+\chapter{Die Quantenzahlen}
+\label{chap:quantenzahlen}
+
+Der Dozent schrieb die Quantenzahlen \enquote{nochmal ganz eindeutig} an, \enquote{weil das eben auch große Wichtigkeit hat} \zeit{0:38}. Die Tafel zeigt zunächst eine Tabelle mit den Spalten $n$, $l$, $m$ (Abbildung~\ref{fig:tafel-gesamt}) und später die Fortsetzung für $n=3$ (Abbildung~\ref{fig:tafel-n3}).
+
+\foto{tafel_gesamt.jpg}{0.95}{Die Tafel um \zeit{0:44}: oben die Winkelfunktionen und das Kundtsche Rohr, unten die dreidimensionale Schrödinger-Gleichung, die Tabelle \enquote{Quantenzahlen} (bis $n=2$, $l=1$) und rechts die Erklärung der drei Zahlen.\label{fig:tafel-gesamt}}{9:54}
+
+\foto{tafel_quantenzahlen_n3.jpg}{0.8}{Fortsetzung der Tabelle für $n=3$ mit $l=0,1,2$ und den Werten von $m$.\label{fig:tafel-n3}}{9:57}
+
+\begin{wichtig}{Dozent: Aufnahme \zeit{0:47}: \enquote{Diese Quantenzahlen-Geschichte, die müssten Sie schon auch wissen. Ja, das ist schon eine wichtige Geschichte.} An der Tafel ist die Tabelle ohne Rahmen und ohne Kreuz (Abbildung~\ref{fig:tafel-gesamt}). Eigene Mitschrift: die Tabelle mit schwarzem Kreuz im Kreis, in der Zeile $n=2$, $l=1$ die Werte $-1,0,+1$ gelb markiert.}
+\textbf{Tafel:}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccc}
+  \toprule
+  $n$ & $l$ & $m$ \\
+  \midrule
+  1 & 0 & 0 \\
+  2 & 0 & 0 \\
+  2 & 1 & $-1,\;0,\;+1$ \\
+  3 & 0 & 0 \\
+  3 & 1 & $-1,\;0,\;+1$ \\
+  3 & 2 & $-2,\,-1,\;0,\;+1,\,+2$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item $n$ = \textbf{Hauptquantenzahl} (Größe, Anzahl der Knotenflächen),
+  \item $l$ = \textbf{Nebenquantenzahl} (Orbitalsymmetrie),
+  \item $m$ = \textbf{Magnetquantenzahl} (Orbitalausrichtung).
+\end{itemize}
+\end{wichtig}
+
+\begin{achtung}
+Die Klammer \enquote{Anzahl der Knotenflächen} hinter $n$ stimmt so nicht. Die \emph{Gesamtzahl} der Knotenflächen ist $n-1$, die der radialen Knoten $n-l-1$ (Kapitel~\ref{chap:knoten}). Die Zahl $n$ selbst ist keine Anzahl von Knotenflächen. Meine Mitschrift hat an dieser Stelle den Zusatz \enquote{Anzahl d. inneren Knotenfl.} und übernimmt damit dieselbe Ungenauigkeit.
+\end{achtung}
+
+\section{Die Regeln für die erlaubten Werte}
+\label{sec:quanten-regeln}
+
+Der Dozent erklärte die Regeln am Beispiel, ohne sie als Formel hinzuschreiben \zeit{0:40} bis \zeit{0:47}:
+
+\begin{itemize}
+  \item Für $n=1$ gibt es nur $l=0$ und nur $m=0$. Das Orbital ist kugelsymmetrisch \zeit{0:40}.
+  \item Für $n=2$ gibt es $l=0$ (wieder ein s-Orbital, \enquote{es gibt auch s-Orbitale in der zweiten Achterperiode}) und $l=1$ mit den drei Magnetquantenzahlen $-1$, $0$, $+1$ \zeit{0:42}. Diese drei sind die drei p-Orbitale, die man an den Modellen sieht.
+  \item Für $n=3$ kommt $l=2$ hinzu, mit den fünf Werten $-2,\,-1,\,0,\,+1,\,+2$ \zeit{0:44}. Das sind die fünf d-Orbitale.
+  \item Man könne die Regeln so weiterführen, auch für f-Orbitale mit $n=4$, \enquote{dann haben Sie entsprechende Merkwürdigkeiten} \zeit{0:46}.
+  \item Je größer die Hauptquantenzahl, desto vielfältiger werden die möglichen Aufenthaltsräume der Elektronen \zeit{0:47}.
+\end{itemize}
+
+\textbf{Die Regeln als Formeln:}
+\begin{equation}
+  n=1,2,3,\dots\qquad
+  l=0,1,\dots,n-1\qquad
+  m=-l,\,-l+1,\dots,\,0,\dots,\,l-1,\,l .
+  \label{eq:regeln}
+\end{equation}
+Zu jedem $l$ gibt es $2l+1$ Werte von $m$, also $2l+1$ Orbitale. Zu jedem $n$ gibt es damit
+\begin{equation}
+  \sum_{l=0}^{n-1}(2l+1)=n^2
+  \label{eq:n2}
+\end{equation}
+Orbitale. Die Summe $1+3+5+\dots+(2n-1)$ ist die Summe der ersten $n$ ungeraden Zahlen und ergibt $n^2$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}cccp{2.4cm}cp{4.5cm}@{}}
+  \toprule
+  $n$ & $l$ & Name & $m$ & Zahl der Orbitale & Orbitalsymmetrie (Tafel, Foto) \\
+  \midrule
+  1 & 0 & 1s & $0$ & 1 & kugelsymmetrisch \\
+  \midrule
+  2 & 0 & 2s & $0$ & 1 & kugelsymmetrisch \\
+  2 & 1 & 2p & $-1,0,+1$ & 3 & hantelförmig \\
+  \midrule
+  3 & 0 & 3s & $0$ & 1 & kugelsymmetrisch \\
+  3 & 1 & 3p & $-1,0,+1$ & 3 & hantelförmig \\
+  3 & 2 & 3d & $-2,-1,0,+1,+2$ & 5 & vier Lappen oder Keule mit Ring (Kapitel~\ref{chap:formen}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Anzahl der Orbitale je Schale:} $n=1$: 1; $n=2$: $1+3=4$; $n=3$: $1+3+5=9$. Das entspricht $n^2=1,\,4,\,9$.
+
+\begin{ergaenzung}
+Die Buchstaben s, p, d, f stehen für $l=0,1,2,3$. Sie stammen aus der Spektroskopie (sharp, principal, diffuse, fundamental). Danach geht es alphabetisch weiter: g für $l=4$ und so fort. Die Namen eines Orbitals setzen sich aus $n$ und dem Buchstaben für $l$ zusammen (zum Beispiel $3d$ für $n=3$, $l=2$).
+\end{ergaenzung}
+
+\section{Der Spin}
+
+Der Dozent sprach den Spin an \zeit{0:40}: Die Spinquantenzahl, \enquote{die vierte}, ergebe sich nicht aus den übrigen Quantenzahlen, sondern sei durch Beobachtung gefunden worden. Sie entspreche dem Pauli-Verbot: Es gibt nur zwei Spinzustände, Spin hoch und Spin runter, deshalb passen in ein Orbital zwei Elektronen.
+
+\begin{ergaenzung}
+Die Spinquantenzahl hat für das Elektron die Werte $m_s=+\tfrac12$ und $m_s=-\tfrac12$. Das Pauli-Prinzip besagt, dass zwei Elektronen eines Atoms nicht in allen vier Quantenzahlen $n,l,m,m_s$ übereinstimmen dürfen. In ein Orbital passen deshalb höchstens zwei Elektronen mit entgegengesetztem Spin. In eine Schale mit der Hauptquantenzahl $n$ passen $2n^2$ Elektronen: 2, 8, 18 für $n=1,2,3$.
+\end{ergaenzung}
+
+\section{Warum $p_x$ und $p_y$ keine einzelne Magnetquantenzahl haben}
+\label{sec:reell-komplex}
+
+Die Tafel ordnet den drei Werten $m=-1,0,+1$ die drei Ausrichtungen der p-Orbitale zu \zeit{0:42}. Das ist eine Vereinfachung, die man kennen sollte.
+
+\begin{ergaenzung}
+Die Lösungen der Winkelgleichung sind die komplexen Kugelflächenfunktionen $Y_l^m\propto\Theta_l^{\abs m}(\theta)\,\eu^{\iu m\varphi}$ (Abschnitt~\ref{sec:phi-gleichung}). Sie haben eine \emph{feste} Magnetquantenzahl $m$ (der Drehimpuls um die $z$-Achse ist $m\hbar$). Das $p_z$-Orbital ist eine solche Funktion: $p_z\propto\cos\theta\propto Y_1^0$, also $m=0$.
+
+Die Orbitale $p_x$ und $p_y$ auf der Tafel sind dagegen \emph{reelle Linearkombinationen} von $Y_1^{+1}$ und $Y_1^{-1}$:
+\begin{equation}
+  p_x=\frac{Y_1^{-1}-Y_1^{+1}}{\sqrt2}\propto\sin\theta\cos\varphi,\qquad
+  p_y=\frac{\iu\,\bigl(Y_1^{-1}+Y_1^{+1}\bigr)}{\sqrt2}\propto\sin\theta\sin\varphi .
+  \label{eq:px-py}
+\end{equation}
+Weil $Y_1^{+1}$ und $Y_1^{-1}$ zur selben Energie gehören, ist jede Linearkombination wieder eine Lösung der Schrödinger-Gleichung. Man nimmt die reellen, weil sie sich als Hanteln entlang der $x$- und $y$-Achse zeichnen lassen. Sie haben aber \emph{kein scharfes} $m$: Wendet man den Operator $\hat L_z=-\iu\hbar\,\partial/\partial\varphi$ auf $\cos\varphi$ an, entsteht $\iu\hbar\sin\varphi$. Das ist ein Vielfaches des $p_y$-Winkelanteils und kein Vielfaches des $p_x$-Winkelanteils. Das $p_x$-Orbital ist deshalb keine Eigenfunktion von $\hat L_z$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  reelles Orbital & Magnetquantenzahl(en) $m$ & Eigenschaft \\
+  \midrule
+  $p_z$ & $0$ & eindeutig \\
+  $p_x$, $p_y$ & $+1$ und $-1$ gemischt & Linearkombination \\
+  $d_{z^2}$ & $0$ & eindeutig \\
+  $d_{xz}$, $d_{yz}$ & $+1$ und $-1$ gemischt & Linearkombination \\
+  $d_{xy}$, $d_{x^2-y^2}$ & $+2$ und $-2$ gemischt & Linearkombination \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Die Zuordnung \enquote{ein Wert von $m$, ein Orbital} aus der Tafel gilt also nur für die Zahl der Orbitale, nicht für ihre Benennung nach den Achsen.
+\end{ergaenzung}
+
+\begin{merke}
+\textbf{Eigene Empfehlung.} Wenn du die Quantenzahlen übst, rechne zuerst die Zahl der Orbitale nach den Regeln~\eqref{eq:regeln} und~\eqref{eq:n2}. Die Zuordnung zu den Modellen (drei p-Hanteln, fünf d-Orbitale) merkst du dir später über die Form.
+\end{merke}

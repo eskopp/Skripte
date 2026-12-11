@@ -1,0 +1,195 @@
+\chapter{Die Formen der Atomorbitale}
+\label{chap:formen}
+
+\section{Die Winkelfunktionen von der Tafel}
+\label{sec:winkelfunktionen}
+
+Der Dozent sagte, dass der winkelabhängige Anteil \enquote{trigonometrische Funktionen} sind \zeit{0:08}. Er machte \enquote{eine kleine Tabelle}, \enquote{für die p- und für die d-Orbitale} \zeit{0:08} (Abbildung~\ref{fig:tafel-winkel}). Dabei schrieb er den Faktor $N$ vor jede Funktion und erklärte: \enquote{$N$ ist nur ein Maßstabsfaktor} \zeit{0:09}. Beim $d_{yz}$-Orbital verschrieb er sich und korrigierte beim Anschreiben, es müsse \enquote{Kosinus} heißen \zeit{0:11}.
+
+\foto{tafel_winkelanteile.jpg}{0.95}{Die Tafel mit den Winkelfunktionen der p- und d-Orbitale. Links: s (kugelsymmetrisch) und $p_x$, $p_y$, $p_z$. Mitte: $d_{xz}$, $d_{yz}$, $d_{xy}$. Rechts: $d_{x^2-y^2}$ und $d_{z^2}$.\label{fig:tafel-winkel}}{9:25}
+
+\begin{wichtig}{Dozent: Aufnahme \zeit{0:48}: \enquote{Vielleicht wäre es gut zu wissen, dass es trigonometrische Funktionen sind, aber welche, das müssen Sie nicht auswendig wissen, zumindest nicht in meiner Prüfung.} Das ist \emph{keine} Hervorhebung der Funktionen, sondern die ausdrückliche Aussage, dass man sie nicht lernen muss. Eigene Mitschrift: die Funktionen sind abgeschrieben und mit einer Klammer zusammengefasst, ohne Kreuz oder Markierung.}
+\textbf{Man muss wissen, dass die Winkelanteile der Orbitale trigonometrische Funktionen sind. Man muss \emph{nicht} wissen, welche.}
+
+Die Tafel (mit dem Maßstabsfaktor $N$):
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+  \toprule
+  s: & kugelsymmetrisch & $d_{xz}$: & $N\cdot\sin\Theta\cdot\cos\Theta\cdot\cos\Phi$ \\
+  $p_x$: & $N\cdot\sin\Theta\cdot\cos\Phi$ & $d_{yz}$: & $N\cdot\sin\Theta\cdot\cos\Theta\cdot\sin\Phi$ \\
+  $p_y$: & $N\cdot\sin\Theta\cdot\sin\Phi$ & $d_{xy}$: & $N\cdot\sin^2\Theta\cdot\sin2\Phi$ \\
+  $p_z$: & $N\cdot\cos\Theta$ & $d_{x^2-y^2}$: & $N\cdot\sin^2\Theta\cdot\cos2\Phi$ \\
+   &  & $d_{z^2}$: & $N\cdot(3\cos^2\Theta-1)$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{wichtig}
+
+Zum Zeichnen eines Orbitals aus einer solchen Funktion sagte der Dozent später, er werde es \enquote{eh nie machen} \zeit{1:02} (das Transkript ist an dieser Stelle lückenhaft). Das Zeichnen steht in Kapitel~\ref{chap:dz2}.
+
+\begin{achtung}
+\textbf{Schreibfehler in meiner Mitschrift.} Ich habe die Tafel an zwei Stellen falsch abgeschrieben: Bei $p_z$ steht $N\cdot\cos\Phi$ statt $N\cdot\cos\Theta$, und bei $d_{xz}$ steht $\sin\Phi$ statt $\sin\Theta$. Die Tafel (Abbildung~\ref{fig:tafel-winkel}) ist an diesen Stellen richtig. Alle Funktionen der Tafel stimmen mathematisch (siehe unten).
+\end{achtung}
+
+\begin{ergaenzung}
+\textbf{Prüfung der Tafelfunktionen.} Ich habe jede Funktion der Tafel eingesetzt und gezeigt: Sie ist eine Eigenfunktion des Winkelanteils $\hat\Lambda^2$ aus Gleichung~\eqref{eq:lambda} mit dem Eigenwert $l(l+1)$, nämlich $2$ für die p-Funktionen und $6$ für die d-Funktionen. Sie sind also tatsächlich Lösungen der Winkelgleichung~\eqref{eq:winkel-gl}.
+
+Die Funktionen tragen ihre Namen zu Recht. Mit $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$ gilt:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  Orbital & Winkelfunktion & kartesisch & Normierung $N$ & Eigenwert $l(l+1)$ \\
+  \midrule
+  $p_x$ & $\sin\theta\cos\varphi$ & $x/r$ & $\sqrt{3/4\pi}$ & 2 \\
+  $p_y$ & $\sin\theta\sin\varphi$ & $y/r$ & $\sqrt{3/4\pi}$ & 2 \\
+  $p_z$ & $\cos\theta$ & $z/r$ & $\sqrt{3/4\pi}$ & 2 \\
+  $d_{xz}$ & $\sin\theta\cos\theta\cos\varphi$ & $xz/r^2$ & $\sqrt{15/4\pi}$ & 6 \\
+  $d_{yz}$ & $\sin\theta\cos\theta\sin\varphi$ & $yz/r^2$ & $\sqrt{15/4\pi}$ & 6 \\
+  $d_{xy}$ & $\sin^2\theta\sin2\varphi$ & $2xy/r^2$ & $\sqrt{15/16\pi}$ & 6 \\
+  $d_{x^2-y^2}$ & $\sin^2\theta\cos2\varphi$ & $(x^2-y^2)/r^2$ & $\sqrt{15/16\pi}$ & 6 \\
+  $d_{z^2}$ & $3\cos^2\theta-1$ & $(2z^2-x^2-y^2)/r^2$ & $\sqrt{5/16\pi}$ & 6 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Die Normierung $N$ ist so gewählt, dass das Integral von $\abs{N\,f}^2$ über die Einheitskugel gleich eins ist ($\int\abs{Y}^2\,\sin\theta\,\dif\theta\,\dif\varphi=1$). Ich habe es für alle Funktionen nachgerechnet. Der \enquote{Maßstabsfaktor} der Tafel ist also genau diese Normierungskonstante. Sie ist für jedes Orbital eine andere Zahl. Sie legt den Maßstab fest, ändert aber nichts an der Form und den Vorzeichen. Der Dozent nimmt später für das $d_{z^2}$-Orbital die Zahl $5$ (Abschnitt~\ref{sec:dz2}). Das ist die Wahl eines praktischen Maßstabs für die Zeichnung und keine Normierung.
+\end{ergaenzung}
+
+\section{Eigene Zeichnungen der Winkelfunktionen}
+
+Der Dozent sagte \zeit{0:48}, dass man sich die Orbitale mit der Aufenthaltswahrscheinlichkeit \enquote{visualisieren} könne. Die folgende Abbildung zeigt einfachere Bilder: den Betrag der Winkelfunktion als Abstand vom Ursprung, also einen Polarplot (Kapitel~\ref{chap:koordinaten}). Rot ist ein positives Vorzeichen der Funktion, blau ein negatives.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % s
+  \begin{scope}
+    \fill[rotvz!30] (0,0) circle (1.0);
+    \draw[rotvz!80!black, thick] (0,0) circle (1.0);
+    \draw[gray] (-1.3,0) -- (1.3,0); \draw[gray] (0,-1.3) -- (0,1.3);
+    \node at (0,-1.7) {s};
+    \node[font=\scriptsize] at (0,-2.05) {$Y=\mathrm{konst.}$};
+  \end{scope}
+  % pz (Schnitt in der xz-Ebene)
+  \begin{scope}[xshift=3.2cm]
+    \fill[rotvz!30] plot[domain=-90:90, samples=60] ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)}) -- cycle;
+    \fill[blauvz!30] plot[domain=90:270, samples=60] ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)}) -- cycle;
+    \draw[rotvz!80!black, thick, domain=-90:90, samples=60] plot ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)});
+    \draw[blauvz!80!black, thick, domain=90:270, samples=60] plot ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)});
+    \draw[gray] (-1.3,0) -- (1.3,0); \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $z$};
+    \node[font=\small] at (0.55,1.05) {$+$}; \node[font=\small] at (0.55,-1.05) {$-$};
+    \node at (0,-2.45) {$p_z$ (Schnitt $xz$)};
+    \node[font=\scriptsize] at (0,-2.8) {$Y\propto\cos\theta$};
+  \end{scope}
+  % dxy (xy-Ebene)
+  \begin{scope}[xshift=6.7cm]
+    \foreach \a/\c in {0/rotvz, 90/blauvz, 180/rotvz, 270/blauvz} {
+      \fill[\c!30] plot[domain=\a:\a+90, samples=50] ({1.9*abs(sin(2*\x))*cos(\x)},{1.9*abs(sin(2*\x))*sin(\x)}) -- cycle;
+      \draw[\c!80!black, thick, domain=\a:\a+90, samples=50] plot ({1.9*abs(sin(2*\x))*cos(\x)},{1.9*abs(sin(2*\x))*sin(\x)});
+    }
+    \draw[gray] (-2.1,0) -- (2.1,0) node[right] {\scriptsize $x$}; \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $y$};
+    \node[font=\small] at (1.05,1.05) {$+$}; \node[font=\small] at (-1.05,1.05) {$-$};
+    \node[font=\small] at (-1.05,-1.05) {$+$}; \node[font=\small] at (1.05,-1.05) {$-$};
+    \node at (0,-2.45) {$d_{xy}$ (Schnitt $xy$)};
+    \node[font=\scriptsize] at (0,-2.8) {$Y\propto\sin2\varphi$};
+  \end{scope}
+  % dx2-y2
+  \begin{scope}[xshift=10.2cm]
+    \foreach \a/\c in {-45/rotvz, 45/blauvz, 135/rotvz, 225/blauvz} {
+      \fill[\c!30] plot[domain=\a:\a+90, samples=50] ({1.9*abs(cos(2*\x))*cos(\x)},{1.9*abs(cos(2*\x))*sin(\x)}) -- cycle;
+      \draw[\c!80!black, thick, domain=\a:\a+90, samples=50] plot ({1.9*abs(cos(2*\x))*cos(\x)},{1.9*abs(cos(2*\x))*sin(\x)});
+    }
+    \draw[gray] (-2.1,0) -- (2.1,0) node[right] {\scriptsize $x$}; \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $y$};
+    \node[font=\small] at (1.2,0) {$+$}; \node[font=\small] at (-1.2,0) {$+$};
+    \node[font=\small] at (0,1.2) {$-$}; \node[font=\small] at (0,-1.2) {$-$};
+    \node at (0,-2.45) {$d_{x^2-y^2}$ (Schnitt $xy$)};
+    \node[font=\scriptsize] at (0,-2.8) {$Y\propto\cos2\varphi$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: Polarplot einiger Winkelfunktionen. Der Abstand vom Ursprung ist der Betrag der Winkelfunktion, die Farbe ihr Vorzeichen. Das ist die Darstellung der \emph{Winkelfunktion allein}, keine Wahrscheinlichkeitskontur (siehe Abschnitt~\ref{sec:97}). Die räumliche Form entsteht durch Drehen: bei $p_z$ um die $z$-Achse, bei den anderen als Schnitt durch den Körper.}
+\end{center}
+
+\section{Die Orbitale auf den Fotos}
+
+\foto{folie_s_radial.jpg}{0.8}{Folie: s-Orbital, aufgeschnitten. Außen die rote Schale (positives Vorzeichen der Wellenfunktion), innen eine blaue Kugel mit dem entgegengesetzten Vorzeichen. Zwischen beiden liegt eine kugelförmige Knotenfläche. Es ist ein s-Orbital mit einem radialen Knoten, also $n=2$ ($2s$).\label{fig:s-radial}}{10:14}
+
+\foto{folie_p_ohne.jpg}{0.8}{Folie: p-Orbital ohne radialen Knoten ($2p$): zwei Lappen mit entgegengesetztem Vorzeichen, getrennt durch eine Knotenebene.\label{fig:p-ohne}}{10:22}
+
+\foto{folie_p_mit.jpg}{0.85}{Folie: p-Orbital mit einem radialen Knoten. Der rote Lappen enthält eine kleine blaue Kugel. Das Orbital hat insgesamt zwei Schalen und passt zu einem $3p$-Orbital (eine radiale Knotenfläche, $n-l-1=1$).\label{fig:p-mit}}{10:26}
+
+\foto{folie_d.jpg}{0.7}{Folie: ein d-Orbital mit vier Lappen und abwechselnden Vorzeichen (rot, blau, rot, blau). Welche Achse es betrifft, ist nicht zu erkennen.\label{fig:d-orbital}}{10:29}
+
+\begin{unsicher}
+Die Folien tragen in den Fotos \emph{keine Beschriftung} mit $n$ und $l$. Ich habe die Zuordnung mit einer Knotenzählung vorgenommen (Kapitel~\ref{chap:knoten}) und nicht allein nach dem Aussehen:
+\begin{itemize}
+  \item Abbildung~\ref{fig:s-radial}: Die Folie ist kugelsymmetrisch ($l=0$) mit einer kugelförmigen Knotenfläche, also $n=2$. Der Dozent sagte dazu: \enquote{eine Kugel in der Kugel} und eine \enquote{kugelförmige Knotenfläche} \zeit{1:04}. Er nannte keine Quantenzahlen dazu.
+  \item Abbildung~\ref{fig:p-mit}: Die Folie zeigt einen Lappen mit innerer Kugel. Das passt zu einem p-Orbital mit \emph{einem} radialen Knoten. Die Formel $n-l-1=1$ mit $l=1$ ergibt $n=3$. Der Dozent sprach hier von \enquote{höherer Hauptquantenzahl} \zeit{1:16}. Seine Rechnung mit $n=2$ \zeit{1:17} ist mit der falschen Formel $n-1$ entstanden (Abschnitt~\ref{sec:knotenverlauf}).
+  \item Abbildung~\ref{fig:d-orbital}: Das Foto zeigt vier abwechselnd gefärbte Lappen. Ob es $d_{xy}$, $d_{xz}$, $d_{yz}$ oder $d_{x^2-y^2}$ ist, hängt von der Lage der Achsen ab, und die Achsen sind nicht beschriftet.
+\end{itemize}
+\end{unsicher}
+
+\begin{achtung}
+\textbf{\enquote{Die Form ist überall dieselbe}: stimmt nicht für alle fünf d-Orbitale.} Der Dozent sagte \zeit{0:45}: \enquote{Und Sie sehen, die Form ist überall dieselbe. Es ist nur die Frage, wie sie im Raum ausgerichtet sind.} Er begründete es mit einem Gedankenexperiment: Man drehe ein Orbital und folge der Spur, dann komme man zu dem Ring \zeit{0:46}. Auf eine Rückfrage aus dem Hörsaal beharrte er darauf.
+
+Die vier Orbitale $d_{xy}$, $d_{xz}$, $d_{yz}$ und $d_{x^2-y^2}$ haben tatsächlich dieselbe Form und sind nur gegeneinander gedreht (Abbildung oben, $d_{xy}$ und $d_{x^2-y^2}$ unterscheiden sich um eine Drehung von $45^\circ$ um die $z$-Achse). Das $d_{z^2}$-Orbital hat eine \emph{andere} Form: zwei Keulen auf der $z$-Achse und einen Ring in der $xy$-Ebene. Es lässt sich nicht durch eine Drehung aus den anderen vier gewinnen. Man kann es aber als Linearkombination zweier Kleeblatt-Orbitale schreiben (nämlich $d_{z^2-x^2}$ und $d_{y^2-z^2}$). Das ist wohl gemeint, wenn der Dozent einen Zusammenhang herstellt. Das ist eine Deutung von mir.
+\end{achtung}
+
+\section{Das Vorzeichen der Orbitallappen}
+\label{sec:vorzeichen}
+
+\begin{wichtig}{Dozent: ausdrücklich als mögliche Prüfungsfrage genannt, Aufnahme \zeit{1:12}. Wörtlich aus dem Transkript, das an dieser Stelle verstümmelt ist: \enquote{Auch hier gibt es blau und rot}, \enquote{Ein Lappen ist negativ, ein Lappen ist positiv, Wellenfunktion. Nicht etwa Ladung}, \enquote{immer wieder eine Prüfung, warum ist das bloß so minus}, \enquote{es ist nur das Vorzeichen der Wellenfunktion. Das ist etwas, was man einfach wissen muss.} Der Satz, dass es eine Prüfungsfrage sei, ist im Transkript nur bruchstückhaft erhalten. Eigene Mitschrift: \enquote{Prüfungsfrage: Warum $-$ und $+$? Nicht Ladung, sondern Vorzeichen der Wellenfunktion.}}
+\textbf{Prüfungsfrage:} Warum haben die Orbitallappen unterschiedliche Vorzeichen, warum werden sie mit Plus und Minus gekennzeichnet?
+
+\textbf{Antwort des Dozenten:} Es ist nicht die elektrische Ladung, sondern \textbf{das Vorzeichen der Wellenfunktion} $\psi$.
+\end{wichtig}
+
+\begin{musterantwort}
+\textbf{Frage:} Warum haben die Lappen eines Orbitals unterschiedliche Vorzeichen?
+
+\textbf{Kurzantwort.} Weil die Wellenfunktion $\psi$ selbst eine Funktion mit Vorzeichen ist. Das Plus und das Minus (oder rot und blau) geben an, ob $\psi$ in diesem Lappen positiv oder negativ ist. Das hat nichts mit der Ladung des Elektrons zu tun und nichts mit einer negativen Wahrscheinlichkeit.
+
+\textbf{Ausführliche Antwort.}
+\begin{enumerate}
+  \item \textbf{Vorzeichen der reellen Wellenfunktion.} Für die reellen Orbitale (die der Tafel) ist $\psi=R(r)\,Y(\theta,\varphi)$ eine reelle Funktion, die positive und negative Werte annimmt. Beim $p_z$-Orbital ist $\psi\propto R(r)\cos\theta$. Für $\theta<90^\circ$ (oben) ist $\cos\theta>0$, für $\theta>90^\circ$ (unten) ist $\cos\theta<0$. Das Vorzeichen wechselt auf der Ebene $\theta=90^\circ$, der Knotenebene, auf der $\psi=0$ ist.
+  \item \textbf{Relative Phase.} Das Minuszeichen ist eine Phase: $-1=\eu^{\iu\pi}$. Die beiden Lappen schwingen sozusagen \enquote{gegenphasig}, mit einer Phasendifferenz von $\pi$ ($180^\circ$). Das ist dasselbe wie bei einer stehenden Welle, bei der die Auslenkung links und rechts eines Knotens entgegengesetzt ist (Kundtsches Rohr, Abschnitt~\ref{sec:kundt}). Eine Wellenfunktion ist stetig, deshalb muss sie beim Wechsel von Plus zu Minus durch null gehen. So entstehen die Knotenflächen.
+  \item \textbf{Keine elektrische Ladung.} Das Elektron hat in jedem Lappen dieselbe Ladung $-e$. Die Ladungsdichte ist $-e\,\abs{\psi}^2$ und hängt vom \emph{Betrag}, nicht vom Vorzeichen von $\psi$ ab. Beide Lappen eines $p$-Orbitals haben dieselbe Ladungsverteilung.
+  \item \textbf{Keine negative Wahrscheinlichkeit.} Die Aufenthaltswahrscheinlichkeitsdichte ist $\abs{\psi}^2\ge0$. Sie ist in beiden Lappen eines $p$-Orbitals gleich groß. Ein negatives $\psi$ bedeutet nicht \enquote{das Elektron ist dort weniger}.
+  \item \textbf{Ein globaler Vorzeichenwechsel ändert nichts.} Die Funktionen $\psi$ und $-\psi$ (allgemein $\eu^{\iu\alpha}\psi$ mit beliebigem $\alpha$) haben dasselbe $\abs{\psi}^2$ und beschreiben denselben physikalischen Zustand. Welcher Lappen \enquote{plus} heißt, ist Konvention. Physikalisch bedeutsam ist nur das \emph{relative} Vorzeichen zweier Teile.
+  \item \textbf{Wirkung bei der Überlagerung.} Wenn sich zwei Wellenfunktionen überlagern, addiert man die $\psi$, nicht die $\abs{\psi}^2$:
+  \[
+    \abs{\psi_A+\psi_B}^2=\abs{\psi_A}^2+\abs{\psi_B}^2+2\,\psi_A\psi_B .
+  \]
+  Der letzte Term ist der Interferenzterm. Haben die beiden Orbitale an der Stelle das gleiche Vorzeichen, ist er positiv: \emph{konstruktive Interferenz}, die Dichte steigt. Haben sie entgegengesetztes Vorzeichen, ist er negativ: \emph{destruktive Interferenz}, die Dichte sinkt, in der Mitte bis auf null.
+  \item \textbf{Bedeutung für die chemische Bindung.} Bildet man ein Molekülorbital aus zwei Atomorbitalen, überlappen deren Lappen. Passen die Vorzeichen zusammen (plus auf plus), entsteht eine Anhäufung der Elektronendichte zwischen den Kernen: ein \emph{bindendes} Orbital. Passen sie nicht (plus auf minus), entsteht dazwischen eine Knotenfläche: ein \emph{antibindendes} Orbital. Das ist der Grund, warum der Dozent das Vorzeichen als \enquote{wichtig} bezeichnet: Es wird bei den Molekülorbitalen gebraucht, die in der nächsten Vorlesung beginnen \zeit{1:25}.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=2.2cm]
+  \begin{scope}
+    \draw[->] (-3.4,0) -- (3.6,0) node[right] {$x$};
+    \draw[->] (0,-0.1) -- (0,1.2);
+    \draw[gray, thick, domain=-3.3:3.3, samples=120] plot (\x,{0.75*exp(-abs(\x+1.2))});
+    \draw[gray, thick, domain=-3.3:3.3, samples=120] plot (\x,{0.75*exp(-abs(\x-1.2))});
+    \draw[rotvz, very thick, domain=-3.3:3.3, samples=120] plot (\x,{0.75*exp(-abs(\x+1.2))+0.75*exp(-abs(\x-1.2))});
+    \node[rotvz, right] at (1.6,1.0) {\small $\psi_A+\psi_B$};
+    \node[align=center, font=\small] at (0,-0.55) {gleiche Vorzeichen:\\bindend};
+  \end{scope}
+  \begin{scope}[xshift=8cm]
+    \draw[->] (-3.4,0) -- (3.6,0) node[right] {$x$};
+    \draw[->] (0,-0.8) -- (0,1.2);
+    \draw[gray, thick, domain=-3.3:3.3, samples=120] plot (\x,{0.75*exp(-abs(\x+1.2))});
+    \draw[gray, thick, domain=-3.3:3.3, samples=120] plot (\x,{-0.75*exp(-abs(\x-1.2))});
+    \draw[blauvz, very thick, domain=-3.3:3.3, samples=120] plot (\x,{0.75*exp(-abs(\x+1.2))-0.75*exp(-abs(\x-1.2))});
+    \node[blauvz, right] at (1.6,1.0) {\small $\psi_A-\psi_B$};
+    \node[align=center, font=\small] at (0,-1.1) {entgegengesetzte Vorzeichen:\\antibindend, Knoten bei $x=0$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung (eindimensionales Modell, zwei s-artige Funktionen im Abstand $2{,}4$ Längeneinheiten). Grau: die Einzelfunktionen. Farbig: Summe und Differenz. Bei der Summe wächst die Amplitude zwischen den Kernen, bei der Differenz gibt es einen Knoten in der Mitte.}
+\end{center}
+\end{musterantwort}
+
+\section{Die f-Orbitale kurz eingeordnet}
+\label{sec:forbitale}
+
+Für $l=3$ gibt es $2l+1=7$ f-Orbitale, die erst für $n\ge4$ auftreten (Gleichung~\eqref{eq:regeln}). Der Dozent zeigte nur ein Modell und nannte als Winkelanteil $y^3-3yx^2$ \zeit{0:03}. Das ist ein reelles f-Orbital mit sechs Lappen, das sich bis auf das Vorzeichen als $\sin^3\theta\,\sin3\varphi$ schreiben lässt und drei Knotenebenen hat, die alle die $z$-Achse enthalten. Die f-Orbitale sind bei den Lanthanoiden besetzt, den Elementen der $4f$-Reihe, bei denen die f-Elektronen \enquote{die aktiven} Elektronen sind \zeit{0:01}. Für die Vorlesung und dieses Skript sind sie nur eine Randbemerkung. Die Formen werden mit größerem $l$ komplexer \zeit{0:04}.

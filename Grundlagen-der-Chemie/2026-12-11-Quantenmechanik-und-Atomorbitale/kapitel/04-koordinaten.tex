@@ -1,0 +1,135 @@
+\chapter{Exkurs: Polar- und Kugelkoordinaten}
+\label{chap:koordinaten}
+
+\begin{ergaenzung}
+Dieses Kapitel ist ein mathematischer Exkurs. Er stand nicht in der Vorlesung. Der Dozent benutzte aber Polarkoordinaten beim Zeichnen des $d_{z^2}$-Orbitals (\enquote{das ist die Länge dieses Strahls, Sie erinnern sich an die Polarformeln}, \zeit{0:58}), und die Orbitale sind in Kugelkoordinaten geschrieben (Winkel $\Theta$ und $\Phi$ auf der Tafel). Das Kapitel gibt die Mathematik dahinter, so wie ich sie als Student der Technischen Physik zum Verstehen brauche. Die Rechnungen sind mit einem Computeralgebrasystem nachgeprüft.
+\end{ergaenzung}
+
+\section{Polarkoordinaten in der Ebene}
+
+Ein Punkt in der Ebene lässt sich auf zwei Arten angeben: durch seine kartesischen Koordinaten $(x,y)$ oder durch den \emph{Abstand} $r$ vom Ursprung und den \emph{Winkel} $\varphi$ zur $x$-Achse.
+
+\begin{equation}
+  x=r\cos\varphi,\qquad y=r\sin\varphi
+  \qquad\Longleftrightarrow\qquad
+  r=\sqrt{x^2+y^2},\qquad \varphi=\operatorname{atan2}(y,x)
+  \label{eq:polar}
+\end{equation}
+
+Der Winkelbereich ist $r\ge0$ und $0\le\varphi<2\pi$. Der Winkel $\varphi$ wird im Bogenmaß gemessen (ein Vollkreis ist $2\pi$, also $360^\circ$). Die Umkehrung mit $\arctan(y/x)$ allein ist mehrdeutig, weil sie die Vorzeichen von $x$ und $y$ vergisst. Deshalb nimmt man $\operatorname{atan2}$, das den richtigen Quadranten liefert.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \draw[->] (-0.5,0) -- (4,0) node[right] {$x$};
+  \draw[->] (0,-0.5) -- (0,3.3) node[above] {$y$};
+  \coordinate (P) at (35:3);
+  \draw[thick, blauvz] (0,0) -- (P) node[midway, above left] {$r$};
+  \draw[dashed] (P) -- ({3*cos(35)},0) node[below] {$x=r\cos\varphi$};
+  \draw[dashed] (P) -- (0,{3*sin(35)}) node[left] {$y=r\sin\varphi$};
+  \draw[->] (1.0,0) arc (0:35:1.0);
+  \node at (1.35,0.35) {$\varphi$};
+  \fill (P) circle (2pt) node[above right] {$P(x,y)$};
+\end{tikzpicture}
+\captionof{figure}{Polarkoordinaten in der Ebene (eigene Zeichnung).}
+\end{center}
+
+\textbf{Flächenelement.} Beim Wechsel der Koordinaten ändert sich das Flächenstück. Ein kleines Stück zwischen $r$ und $r+\dif r$ und zwischen $\varphi$ und $\varphi+\dif\varphi$ ist fast ein Rechteck mit den Seiten $\dif r$ und $r\,\dif\varphi$ (Bogenlänge). Es ist also
+\begin{equation}
+  \dif A=\dif x\,\dif y=r\,\dif r\,\dif\varphi .
+  \label{eq:dA}
+\end{equation}
+\textbf{Probe:} Fläche eines Kreises mit Radius $R$: $\displaystyle\int_0^{2\pi}\!\!\int_0^R r\,\dif r\,\dif\varphi=2\pi\cdot\frac{R^2}{2}=\pi R^2$.
+
+\textbf{Polardiagramm einer Funktion.} Die Vorlesung zeichnet eine Funktion $r=f(\theta)$ ein: Zu jedem Winkel wird ein Strahl der Länge $f(\theta)$ gezeichnet. Das heißt Polardiagramm oder Polarplot. Mit diesem Handwerkszeug entsteht die Form der Orbitale (Kapitel~\ref{chap:dz2}).
+
+\section{Kugelkoordinaten im Raum}
+
+Im Raum gibt man einen Punkt durch den Abstand $r$ vom Ursprung, den \emph{Polarwinkel} $\theta$ (gemessen von der $z$-Achse) und den \emph{Azimutwinkel} $\varphi$ (gemessen in der $xy$-Ebene von der $x$-Achse) an.
+
+\begin{equation}
+  x=r\sin\theta\cos\varphi,\qquad y=r\sin\theta\sin\varphi,\qquad z=r\cos\theta
+  \label{eq:kugel}
+\end{equation}
+\begin{equation}
+  r=\sqrt{x^2+y^2+z^2},\qquad \theta=\arccos\frac zr,\qquad \varphi=\operatorname{atan2}(y,x)
+  \label{eq:kugel-rueck}
+\end{equation}
+
+\textbf{Winkelbereiche:}
+\[
+  r\ge0,\qquad 0\le\theta\le\pi\;(0^\circ\text{ bis }180^\circ),\qquad 0\le\varphi<2\pi\;(0^\circ\text{ bis }360^\circ).
+\]
+Warum läuft $\theta$ nur bis $\pi$ und $\varphi$ bis $2\pi$? Mit $\theta$ von $0$ bis $\pi$ geht man vom Nordpol zum Südpol, mit $\varphi$ von $0$ bis $2\pi$ einmal um die $z$-Achse herum. Das reicht, um jeden Punkt genau einmal zu erreichen (außer auf der $z$-Achse und im Ursprung, wo die Winkel nicht eindeutig sind).
+
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+  % Achsen: x nach links unten, y nach rechts, z nach oben (schiefe Projektion)
+  \draw[->] (0,0) -- (-2.45,-1.75) node[below left] {$x$};
+  \draw[->] (0,0) -- (3.6,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,3.7) node[above] {$z$};
+  % Punkt P
+  \coordinate (P) at (0.6096,1.6783);
+  \coordinate (Q) at (0.6096,-0.6198);
+  \draw[thick, blauvz] (0,0) -- (P) node[midway, left] {$r$};
+  \draw[dashed] (P) -- (Q);
+  \draw[dashed] (0,0) -- (Q);
+  \fill (P) circle (2pt) node[above right] {$P$};
+  % Winkel theta
+  \draw[->] (70:1.1) arc (70:90:1.1);
+  \node at (80:1.45) {$\theta$};
+  % Winkel phi in der xy-Ebene
+  \draw[->, domain=0:50, samples=20, variable=\p]
+    plot ({-0.63*cos(\p)+0.9*sin(\p)}, {-0.45*cos(\p)});
+  \node at (0.55,-0.95) {$\varphi$};
+\end{tikzpicture}
+\captionof{figure}{Kugelkoordinaten $(r,\theta,\varphi)$ des Punktes $P$ (eigene Zeichnung, schiefe Projektion). $\theta$ ist der Winkel zur $z$-Achse, $\varphi$ der Winkel der Projektion von $P$ in die $xy$-Ebene zur $x$-Achse. Die Winkel sind nur skizziert, die Projektion verzerrt sie.}
+\end{center}
+
+\begin{achtung}
+In der Mathematik werden $\theta$ und $\varphi$ manchmal vertauscht. In der Physik und Chemie ist die Schreibweise von Gleichung~\eqref{eq:kugel} üblich: $\theta$ von der $z$-Achse aus, $\varphi$ in der $xy$-Ebene. Auf der Tafel gilt dieselbe Schreibweise: Das $p_z$-Orbital hat den Winkelanteil $\cos\Theta$ und das $p_x$-Orbital $\sin\Theta\cos\Phi$ (Abbildung~\ref{fig:tafel-winkel}).
+\end{achtung}
+
+\section{Die Jacobi-Determinante und das Volumenelement}
+
+Beim Wechsel der Koordinaten ändert sich das Volumenstück. Der Umrechnungsfaktor ist der Betrag der \emph{Jacobi-Determinante} der Abbildung $(r,\theta,\varphi)\mapsto(x,y,z)$:
+\[
+  J=\det\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}
+  =\begin{vmatrix}
+    \sin\theta\cos\varphi & r\cos\theta\cos\varphi & -r\sin\theta\sin\varphi\\
+    \sin\theta\sin\varphi & r\cos\theta\sin\varphi & \phantom{-}r\sin\theta\cos\varphi\\
+    \cos\theta & -r\sin\theta & 0
+  \end{vmatrix}.
+\]
+Entwickelt man die Determinante nach der dritten Zeile und fasst $\sin^2\varphi+\cos^2\varphi=1$ zusammen, ergibt sich
+\begin{equation}
+  J=r^2\sin\theta,\qquad \dif\tau=\dif x\,\dif y\,\dif z=r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi .
+  \label{eq:dtau}
+\end{equation}
+\textbf{Bedeutung der Faktoren.} Das Volumenstück ist fast ein Quader mit den Kantenlängen $\dif r$ (radial), $r\,\dif\theta$ (Längenkreis, Bogen) und $r\sin\theta\,\dif\varphi$ (Breitenkreis, Bogen). Der Faktor $\sin\theta$ kommt daher, dass die Breitenkreise zu den Polen hin kleiner werden: Der Breitenkreis hat den Radius $r\sin\theta$.
+
+\textbf{Probe:} Volumen einer Kugel:
+\[
+  \int_0^{2\pi}\!\!\dif\varphi\int_0^{\pi}\!\sin\theta\,\dif\theta\int_0^R r^2\,\dif r=2\pi\cdot2\cdot\frac{R^3}{3}=\frac43\pi R^3 .
+\]
+\textbf{Verbindung zur Chemie:} Mit Gleichung~\eqref{eq:dtau} wird die Bornsche Wahrscheinlichkeit (Gleichung~\eqref{eq:born}) zu $\dif P=\abs{\psi}^2\,r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi$. Der Faktor $r^2$ erklärt, warum die radiale Verteilung (Gleichung~\eqref{eq:radial1s}) nicht am Kern am größten ist.
+
+\section{Der Laplace-Operator in Kugelkoordinaten}
+
+Die Schrödinger-Gleichung~\eqref{eq:sg-stat} enthält den Laplace-Operator $\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2$. In Kugelkoordinaten lautet er
+\begin{equation}
+  \nabla^2=\frac1{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial}{\partial r}\right)
+  +\frac1{r^2\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial}{\partial\theta}\right)
+  +\frac1{r^2\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}.
+  \label{eq:laplace-kugel}
+\end{equation}
+Man kürzt die beiden letzten Terme mit dem \emph{Winkelanteil} zusammen:
+\begin{equation}
+  \nabla^2=\frac1{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial}{\partial r}\right)-\frac{\hat\Lambda^2}{r^2},\qquad
+  \hat\Lambda^2=-\left[\frac1{\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac1{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right].
+  \label{eq:lambda}
+\end{equation}
+Der Operator $\hat\Lambda^2$ hängt nur von den Winkeln ab (er ist das Quadrat des Drehimpulsoperators geteilt durch $\hbar^2$). Das ist der Schlüssel zur Separation im nächsten Kapitel.
+
+\begin{merke}
+\textbf{Eigene Empfehlung.} Merke die drei Dinge, die die Kapitel~\ref{chap:separation} bis~\ref{chap:dz2} brauchen: (1) $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$. (2) $\dif\tau=r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi$. (3) Der Laplace-Operator zerfällt in einen radialen Teil und einen Winkelteil.
+\end{merke}

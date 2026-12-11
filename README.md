@@ -4,6 +4,10 @@ LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul 
 
 ```
 Grundlagen-der-Chemie/
+  2026-12-11-Quantenmechanik-und-Atomorbitale/
+    skript.tex
+    kapitel/
+    bilder/
   2026-12-09-Wasserstoffperoxid-und-Ozon/
     skript.tex        Hauptdatei
     kapitel/          ein Kapitel je Datei
