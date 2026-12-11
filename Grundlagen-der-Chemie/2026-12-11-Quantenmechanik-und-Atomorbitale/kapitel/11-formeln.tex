@@ -1,0 +1,68 @@
+\chapter{Formelsammlung}
+\label{chap:formeln}
+
+Die Sammlung fasst alle Formeln des Skripts zusammen. Formeln, die der Dozent an der Tafel hatte, sind mit \textbf{(T)} markiert. Alle anderen sind Ergänzungen. Die Winkelfunktionen der Tafel muss man laut Dozent nicht auswendig können (Abschnitt~\ref{sec:winkelfunktionen}).
+
+\section*{Wellen und Dualismus}
+\begin{align*}
+  \lambda&=\frac hp,\qquad \lambda\approx\frac h{mv}\;(v\ll c) &&\text{de Broglie}\\
+  2\pi r&=n\lambda\;\Longrightarrow\; mvr=n\hbar &&\text{stehende Welle auf der Kreisbahn}\\
+  c&=\lambda f=2\,d\,f &&\text{Kundtsches Rohr, $d$ = Abstand zweier Bewegungsknoten}\\
+  L&=n\frac\lambda2\;(\text{beide Enden zu}),\qquad L=(2n-1)\frac\lambda4\;(\text{ein Ende offen}) &&\text{Resonanz}
+\end{align*}
+
+\section*{Schrödinger-Gleichung und Born}
+\begin{align*}
+  \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}+\frac{8\pi^2m}{h^2}(E-V)\psi&=0 &&\text{(T)}\\
+  \nabla^2\psi+\frac{2m}{\hbar^2}(E-V)\psi=0\;&\Longleftrightarrow\;\Hop\psi=E\psi,\quad\Hop=-\frac{\hbar^2}{2m}\nabla^2+V\\
+  \iu\hbar\,\partial_t\Psi&=\Hop\Psi,\quad\Psi=\psi\,\eu^{-\iu Et/\hbar}\\
+  \dif P&\propto\abs\psi^2\dif\tau,\quad\dif\tau=\dif x\,\dif y\,\dif z &&\text{(T)}\\
+  \int\abs\psi^2\dif\tau&=1 &&\text{Normierung}\\
+  D(r)&=r^2R(r)^2 &&\text{radiale Verteilung}\\
+  P(r<R)&=1-\eu^{-2R/a_0}\Bigl(1+\tfrac{2R}{a_0}+\tfrac{2R^2}{a_0^2}\Bigr) &&\text{1s}
+\end{align*}
+
+\section*{Koordinaten}
+\begin{align*}
+  x&=r\cos\varphi,\quad y=r\sin\varphi,\quad \dif A=r\,\dif r\,\dif\varphi\\
+  x&=r\sin\theta\cos\varphi,\quad y=r\sin\theta\sin\varphi,\quad z=r\cos\theta\\
+  r&=\sqrt{x^2+y^2+z^2},\quad\theta=\arccos\frac zr,\quad\varphi=\operatorname{atan2}(y,x)\\
+  \dif\tau&=r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi\\
+  \nabla^2&=\frac1{r^2}\partial_r\bigl(r^2\partial_r\bigr)-\frac{\hat\Lambda^2}{r^2}
+\end{align*}
+
+\section*{Produktansatz und Quantenzahlen}
+\begin{align*}
+  \psi_{nlm}(r,\theta,\varphi)&=R_{nl}(r)\cdot\Theta_l^m(\theta)\cdot\Phi_m(\varphi)=R_{nl}(r)\,Y_l^m(\theta,\varphi)\\
+  \hat\Lambda^2Y_l^m&=l(l+1)\,Y_l^m,\qquad\Phi_m=\tfrac1{\sqrt{2\pi}}\eu^{\iu m\varphi}\\
+  n&=1,2,\dots;\quad l=0,\dots,n-1;\quad m=-l,\dots,l\qquad\text{(T)}\\
+  \text{Zahl der Orbitale}&:\ 2l+1\text{ je Unterschale},\ n^2\text{ je Schale},\ 2n^2\text{ Elektronen}
+\end{align*}
+
+\section*{Winkelfunktionen (T)}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{\qquad}lll@{}}
+  \toprule
+  $p_x$ & $\sin\theta\cos\varphi$ & $N$ & $d_{xz}$ & $\sin\theta\cos\theta\cos\varphi$ & $N$ \\
+  $p_y$ & $\sin\theta\sin\varphi$ & $N$ & $d_{yz}$ & $\sin\theta\cos\theta\sin\varphi$ & $N$ \\
+  $p_z$ & $\cos\theta$ & $N$ & $d_{xy}$ & $\sin^2\theta\sin2\varphi$ & $N$ \\
+   &  &  & $d_{x^2-y^2}$ & $\sin^2\theta\cos2\varphi$ & $N$ \\
+   &  &  & $d_{z^2}$ & $3\cos^2\theta-1$ & $N$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Normierungen $N$: $p$: $\sqrt{3/4\pi}$; $d_{xz},d_{yz}$: $\sqrt{15/4\pi}$; $d_{xy},d_{x^2-y^2}$: $\sqrt{15/16\pi}$; $d_{z^2}$: $\sqrt{5/16\pi}$.
+
+\section*{Knotenflächen (Korrektur der Tafel)}
+\begin{align*}
+  \text{radiale Knoten}&=n-l-1,\qquad\text{Winkelknoten}=l,\qquad\text{insgesamt}=n-1\\
+  d_{z^2}:\ \theta_{1,2}&=\arccos\!\bigl(\pm1/\sqrt3\bigr)=54{,}7356^\circ,\ 125{,}2644^\circ
+\end{align*}
+
+\section*{Wasserstoff, atomare Einheiten ($a_0=1$)}
+\begin{align*}
+  E_n&=-\frac{1}{2n^2}\,E_\mathrm h=-\frac{13{,}6\,\mathrm{eV}}{n^2},\qquad a_0=0{,}0529\,\mathrm{nm}\\
+  \langle r\rangle_{1s}&=\tfrac32a_0,\qquad r_\mathrm{wahrsch.}(1s)=a_0,\qquad R_{97\%}(1s)=3{,}49\,a_0
+\end{align*}

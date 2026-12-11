@@ -1,0 +1,73 @@
+\chapter{Prüfungsfragen}
+\label{chap:pruefung}
+
+\section{Prüfungshinweise des Dozenten}
+
+Die folgende Liste enthält \emph{nur} Aussagen des Dozenten zur Prüfung, mit Zeitstempel. Es sind alle, die ich in der Aufnahme gefunden habe. Der Dozent hat keine weiteren Fragen genannt.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{1.3cm}p{5.2cm}p{5.6cm}@{}}
+  \toprule
+  Aufn. & Aussage des Dozenten & Kapitel \\
+  \midrule
+  \zeit{0:26} & Welle-Teilchen-Dualismus: \enquote{muss man natürlich wissen} & \ref{sec:dualismus} \\
+  \zeit{0:29} & Dreidimensionale Schrödinger-Gleichung: \enquote{unbedingt auswendig wissen} & \ref{sec:sg3d} \\
+  \zeit{0:37} & Bornsche Deutung: \enquote{ganz wichtig für uns Chemiker} (keine Aussage zur Prüfung) & \ref{sec:born} \\
+  \zeit{0:47} & Quantenzahlen: \enquote{die müssten Sie schon auch wissen} & \ref{chap:quantenzahlen} \\
+  \zeit{0:48} & Winkelfunktionen: \enquote{müssen Sie nicht auswendig wissen, zumindest nicht in meiner Prüfung} & \ref{sec:winkelfunktionen} \\
+  \zeit{1:02} & Wertetabelle und Zeichnen des Orbitals: \enquote{ich werde es eh nie machen} & \ref{sec:dz2} \\
+  \zeit{1:09} & Punktdichte entspricht der Aufenthaltswahrscheinlichkeit: \enquote{ganz fundamentale Geschichte, die man wissen muss} & \ref{sec:97} \\
+  \zeit{1:12} & \textbf{Prüfungsfrage:} Warum haben die Orbitallappen Vorzeichen? & \ref{sec:vorzeichen} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Eigene Übungsfragen mit Musterantworten}
+
+Diese Fragen habe ich selbst formuliert. Sie stammen \emph{nicht} vom Dozenten und sagen nichts darüber, was geprüft wird.
+
+\begin{enumerate}
+  \item \textbf{Was bedeutet der Welle-Teilchen-Dualismus?}\\
+  Ein Objekt wie das Elektron zeigt in manchen Versuchen Teilcheneigenschaften (Ort, Stoß, Ladung) und in anderen Welleneigenschaften (Beugung, Interferenz, stehende Wellen). Es ist weder das eine noch das andere. Die de-Broglie-Beziehung $\lambda=h/p$ verbindet beide Seiten. Das Elektron im Atom wird deshalb durch eine Wellenfunktion beschrieben.
+
+  \item \textbf{Schreibe die dreidimensionale Schrödinger-Gleichung auf und erkläre alle Größen.}\\
+  $\dfrac{\partial^2\psi}{\partial x^2}+\dfrac{\partial^2\psi}{\partial y^2}+\dfrac{\partial^2\psi}{\partial z^2}+\dfrac{8\pi^2m}{h^2}(E-V)\psi=0$. Dabei sind $x,y,z$ die Raumkoordinaten, $\psi$ die Wellenfunktion, $h$ das Plancksche Wirkungsquantum, $m$ die Masse des Teilchens (hier des Elektrons), $E$ die Gesamtenergie und $V$ die potenzielle Energie.
+
+  \item \textbf{Was sagt $\abs\psi^2$ aus?}\\
+  $\abs\psi^2\,\dif\tau$ ist (nach der Normierung) die Wahrscheinlichkeit, das Teilchen im kleinen Volumen $\dif\tau$ zu finden. $\abs\psi^2$ ist eine Dichte und nie negativ. $\psi$ selbst ist keine Wahrscheinlichkeit.
+
+  \item \textbf{Warum haben die Orbitallappen unterschiedliche Vorzeichen?}\\
+  Siehe die Musterantwort in Abschnitt~\ref{sec:vorzeichen}. Kurz: Es ist das Vorzeichen der Wellenfunktion, nicht die Ladung. Bei einer Überlagerung entscheidet das relative Vorzeichen über Verstärkung oder Auslöschung.
+
+  \item \textbf{Warum zeichnet man Orbitale mit einer Kontur bei 90 oder 97 Prozent?}\\
+  Weil $\psi$ nach außen nur abfällt und nie genau null wird. Eine Kontur, die 100\,\% der Wahrscheinlichkeit umschließt, läge im Unendlichen. Man legt deshalb einen Prozentsatz fest. Für das 1s-Orbital sind das $3{,}49\,a_0$ bei 97\,\%.
+
+  \item \textbf{Nenne Wertebereiche und Bedeutung von $n$, $l$ und $m$.}\\
+  $n=1,2,\dots$ (Größe, Energie), $l=0,\dots,n-1$ (Form: s, p, d, \dots), $m=-l,\dots,+l$ (Ausrichtung). Zu jedem $l$ gibt es $2l+1$ Orbitale, zu jedem $n$ gibt es $n^2$ Orbitale.
+
+  \item \textbf{Wie viele und welche Knotenflächen hat das $3p$-Orbital?}\\
+  Radiale Knoten $n-l-1=1$ (eine Kugelschale bei $r=6\,a_0$). Winkelknoten $l=1$ (eine Ebene durch den Kern). Insgesamt $n-1=2$.
+
+  \item \textbf{Die Tafel sagt: die Zahl der inneren Knotenflächen ist $n-1$. Stimmt das?}\\
+  Nein. $n-1$ ist die Gesamtzahl der Knotenflächen. Radiale Knoten gibt es $n-l-1$. Die Formel $n-1$ gilt für radiale Knoten nur bei s-Orbitalen. Ein $3d$-Orbital hat nach der falschen Formel zwei, in Wahrheit keinen.
+
+  \item \textbf{Die Tafel sagt: die Zahl der ebenen Knotenflächen ist $l$. Stimmt das?}\\
+  Die Zahl $l$ stimmt für alle Winkelknoten, aber sie sind nicht immer eben. Das $d_{z^2}$-Orbital hat zwei Kegelflächen bei $54{,}7356^\circ$ und $125{,}2644^\circ$.
+
+  \item \textbf{Was ist der Unterschied zwischen $r$ und $R(r)$?}\\
+  $r$ ist der Abstand vom Kern, eine Koordinate. $R(r)$ ist die Radialfunktion, ein Faktor der Wellenfunktion. Sie bestimmt die Größe des Orbitals.
+
+  \item \textbf{Was ist der Produktansatz, und warum steht kein Minus zwischen den Winkelfunktionen?}\\
+  $\psi=R(r)\,\Theta(\theta)\,\Phi(\varphi)$. Nur beim Produkt trennen sich die Variablen in der Schrödinger-Gleichung in drei gewöhnliche Gleichungen. Bei einer Differenz geht das nicht.
+
+  \item \textbf{Was zeigt das Kundtsche Rohr, und was nicht?}\\
+  Es zeigt, dass Randbedingungen eine stehende Welle erzwingen. Das Pulver sammelt sich an den Bewegungsknoten, deren Abstand $\lambda/2$ ist. Man bestimmt damit die Wellenlänge von Schall. Orbitale kann man damit nicht bestimmen.
+
+  \item \textbf{Warum ist die Mücke an der Straßenlaterne nur eine begrenzte Analogie?}\\
+  Eine Mücke hat zu jedem Zeitpunkt einen Ort und eine klassische Flugbahn. Die Wellenfunktion beschreibt keine solche Bahn, sondern nur die Wahrscheinlichkeit, das Elektron bei einer Messung zu finden. Der Dozent warnte selbst davor, das klassische Bild zu übernehmen.
+
+  \item \textbf{Warum ist der Polarplot einer Winkelfunktion keine Wahrscheinlichkeitskontur?}\\
+  Der Polarplot zeigt nur die Abhängigkeit von der Richtung. Die Wahrscheinlichkeitsdichte enthält auch den Radialteil und das Quadrat der Funktion.
+\end{enumerate}

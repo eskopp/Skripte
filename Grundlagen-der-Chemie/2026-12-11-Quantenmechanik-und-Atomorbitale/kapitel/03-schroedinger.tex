@@ -1,0 +1,179 @@
+\chapter{Die Schrödinger-Gleichung und die Wellenfunktion}
+\label{chap:schroedinger}
+
+\section{Die dreidimensionale Schrödinger-Gleichung}
+\label{sec:sg3d}
+
+Der Dozent erinnerte daran, dass wir die Schrödinger-Gleichung bisher nur \enquote{in dieser Form mit dem Hamilton-Operator} hingeschrieben haben, und schrieb sie nun ausführlich auf \zeit{0:29}. Das war Stoff der Vorlesung vom 4.~Dezember, die ich nicht besucht habe.
+
+\foto{tafel_schroedinger.jpg}{0.95}{Die Tafel zur Schrödinger-Gleichung. Oben links Winkelanteile und Kundtsches Rohr. Unten links der Rahmen \enquote{Welle-Teilchen-Dualismus} und die dreidimensionale Schrödinger-Gleichung, rechts der Rahmen mit der Bornschen Deutung.\label{fig:tafel-schroedinger}}{9:47}
+
+\begin{wichtig}{Dozent: Aufnahme \zeit{0:29}: \enquote{Das muss man jetzt unbedingt auswendig wissen, würde ich mal sagen.} An der Tafel steht die Gleichung ohne Rahmen und ohne Kreuz (Abbildung~\ref{fig:tafel-schroedinger}). Eigene Mitschrift: die Gleichung ist abgeschrieben, daneben der Vermerk \enquote{Tafelbild, dankbar} mit Smiley. Eine eigene Markierung als wichtig trägt sie dort nicht.}
+\textbf{Dreidimensionale Schrödinger-Gleichung (Schreibweise der Tafel):}
+\begin{equation}
+  \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}
+  +\frac{8\pi^2 m}{h^2}\,(E-V)\,\psi=0
+  \label{eq:sg3d}
+\end{equation}
+Die Größen:
+\begin{itemize}
+  \item $x,\,y,\,z$: Raumkoordinaten,
+  \item $\psi$: Wellenfunktion,
+  \item $h$: Plancksche Konstante,
+  \item $m$: Teilchenmasse, hier die Elektronenmasse \zeit{0:32},
+  \item $E$: Gesamtenergie,
+  \item $V$: potenzielle Energie.
+\end{itemize}
+\end{wichtig}
+
+\subsection*{Zusammenhang mit der modernen Schreibweise}
+
+\begin{ergaenzung}
+Mit dem reduzierten Planckschen Wirkungsquantum $\hbar=h/(2\pi)$ gilt $\dfrac{8\pi^2m}{h^2}=\dfrac{2m}{\hbar^2}$. Mit dem Laplace-Operator $\nabla^2=\dfrac{\partial^2}{\partial x^2}+\dfrac{\partial^2}{\partial y^2}+\dfrac{\partial^2}{\partial z^2}$ wird aus Gleichung~\eqref{eq:sg3d}
+\begin{equation}
+  \nabla^2\psi+\frac{2m}{\hbar^2}\,(E-V)\,\psi=0
+  \quad\Longleftrightarrow\quad
+  \underbrace{\left(-\frac{\hbar^2}{2m}\nabla^2+V\right)}_{\Hop}\psi=E\,\psi .
+  \label{eq:sg-stat}
+\end{equation}
+Die rechte Form ist die Gleichung mit dem Hamilton-Operator $\Hop$, die der Dozent aus der Vorlesung vom 4.~Dezember meint: Der erste Summand ist die kinetische Energie, $V$ die potenzielle Energie. Die Gleichung heißt \emph{zeitunabhängige} oder \emph{stationäre} Schrödinger-Gleichung. Sie ist eine Eigenwertgleichung: Nur für bestimmte Werte der Energie $E$ gibt es Lösungen $\psi$, die überall endlich und eindeutig sind und im Unendlichen verschwinden. Das ist wieder die Quantelung durch Randbedingungen.
+
+\textbf{Zeitabhängige Gleichung.} Die allgemeine Gleichung lautet
+\begin{equation}
+  \iu\hbar\,\frac{\partial\Psi(\mathbf r,t)}{\partial t}=\Hop\,\Psi(\mathbf r,t).
+  \label{eq:sg-zeit}
+\end{equation}
+Ist $V$ nicht von der Zeit abhängig, trennt der Ansatz $\Psi(\mathbf r,t)=\psi(\mathbf r)\,\eu^{-\iu E t/\hbar}$ die Zeit ab und führt auf Gleichung~\eqref{eq:sg-stat}. Der Zeitfaktor hat den Betrag eins, deshalb ist $\abs{\Psi}^2=\abs{\psi}^2$ zeitunabhängig. Darum haben die Orbitale eine feste Form.
+
+\textbf{Das Wasserstoffatom.} Hier ist $V$ die Coulomb-Energie des Elektrons im Feld des Kerns, $V(r)=-\dfrac{e^2}{4\pi\varepsilon_0\,r}$ mit dem Abstand $r$ vom Kern. Weil $V$ nur von $r$ abhängt, passen Kugelkoordinaten und der Produktansatz (Kapitel~\ref{chap:koordinaten} und~\ref{chap:separation}). Die erlaubten Energien sind $E_n=-\dfrac{m e^4}{8\varepsilon_0^2h^2}\dfrac1{n^2}$, genau wie im Bohrschen Modell.
+\end{ergaenzung}
+
+\section{Die Bornsche Deutung der Wellenfunktion}
+\label{sec:born}
+
+Der Dozent kam zu \enquote{einer Kernaussage}, einer Interpretation der Wellenfunktion \zeit{0:33}. Er sagte: Das sei \enquote{eine ganz wichtige Geschichte für uns Chemiker auf jeden Fall}. Die Physiker interessiere die Orbitalform weniger, für die Chemie sei sie wichtig, weil sich viele Eigenschaften aus der chemischen Bindung ableiten \zeit{0:37}.
+
+\begin{wichtig}{Dozent: an der Tafel mit rotem Rahmen umrandet (Abbildung~\ref{fig:tafel-schroedinger}), kein Kreuz im Foto. Aufnahme \zeit{0:37}: \enquote{Das ist eine ganz wichtige Geschichte für uns Chemiker auf jeden Fall.} Eigene Mitschrift: roter Rahmen, Kreuz im Kreis und das Wort \enquote{Wichtig} in Rot.}
+\textbf{Tafel:} \enquote{Hat die Wellenfunktion eines Teilchens an der Stelle $\mathbf r$ den Wert $\psi$, so ist die Wahrscheinlichkeit, das Teilchen in dem infinitesimalen Volumen $\dif\tau=\dif x\,\dif y\,\dif z$ anzutreffen, proportional zu $\abs{\psi}^2\,\dif\tau$.}
+\begin{equation}
+  \dif P\;\propto\;\abs{\psi(\mathbf r)}^2\,\dif\tau,\qquad \dif\tau=\dif x\,\dif y\,\dif z
+  \label{eq:born}
+\end{equation}
+Mit anderen Worten \zeit{0:35}: $\abs{\psi}^2$ sagt etwas über die \emph{Aufenthaltswahrscheinlichkeit} des Elektrons. Je größer $\abs{\psi}^2$ an einer Stelle ist, desto wahrscheinlicher ist das Elektron dort. Die Funktion wird \enquote{nie null}, die Wahrscheinlichkeit werde \enquote{nach außen hin immer geringer} \zeit{0:36}. Weil man den Betrag quadriert, sei das Ergebnis nie negativ \zeit{0:37}.
+\end{wichtig}
+
+\begin{achtung}
+Die Aussage \enquote{die Funktion wird nie null} gilt für große Abstände: $\psi$ wird dort beliebig klein, aber nicht null. An den \emph{Knotenflächen} (Kapitel~\ref{chap:knoten}) ist $\psi$ genau null. Der Dozent hat das in der Vorlesung später gezeigt \zeit{1:05}.
+\end{achtung}
+
+\section{Wahrscheinlichkeit, Dichte, Wellenfunktion: sauber getrennt}
+\label{sec:wahrscheinlichkeit}
+
+\begin{ergaenzung}
+Vier Begriffe werden oft vermischt. Sie haben verschiedene Einheiten und verschiedene Aufgaben.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{3.3cm}p{3.1cm}p{2.5cm}p{4.6cm}@{}}
+  \toprule
+  Größe & Zeichen & Einheit & Bedeutung \\
+  \midrule
+  Wellenfunktion & $\psi(\mathbf r)$, komplex oder reell & $\mathrm m^{-3/2}$ & Lösung der Schrödinger-Gleichung. Kann negativ sein. Selbst keine Wahrscheinlichkeit. \\
+  Wahrscheinlichkeitsdichte & $\rho(\mathbf r)=\abs{\psi}^2$ & $\mathrm m^{-3}$ & Wahrscheinlichkeit je Volumen. Nie negativ. \\
+  Wahrscheinlichkeit im Volumen $V$ & $P(V)=\int_V\abs{\psi}^2\,\dif\tau$ & dimensionslos & Zahl zwischen 0 und 1. \\
+  Radiale Verteilung & $D(r)=r^2R(r)^2$ & $\mathrm m^{-1}$ & Wahrscheinlichkeit je Abstand $r$, über alle Richtungen summiert. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Normierung.} Das Elektron ist irgendwo. Deshalb fordert man $\int\abs{\psi}^2\,\dif\tau=1$ über den ganzen Raum. Mit dieser Forderung wird aus \enquote{proportional} in Gleichung~\eqref{eq:born} ein Gleichheitszeichen: $\dif P=\abs{\psi}^2\dif\tau$. Eine Lösung der Schrödinger-Gleichung ist nur bis auf einen konstanten Faktor festgelegt, die Normierung legt den Faktor fest. Das ist die \enquote{Normierungskonstante} $N$ der Winkelfunktionen (Abschnitt~\ref{sec:winkelfunktionen}).
+
+\textbf{Beispiel: das 1s-Orbital.} Für den Grundzustand des Wasserstoffatoms ist $\psi_{1s}=\dfrac{\eu^{-r/a_0}}{\sqrt{\pi a_0^3}}$ mit dem Bohrschen Radius $a_0=0{,}0529\,\mathrm{nm}$. Die Dichte $\rho=\abs{\psi}^2$ ist am \emph{Kern} ($r=0$) am größten und nimmt nach außen ab. Die Wahrscheinlichkeit, das Elektron in einer dünnen Kugelschale zwischen $r$ und $r+\dif r$ zu finden, ist aber $D(r)\dif r$ mit
+\begin{equation}
+  D(r)=4\pi r^2\,\abs{\psi_{1s}}^2=\frac{4\,r^2}{a_0^3}\,\eu^{-2r/a_0}.
+  \label{eq:radial1s}
+\end{equation}
+Sie ist \emph{nicht} am Kern am größten, denn dort ist das Volumen der Schale null. Sie hat ihr Maximum bei $r=a_0$, genau beim Radius der ersten Bohrschen Bahn. Der mittlere Abstand ist $\langle r\rangle=\tfrac32a_0$.
+\end{ergaenzung}
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=6cm]
+  \draw[->] (0,0) -- (5.6,0) node[right] {$r/a_0$};
+  \draw[->] (0,0) -- (0,0.62) node[above] {$a_0\,D(r)$};
+  \fill[rotvz!25] (0,0) -- plot[domain=0:3.4919, samples=60, smooth, variable=\r] ({\r},{4*\r*\r*exp(-2*\r)}) -- (3.4919,0) -- cycle;
+  \draw[thick, rotvz, domain=0:5.5, samples=100, smooth, variable=\r] plot ({\r},{4*\r*\r*exp(-2*\r)});
+  \draw[dashed] (3.4919,0) -- (3.4919,0.2);
+  \node[below] at (3.4919,0) {$3{,}49$};
+  \draw[dashed] (1,0) -- (1,0.5413);
+  \node[below] at (1,0) {$1$};
+  \node[above right] at (1,0.5413) {Maximum bei $a_0$};
+  \node[rotvz!70!black, align=left] at (4.1,0.33) {Fläche bis $3{,}49\,a_0$:\\$97\,\%$};
+  \foreach \x in {2,3,4,5} \draw (\x,0.01) -- (\x,-0.01) node[below] {\small\x};
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: radiale Verteilung des 1s-Orbitals. Die getönte Fläche bis $r=3{,}49\,a_0$ ist 97\,\% der Gesamtfläche.}
+\end{center}
+
+\section{Punktwolken und die 97-Prozent-Kontur}
+\label{sec:97}
+
+Der Dozent zeigte eine Punktwolke für das s-Orbital (Abbildung~\ref{fig:punktwolke}). Die Punktdichte soll ein Maß der Aufenthaltswahrscheinlichkeit sein \zeit{0:48}. Er betonte \zeit{0:49}: Das sei \enquote{nicht ein Schwarm von Elektronen}, sondern \enquote{nur ein Elektron}. Innen, in Kernnähe, sind die Punkte dichter, nach außen immer weniger, und \enquote{an den Grenzen des Universums} gehe die Wahrscheinlichkeit gegen null \zeit{0:49}.
+
+\foto{folie_punktwolke.jpg}{0.7}{Folie: Punktwolke eines s-Orbitals. Jeder Punkt ist ein möglicher Aufenthaltsort des \emph{einen} Elektrons. Die Dichte der Punkte entspricht $\abs{\psi}^2$.\label{fig:punktwolke}}{9:59}
+
+\begin{wichtig}{Dozent: ausdrückliche Aussage in der Aufnahme, \zeit{1:09} bis \zeit{1:10}. Das Transkript ist an dieser Stelle verstümmelt (\enquote{Blutdichte}, \enquote{Aufpreiswahrscheinlichkeit}). Sinngemäß: \enquote{Die Punktdichte entspricht der Größe der Aufenthaltswahrscheinlichkeit}, dann \enquote{ich mach hier mal so ein rotes Kreuzchen dran. Das ist auch eine ganz fundamentale Geschichte, die man wissen muss.} Eigene Mitschrift: \enquote{Zum Nacharbeiten: bei 100\,\% verliert man die Kontur}. Das ist ein Arbeitsvermerk und keine Hervorhebung.}
+\textbf{Die Punktdichte im Bild entspricht der Aufenthaltswahrscheinlichkeit.} Viele Punkte dicht beieinander bedeuten einen Bereich, in dem das Elektron mit großer Wahrscheinlichkeit ist. Die Punkte sind Möglichkeiten, wo ein einzelnes Elektron angetroffen werden könnte, und nicht viele Elektronen \zeit{0:49}.
+\end{wichtig}
+
+\begin{unsicher}
+Das Transkript sagt nicht, auf welche Tafelanschrift der Dozent das rote Kreuz setzte (\zeit{1:09}). Die Fotos zeigen kein Kreuz an der Punktwolken-Aussage, denn diese stand nicht an der Tafel. Sie zeigen aber zwei Kreuze in roten Kreisen an den Kästen der Knotenflächen (Kapitel~\ref{chap:knoten}). Es ist möglich, dass die Aussage zur Punktdichte und die Kreuze an den Knotenflächen-Kästen zusammen entstanden sind. Ich kann es nicht belegen. Deshalb sind beide Hervorhebungen getrennt dokumentiert.
+\end{unsicher}
+
+\subsection*{Die Kontur und warum es keine Kontur bei 100 Prozent gibt}
+
+Der Dozent \zeit{0:49}: Um ein Orbital mit einer Kontur zu beschreiben, müsse man sich auf einen bestimmten Prozentsatz der Aufenthaltswahrscheinlichkeit beschränken, zum Beispiel $97\,\%$. \enquote{Wenn Sie 100\,\% haben, haben Sie keine Kontur.} Es sei unendlich weit, es brauche die Festlegung auf einen Prozentsatz \zeit{0:50}. Beim Konstruieren des $d_{z^2}$-Orbitals sagte er das noch einmal \zeit{1:03}.
+
+\begin{ergaenzung}
+\textbf{Rechnung für das 1s-Orbital.} Die Wahrscheinlichkeit, das Elektron innerhalb einer Kugel mit Radius $R$ zu finden, ist
+\begin{equation}
+  P(r<R)=\int_0^{R}D(r)\,\dif r = 1-\eu^{-2R/a_0}\left(1+\frac{2R}{a_0}+\frac{2R^2}{a_0^2}\right).
+  \label{eq:p97}
+\end{equation}
+Die Klammer ist für jedes endliche $R$ größer als eins, und $\eu^{-2R/a_0}>0$. Darum ist $P(r<R)<1$ für \emph{jedes} endliche $R$. Erst für $R\to\infty$ wird $P=1$. Eine Fläche, die 100\,\% umschließt, müsste im Unendlichen liegen und ist keine Kontur mehr. Die Zahlen:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  $P(r<R)$ & $90\,\%$ & $97\,\%$ & $99\,\%$ \\
+  \midrule
+  $R/a_0$ & $2{,}66$ & $3{,}49$ & $4{,}20$ \\
+  $R$ in $\mathrm{nm}$ & $0{,}141$ & $0{,}185$ & $0{,}222$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Die Wahl von 90, 95, 97 oder 99\,\% ist Konvention. Die Größe des gezeichneten Orbitals hängt deshalb von dieser Wahl ab. Die \emph{Form} bleibt gleich.
+
+\textbf{Vorsicht bei den Bildern.} Es gibt drei verschiedene Darstellungen, die oft vermischt werden:
+\begin{enumerate}
+  \item die Punktwolke oder Konturfläche von $\abs{\psi}^2$ (hängt von der Wahl der 97\,\% ab, Abbildung~\ref{fig:punktwolke}),
+  \item das Konturdiagramm in einer Ebene mit Linien gleicher Dichte (Abbildung~\ref{fig:kontur}),
+  \item der Polarplot der Winkelfunktion allein (Kapitel~\ref{chap:dz2}). Er hängt nicht von $r$ ab und ist \emph{keine} 97-Prozent-Kontur.
+\end{enumerate}
+\end{ergaenzung}
+
+\section{Die Mücke an der Straßenlaterne}
+\label{sec:muecke}
+
+Der Dozent brachte ein Bild, um sich die Aufenthaltswahrscheinlichkeit vorzustellen \zeit{1:10}: Das Elektron sei so ähnlich wie eine Mücke, die nachts um eine Straßenlaterne fliegt, \enquote{immer so Pinguine}, also in einer unregelmäßigen Bewegung um den Kern, \enquote{nicht mehr Bohrsche Bahn, sondern einfach nur so}. Meine Mitschrift hat dazu den Vermerk \enquote{Analogie: Mücke, Straßenlaterne nachts}.
+
+Der Dozent warnte \emph{sofort} vor den Grenzen dieses Bildes \zeit{1:10}:
+\begin{itemize}
+  \item Es zeige sich hier \enquote{die Unzulässigkeit der Verheiratung des klassischen Modells} mit dem quantenmechanischen: \enquote{Das ist irgendwie so nicht richtig.}
+  \item Man könne so denken, \enquote{aber wir wissen nicht}, wie sich das Elektron um den Kern bewegt. Sicher bewege es sich nicht auf einer Kreisbahn \zeit{1:10}.
+  \item Die Quantenmechanik sage nur etwas über die Aufenthaltswahrscheinlichkeit. Welche Bewegung das Elektron tatsächlich ausführt, \enquote{wissen wir nicht} \zeit{1:11}. Die Vorstellung, dass es \enquote{da zackelt}, müsse nicht falsch sein, es gebe aber keine Beweise \zeit{1:11}.
+  \item Fazit \zeit{1:11}: \enquote{Wir wissen nur über die Aufenthaltswahrscheinlichkeit durch das Psi-Quadrat, den Betrag.}
+\end{itemize}
+
+\begin{achtung}
+\textbf{Grenzen der Analogie.} Eine Mücke hat zu jedem Zeitpunkt einen Ort und fliegt auf einer \emph{klassischen Bahn}. Die Wahrscheinlichkeitsverteilung beschreibt nur unser Unwissen über die Bahn. Die Wellenfunktion des Elektrons ist etwas anderes: Sie beschreibt keine unbekannte Bahn des Elektrons, und das Elektron hat im Orbital keinen scharfen Ort, den wir nur nicht kennen. Man kann die Mücke fotografieren und so die Bahn nachträglich kennen. Beim Elektron gibt es zwischen den Messungen keine solche Bahn. Die Analogie darf also nur dazu dienen, \enquote{wo ist mehr Dichte} zu verstehen, und nicht, wie sich ein Elektron bewegt.
+\end{achtung}

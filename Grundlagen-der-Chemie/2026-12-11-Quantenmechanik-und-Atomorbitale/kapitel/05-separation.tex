@@ -1,0 +1,141 @@
+\chapter{Der Produktansatz: Radialteil und Winkelteil}
+\label{chap:separation}
+
+\section{Was an der Tafel stand}
+\label{sec:produktansatz}
+
+Der Dozent wiederholte \zeit{0:05}, wie die Lösung der Schrödinger-Gleichung für das Atom aufgebaut ist: Sie zerfällt in einen \emph{Radialteil} und einen \emph{Winkelteil}. Das Foto zeigt die beiden Zeilen, die er dazu anschrieb (Abbildung~\ref{fig:tafel-radius}).
+
+\foto{tafel_radius.jpg}{0.95}{Die Tafelanschrift zum Produktansatz. Erste Zeile: \enquote{$R(r)=$ Abstand des Elektrons vom Kernmittelpunkt}. Zweite Zeile: \enquote{$\Theta(\theta)-\Phi(\varphi)=$ winkelabhängiger Anteil (trigonometrische Funktionen)}.\label{fig:tafel-radius}}{9:54; die Zeilen wurden um \zeit{0:05} bis \zeit{0:07} angeschrieben}
+
+Wörtlich im Transkript \zeit{0:05} bis \zeit{0:07}: \enquote{Außerdem ist $R(r)$ der Abstand des Elektrons vom Kernmittelpunkt}, dann \enquote{den Winkelanteil, und das ist eben groß Theta von klein Theta minus groß Phi von klein Phi}. Der Dozent erklärt: Der winkelabhängige Anteil bestimmt die \emph{Form}, das $R$ bestimmt nur die \emph{Größe}, und die Größe gehört zur Hauptquantenzahl \zeit{0:07}. Meine Mitschrift enthält beide Zeilen in derselben Schreibweise und mit dem Vermerk \enquote{Wdh: Zusammenhang Radialteil, Orbitalteil}.
+
+\begin{achtung}
+\textbf{Beide Zeilen sind in dieser Form nicht korrekt.}
+\begin{enumerate}
+  \item Der \emph{Abstand} des Elektrons vom Kern ist die Koordinate $r$. $R(r)$ ist die \emph{Radialfunktion}: eine Funktion, die jedem Abstand $r$ einen Funktionswert zuordnet. Sie ist kein Abstand.
+  \item Zwischen $\Theta(\theta)$ und $\Phi(\varphi)$ gehört ein \emph{Produkt}, kein Minus. Auf dem Foto und im Transkript steht ein Minuszeichen.
+\end{enumerate}
+\end{achtung}
+
+\begin{unsicher}
+Ob der Dozent an der Tafel nur einen Bindestrich schreiben wollte und \enquote{und} meinte, kann ich nicht belegen. Das Foto zeigt ein Minuszeichen, das Transkript sagt \enquote{minus}. Ich dokumentiere daher beides so, wie es dasteht. Die Fotos von \zeit{0:08} bis \zeit{0:44} zeigen die Zeile unverändert. Die Frage, was gemeint war, kann nur der Dozent klären.
+\end{unsicher}
+
+\section{Der korrekte Produktansatz}
+
+Die Wellenfunktion des Elektrons im Wasserstoffatom hängt von den drei Kugelkoordinaten $r$, $\theta$, $\varphi$ ab (Kapitel~\ref{chap:koordinaten}). Man sucht sie als \emph{Produkt} von drei Funktionen, die jeweils nur von einer Koordinate abhängen:
+\begin{equation}
+  \psi(r,\theta,\varphi)=R(r)\cdot\Theta(\theta)\cdot\Phi(\varphi).
+  \label{eq:produkt}
+\end{equation}
+Fasst man die beiden Winkelfunktionen zusammen und trägt die Quantenzahlen ein, ist das
+\begin{equation}
+  \psi_{n\,l\,m}(r,\theta,\varphi)=R_{n\,l}(r)\cdot Y_l^m(\theta,\varphi),\qquad
+  Y_l^m(\theta,\varphi)=\Theta_l^m(\theta)\cdot\Phi_m(\varphi).
+  \label{eq:produkt-nlm}
+\end{equation}
+Dabei ist $R_{nl}(r)$ der \textbf{Radialteil} und $Y_l^m$ der \textbf{Winkelteil} (Kugelflächenfunktion). Der Radialteil legt fest, \emph{wie sich die Wellenfunktion mit dem Abstand vom Kern ändert}. Dadurch ist die \emph{Größe} des Orbitals bestimmt. Der Winkelteil legt fest, \emph{wie sie sich mit der Richtung ändert}, und damit die \emph{Form} und die Ausrichtung. Das ist der Satz des Dozenten, nur mit den richtigen Namen.
+
+\begin{ergaenzung}
+\textbf{Warum ein Produkt, und warum keine Differenz?} Die Idee des Produktansatzes ist, dass sich die Schrödinger-Gleichung in drei getrennte Gleichungen zerlegen lässt. Das funktioniert nur beim Produkt: Setzt man Gleichung~\eqref{eq:produkt} in die Schrödinger-Gleichung ein, teilt durch $R\,\Theta\,\Phi$ und sortiert, steht links ein Ausdruck, der nur von $r$ abhängt, rechts einer, der nur von $\theta$ und $\varphi$ abhängt. Beide müssen gleich einer Konstanten sein, sonst könnte man $r$ ändern, ohne dass sich die rechte Seite ändert. Bei einer Summe oder Differenz lassen sich die Variablen nicht auf diese Weise trennen. Die folgende Probe zeigt es an einem Beispiel.
+
+\textbf{Probe an einem Beispiel.} Das $p_x$-Orbital hat den Winkelanteil $\sin\theta\cos\varphi$ (Tafel). Das ist ein Produkt. Mit dem Winkelanteil $\hat\Lambda^2$ aus Gleichung~\eqref{eq:lambda} gilt $\hat\Lambda^2(\sin\theta\cos\varphi)=2\,\sin\theta\cos\varphi$: Es ist eine Eigenfunktion mit dem Eigenwert $l(l+1)=2$ für $l=1$. Die \emph{Differenz} $\sin\theta-\cos\varphi$ ist dagegen keine Eigenfunktion von $\hat\Lambda^2$. Sie liefert Terme wie $\cos\varphi/\sin^2\theta$, die sich nicht auf ein Vielfaches der Ausgangsfunktion zurückführen lassen. Eine Differenz kann also kein Winkelanteil einer Lösung sein.
+\end{ergaenzung}
+
+\section{Die Separation der Schrödinger-Gleichung}
+\label{sec:separation}
+
+\begin{ergaenzung}
+Dieser Abschnitt geht über die Chemievorlesung hinaus. Er zeigt, wo die Quantenzahlen herkommen.
+
+\textbf{Ausgangspunkt.} Gleichung~\eqref{eq:sg-stat} mit $V=V(r)$ in Kugelkoordinaten (Gleichung~\eqref{eq:laplace-kugel}), mit der reduzierten Masse $\mu$ des Elektrons:
+\[
+  \frac1{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial\psi}{\partial r}\right)-\frac{\hat\Lambda^2\psi}{r^2}+\frac{2\mu}{\hbar^2}\bigl(E-V(r)\bigr)\psi=0 .
+\]
+Setzt man $\psi=R(r)\,Y(\theta,\varphi)$ ein, multipliziert mit $r^2/(R\,Y)$ und sortiert, erhält man
+\[
+  \underbrace{\frac{1}{R}\frac{\dif}{\dif r}\!\left(r^2\frac{\dif R}{\dif r}\right)+\frac{2\mu r^2}{\hbar^2}\bigl(E-V(r)\bigr)}_{\text{hängt nur von }r\text{ ab}}
+  \;=\;
+  \underbrace{\frac{\hat\Lambda^2Y}{Y}}_{\text{hängt nur von }\theta,\varphi\text{ ab}} .
+\]
+Beide Seiten sind gleich einer Konstanten, die man $l(l+1)$ nennt. Das liefert zwei Gleichungen:
+\begin{align}
+  \hat\Lambda^2\,Y(\theta,\varphi)&=l(l+1)\,Y(\theta,\varphi), \label{eq:winkel-gl}\\
+  -\frac{\hbar^2}{2\mu}\frac1{r^2}\frac{\dif}{\dif r}\!\left(r^2\frac{\dif R}{\dif r}\right)+\left[\frac{\hbar^2\,l(l+1)}{2\mu\,r^2}+V(r)\right]R&=E\,R. \label{eq:radial-gl}
+\end{align}
+Die Winkelgleichung hat mit $V$ nichts mehr zu tun: Ihre Lösungen sind für \emph{jedes} Zentralpotenzial dieselben. Deshalb sehen alle s-, p- und d-Orbitale in jedem Atom gleich aus. Die Radialgleichung enthält das Potenzial und die Drehimpulsbarriere $\hbar^2l(l+1)/(2\mu r^2)$.
+
+\textbf{Aufspaltung der Winkelgleichung.} Mit $Y=\Theta(\theta)\,\Phi(\varphi)$ trennt man nochmals und führt die Konstante $m^2$ ein:
+\begin{align}
+  \frac{\dif^2\Phi}{\dif\varphi^2}&=-m^2\,\Phi, \label{eq:phi-gl}\\
+  \frac1{\sin\theta}\frac{\dif}{\dif\theta}\!\left(\sin\theta\frac{\dif\Theta}{\dif\theta}\right)+\left[l(l+1)-\frac{m^2}{\sin^2\theta}\right]\Theta&=0. \label{eq:theta-gl}
+\end{align}
+\end{ergaenzung}
+
+\section{Woher die Quantenzahlen kommen}
+\label{sec:phi-gleichung}
+
+\begin{ergaenzung}
+\textbf{Die Magnetquantenzahl $m$ aus der Eindeutigkeit.} Gleichung~\eqref{eq:phi-gl} hat die Lösungen $\Phi_m(\varphi)=\dfrac{1}{\sqrt{2\pi}}\eu^{\iu m\varphi}$. Die Wellenfunktion muss nach einem vollen Umlauf um die $z$-Achse wieder dieselbe sein: $\Phi(\varphi+2\pi)=\Phi(\varphi)$. Das gelingt nur für ganze Zahlen $m=0,\pm1,\pm2,\dots$ Das ist genau die Bedingung der stehenden Welle auf der Kreisbahn aus Abschnitt~\ref{sec:kreisbahn}: Es muss eine ganze Zahl von Wellenlängen auf den Umfang passen.
+
+\textbf{Die Nebenquantenzahl $l$ aus der Endlichkeit.} Gleichung~\eqref{eq:theta-gl} hat nur dann Lösungen, die auf der ganzen Kugel (also auch an den Polen $\theta=0$ und $\theta=\pi$) endlich bleiben, wenn $l=0,1,2,\dots$ eine ganze Zahl ist und $\abs m\le l$ gilt. Die Lösungen sind die zugeordneten Legendre-Funktionen $P_l^{\abs m}(\cos\theta)$. Zusammen mit $\Phi_m$ ergeben sie die \textbf{Kugelflächenfunktionen} $Y_l^m(\theta,\varphi)$. Es gibt zu jedem $l$ genau $2l+1$ Werte von $m$ (Abschnitt~\ref{sec:quanten-regeln}).
+
+\textbf{Die Hauptquantenzahl $n$ aus der Radialgleichung.} Die Radialgleichung~\eqref{eq:radial-gl} hat für das Coulomb-Potenzial nur dann normierbare Lösungen (die im Unendlichen auf null abfallen), wenn die Energie die Werte $E_n=-\dfrac{\mu e^4}{8\varepsilon_0^2h^2n^2}$ hat und $n\ge l+1$ gilt, also $l\le n-1$. Die Lösungen sind $R_{nl}(r)\propto\rho^l\,\eu^{-\rho/2}\,L^{2l+1}_{n-l-1}(\rho)$ mit $\rho=\dfrac{2r}{n\,a_0}$ und einem Laguerre-Polynom vom Grad $n-l-1$. Dieser Grad ist die Zahl der Nullstellen des Radialteils (Abschnitt~\ref{sec:knotenzahl}).
+\end{ergaenzung}
+
+Die Tabelle fasst die Lösungen für Wasserstoff in atomaren Einheiten zusammen ($a_0=1$, $r$ in Einheiten von $a_0$). Die Funktionen sind so normiert, dass $\int_0^\infty R_{nl}^2\,r^2\,\dif r=1$ gilt. Ich habe die Normierung und die Radialgleichung~\eqref{eq:radial-gl} für alle sechs Funktionen mit einem Computeralgebrasystem nachgeprüft.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Orbital & $n$, $l$ & $R_{nl}(r)$ & Energie $E_n$ \\
+  \midrule
+  1s & $1,\,0$ & $2\,\eu^{-r}$ & $-\tfrac12$ \\
+  2s & $2,\,0$ & $\dfrac1{2\sqrt2}\,(2-r)\,\eu^{-r/2}$ & $-\tfrac18$ \\
+  2p & $2,\,1$ & $\dfrac1{2\sqrt6}\,r\,\eu^{-r/2}$ & $-\tfrac18$ \\
+  3s & $3,\,0$ & $\dfrac2{81\sqrt3}\,(27-18r+2r^2)\,\eu^{-r/3}$ & $-\tfrac1{18}$ \\
+  3p & $3,\,1$ & $\dfrac8{27\sqrt6}\,\left(1-\dfrac r6\right)r\,\eu^{-r/3}$ & $-\tfrac1{18}$ \\
+  3d & $3,\,2$ & $\dfrac4{81\sqrt{30}}\,r^2\,\eu^{-r/3}$ & $-\tfrac1{18}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Die Energie in der letzten Spalte ist in Hartree angegeben. Ein Hartree sind $27{,}211\,\mathrm{eV}$. Für $n=1$ ergibt sich $-13{,}6\,\mathrm{eV}$. Die Energie hängt beim Wasserstoff nur von $n$ ab, nicht von $l$ und $m$. In einem Mehrelektronenatom gilt das nicht mehr.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=3.2cm]
+  \draw[->] (0,0) -- (12.6,0) node[right] {$r/a_0$};
+  \draw[->] (0,-0.3) -- (0,1.15) node[above] {$R_{n0}(r)\,/\,R_{n0}(0)$};
+  \draw[thick, rotvz, domain=0:12, samples=100, smooth, variable=\r] plot ({\r},{exp(-\r)});
+  \draw[thick, blauvz, domain=0:12, samples=100, smooth, variable=\r] plot ({\r},{(1-\r/2)*exp(-\r/2)});
+  \draw[thick, green!50!black, domain=0:12, samples=140, smooth, variable=\r] plot ({\r},{(1-2*\r/3+2*\r*\r/27)*exp(-\r/3)});
+  \node[rotvz] at (1.6,0.55) {\small 1s};
+  \node[blauvz] at (3.1,0.42) {\small 2s};
+  \node[green!50!black] at (5.6,0.33) {\small 3s};
+  \foreach \x in {1.902,2,7.098} \fill (\x,0) circle (2pt);
+  \foreach \x in {2,4,6,8,10,12} \draw (\x,0.02) -- (\x,-0.02) node[below] {\scriptsize\x};
+  \node[blauvz, font=\scriptsize, align=left] at (9.3,0.95) {Knoten 2s: $r=2\,a_0$};
+  \node[green!50!black, font=\scriptsize, align=left] at (9.3,0.78) {Knoten 3s: $r=1{,}90$ und $7{,}10\,a_0$};
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: Radialteil der s-Orbitale von Wasserstoff, in Einheiten des Bohrschen Radius. Alle Kurven sind bei $r=0$ auf den Wert eins normiert, damit die Nulldurchgänge (Knoten) gut zu sehen sind. Die Höhen der echten Funktionen sind verschieden (Tabelle).}
+\end{center}
+
+\section{Was bestimmt was}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{2.8cm}p{3.5cm}p{3.5cm}p{3.2cm}@{}}
+  \toprule
+  Teil & Funktion & legt fest & Quantenzahl \\
+  \midrule
+  Radialteil & $R_{nl}(r)$ & Größe, radiale Knoten & $n$ (und $l$) \\
+  Polarwinkelteil & $\Theta_l^{\abs m}(\theta)$ & Form in $\theta$-Richtung & $l$, $\abs m$ \\
+  Azimutteil & $\Phi_m(\varphi)=\eu^{\iu m\varphi}$ & Form in $\varphi$-Richtung, Ausrichtung & $m$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die auf der Tafel gezeigten Winkelfunktionen sind genau die Funktionen $Y_l^m$ für $l=1$ und $l=2$ in der \emph{reellen} Form. Sie stehen in Kapitel~\ref{chap:formen}.

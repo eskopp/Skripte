@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Schreibweisen
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Hop}{\hat H}
+\newcommand{\aB}{a_0}
+
+% Farben für Vorzeichen der Wellenfunktion
+\definecolor{rotvz}{RGB}{200,60,50}
+\definecolor{blauvz}{RGB}{50,90,200}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 9:10 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3 \emph{Eigene Aufnahme in der Vorlesung, #4 Uhr.}}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres, Hervorhebung
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{musterantwort}{colback=green!5, colframe=green!40!black, boxrule=1.4pt, title={Musterantwort (eigene Ergänzung, nicht aus der Vorlesung)}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{anmerkung}{colback=gray!8, colframe=gray!60!black, title=Anmerkung, fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.4em]\Large Skript zur Vorlesung vom 11.~Dezember 2026\\[0.2em]Quantenmechanik, Atomorbitale und stehende Wellen}
+\author{Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 11.~Dezember 2026 nach. Die Vorlesung setzte die Lösung der Schrödinger-Gleichung fort: Sie zeigte, wie aus dem Produktansatz die Gestalt der Atomorbitale folgt, erklärte die Quantenzahlen, die Bornsche Deutung der Wellenfunktion und die Knotenflächen und schob einen Exkurs zum Kundtschen Rohr ein. Das Skript folgt diesem Ablauf und ergänzt in gekennzeichneten Abschnitten die Mathematik dahinter: Polar- und Kugelkoordinaten, die Separation der Schrödinger-Gleichung und die Kugelflächenfunktionen. Mehrere Aussagen an der Tafel waren mathematisch ungenau oder falsch. Das Skript zeigt jeweils das Tafelbild, den Verlauf in der Vorlesung und die korrekte Aussage. Grundlage sind Tafelbilder, Folien, Fotos der Orbitalmodelle, die eigene Mitschrift und die Tonaufnahme. Alle Rechnungen wurden nachgerechnet.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von mehreren Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind fachliche Ergänzungen aus der Literatur oder eigene Herleitungen. Sie standen nicht in der Vorlesung. Dazu zählt auch die Mathematik der Kapitel~\ref{chap:koordinaten} und~\ref{chap:separation}, die über die Chemievorlesung hinausgeht.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Aussagen, die ich nicht belegen kann, oder Stellen, an denen die Aufnahme nicht zu verstehen war.
+  \item \textbf{Blaue Kästen} enthalten Merksätze und eigene Lernempfehlungen. Rote Kästen warnen vor typischen Fehlern.
+\end{itemize}
+
+\textbf{Violette Kästen} mit dem Titel \enquote{Besonders wichtig} enthalten Inhalte, die der Dozent oder meine Mitschrift ausdrücklich hervorgehoben haben. Unter jedem Kasten steht, \emph{von wem} die Hervorhebung stammt. Es gibt zwei Herkünfte:
+\begin{itemize}
+  \item \textbf{Dozent:} ein Rahmen oder ein rotes Kreuz an der Tafel oder eine ausdrückliche Aussage in der Aufnahme (zum Beispiel \enquote{das muss man wissen}).
+  \item \textbf{Eigene Mitschrift:} rote oder gelbe Markierung, Kreuz, Rahmen oder Randnotiz in meiner handschriftlichen Mitschrift. Das ist meine eigene Gewichtung und keine Aussage des Dozenten.
+\end{itemize}
+Eigene Lernempfehlungen stehen \emph{nicht} in einem violetten Kasten, sondern in einem blauen Merkkasten mit dem Vermerk \enquote{Eigene Empfehlung}.
+
+\textbf{Prüfungshinweise.} Der Dozent hat in dieser Vorlesung einzelne Dinge ausdrücklich als wissenswert bezeichnet und eine Frage als mögliche Prüfungsfrage genannt (Vorzeichen der Orbitallappen, Abschnitt~\ref{sec:vorzeichen}). Außerdem sagte er, was man \emph{nicht} auswendig wissen müsse (die Winkelfunktionen, Abschnitt~\ref{sec:winkelfunktionen}, und die Wertetabelle, Abschnitt~\ref{sec:dz2}). Nur diese Stellen heißen im Skript \enquote{prüfungsrelevant}. Übungsfragen, die ich selbst gestellt habe, stehen getrennt in Kapitel~\ref{chap:pruefung} und~\ref{chap:aufgaben}. Eine Übersicht aller Hervorhebungen steht in Kapitel~\ref{chap:uebersicht}.
+
+\textbf{Fehler an der Tafel.} Vier Aussagen der Tafel sind mathematisch nicht korrekt, und meine Mitschrift hat sie übernommen (Abschnitt~\ref{sec:fehlerliste}). Das Skript korrigiert nichts stillschweigend: Es zeigt immer zuerst, was an der Tafel stand, und danach die korrekte Aussage. Bei den Knotenflächen steht die Korrektur in einem eigenen violetten Kasten, weil die falschen Aussagen an der Tafel ein rotes Kreuz trugen.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 9:10 Uhr, die Uhrzeiten der Fotos stimmen damit überein (ein Foto um 9:25 Uhr gehört zum Stempel \zeit{0:15}). Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn, also 10:22 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Fotos, Mitschrift, Aufnahme und die benutzte Literatur. Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme und die automatisch erzeugte Zusammenfassung. Die Zusammenfassung hat einige Fehler der Tafel stillschweigend verbessert und zählt nicht als Hervorhebung. Zahlen und Aussagen habe ich nur aus dem Transkript übernommen, wenn sie mit den Fotos oder der Literatur übereinstimmen.
+
+\textbf{Abgrenzung.} Die verpasste Vorlesung vom 4.~Dezember wird gesondert nachgearbeitet. Wo hier Stoff aus ihr vorausgesetzt wird (zum Beispiel der Hamilton-Operator), steht ein Hinweis.
+
+\input{kapitel/01-einstieg}
+\input{kapitel/02-wellen}
+\input{kapitel/03-schroedinger}
+\input{kapitel/04-koordinaten}
+\input{kapitel/05-separation}
+\input{kapitel/06-quantenzahlen}
+\input{kapitel/07-formen}
+\input{kapitel/08-dz2}
+\input{kapitel/09-knoten}
+\input{kapitel/10-baerlapp}
+\input{kapitel/11-formeln}
+\input{kapitel/12-pruefung}
+\input{kapitel/13-aufgaben}
+\input{kapitel/14-uebersicht}
+\input{kapitel/15-anhang}
+
+\end{document}
