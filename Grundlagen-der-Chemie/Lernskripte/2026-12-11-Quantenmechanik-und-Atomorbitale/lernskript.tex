@@ -53,7 +53,10 @@
 \newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
 \newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
   borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
-  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+  after upper={\par\smallskip\footnotesize\textcolor{violet!60!black}{\textbf{Herkunft:}} #1}}
+\newtcolorbox{vertiefung}[1]{colback=gray!8, colframe=gray!60!black, title={Freiwillige Vertiefung: #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{selbsttest}{colback=cyan!5, colframe=cyan!50!black, title=Selbsttest (zuerst ohne Blick in den Text beantworten), fonttitle=\bfseries, breakable}
+\newtcolorbox{moeglich}{colback=orange!8, colframe=orange!70!black, title={Mögliche Hervorhebung (nicht gesichert)}, fonttitle=\bfseries, breakable}
 \newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
 
 \title{Grundlagen der Chemie\\[0.4em]\Large Lernskript zur Vorlesung vom 11.~Dezember 2026\\[0.2em]Quantenmechanik, Atomorbitale und stehende Wellen}
