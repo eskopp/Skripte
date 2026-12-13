@@ -1,41 +1,30 @@
 # Skripte
 
-LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul gibt es einen eigenen Ordner und für jede Vorlesung einen Unterordner. Die Skripte dienen der Nachbereitung der Vorlesungen: Sie erklären die Inhalte in verständlichen Worten und schließen mit Übungsaufgaben und Lösungen ab.
+LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul gibt es einen eigenen Ordner und für jede Vorlesung einen Unterordner. Die Langfassungen dokumentieren die Vorlesungen und erklären die Inhalte in verständlichen Worten. Die Lernskripte sind kompakte, eigenständig verständliche Fassungen für das Lernen und die Klausurvorbereitung. Beide schließen mit Übungsaufgaben und Lösungen ab.
 
 ```
-Grundlagen-der-Chemie/
-  2026-12-11-Quantenmechanik-und-Atomorbitale/
-    skript.tex
-    kapitel/
-    bilder/
-  2026-12-09-Wasserstoffperoxid-und-Ozon/
-    skript.tex        Hauptdatei
-    kapitel/          ein Kapitel je Datei
-    bilder/           Fotos aus der Vorlesung (Ausschnitte)
-  2026-11-27-Bohr-Modell-und-Spektroskopie/
-    skript.tex
-    kapitel/
-    bilder/
-Experimentalphysik-1/
-  2026-12-09-Rotation-um-freie-Achsen/
-    skript.tex
-    kapitel/
-    bilder/
-Wissenschaftsforum/
-  2026-12-09-Chiralitaet-CISS/
-    skript.tex
-    kapitel/
-    bilder/           Standbilder von Folien aus dem Video des Vortrags
+<Fach>/
+  Skripte/
+    <Datum>-<Thema>/
+      skript.tex        Langfassung: vollständiges Vorlesungsskript
+      kapitel/          ein Kapitel je Datei
+      bilder/           Fotos aus der Vorlesung (Ausschnitte)
+  Lernskripte/
+    <Datum>-<Thema>/
+      lernskript.tex    Lernfassung: kompakt, zum Lernen und für die Klausurvorbereitung
+      kapitel/          die Bilder der Langfassung werden per relativem Pfad eingebunden
 ```
+
+Fächer: `Grundlagen-der-Chemie`, `Experimentalphysik-1`, `Wissenschaftsforum` (Vortrag).
 
 ## PDF erstellen
 
 ```bash
-cd Grundlagen-der-Chemie/2026-12-09-Wasserstoffperoxid-und-Ozon
+cd Grundlagen-der-Chemie/Skripte/2026-12-09-Wasserstoffperoxid-und-Ozon
 pdflatex skript.tex   # Für das Inhaltsverzeichnis dreimal ausführen
 ```
 
-Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede Hauptdatei (jede `.tex`-Datei mit `\documentclass`) und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit.
+Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede Hauptdatei (jede `.tex`-Datei mit `\documentclass`) und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit (flache Namen der Form `Fach__Dokumentart__Thema.pdf`). Nach einem Merge auf `main` lädt er die PDFs nach Nextcloud hoch, getrennt nach Fach und Dokumentart: `Skripte/<Fach>/Skripte/<Thema>.pdf` und `Skripte/<Fach>/Lernskripte/<Thema>.pdf`.
 
 ## Fotos und Rechte
 

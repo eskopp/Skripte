@@ -26,6 +26,16 @@ jobs:
           while read -r file; do
             dir="$(dirname "$file")"
             name="$(basename "$file" .tex)"
+            IFS=/ read -r course kind topic rest <<< "${dir#./}"
+            if [[ -z "$topic" || -n "$rest" || ! "$kind/$name" =~ ^(Skripte/skript|Lernskripte/lernskript)$ ]]; then
+              echo "Unexpected location: $file (expected <Course>/Skripte/<Topic>/skript.tex or <Course>/Lernskripte/<Topic>/lernskript.tex)"
+              exit 1
+            fi
+            target="dist/${course}__${kind}__${topic}.pdf"
+            if [[ -e "$target" ]]; then
+              echo "Name collision: $target"
+              exit 1
+            fi
             (
               cd "$dir"
               for _ in 1 2 3; do
@@ -35,7 +45,7 @@ jobs:
                 }
               done
             )
-            cp "$dir/$name.pdf" "dist/$(echo "${dir#./}" | tr '/' '_')_${name}.pdf"
+            cp "$dir/$name.pdf" "$target"
           done < <(grep -rl --include='*.tex' '^\\documentclass' . | sort)
           ls -l dist
 
@@ -58,11 +68,16 @@ jobs:
           # MKCOL answers 405 when the folder exists; a real error shows up in the PUT below
           curl --silent --user "$auth" -X MKCOL "$base/" > /dev/null || true
           for pdf in dist/*.pdf; do
-            file="$(basename "$pdf")"
-            course="${file%%_*}"
-            curl --silent --user "$auth" -X MKCOL "$base/$course/" > /dev/null || true
+            name="$(basename "$pdf" .pdf)"
+            course="${name%%__*}"
+            rest="${name#*__}"
+            kind="${rest%%__*}"
+            topic="${rest#*__}"
+            for folder in "$course" "$course/$kind"; do
+              curl --silent --user "$auth" -X MKCOL "$base/$folder/" > /dev/null || true
+            done
             curl --fail --silent --show-error \
               --user "$auth" \
-              --upload-file "$pdf" "$base/$course/${file#*_}"
-            echo "Uploaded $course/${file#*_}"
+              --upload-file "$pdf" "$base/$course/$kind/$topic.pdf"
+            echo "Uploaded $course/$kind/$topic.pdf"
           done
