@@ -1,0 +1,41 @@
+\section{Das Experiment}
+
+\subsection{Das Problem der Zwei-Kontakt-Messung}
+
+Übliche Zwei-Kontakt-Messungen (\emph{two-terminal junctions}) nutzen Moleküle auf einem ferromagnetischen Substrat und eine nichtmagnetische Spitze. Kehrt man die Magnetisierung um, vertauschen sich die Kennlinien der Enantiomere. Das wird als CISS gedeutet \zeit{17:35}. Der Einwand \zeit{17:58}: Die Moleküle haben auf der Elektrode ein \emph{Kontaktpotential}, das vom Enantiomer abhängt und sich bei Umkehr der Magnetisierung ändert. Es ändert die Transportbarriere und damit den Widerstand \zeit{18:43}.
+
+\begin{merke}
+Eine Änderung der Kennlinie bei Umkehr der Magnetisierung ist kein eindeutiger Beweis für CISS, weil das Kontaktpotential CISS nachahmen kann. Die Motivation der Gruppe: CISS in einer Zwei-Kontakt-Anordnung messen, \emph{ohne die Magnetisierung umzukehren} \zeit{19:12}.
+\end{merke}
+
+\subsection{Rastertunnelspektroskopie mit supraleitender Spitze}
+
+Der Aufbau \zeit{19:28}: Einkristall aus Blei (Pb(111)) als Probe, eine Blei-Spitze, beide supraleitend, und an der Spitze eine magnetische Verunreinigung (hier ein Molekül). Das ganze Experiment läuft im Ultrahochvakuum bei tiefer Temperatur (knapp unter $5\,\mathrm K$) \zeit{21:34}.
+
+\textbf{Tunnelspektroskopie.} Zwischen Spitze und Probe liegt die Spannung $V$, gemessen wird die Strom-Spannungs-Kennlinie, ihre Ableitung $\mathrm dI/\mathrm dV$ liefert unter Voraussetzungen die Zustandsdichte \zeit{20:49}.
+\begin{ergaenzung}
+Bei konstanter Zustandsdichte der Spitze, kleiner Temperatur und energieunabhängigem Tunnelmatrixelement gilt $\mathrm dI/\mathrm dV\propto\rho_\mathrm s(eV)$. \textbf{Gültigkeit:} Hier sind Spitze und Probe supraleitend und die Spitze hat YSR-Zustände, ihre Zustandsdichte ist nicht konstant. Dann ist $\mathrm dI/\mathrm dV$ eine Faltung beider Zustandsdichten und gibt die Zustandsdichte der Probe nicht direkt wieder.
+\end{ergaenzung}
+
+\textbf{Cooper-Paare und YSR-Zustände.} Ein \emph{Cooper-Paar} ist ein gebundenes Elektronenpaar im Supraleiter. Die \emph{BCS-Energielücke} $\Delta$ ist die kleinste Anregungsenergie, im Spektrum eines reinen Supraleiters gibt es zwischen $-\Delta$ und $+\Delta$ keine Zustände. Eine magnetische Verunreinigung koppelt mit der Austauschwechselwirkung $J$ an das Kondensat. Bei Spin $\tfrac12$ entsteht ein einzelnes Paar von \emph{Yu-Shiba-Rusinov-Zuständen} (YSR) in der Lücke \zeit{22:41}.
+
+\begin{wichtig}{Referent, \zeit{23:21}: \enquote{zwei Dinge, die man sich merken soll}. Die Aussagen stehen auf der Folie und wurden gesprochen \zeit{23:02}, \zeit{23:30}.}
+\label{sec:ysr}
+(1) Es gibt ein \textbf{einzelnes Paar} gebundener Zustände innerhalb der Energielücke, sie treten wegen der Elektron-Loch-Symmetrie paarweise auf. (2) Diese Zustände sind \textbf{spinpolarisiert}. Das wird im Experiment gebraucht.
+\end{wichtig}
+
+\begin{ergaenzung}
+Für einen klassischen Spin ist $\varepsilon=\Delta\,\frac{1-\kappa^2}{1+\kappa^2}$ mit der Kopplung $\kappa\propto JS$ und der Zustandsdichte im Normalzustand (Konventionen für $\kappa$ uneinheitlich). Für $\kappa\to0$ liegt der Zustand an der Lückenkante $\varepsilon\to\Delta$, für $\kappa=1$ bei null.
+\end{ergaenzung}
+
+\textbf{Idee.} Das Heptahelicen ($M$ und $P$, sieben Ringe, eine Windung \zeit{16:02}) liegt zwischen Spitze und Probe. Bei positiver Spannung fließt der Strom von der Spitze zur Probe. Überträgt das $M$-Enantiomer bevorzugt Spin up, ist der Strom dort hoch. Bei negativer Spannung läuft der Strom umgekehrt und passt bevorzugt Spin down, für $P$ ist alles vertauscht \zeit{24:28}. Aus den \emph{Amplituden der YSR-Zustände} kann man ablesen, ob CISS wirkt \zeit{25:03}. Hinzu kommen \emph{thermische Repliken}: Bei endlicher Temperatur ist der YSR-Zustand etwas besetzt und tunnelt schon bei $eV=\Delta-\varepsilon$ statt $\Delta+\varepsilon$ \zeit{25:35}.
+
+\textbf{Spin-$\tfrac12$-Sonde.} Als Verunreinigung nimmt die Gruppe \emph{Cobaltocen} (ein Kobaltatom zwischen zwei Kohlenstoff-Fünfringen \zeit{26:26}) mit Spin-Dublett-Grundzustand. Dass es nach der Adsorption an der Spitze den Spin-Dublett-Zustand behält und ein einzelnes YSR-Paar liefert, hätten zwei andere Gruppen gezeigt \zeit{27:13} (nicht von mir geprüft).
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum beweist die Kennlinienänderung bei Magnetisierungsumkehr nicht CISS?
+  \item Welche zwei Eigenschaften der YSR-Zustände braucht das Experiment? Was ist $\Delta$?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Das Kontaktpotential der Moleküle hängt vom Enantiomer und von der Magnetisierung ab und ändert den Widerstand auch ohne CISS. (2)~Ein einzelnes Paar in der Lücke, spinpolarisiert. $\Delta$ ist die BCS-Lücke, die kleinste Anregungsenergie des Supraleiters.
+\end{selbsttest}
