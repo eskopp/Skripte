@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\setcounter{tocdepth}{1}
+\graphicspath{{../../Skripte/2026-12-09-Wasserstoffperoxid-und-Ozon/bilder/}}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\angstrom}{\,\text{\AA}}
+
+\definecolor{rotvz}{RGB}{200,60,50}
+\definecolor{blauvz}{RGB}{50,90,200}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 9:10 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto der Langfassung: Datei, Breite, Beschriftung
+\newcommand{\foto}[3]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3 \emph{Eigene Aufnahme in der Vorlesung.}}
+  \end{figure}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\footnotesize\textcolor{violet!60!black}{\textbf{Herkunft:}} #1}}
+\newtcolorbox{vertiefung}[1]{colback=gray!8, colframe=gray!60!black, title={Freiwillige Vertiefung: #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{selbsttest}{colback=cyan!5, colframe=cyan!50!black, title=Selbsttest (zuerst ohne Blick in den Text beantworten), fonttitle=\bfseries, breakable}
+\newtcolorbox{moeglich}{colback=orange!8, colframe=orange!70!black, title={Mögliche Hervorhebung (nicht gesichert)}, fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.4em]\Large Lernskript zur Vorlesung vom 9.~Dezember 2026\\[0.2em]Sauerstoff, Wasserstoffperoxid, Ozon und chemische Oszillationen}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernskript (kompakte Lernfassung)\\
+    Vorlesung vom: & 9.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Lernen und für die Klausurvorbereitung, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\tableofcontents
+
+\input{kapitel/01-einstieg}
+\input{kapitel/02-grundlagen}
+\input{kapitel/03-h2o2}
+\input{kapitel/04-ozon}
+\input{kapitel/05-aufgaben}
+
+\end{document}
