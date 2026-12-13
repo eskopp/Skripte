@@ -1,75 +1,26 @@
-\section{Zusammenfassung zum Auswendiglernen}
+\section{Zusammenfassung}
 \label{sec:zusammenfassung}
 
 Schreibe zuerst aus dem Kopf auf, was zu jedem Stichwort gehört, und vergleiche dann.
 
-\subsection*{Definitionen}
-\begin{description}[leftmargin=0pt, itemsep=0.3em]
-  \item[Welle-Teilchen-Dualismus.] Ein Objekt verhält sich in manchen Versuchen wie ein Teilchen und in anderen wie eine Welle. Das Elektron ist weder nur das eine noch nur das andere.
-  \item[Wellenfunktion $\psi$.] Lösung der Schrödinger-Gleichung. Sie kann negativ oder komplex sein und ist selbst keine Wahrscheinlichkeit. Einheit $\mathrm m^{-3/2}$.
-  \item[Aufenthaltswahrscheinlichkeit.] $\dif P=\abs{\psi}^2\dif\tau$ (Born) ist die Wahrscheinlichkeit, das Teilchen im Volumen $\dif\tau$ zu finden. $\abs{\psi}^2$ ist die Dichte in $\mathrm m^{-3}$ und nie negativ. Normierung: $\int\abs{\psi}^2\dif\tau=1$ über den ganzen Raum.
-  \item[Orbital.] Eine Lösung $\psi_{nlm}$ der Schrödinger-Gleichung für das Elektron im Atom.
-  \item[Kontur.] Fläche, die einen festen Prozentsatz der Aufenthaltswahrscheinlichkeit umschließt (zum Beispiel $97\,\%$). Eine 100-Prozent-Kontur gibt es nicht, weil $P(r<R)<1$ für jedes endliche $R$.
-  \item[Knotenfläche.] Fläche mit $\psi=0$. Auf beiden Seiten hat $\psi$ entgegengesetztes Vorzeichen. Radiale Knoten sind Kugelflächen, Winkelknoten Ebenen oder Kegel durch den Kern.
-  \item[Vorzeichen eines Lappens.] Vorzeichen der Wellenfunktion, nicht der Ladung. Das relative Vorzeichen entscheidet bei der Überlagerung über Verstärkung (bindend) oder Auslöschung (antibindend).
-\end{description}
-
-\subsection*{Formeln mit Größen und Gültigkeit}
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}p{4.1cm}p{5.0cm}p{5.6cm}@{}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.9cm}p{5.4cm}p{6.3cm}@{}}
   \toprule
-  Name & Formel & Größen und Gültigkeit \\
+  Begriff & Definition oder Formel & Größen und Gültigkeit \\
   \midrule
-  de Broglie & $\lambda=\dfrac hp\approx\dfrac h{m\,v}$ & $\lambda$ in m, $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$; Näherung für $v\ll c$ \\
-  Schrödinger-Gleichung (Tafel) & $\partial_x^2\psi+\partial_y^2\psi+\partial_z^2\psi+\dfrac{8\pi^2m}{h^2}(E-V)\psi=0$ & $m$ Masse in kg, $E$ Gesamtenergie, $V$ potenzielle Energie in J; stationär, nichtrelativistisch \\
-  Hamilton-Form & $\Hop\psi=E\psi$, $\Hop=-\dfrac{\hbar^2}{2m}\nabla^2+V$ & $\hbar=h/2\pi$; gleiche Gleichung \\
-  Born & $\dif P=\abs{\psi}^2\dif\tau$ & $\dif\tau=\dif x\,\dif y\,\dif z$; bei normiertem $\psi$ Gleichheit \\
-  Produktansatz & $\psi_{nlm}=R_{nl}(r)\,Y_l^m(\theta,\varphi)$ & $R$: Größe, $Y=\Theta\cdot\Phi$: Form; Zentralpotenzial \\
-  Quantenzahlen & $n=1,2,\dots$; $l=0,\dots,n-1$; $m=-l,\dots,l$ & $2l+1$ Orbitale je $l$, $n^2$ je $n$ \\
-  Drehimpuls & $\abs{\mathbf L}=\sqrt{l(l+1)}\,\hbar$, $L_z=m\hbar$ & komplexe $Y_l^m$; nicht für $p_x$, $p_y$ usw. \\
-  Energie Wasserstoff & $E_n=-\dfrac{13{,}6\,\mathrm{eV}}{n^2}$ & gebundene Zustände, $E<0$ \\
-  Knoten & radial $n-l-1$, Winkel $l$, gesamt $n-1$ & reelle Orbitale, wasserstoffartig \\
-  radiale Verteilung & $D(r)=r^2R(r)^2$ & Wahrscheinlichkeit je Abstand $r$, in $\mathrm m^{-1}$ \\
-  1s, innerhalb $R$ & $P=1-\eu^{-2R/a_0}\bigl(1+\tfrac{2R}{a_0}+\tfrac{2R^2}{a_0^2}\bigr)$ & $a_0=0{,}0529\,\mathrm{nm}$; $97\,\%$ bei $3{,}49\,a_0$ \\
+  Dualismus & Ein Objekt verhält sich je nach Versuch wie Teilchen oder Welle; $\lambda=h/p\approx h/(m\,v)$ & $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$; Näherung für $v\ll c$ \\
+  Schrödinger-Gleichung (Tafel) & $\partial_x^2\psi+\partial_y^2\psi+\partial_z^2\psi+\dfrac{8\pi^2m}{h^2}(E-V)\psi=0$, gleichwertig $\Hop\psi=E\psi$ & stationär, nichtrelativistisch; im Wasserstoffproblem sind die gebundenen Zustände ($E<0$) gequantelt, $E_n=-13{,}6\,\mathrm{eV}/n^2$ \\
+  Wellenfunktion, Dichte & $\psi$ in $\mathrm m^{-3/2}$; $\dif P=\abs{\psi}^2\dif\tau$ in $\mathrm m^{-3}$ je Volumen; $\int\abs{\psi}^2\dif\tau=1$ & $\psi$ kann negativ sein; $\abs{\psi}^2\ge0$ \\
+  Kontur & Fläche mit festem Anteil der Wahrscheinlichkeit, z.\,B. $97\,\%$ & 1s: $P(r<R)=1-\eu^{-2R/a_0}(1+\frac{2R}{a_0}+\frac{2R^2}{a_0^2})<1$; $97\,\%$ bei $3{,}49\,a_0$, $a_0=0{,}0529\,\mathrm{nm}$ \\
+  Produktansatz & $\psi_{nlm}=R_{nl}(r)\,Y_l^m(\theta,\varphi)$ & $R$: Größe; $Y=\Theta\cdot\Phi$: Form; Zentralpotenzial \\
+  Quantenzahlen & $n=1,2,\dots$; $l=0,\dots,n-1$; $m=-l,\dots,l$ & $2l+1$ Orbitale je $l$, $n^2$ je $n$; $m_s=\pm\frac12$ \\
+  Drehimpuls & $\abs{\mathbf L}=\sqrt{l(l+1)}\,\hbar$; $L_z=m\hbar$ & $\abs{\mathbf L}$ für alle Orbitale zu $l$, auch reelle; $L_z=m\hbar$ nur bei komplexen $Y_l^m$, bei $p_x$, $p_y$ nicht scharf \\
+  Knotenfläche & $\psi=0$, Vorzeichenwechsel; radial $n-l-1$, Winkel $l$, gesamt $n-1$ & Knotenzahlen für reelle wasserstoffartige Orbitale; Winkelknoten sind Ebenen oder Kegel \\
+  Vorzeichen eines Lappens & Vorzeichen von $\psi$, nicht Ladung & relatives Vorzeichen: bindend (gleich) oder antibindend (entgegengesetzt) \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection*{Merksätze}
-\begin{itemize}
-  \item Quantelung der Energie gibt es bei gebundenen Zuständen, ein freies Elektron hat jede Energie.
-  \item $\psi=R\cdot\Theta\cdot\Phi$: ein Produkt, kein Minus. $R(r)$ ist eine Funktion, kein Abstand.
-  \item Alle fünf d-Orbitale haben \emph{nicht} dieselbe Form: $d_{z^2}$ hat Keulen und Ring.
-  \item Der Polarplot einer Winkelfunktion ist keine Wahrscheinlichkeitskontur.
-\end{itemize}
-
-\subsection*{Alle Hervorhebungen im Überblick}
-
-\begin{center}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}p{3.2cm}p{3.6cm}p{7.4cm}@{}}
-  \toprule
-  Inhalt & Gleichung & Herkunft (\textbf{D} Dozent, \textbf{M} Mitschrift) \\
-  \midrule
-  Welle-Teilchen-Dualismus & Satz, ohne Formel & \textbf{D:} roter Rahmen, \zeit{0:26} \enquote{muss man natürlich wissen}. \textbf{M:} rot, Kreuz im Kreis. \\
-  Schrödinger-Gleichung (3D) & Gleichung~\eqref{eq:sg} & \textbf{D:} \zeit{0:29} \enquote{unbedingt auswendig wissen}. \textbf{M:} abgeschrieben, nicht markiert. \\
-  Bornsche Deutung & $\dif P\propto\abs\psi^2\dif\tau$ & \textbf{D:} roter Rahmen, \zeit{0:37} \enquote{ganz wichtig für uns Chemiker}. \textbf{M:} roter Rahmen, Kreuz, \enquote{Wichtig}. \\
-  Quantenzahlen & $l\le n-1$, $\abs m\le l$ & \textbf{D:} \zeit{0:47} \enquote{müssten Sie schon auch wissen}. \textbf{M:} Kreuz im Kreis, $m=-1,0,+1$ gelb. \\
-  Vorzeichen der Lappen & $\psi=R\cdot Y$ & \textbf{D:} \zeit{1:12} als Prüfungsfrage genannt. \textbf{M:} \enquote{Prüfungsfrage: Warum $-$ und $+$?} \\
-  Zahl der Knotenflächen & radial $n-l-1$, Winkel $l$ (Tafel: $n-1$ und $l$) & \textbf{D:} Rahmen und rotes Kreuz im Kreis (Foto \zeit{1:21}), \zeit{1:03} \enquote{sehr, sehr wichtig}. \textbf{M:} roter Rahmen, Kreuz, später \enquote{Falsch}. \\
-  Winkelfunktionen & Tabelle in Abschnitt~\ref{sec:winkel} & \textbf{D:} \zeit{0:48} nur wissen, dass sie trigonometrisch sind, \emph{nicht} welche. \\
-  Ausrechnen der $3d_{z^2}$-Tabelle & $5(3\cos^2\theta-1)$ & \textbf{D:} \zeit{1:02} \enquote{ich werde es eh nie machen}. \textbf{M:} Vermerk mit Smiley. \\
-  f-Orbitale & keine & \textbf{M} (nur Mitschrift): \enquote{f-Orbital nicht}. \textbf{D:} nur \enquote{zum Anschauen} \zeit{0:01}. \\
-  \textbf{Nicht gesichert:} Punktdichte gleich Wahrscheinlichkeit & keine & \textbf{D:} \zeit{1:09} \enquote{rotes Kreuzchen}, \enquote{muss man wissen}; Zuordnung zur Punktdichte nicht belegt. \\
-  \bottomrule
-\end{tabular}
-\end{center}
-Als wissenswert oder prüfungsrelevant gilt nur, was der Dozent so benannt hat (siehe Tabelle in Abschnitt~1). Das Transkript der Aufnahme ist bei \zeit{1:09}, \zeit{1:12} und \zeit{1:23} lückenhaft.
-
-\subsection*{Quellen}
-
-Fotos, handschriftliche Mitschrift und Tonaufnahme der Vorlesung vom 11.~Dezember 2026 sowie die Langfassung (Skripte/2026-12-11-Quantenmechanik-und-Atomorbitale) mit ihrem Quellenverzeichnis. Die Rechnungen dieses Lernskripts habe ich nachgerechnet. Herleitungen im Detail stehen in der Langfassung.
+\textbf{Quellen.} Fotos, Mitschrift und Aufnahme der Vorlesung vom 11.~Dezember 2026 und die Langfassung mit ihrem Quellenverzeichnis. Die Rechnungen dieses Lernskripts habe ich nachgerechnet.

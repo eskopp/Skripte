@@ -9,20 +9,8 @@ Der Winkelteil $Y$ besteht aus trigonometrischen Funktionen von $\theta$ und $\v
 \textbf{Wissen: die Winkelanteile der Orbitale sind trigonometrische Funktionen. Nicht wissen: welche.}
 \end{wichtig}
 
-\begin{vertiefung}{die Tafel der Winkelfunktionen (laut Dozent nicht auswendig zu lernen)}
-$N$ ist nur ein Maßstabsfaktor \zeit{0:09}. Er legt die Größe fest (die Normierung ist zum Beispiel $N=\sqrt{3/4\pi}$ für $p$), nicht Form oder Vorzeichen.
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}ll@{\qquad}ll@{}}
-  \toprule
-  s: & kugelsymmetrisch & $d_{xz}$: & $N\sin\Theta\cos\Theta\cos\Phi$ \\
-  $p_x$: & $N\sin\Theta\cos\Phi$ & $d_{yz}$: & $N\sin\Theta\cos\Theta\sin\Phi$ \\
-  $p_y$: & $N\sin\Theta\sin\Phi$ & $d_{xy}$: & $N\sin^2\Theta\sin2\Phi$ \\
-  $p_z$: & $N\cos\Theta$ & $d_{x^2-y^2}$: & $N\sin^2\Theta\cos2\Phi$ \\
-   &  & $d_{z^2}$: & $N(3\cos^2\Theta-1)$ \\
-  \bottomrule
-\end{tabular}
-\end{center}
+\begin{vertiefung}{Tafel der Winkelfunktionen}
+Die Tabelle der Winkelfunktionen mit Maßstabsfaktor $N$ und die Nachprüfung stehen in der Langfassung (Kapitel \enquote{Die Formen der Atomorbitale}). Sie ist laut Dozent nicht zu lernen.
 \end{vertiefung}
 
 \subsection{Form, Ausrichtung und Vorzeichen}
@@ -100,23 +88,8 @@ Verstehen sollst du, \emph{wie} aus Produktansatz und trigonometrischer Funktion
 \textbf{Das Ausrechnen der Wertetabelle und das Zeichnen des Orbitals daraus ist nicht Prüfungsstoff.} Der Maßstabsfaktor ist egal, \enquote{man kann genauso gut 2 nehmen} \zeit{1:03}.
 \end{wichtig}
 
-\begin{vertiefung}{die Rechnung zu $3d_{z^2}$ (laut Dozent nicht verlangt)}
-Mit dem Maßstabsfaktor $5$ ist $f(\theta)=5\,(3\cos^2\theta-1)$. Es ist $f(0^\circ)=10$ (positiv, Keulen) und $f(90^\circ)=-5$ (negativ, Ring). Die Nullstellen liegen bei $\cos\theta=\pm1/\sqrt3$, also bei $\theta=54{,}74^\circ$ und $125{,}26^\circ$ (\enquote{magischer Winkel}). Die Tafel nannte $54^\circ$, das ist nur gerundet richtig, denn $f(54^\circ)=0{,}18$.
-\begin{center}
-\begin{tikzpicture}[scale=0.3]
-  \fill[rotvz!30] plot[domain=-54.7356:54.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
-  \fill[rotvz!30] plot[domain=125.2644:234.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
-  \fill[blauvz!30] plot[domain=54.7356:125.2644, samples=40] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
-  \fill[blauvz!30] plot[domain=-125.2644:-54.7356, samples=40] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
-  \draw[->] (0,-11) -- (0,11.6) node[above] {$z$};
-  \draw[->] (-11,0) -- (11.6,0) node[right] {$x$};
-  \foreach \s in {1,-1} \foreach \t in {1,-1}
-    \draw[dashed] (0,0) -- ({\s*11*sin(54.7356)},{\t*11*cos(54.7356)});
-  \node[rotvz!80!black] at (1.9,6.0) {$+$}; \node[rotvz!80!black] at (1.9,-6.0) {$+$};
-  \node[blauvz!80!black] at (4.5,0.9) {$-$}; \node[blauvz!80!black] at (-4.5,0.9) {$-$};
-\end{tikzpicture}
-\captionof{figure}{Eigene Zeichnung: Schnitt durch $f(\theta)=5(3\cos^2\theta-1)$. Gestrichelt: die Nullstellen bei $54{,}74^\circ$. Durch Drehen um $z$ entstehen zwei Keulen ($+$) und ein Ring ($-$).}
-\end{center}
+\begin{vertiefung}{Rechnung zu $3d_{z^2}$}
+Zum Verständnis genügt: $f(\theta)\propto3\cos^2\theta-1$ ist bei $\theta=0^\circ$ positiv (Keulen), bei $90^\circ$ negativ (Ring) und null bei $\cos\theta=\pm1/\sqrt3$, also $54{,}74^\circ$ und $125{,}26^\circ$ (zwei Kegel). Wertetabelle, Polardiagramm und Nachrechnung stehen in der Langfassung (Kapitel \enquote{Konstruktion des $3d_{z^2}$-Orbitals}).
 \end{vertiefung}
 
 \begin{achtung}
@@ -125,8 +98,7 @@ Der Polarplot einer Winkelfunktion ist \emph{keine} 97-Prozent-Kontur. Er zeigt 
 
 \begin{selbsttest}
 \begin{enumerate}[leftmargin=1.6em]
-  \item Welche Formen haben s-, p- und d-Orbitale? Welches d-Orbital hat eine andere Form als die übrigen vier?
-  \item Warum haben die Lappen eines p-Orbitals unterschiedliche Vorzeichen? Antworte so, dass es als Prüfungsantwort reicht.
-  \item Was ist der Unterschied zwischen einem Polarplot der Winkelfunktion und einer 97-Prozent-Kontur?
+  \item Welche Formen haben s-, p- und d-Orbitale? Welches d-Orbital fällt heraus?
+  \item Beantworte die Prüfungsfrage zum Vorzeichen der Lappen in zwei Sätzen.
 \end{enumerate}
 \end{selbsttest}

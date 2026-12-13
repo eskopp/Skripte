@@ -1,30 +1,10 @@
 \section{Lösungen}
 
-\begin{enumerate}[label=\textbf{L\arabic*.}, leftmargin=2.4em, itemsep=0.6em]
-  \item Regeln: $l\le n-1$ und $\abs m\le l$.
-  (a)~Nicht erlaubt, denn $l=2>n-1=1$.
-  (b)~Nicht erlaubt, denn $\abs m=2>l=1$.
-  (c)~Erlaubt: $l=3\le3$ und $\abs{-3}\le3$ (ein $4f$-Orbital).
-  (d)~Erlaubt: das $1s$-Orbital.
-  \item $n=3$: Unterschalen $3s$, $3p$, $3d$ mit $1+3+5=9=n^2$ Orbitalen. Es passen $2n^2=18$ Elektronen hinein, je zwei mit entgegengesetztem Spin.
-  \item $5p$ ($n=5$, $l=1$): radial $5-1-1=3$, Winkel $1$ (eine Ebene durch den Kern), gesamt $4$. $3d_{z^2}$ ($n=3$, $l=2$): radial $0$, Winkel $2$ (zwei Kegel bei $54{,}74^\circ$ und $125{,}26^\circ$), gesamt $2$.
-  \item Nach der Tafelformel hätte $3d$ ($n=3$) zwei innere Knotenflächen. Ein $3d$-Orbital hat aber keine kugelförmige Knotenfläche. Richtig ist $n-l-1=3-2-1=0$. Die Zahl $n-1=2$ ist die Gesamtzahl der Knotenflächen, hier zwei Winkelknoten.
-  \item $\lambda=\dfrac{h}{m\,v}=\dfrac{6{,}626\cdot10^{-34}}{9{,}109\cdot10^{-31}\cdot2{,}19\cdot10^{6}}\,\mathrm m\approx3{,}32\cdot10^{-10}\,\mathrm m=0{,}332\,\mathrm{nm}$. Der Umfang ist $2\pi\cdot0{,}0529\,\mathrm{nm}=0{,}332\,\mathrm{nm}$. Es passt genau eine Wellenlänge auf die Bahn ($n=1$).
-  \item $c=2\,d\,f=2\cdot0{,}085\,\mathrm m\cdot2000\,\mathrm{s^{-1}}=340\,\mathrm{m/s}$. Bei beiden Enden geschlossen ist $L=n\,\lambda/2=n\,d$, also $n=0{,}85/0{,}085=10$ Knotenabstände.
-  \item $f(30^\circ)=5\,(3\cdot0{,}75-1)=6{,}25$: positiv, $30^\circ<54{,}74^\circ$, also Keule, $\psi$ ist dort positiv. $f(70^\circ)=5\,(3\cdot0{,}1170-1)=-3{,}25$: negativ, $70^\circ>54{,}74^\circ$, also Ring, $\psi$ ist dort negativ. Der Betrag $\abs f$ gibt die Länge des Strahls.
-  \item $P(r<3a_0)=1-\eu^{-6}\,(1+6+18)=1-25\,\eu^{-6}\approx1-0{,}062=0{,}938$, also etwa $94\,\%$. Für jedes endliche $R$ gilt $P=1-\eu^{-2R/a_0}(\dots)<1$, weil $\eu^{-2R/a_0}>0$ ist und die Klammer größer als eins. Erst im Unendlichen wird $P=1$, deshalb legt man einen Prozentsatz wie $97\,\%$ fest.
-  \item Das Vorzeichen ist das Vorzeichen der Wellenfunktion $\psi$, nicht die elektrische Ladung. Das Elektron hat in beiden Lappen dieselbe Ladung, und die Dichte $\abs{\psi}^2$ ist in beiden gleich groß. $\psi$ wechselt beim Durchgang durch die Knotenebene das Vorzeichen. Bei der Überlagerung zweier Orbitale entscheidet das relative Vorzeichen über Verstärkung (bindend) oder Auslöschung (antibindend).
-  \item $r$ ist der Abstand des Elektrons vom Kern, eine Koordinate. $R(r)$ ist die Radialfunktion, ein Faktor der Wellenfunktion, der die Größe des Orbitals bestimmt. Zwischen den Winkelfunktionen steht ein Produkt: $\psi=R(r)\cdot\Theta(\theta)\cdot\Phi(\varphi)$. Nur beim Produkt lassen sich die Variablen in der Schrödinger-Gleichung trennen.
-  \item Erlaubt sind $m=-2,-1,0,+1,+2$, also $L_z=-2\hbar,\dots,+2\hbar$. Das größte ist $2\hbar=2\cdot1{,}055\cdot10^{-34}\,\mathrm{J\,s}=2{,}11\cdot10^{-34}\,\mathrm{J\,s}$. Der Betrag ist $\abs{\mathbf L}=\sqrt{l(l+1)}\,\hbar=\sqrt6\,\hbar\approx2{,}45\,\hbar$, also größer als der größte Wert von $L_z$. Der Drehimpuls kann nie ganz in $z$-Richtung zeigen.
-  \item Bei $E=-3{,}4\,\mathrm{eV}$ (gebundener Zustand, $E<0$): Nur Lösungen, die im Unendlichen verschwinden und sich normieren lassen, sind erlaubt, und das gelingt nur für $E_n=-13{,}6\,\mathrm{eV}/n^2$. Das ist $n=2$. Bei $E=+3{,}4\,\mathrm{eV}$ ist das Elektron nicht gebunden, es gibt Lösungen für jede Energie, das Spektrum ist kontinuierlich.
-\end{enumerate}
-
-\subsection*{Antworten zu den Selbsttests}
-
-\begin{enumerate}[label=\textbf{S\arabic*.}, leftmargin=2.4em, itemsep=0.4em]
-  \item (Abschnitt Wellen) Das Elektron verhält sich je nach Versuch wie Teilchen oder wie Welle, es ist weder das eine noch das andere. Verbunden werden beide Seiten durch $\lambda=h/p$. Schrödinger-Gleichung: Gleichung~\eqref{eq:sg}; Größen: $x,y,z$ in m, $\psi$ in $\mathrm m^{-3/2}$, $h$ in J\,s, $m$ in kg, $E$ und $V$ in J. Gequantelt ist die Energie nur bei gebundenen Zuständen, weil nur dann die Randbedingungen (endlich, normierbar) diskrete $E$ erzwingen.
-  \item (Wahrscheinlichkeit) $\psi$ ist die Wellenfunktion (kann negativ sein, $\mathrm m^{-3/2}$), $\abs{\psi}^2$ die Wahrscheinlichkeitsdichte ($\mathrm m^{-3}$), $\abs{\psi}^2\dif\tau$ die Wahrscheinlichkeit im Volumen $\dif\tau$ (dimensionslos). Eine 100-Prozent-Kontur läge im Unendlichen, denn $P(r<R)<1$ für jedes endliche $R$. Beim 1s-Orbital liegt das Maximum von $\abs{\psi}^2$ am Kern und das von $D(r)$ bei $r=a_0$, weil das Volumen der Kugelschale mit $r^2$ wächst und am Kern null ist.
-  \item (Quantenzahlen) $n=1,2,\dots$; $l=0,\dots,n-1$; $m=-l,\dots,l$; für $n=4$ gibt es $16$ Orbitale. $n$: Energie und Größe, $l$: Betrag $\sqrt{l(l+1)}\hbar$ und Form, $m$: $L_z=m\hbar$. An der Tafel ist $R(r)$ kein Abstand, sondern eine Funktion, und zwischen $\Theta$ und $\Phi$ steht ein Produkt.
-  \item (Formen) s: Kugel; p: Hantel mit zwei Lappen und einer Knotenebene; d: vier Lappen mit abwechselndem Vorzeichen, bei $d_{z^2}$ zwei Keulen und ein Ring. Anders ist $d_{z^2}$. Prüfungsantwort Vorzeichen: Es ist das Vorzeichen der Wellenfunktion, nicht die Ladung. Der Polarplot zeigt nur die Richtungsabhängigkeit, die Kontur schließt einen Prozentsatz der Aufenthaltswahrscheinlichkeit ein und enthält den Radialteil.
-  \item (Knoten) Eine Fläche mit $\psi=0$. $\psi$ wechselt das Vorzeichen. $4d$: radial $1$, Winkel $2$, gesamt $3$. Innere Knoten sind $n-l-1$ und nicht $n-1$. Die Zahl $l$ gilt für Winkelknoten, die nicht immer eben sind.
+\begin{enumerate}[label=\textbf{L\arabic*.}, leftmargin=2.4em, itemsep=0.35em]
+  \item (a)~Nein, $l=2>n-1=1$. (b)~Nein, $\abs m=2>l=1$. (c)~Ja ($4f$). (d)~Ja ($1s$). Schale $n=3$: $1+3+5=9=n^2$ Orbitale, $2n^2=18$ Elektronen.
+  \item $5p$: radial $5-1-1=3$, Winkel $1$, gesamt $4$. $3d_{z^2}$: radial $0$, Winkel $2$ (zwei Kegel), gesamt $2$.
+  \item $\lambda=h/(m\,v)\approx3{,}32\cdot10^{-10}\,\mathrm m=0{,}332\,\mathrm{nm}$. Umfang $2\pi\cdot0{,}0529\,\mathrm{nm}=0{,}332\,\mathrm{nm}$: genau eine Wellenlänge passt auf die Bahn ($n=1$, Bohrsches Modell).
+  \item $P=1-\eu^{-6}(1+6+18)=1-25\,\eu^{-6}\approx0{,}938$, also etwa $94\,\%$.
+  \item $m=-2,\dots,+2$, also $L_z=-2\hbar,\dots,+2\hbar$, der größte ist $2\hbar=2{,}11\cdot10^{-34}\,\mathrm{J\,s}$. $\abs{\mathbf L}=\sqrt6\,\hbar\approx2{,}45\,\hbar$ ist größer als $2\hbar$.
+  \item Bei $-3{,}4\,\mathrm{eV}$ (gebunden): erlaubt sind nur $E_n=-13{,}6\,\mathrm{eV}/n^2$, hier $n=2$. Bei $+3{,}4\,\mathrm{eV}$ ist das Elektron nicht gebunden, es gibt Lösungen für jede Energie.
 \end{enumerate}
