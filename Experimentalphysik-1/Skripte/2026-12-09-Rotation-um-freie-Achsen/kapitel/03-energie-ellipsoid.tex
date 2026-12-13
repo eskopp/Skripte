@@ -19,6 +19,10 @@ Wer will, kann sie an einem Beispiel überprüfen oder allgemein nachrechnen \ze
 \]
 Der erste Summand ist die bekannte Form $\tfrac12\omega^2\cdot r^2$. Der zweite Summand ist neu \zeit{0:21}. Bei einer festen Drehachse steht der Ortsvektor immer senkrecht auf $\vect{\omega}$, also ist $\vect{\omega}\cdot\vect{r}=0$ und der Term verschwindet. Bei einer freien Achse ist er nicht null und \enquote{macht die ganze Komplexität aus} \zeit{0:21}.
 
+\begin{achtung}
+\textbf{Präzisierung zur Aussage der Vorlesung.} Die Aussage \enquote{$\vect{\omega}\cdot\vect{r}=0$ bei fester Achse} gilt nur für Massenelemente in der Ebene senkrecht zur Drehachse durch den Schwerpunkt (zum Beispiel bei einer ebenen Scheibe senkrecht zur Achse). Allgemein ist $\vect{\omega}\cdot\vect{r}=\omega\,z$ mit der Koordinate $z$ längs der Achse, und der zweite Summand verschwindet nicht. Er bleibt aber nicht \enquote{neu}: Zusammen mit dem ersten ergibt sich $\omega^2r^2-(\vect{\omega}\cdot\vect{r})^2=\omega^2r_\perp^2$, also die gewohnte Form $\tfrac12I\omega^2$ mit $I=\int r_\perp^2\dd m$. Bei fester Achse ist die Richtung von $\vect{\omega}$ im Körper fest und $I$ ein konstanter Skalar. Bei freier Achse ändert sich die Richtung von $\vect{\omega}$ im Körper, und man braucht den Tensor in der Form $\tfrac12\vect{\omega}^{\mathsf T}\tens{I}\vect{\omega}$.
+\end{achtung}
+
 Multipliziert man alles aus, so entsteht (Folie 50)
 \[
   W_\mathrm{rot}=\tfrac12\bigl(\omega_x^{2}I_{xx}+\omega_y^{2}I_{yy}+\omega_z^{2}I_{zz}\bigr)+\omega_x\omega_y I_{xy}+\omega_x\omega_z I_{xz}+\omega_y\omega_z I_{yz}.
