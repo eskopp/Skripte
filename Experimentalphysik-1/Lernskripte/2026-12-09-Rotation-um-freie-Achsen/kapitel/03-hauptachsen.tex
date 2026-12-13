@@ -1,0 +1,64 @@
+\section{Hauptachsen, Kreiselarten, freie Achsen, Wuchten}
+
+\subsection{Das Hauptachsensystem}
+
+Es gibt ein Koordinatensystem im Körper, in dem $\tens I$ diagonal ist \zeit{0:34}. Es fällt mit den Achsen des Trägheitsellipsoids zusammen und heißt \emph{Hauptachsensystem} (Achsen $a,b,c$), der Übergang \emph{Hauptachsentransformation} \zeit{0:36}:
+\[
+  \tens I=\begin{pmatrix}I_a&0&0\\0&I_b&0\\0&0&I_c\end{pmatrix},\qquad I_a\le I_b\le I_c .
+\]
+Die Diagonaleinträge sind die \emph{Hauptträgheitsmomente}. Es ist eine Diagonalisierung, die Hauptträgheitsmomente sind die Eigenwerte.
+
+\begin{wichtig}{\textbf{D:} \zeit{0:36} in der Experimentalphysik wird die Transformation meist nicht explizit durchgerechnet, weder in Übungen noch in Prüfungen; \zeit{0:37} man geht von einem Hauptachsensystem aus, in dem der Tensor diagonal ist, \enquote{man muss aber wissen, was die Begriffe bedeuten}.}
+\textbf{Wissen: was Hauptachsen, Hauptträgheitsmomente und Diagonalform bedeuten. Nicht verlangt: die Transformation ausrechnen.}
+\end{wichtig}
+
+Im Hauptachsensystem wird alles einfach:
+\[
+  \vect L=(I_a\omega_a,\,I_b\omega_b,\,I_c\omega_c),\quad
+  W_\mathrm{rot}=\tfrac12\bigl(I_a\omega_a^2+I_b\omega_b^2+I_c\omega_c^2\bigr)=\sum\frac{L_i^2}{2I_i},\quad
+  I=I_a\cos^2\!\alpha+I_b\cos^2\!\beta+I_c\cos^2\!\gamma .
+\]
+\begin{ergaenzung}
+Es gibt immer ein Hauptachsensystem, weil $\tens I$ reell und symmetrisch ist: Nach dem Spektralsatz hat eine solche Matrix drei reelle Eigenwerte und drei zueinander senkrechte Eigenvektoren. Symmetrieachsen und Symmetrieebenen des Körpers liefern Hauptachsen.
+\end{ergaenzung}
+
+\subsection{Kreiselarten}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Kreisel & Bedingung & Beispiel, Ellipsoid \\
+  \midrule
+  asymmetrisch & $I_a\ne I_b\ne I_c\ne I_a$ \zeit{0:40} & $\mathrm{NO_2}$, Quader mit drei verschiedenen Kanten \\
+  prolat symmetrisch & $I_a<I_b=I_c$ \zeit{0:41} & gestreckt (Zigarre) \\
+  oblat symmetrisch & $I_a=I_b<I_c$ & zusammengedrückt (Scheibe) \\
+  sphärisch & $I_a=I_b=I_c$ & Kugel, Würfel; Ellipsoid eine Kugel \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Das gilt für beliebige starre Körper, auch für Moleküle \zeit{0:40}. Trägheitssymmetrie ist nicht Körpersymmetrie \zeit{0:42}: Ein Würfel hat ein kugelförmiges Ellipsoid, ist aber keine Kugel. Jeder rotationssymmetrische Körper ist ein symmetrischer Kreisel, aber nicht umgekehrt (quadratische Säule). Die Achsenbenennung der Folien ist uneinheitlich: Hier gilt für den prolaten Kreisel $I_a<I_b=I_c$ nach der Ordnung $I_a\le I_b\le I_c$.
+
+\subsection{Freie Achsen und Wuchten}
+
+\begin{wichtig}{\textbf{D:} Definition in rotem Rahmen auf der Folie; \zeit{0:44}.}
+\textbf{Freie Achsen:} Die Hauptträgheitsachsen $a,b,c$ eines Körpers heißen freie Achsen, weil sie auch ohne Lagerung bei fehlendem äußeren Drehmoment raumfest sind. Die Drehung ist stabil, es \enquote{fällt kaum etwas ab}.
+\end{wichtig}
+
+\begin{ergaenzung}
+Stabil heißt hier nicht, dass jede Störung klein bleibt: Bei Drehung um die Achse des größten oder kleinsten Hauptträgheitsmoments bleiben kleine Störungen klein, bei der Achse des \emph{mittleren} wachsen sie an (Buch oder Tennisschläger um die drei Achsen geworfen, Herleitung unten).
+\end{ergaenzung}
+
+\textbf{Statisches Wuchten.} Bei fester Achse wirken keine Kräfte auf das Lager, wenn die Achse durch den Schwerpunkt geht \zeit{0:45}. Der Körper ist dann \emph{statisch gewuchtet}.
+
+\textbf{Dynamisches Wuchten.} Das reicht nicht \zeit{0:45}: Zwei gleiche Massen schräg zur Achse, die Achse durch den Massenmittelpunkt. Die Zentrifugalkräfte $F_\mathrm{TZ}$ bilden ein Kräftepaar mit dem Drehmoment $M=2\,d\,F_\mathrm{TZ}$, das die Achse zu kippen sucht und das Lager aufnehmen muss \zeit{0:46}. Rotiert der Körper um eine Hauptträgheitsachse, verschwindet das Drehmoment. Beim dynamischen Wuchten verändert man die Massenverteilung (Gewichte an der Felge), bis die Achse eine Hauptachse ist \zeit{0:46}.
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was ist ein Hauptachsensystem, und was verlangt der Dozent dazu?
+  \item Ordne Kreiselarten nach den Hauptträgheitsmomenten und nenne je ein Beispiel.
+  \item Unterschied statisches und dynamisches Wuchten?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Körperfestes System, in dem $\tens I$ diagonal ist; man muss die Begriffe kennen, die Transformation nicht rechnen. (2)~Asymmetrisch alle verschieden (Quader), prolat $I_a<I_b=I_c$ (Zigarre), oblat $I_a=I_b<I_c$ (Scheibe), sphärisch alle gleich (Würfel). (3)~Statisch: Achse durch den Schwerpunkt, keine Lagerkraft. Dynamisch: zusätzlich Achse $=$ Hauptachse, kein Kippmoment.
+\end{selbsttest}

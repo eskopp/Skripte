@@ -1,0 +1,56 @@
+\section{Trägheitstensor, Energie und Ellipsoid}
+
+\subsection{Der Trägheitstensor}
+
+Bei beliebiger Drehachse durch den Schwerpunkt $S$ hat das Massenelement am Ort $\vect r_i$ die Geschwindigkeit $\vect v_i=\vect\omega\times\vect r_i$. Der Gesamtdrehimpuls ist $\vect L=\int\bigl(r^2\vect\omega-(\vect r\cdot\vect\omega)\vect r\bigr)\dd m$. In Komponenten (zum Beispiel $L_x=I_{xx}\omega_x+I_{xy}\omega_y+I_{xz}\omega_z$) ergibt das
+\[
+  \boxed{\;\vect L=\tens I\,\vect\omega\;}\qquad
+  \tens I=\begin{pmatrix}I_{xx}&I_{xy}&I_{xz}\\I_{yx}&I_{yy}&I_{yz}\\I_{zx}&I_{zy}&I_{zz}\end{pmatrix}.
+\]
+Die Einträge sind $I_{xx}=\int(y^2+z^2)\dd m$ (entsprechend $I_{yy}$, $I_{zz}$) und $I_{xy}=I_{yx}=-\int xy\dd m$ (entsprechend $I_{xz}$, $I_{yz}$), jeweils in $\kgm$. Die Diagonalelemente heißen \emph{Trägheitsmomente}, die Nebendiagonalelemente \emph{Deviationsmomente} oder \emph{Trägheitsprodukte} \zeit{0:10}. $\tens I$ ist ein Tensor 2.~Stufe (Matrix).
+
+\begin{achtung}
+Die Folie schreibt $I_{xy}=-I_{yx}=-\int xy\dd m$. Das ist ein Schreibfehler. Das Integral ändert sich beim Vertauschen von $x$ und $y$ nicht, also gilt $I_{xy}=I_{yx}$: Der Trägheitstensor ist symmetrisch.
+\end{achtung}
+
+Die Nebendiagonalelemente koppeln die Komponenten. Eine Drehung um die $x$-Achse allein erzeugt dann auch Drehimpuls in $y$ und $z$ \zeit{0:11}. Deshalb gilt im Allgemeinen $\vect L\not\parallel\vect\omega$. Bei fester Achse $\vect\omega=\omega\vect e_z$ ist nur $L_z=I_{zz}\omega$ sicher. $L_x=I_{xz}\omega$ und $L_y=I_{yz}\omega$ verschwinden nur, wenn $I_{xz}=I_{yz}=0$ ist, die Achse also eine Hauptachse ist.
+
+\foto{tafel_tensor.jpg}{0.8}{Tafel: $L_x=I_{xx}\omega_x+\dots$ und $\vect L=\tens I\vect\omega$. Rot hervorgehoben sind die Diagonalelemente (Trägheitsmomente), darunter die Nebendiagonalelemente.}
+
+\subsection{Rotationsenergie und Trägheitsmoment um eine beliebige Achse}
+
+Aus $W_\mathrm{rot}=\sum\tfrac12\Delta m_i\,v_i^2$ mit $v_i^2=(\vect\omega\times\vect r_i)^2=\omega^2r_i^2-(\vect\omega\cdot\vect r_i)^2$ (Lagrange-Identität) folgt
+\[
+  \boxed{\;W_\mathrm{rot}=\tfrac12\,\vect\omega^{\mathsf T}\tens I\,\vect\omega\;}
+\]
+Bei fester Achse ist $\vect\omega\cdot\vect r=0$, bei freier Achse nicht. Dieser Term \enquote{macht die ganze Komplexität aus} \zeit{0:21}. Bildet $\vect\omega$ mit den Achsen die Winkel $\alpha,\beta,\gamma$ ($\omega_x=\omega\cos\alpha$ usw.), ist $W_\mathrm{rot}=\tfrac12I\omega^2$ mit dem Trägheitsmoment um die momentane Achse
+\[
+  I=\cos^2\!\alpha\,I_{xx}+\cos^2\!\beta\,I_{yy}+\cos^2\!\gamma\,I_{zz}+2\cos\alpha\cos\beta\,I_{xy}+2\cos\alpha\cos\gamma\,I_{xz}+2\cos\beta\cos\gamma\,I_{yz}.
+\]
+\begin{achtung}
+Hier sind $\alpha,\beta,\gamma$ Winkel zwischen $\vect\omega$ und den Koordinatenachsen. Beim Kreisel (unten) bedeuten $\alpha$ und $\beta$ etwas anderes, die Vorlesung nutzt dieselben Buchstaben.
+\end{achtung}
+
+\subsection{Das Trägheitsellipsoid}
+
+\begin{wichtig}{\textbf{D:} \zeit{0:28} für die praktische Ausbildung \enquote{richtig wichtig}.}
+\textbf{Trägheitsellipsoid:} Mit $\vect\varrho=\hat{\vect\omega}/\sqrt I$ (Einheitsvektor $\hat{\vect\omega}=\vect\omega/\omega$) gilt
+\[
+  1=\vect\varrho^{\mathsf T}\,\tens I\,\vect\varrho .
+\]
+Das ist ein Ellipsoid. $\vect\varrho$ zeigt in Richtung der Drehachse und hat die Länge $1/\sqrt I$, man liest das Trägheitsmoment um jede Achse ab.
+\end{wichtig}
+
+Herleitung: Aus $\tfrac12I\omega^2=\tfrac12\vect\omega^{\mathsf T}\tens I\vect\omega$ folgt $I=\hat{\vect\omega}^{\mathsf T}\tens I\hat{\vect\omega}$, durch $I$ geteilt $1=\vect\varrho^{\mathsf T}\tens I\vect\varrho$. An der Tafel fehlte zunächst eine Wurzel, richtig ist $\hat{\vect\omega}/\sqrt I$ \zeit{0:31}.
+
+\begin{merke}
+\textbf{Eigene Empfehlung.} Eine lange Halbachse bedeutet ein \emph{kleines} Trägheitsmoment um diese Richtung, eine kurze ein \emph{großes}, denn die Länge ist $1/\sqrt I$.
+\end{merke}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum ist $\vect L\not\parallel\vect\omega$ möglich, und wann gilt doch $\vect L\parallel\vect\omega$?
+  \item Was zeigt das Trägheitsellipsoid, und wie hängen Halbachse und $I$ zusammen?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Die Nebendiagonalelemente von $\tens I$ koppeln die Komponenten, $\tens I$ dreht $\vect\omega$. $\vect L\parallel\vect\omega$ gilt bei Drehung um eine Hauptachse (alle Nebenelemente null). (2)~Es fasst das Trägheitsverhalten zusammen, die Länge in Richtung $\hat{\vect\omega}$ ist $1/\sqrt I$.
+\end{selbsttest}

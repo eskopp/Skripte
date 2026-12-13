@@ -1,0 +1,63 @@
+\section{Eulersche Gleichungen und der symmetrische Kreisel}
+
+\subsection{Eulersche Gleichungen}
+
+Im Laborsystem gilt $\vect M=(\dd\vect L/\dd t)_L$, aber $\tens I$ ändert sich dort mit der Zeit \zeit{0:48}. Deshalb wechselt man in das \emph{körperfeste} System $K$, in dem $\tens I$ konstant (im Hauptachsensystem diagonal) ist \zeit{0:50}. Für jeden Vektor $\vect A$ gilt zwischen den Zeitableitungen \zeit{0:52}
+\[
+  \Bigl(\frac{\dd\vect A}{\dd t}\Bigr)_L=\Bigl(\frac{\dd\vect A}{\dd t}\Bigr)_K+\vect\omega\times\vect A .
+\]
+Mit $\vect A=\vect L$ folgen die Eulerschen Gleichungen:
+\[
+  \boxed{\;\vect M=\Bigl(\frac{\dd\vect L}{\dd t}\Bigr)_K+\vect\omega\times\vect L\;}\qquad
+  \boxed{\;\vect M=\tens I\,\dot{\vect\omega}+\vect\omega\times\vect L\;}
+\]
+Die zweite Form (Folie 66, Beweis nicht gezeigt) enthält nur Größen im Körpersystem, mit ihr wird gerechnet \zeit{0:55}. In Hauptachsenkomponenten:
+\begin{align*}
+  I_a\dot\omega_a+(I_c-I_b)\,\omega_b\omega_c&=M_a,\\
+  I_b\dot\omega_b+(I_a-I_c)\,\omega_c\omega_a&=M_b,\\
+  I_c\dot\omega_c+(I_b-I_a)\,\omega_a\omega_b&=M_c .
+\end{align*}
+Die drei Gleichungen sind gekoppelt \zeit{1:01}. $M_a,M_b,M_c$ sind die Komponenten im Körpersystem, ein im Laborsystem gegebenes $\vect M$ muss dorthin umgerechnet werden.
+
+\begin{ergaenzung}
+\textbf{Stabilität.} Ohne Drehmoment dreht der Körper gleichmäßig um die Achse $a$ ($\omega_a=\Omega_0$, $\omega_b=\omega_c=0$, hier ist $a$ eine beliebige Hauptachse). Kleine Störungen erfüllen $\ddot\omega_b=\frac{(I_c-I_a)(I_a-I_b)}{I_bI_c}\Omega_0^2\,\omega_b$. Ist der Vorfaktor negativ, schwingt die Störung (stabil), das ist der Fall, wenn $I_a$ das größte oder kleinste Hauptträgheitsmoment ist. Beim mittleren ist er positiv und die Störung wächst exponentiell.
+\end{ergaenzung}
+
+\subsection{Der drehmomentfreie symmetrische Kreisel}
+
+\begin{wichtig}{\textbf{D:} \zeit{1:03} ausdrücklicher Hinweis auf einen häufigen Sprachfehler; \zeit{1:02} \enquote{Beispiele sind wichtig}.}
+\textbf{Der Kreisel ist drehmomentfrei, nicht kräftefrei.} Es dürfen Kräfte wirken, nur ihr Drehmoment um den Schwerpunkt muss null sein, etwa wenn man den Massenmittelpunkt unterstützt \zeit{1:04}.
+\end{wichtig}
+
+Symmetrisch heißt $I_a=I_b\ne I_c$, die $c$-Achse ist die \emph{Figurenachse} \zeit{1:05}. Aus $\vect M=\dot{\vect L}=\vect0$ folgen konstante $\vect L$ (nach Betrag und Richtung) und konstante Rotationsenergie \zeit{1:06}:
+\[
+  L_a^2+L_b^2+L_c^2=C_1,\qquad \frac{L_a^2}{I_a}+\frac{L_b^2}{I_b}+\frac{L_c^2}{I_c}=C_2 .
+\]
+Die Spitze von $\vect L$ liegt auf der Schnittkurve von Kugel und Ellipsoid \zeit{1:09}. Mit $M=0$ und $I_a=I_b$ vereinfachen sich die Euler-Gleichungen zu $I_c\dot\omega_c=0$ und $\dot\omega_a+\Omega\,\omega_b=0$, $\dot\omega_b-\Omega\,\omega_a=0$ mit
+\[
+  \Omega:=\frac{I_c-I_a}{I_a}\,\omega_c .
+\]
+Daraus folgen Schwingungsgleichungen $\ddot\omega_a+\Omega^2\omega_a=0$ \zeit{1:13}, also die Lösung (Tafel)
+\[
+  \boxed{\ \omega_a=A\cos(\Omega t),\qquad\omega_b=A\sin(\Omega t),\qquad\omega_c=C=\text{konst.}\ }
+\]
+Der Betrag $\omega=\sqrt{A^2+C^2}$ ist konstant \zeit{1:14}, der Vektor $\vect\omega$ läuft im Körpersystem auf einem Kreis um die Figurenachse: die \emph{Nutationsbewegung} mit der Kreisfrequenz $\Omega$ \zeit{1:15}. Dasselbe heißt in der Literatur oft freie Präzession.
+
+\foto{folie_nutation.jpg}{0.7}{Folie: Nutationsbewegung des symmetrischen drehmomentfreien Kreisels mit Nutationskegel, Raumkegel und Körperkegel.}
+
+\textbf{Die drei Kegel} \zeit{1:16}: Auf dem \emph{Nutationskegel} läuft die Figurenachse, seine Achse ist der feste Drehimpuls $\vect L$. Auf dem \emph{Raumkegel} (Rastpolkegel, Herpolhodiekegel) läuft die momentane Drehachse $\vect\omega$, auch um $\vect L$. Der \emph{Körperkegel} (Gangpolkegel, Polhodiekegel) hat die Figurenachse als Achse und rollt auf dem Raumkegel ab \zeit{1:17}. Der Dozent räumte ein, die Zeichnung sei abstrakt, man müsse sie sich mehrmals überlegen \zeit{1:18}.
+
+\textbf{Winkel.} $\vect\omega=\vect\omega_c+\vect\omega_\perp$ mit $\omega_\perp=\sqrt{\omega_a^2+\omega_b^2}=A$, und $\vect L=I_a\vect\omega_\perp+I_c\vect\omega_c$. $\alpha$ ist der Winkel zwischen Figurenachse und $\vect L$, $\beta$ der zwischen $\vect\omega$ und der Figurenachse:
+\[
+  \tan\alpha=\frac{I_a}{I_c}\,\frac{A}{\omega_c}=\text{konst.},\qquad
+  \sin\beta=\frac{A}{\omega}=\text{konst.}
+\]
+Der Nutationskegel hat den Öffnungswinkel $2\alpha$. \textbf{Gültigkeit:} Für den oblaten Kreisel ($I_c>I_a$) ist $\alpha<\beta$, der Raumkegel hat den Öffnungswinkel $2(\beta-\alpha)$ (Folie). Für den prolaten ($I_c<I_a$) ist $\alpha>\beta$ und der Winkel zwischen $\vect L$ und $\vect\omega$ ist $\alpha-\beta$. Für den sphärischen Kreisel ist $\Omega=0$, es gibt keine Nutation. Es gilt $\tan\alpha=(I_a/I_c)\tan\beta$.
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Schreibe die Eulerschen Gleichungen in Hauptachsenkomponenten auf. Was vereinfacht sich beim symmetrischen, drehmomentfreien Kreisel?
+  \item Beschreibe die Nutation mit den drei Kegeln. Wann gibt es keine?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Siehe oben. Mit $M=0$, $I_a=I_b$ bleibt $\omega_c$ konstant und $\omega_a$, $\omega_b$ schwingen mit $\Omega=\frac{I_c-I_a}{I_a}\omega_c$. (2)~Figurenachse auf dem Nutationskegel um $\vect L$, $\vect\omega$ auf dem Raumkegel, der Körperkegel rollt auf dem Raumkegel ab. Keine Nutation beim sphärischen Kreisel ($\Omega=0$).
+\end{selbsttest}
