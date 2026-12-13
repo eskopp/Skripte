@@ -1,0 +1,70 @@
+\section{Das Bohrsche Atommodell}
+
+Im Wasserstoffatom läuft ein Elektron auf einer \emph{Bohrschen Bahn} um das Proton \zeit{0:00}. Zwischen beiden wirkt die elektrische Anziehung, ihr steht die Zentrifugalkraft entgegen. Setzt man beide Kräfte gleich und fordert, dass nur Bahnen mit einer ganzen Zahl $n=1,2,3,\dots$ (der \emph{Quantenzahl}) erlaubt sind, folgen Radius, Geschwindigkeit und Energie \zeit{0:01}.
+
+\textbf{Postulat der strahlungslosen Bahn.} Ein bewegtes Elektron ist eine beschleunigte Ladung und müsste nach der klassischen Elektrodynamik Energie abstrahlen und in den Kern stürzen \zeit{0:02}. Bohr setzte deshalb fest: Auf den erlaubten Bahnen strahlt das Elektron \emph{nicht}. Der Dozent nannte das unbefriedigend, denn das Modell verstößt gegen ein Grundprinzip. Es liefert trotzdem gute Zahlen und stößt irgendwann an seine Grenze \zeit{0:03}. Das Bohrsche Modell ist ein Rechenmodell, die vollständige Erklärung liefert die Quantenmechanik.
+
+\begin{ergaenzung}
+\textbf{Herleitung.} Kraftgleichgewicht und Bohrs Quantenbedingung:
+\[
+  \frac{e^2}{4\pi\varepsilon_0 r^2}=\frac{m v^2}{r},\qquad m\,v\,r=n\,\frac{h}{2\pi}.
+\]
+Aus der zweiten folgt $v=nh/(2\pi m r)$. Eingesetzt in die erste und nach $r$ aufgelöst:
+\[
+  r_n=\frac{\varepsilon_0 h^2}{\pi m e^2}\,n^2,\qquad v_n=\frac1n\,\frac{e^2}{2\varepsilon_0 h}.
+\]
+$m$ ist die Elektronenmasse, $e$ die Elementarladung, $\varepsilon_0$ die elektrische Feldkonstante. Genau genommen ist die Kraft in der ersten Gleichung die \emph{Zentripetalkraft}, die Zentrifugalkraft ist die Scheinkraft im mitbewegten System.
+
+\textbf{Gültigkeit.} Das Modell gilt für wasserstoffartige Atome mit einem Elektron. Die Bedingung $m\,v\,r=n\hbar$ ist eine Aussage des Modells mit festen Kreisbahnen. In der Quantenmechanik des Atoms ist der Betrag des Bahndrehimpulses $\sqrt{l(l+1)}\,\hbar$ mit $l\le n-1$, im Grundzustand also null und nicht $\hbar$.
+\end{ergaenzung}
+
+\subsection{Radius, Geschwindigkeit, Energie}
+
+Der Radius der ersten Bahn ist $r_1=0{,}0529\nm$, für höhere Bahnen wächst er mit $n^2$ \zeit{0:04}.
+
+\begin{wichtig}{\textbf{D:} Rahmen an der Tafel, kein rotes Kreuz; \zeit{0:05} \enquote{das ist erstmal die wichtige Gleichung für die Geschwindigkeit}. \textbf{M:} gelb markiert.}
+\textbf{Geschwindigkeit im Bohrschen Modell:}
+\[
+  v_n=\frac1n\cdot\frac{e^2}{2h\varepsilon_0}\approx\frac1n\cdot2{,}18\cdot10^{6}\,\mathrm{m\,s^{-1}}
+\]
+$n$ ist die Quantenzahl der Bahn, die Geschwindigkeit nimmt mit $1/n$ ab.
+\end{wichtig}
+
+\begin{wichtig}{\textbf{D:} Rahmen an der Tafel, kein rotes Kreuz; \zeit{0:15} \enquote{was entscheidend ist, ist 1 durch $n^2$}. \textbf{M:} gelb markiert.}
+\textbf{Energie des Elektrons im Bohrschen Modell:}
+\[
+  E_n=-\frac{m e^4}{8\varepsilon_0^2h^2}\cdot\frac1{n^2}
+\]
+Je höher $n$, desto kleiner der Betrag der Energie, desto schwächer ist das Elektron gebunden. Die Energie nähert sich von unten dem Wert null.
+\end{wichtig}
+
+\foto{tafel_bohr_planck.jpg}{0.6}{Tafel zum Bohrschen Modell (oben) und Beginn der Strahlung (unten). Die Rahmen und roten Kreuze der violetten Kästen sind hier zu sehen.}
+
+\begin{ergaenzung}
+Für $n=1$ ist $E_1=-2{,}18\cdot10^{-18}\,\mathrm J=-13{,}6\eV=-1313\kJmol$. Die Ionisierungsenergie von Wasserstoff ist positiv: $I=-E_1=13{,}6\eV$. Die Tafel rundet $v_1$ auf $2\cdot10^{6}\,\mathrm{m/s}$ ab (das sind $7{,}2\cdot10^6\,\mathrm{km/h}$). Genauer ist $v_1=2{,}188\cdot10^6\,\mathrm{m/s}$, also $0{,}73\,\%$ von $c$.
+\end{ergaenzung}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+  \toprule
+  $n$ & $r_n$ in $\mathrm{nm}$ & $v_n$ in $\mathrm{km/s}$ & $E_n$ in $\mathrm{eV}$ \\
+  \midrule
+  1 & 0,053 & 2188 & $-13{,}61$ \\
+  2 & 0,212 & 1094 & $-3{,}40$ \\
+  3 & 0,476 & 729 & $-1{,}51$ \\
+  4 & 0,847 & 547 & $-0{,}85$ \\
+  $\infty$ & $\infty$ & 0 & 0 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Bahnen rücken nach außen \emph{räumlich} auseinander, die Energieniveaus rücken \emph{energetisch} zusammen \zeit{0:16}. Für $n\to\infty$ erreicht man die \emph{Seriengrenze} $E=0$: Das Elektron ist aus dem Atom gelöst, darüber sind beliebige Energien möglich (Kontinuum) \zeit{0:17}. Im Bohrschen Modell sind also die Energien der gebundenen Zustände ($E<0$) gequantelt, das Kontinuum nicht.
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Welches Postulat braucht das Bohrsche Modell, und warum? Wie hängen $r_n$, $v_n$, $E_n$ von $n$ ab?
+  \item Warum rücken die Energieniveaus zusammen, obwohl die Bahnen auseinanderrücken? Was bedeutet $E=0$?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Auf erlaubten Bahnen strahlt das Elektron nicht, sonst stürzte es nach der klassischen Elektrodynamik in den Kern. $r_n\propto n^2$, $v_n\propto1/n$, $E_n\propto-1/n^2$. (2)~$E_n\propto-1/n^2$, der Abstand benachbarter Niveaus fällt wie $1/n^2-1/(n+1)^2$, während $r$ mit $n^2$ wächst. $E=0$ ist die Seriengrenze, das Elektron ist vom Atom getrennt.
+\end{selbsttest}
