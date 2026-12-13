@@ -1,0 +1,38 @@
+\section{Typische Fehler und Missverständnisse}
+
+\begin{enumerate}
+  \item \textbf{$\psi$ ist keine Wahrscheinlichkeit.} Wahrscheinlichkeitsdichte ist $\abs{\psi}^2$, und erst das Integral über ein Volumen ist eine Wahrscheinlichkeit.
+  \item \textbf{Das Vorzeichen eines Lappens ist keine Ladung.} Es ist das Vorzeichen von $\psi$. Beide Lappen eines p-Orbitals enthalten gleich viel Elektronendichte.
+  \item \textbf{Das Maximum der radialen Verteilung ist nicht der Ort der größten Dichte.} Beim 1s-Orbital ist $\abs{\psi}^2$ am Kern am größten, die Wahrscheinlichkeit je Abstand $D(r)$ aber bei $r=a_0$.
+  \item \textbf{Es gibt keine 100-Prozent-Kontur.} Jede Kontur umschließt einen Prozentsatz, zum Beispiel $97\,\%$.
+  \item \textbf{$R(r)$ ist kein Abstand} und zwischen $\Theta$ und $\Phi$ steht ein Produkt.
+  \item \textbf{$n$ ist nicht die Zahl der Knotenflächen.} Die Gesamtzahl ist $n-1$, die radiale $n-l-1$, die der Winkelknoten $l$.
+  \item \textbf{Nicht alle d-Orbitale haben dieselbe Form.} $d_{z^2}$ hat Keulen und Ring.
+  \item \textbf{Der Polarplot einer Winkelfunktion ist keine Wahrscheinlichkeitskontur.}
+  \item \textbf{Die Mücke ist kein Elektronenmodell.} Das Elektron hat im Orbital keine bekannte Bahn.
+  \item \textbf{$m$ gibt nur die Zahl der Orbitale an}, nicht die Achsenbenennung: $p_x$ und $p_y$ sind Mischungen von $m=\pm1$.
+\end{enumerate}
+
+\section{Rechenbeispiele}
+
+\begin{beispiel}{de-Broglie-Wellenlänge eines beschleunigten Elektrons}
+Ein Elektron wird aus der Ruhe mit $U=100\,\mathrm V$ beschleunigt. Gesucht ist $\lambda$.
+
+Die kinetische Energie ist $E_\mathrm{kin}=e\,U=\tfrac12 m\,v^2$, der Impuls also $p=m\,v=\sqrt{2\,m\,e\,U}$. Mit $m=9{,}109\cdot10^{-31}\,\mathrm{kg}$, $e=1{,}602\cdot10^{-19}\,\mathrm C$ und $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$ folgt
+\[
+  \lambda=\frac{h}{\sqrt{2\,m\,e\,U}}=\frac{6{,}626\cdot10^{-34}}{\sqrt{2\cdot9{,}109\cdot10^{-31}\cdot1{,}602\cdot10^{-19}\cdot100}}\,\mathrm m\approx1{,}23\cdot10^{-10}\,\mathrm m=0{,}123\,\mathrm{nm}.
+\]
+Gültigkeit: Die Näherung $p=m\,v$ ist erlaubt, weil $v\approx5{,}9\cdot10^6\,\mathrm{m/s}$ nur etwa $2\,\%$ von $c$ ist. Die Wellenlänge liegt in der Größe von Atomabständen, deshalb beugen sich solche Elektronen an Kristallen.
+\end{beispiel}
+
+\begin{beispiel}{Aufenthaltswahrscheinlichkeit im 1s-Orbital}
+Wie groß ist die Wahrscheinlichkeit, das Elektron im Abstand $r<a_0$ vom Kern zu finden? Gleichung~\eqref{eq:p97} mit $R=a_0$ gibt
+\[
+  P(r<a_0)=1-\eu^{-2}\,(1+2+2)=1-5\,\eu^{-2}\approx1-5\cdot0{,}1353=0{,}323 .
+\]
+Das Elektron ist mit etwa $32\,\%$ innerhalb der ersten Bohrschen Bahn, aber mit $68\,\%$ außerhalb. Der wahrscheinlichste Abstand ist $a_0$, der mittlere $\langle r\rangle=\tfrac32a_0$ liegt weiter außen.
+\end{beispiel}
+
+\begin{beispiel}{Orbitale und Knoten für $n=4$}
+Erlaubt sind $l=0,1,2,3$, also die Unterschalen 4s, 4p, 4d, 4f mit $1+3+5+7=16=n^2$ Orbitalen. Für das $4d$-Orbital ($n=4$, $l=2$) gilt: radiale Knoten $n-l-1=1$, Winkelknoten $l=2$, insgesamt $n-1=3$. Das $4f$-Orbital hat $0$ radiale und $3$ Winkelknoten.
+\end{beispiel}

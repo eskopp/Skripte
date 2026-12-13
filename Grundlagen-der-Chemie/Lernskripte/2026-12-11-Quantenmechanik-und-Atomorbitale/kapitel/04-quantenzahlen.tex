@@ -1,0 +1,77 @@
+\section{Produktansatz und Quantenzahlen}
+
+\subsection{Radialteil und Winkelteil}
+\label{sec:produkt}
+
+Die Lösung der Schrödinger-Gleichung für das Elektron im Atom zerfällt in einen Teil, der nur vom Abstand $r$ zum Kern abhängt, und einen Teil, der nur von den Richtungswinkeln $\theta$ und $\varphi$ abhängt. Man schreibt sie als \emph{Produkt}:
+\begin{equation}
+  \psi_{n\,l\,m}(r,\theta,\varphi)=R_{n\,l}(r)\cdot Y_l^m(\theta,\varphi),\qquad Y_l^m=\Theta_l^m(\theta)\cdot\Phi_m(\varphi).
+  \label{eq:produkt}
+\end{equation}
+\begin{itemize}
+  \item Der \textbf{Radialteil} $R_{nl}(r)$ legt fest, wie sich $\psi$ mit dem Abstand vom Kern ändert, also die \emph{Größe} des Orbitals (gehört zur Hauptquantenzahl $n$) \zeit{0:07}.
+  \item Der \textbf{Winkelteil} $Y_l^m$ legt fest, wie sich $\psi$ mit der Richtung ändert, also die \emph{Form} und die Ausrichtung. Er besteht aus trigonometrischen Funktionen.
+\end{itemize}
+
+\begin{achtung}
+\textbf{Zwei Abweichungen an der Tafel.} Die Zeilen \enquote{$R(r)=$ Abstand des Elektrons vom Kernmittelpunkt} und \enquote{$\Theta(\theta)-\Phi(\varphi)=$ winkelabhängiger Anteil} sind in dieser Form nicht korrekt. (1)~Der Abstand ist die Koordinate $r$. $R(r)$ ist eine \emph{Funktion} von $r$, die Radialfunktion. (2)~Zwischen $\Theta$ und $\Phi$ gehört ein \emph{Produkt}, kein Minus. Nur beim Produkt trennen sich die Variablen in der Schrödinger-Gleichung in drei gewöhnliche Gleichungen. Was an der Tafel gemeint war, ist nicht geklärt (Langfassung).
+\end{achtung}
+
+\begin{ergaenzung}
+\textbf{Kugelkoordinaten.} Ein Punkt hat den Abstand $r\ge0$ vom Ursprung, den Polarwinkel $\theta\in[0,\pi]$ zur $z$-Achse und den Azimutwinkel $\varphi\in[0,2\pi)$ in der $xy$-Ebene:
+\[
+  x=r\sin\theta\cos\varphi,\qquad y=r\sin\theta\sin\varphi,\qquad z=r\cos\theta .
+\]
+Das Volumenelement ist $\dif\tau=r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi$. Der Faktor $r^2\sin\theta$ erklärt, warum die radiale Verteilung $D(r)$ den Faktor $r^2$ enthält.
+
+\textbf{Woher die Quantenzahlen kommen.} (a)~Nach einem Umlauf um die $z$-Achse muss $\Phi(\varphi+2\pi)=\Phi(\varphi)$ gelten, also $\Phi_m\propto\eu^{\iu m\varphi}$ mit ganzem $m$. Das ist dieselbe Bedingung wie bei der stehenden Welle auf der Kreisbahn. (b)~Die Winkelgleichung hat auf der ganzen Kugel nur dann endliche Lösungen, wenn $l=0,1,2,\dots$ und $\abs m\le l$ ist. (c)~Die Radialgleichung hat nur dann im Unendlichen verschwindende Lösungen, wenn $E=E_n$ und $l\le n-1$ ist.
+\end{ergaenzung}
+
+\subsection{Die drei Quantenzahlen}
+\label{sec:qzahlen}
+
+\begin{wichtig}{Dozent: \zeit{0:47}: \enquote{Diese Quantenzahlen-Geschichte, die müssten Sie schon auch wissen. Ja, das ist schon eine wichtige Geschichte.} An der Tafel Tabelle ohne Rahmen und Kreuz. Mitschrift: Tabelle mit schwarzem Kreuz im Kreis, in der Zeile $n=2$, $l=1$ die Werte $-1,0,+1$ gelb markiert.}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccc@{\qquad\qquad}ccc}
+  \toprule
+  $n$ & $l$ & $m$ & $n$ & $l$ & $m$ \\
+  \midrule
+  1 & 0 & 0 & 3 & 0 & 0 \\
+  2 & 0 & 0 & 3 & 1 & $-1,\,0,\,+1$ \\
+  2 & 1 & $-1,\,0,\,+1$ & 3 & 2 & $-2,\,-1,\,0,\,+1,\,+2$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+$n$ = \textbf{Hauptquantenzahl} (Größe), $l$ = \textbf{Nebenquantenzahl} (Orbitalsymmetrie, Form), $m$ = \textbf{Magnetquantenzahl} (Orbitalausrichtung).
+\end{wichtig}
+
+\textbf{Regeln für die erlaubten Werte.}
+\begin{equation}
+  n=1,2,3,\dots\qquad l=0,1,\dots,n-1\qquad m=-l,\,-l+1,\dots,\,l .
+  \label{eq:regeln}
+\end{equation}
+Zu jedem $l$ gehören $2l+1$ Werte von $m$, also $2l+1$ Orbitale. Zu jedem $n$ gehören $\sum_{l=0}^{n-1}(2l+1)=n^2$ Orbitale. Die Buchstaben s, p, d, f stehen für $l=0,1,2,3$, und der Orbitalname setzt sich aus $n$ und dem Buchstaben zusammen ($3d$: $n=3$, $l=2$).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+  \toprule
+  Unterschale & s & p & d & f \\
+  \midrule
+  $l$ & 0 & 1 & 2 & 3 \\
+  Zahl der Orbitale $2l+1$ & 1 & 3 & 5 & 7 \\
+  tritt auf ab $n=$ & 1 & 2 & 3 & 4 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Spin.} Die Spinquantenzahl (\enquote{die vierte}) folgt nicht aus den anderen, sondern wurde beobachtet \zeit{0:40}. Sie hat die Werte $m_s=\pm\tfrac12$. Nach dem Pauli-Prinzip passen deshalb höchstens zwei Elektronen mit entgegengesetztem Spin in ein Orbital, in eine Schale $2n^2$ Elektronen (2, 8, 18, \dots).
+
+\begin{achtung}
+An der Tafel stand hinter $n$ der Zusatz \enquote{Anzahl der Knotenflächen}. Das stimmt nicht: Die \emph{Gesamtzahl} der Knotenflächen ist $n-1$ (Abschnitt~\ref{sec:knoten}). Außerdem sind $p_x$ und $p_y$ (anders als $p_z$) keine Orbitale mit einem scharfen Wert von $m$, sondern reelle Mischungen von $m=+1$ und $m=-1$. Die Zuordnung \enquote{ein Wert von $m$, ein Orbital} gilt nur für die \emph{Zahl} der Orbitale.
+\end{achtung}
+
+\begin{merke}
+\textbf{Eigene Empfehlung.} Rechne beim Üben zuerst die Zahl der Orbitale aus den Regeln~\eqref{eq:regeln}. Die Zuordnung zu den Formen (drei p-Hanteln, fünf d-Orbitale) merkst du dir danach über die Anschauung.
+\end{merke}
