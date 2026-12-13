@@ -1,0 +1,119 @@
+\section{Die Formen der Orbitale}
+
+\subsection{Winkelfunktionen}
+\label{sec:winkel}
+
+\begin{wichtig}{Dozent: \zeit{0:48}: \enquote{Vielleicht wäre es gut zu wissen, dass es trigonometrische Funktionen sind, aber welche, das müssen Sie nicht auswendig wissen, zumindest nicht in meiner Prüfung.} Das ist \emph{keine} Hervorhebung der Funktionen, sondern die ausdrückliche Aussage, dass man sie nicht lernen muss. Mitschrift: abgeschrieben und mit einer Klammer zusammengefasst, ohne Kreuz.}
+\textbf{Man muss wissen, dass die Winkelanteile trigonometrische Funktionen sind. Man muss \emph{nicht} wissen, welche.} Die Tafel (mit dem Maßstabsfaktor $N$):
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+  \toprule
+  s: & kugelsymmetrisch & $d_{xz}$: & $N\sin\Theta\cos\Theta\cos\Phi$ \\
+  $p_x$: & $N\sin\Theta\cos\Phi$ & $d_{yz}$: & $N\sin\Theta\cos\Theta\sin\Phi$ \\
+  $p_y$: & $N\sin\Theta\sin\Phi$ & $d_{xy}$: & $N\sin^2\Theta\sin2\Phi$ \\
+  $p_z$: & $N\cos\Theta$ & $d_{x^2-y^2}$: & $N\sin^2\Theta\cos2\Phi$ \\
+   &  & $d_{z^2}$: & $N(3\cos^2\Theta-1)$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{wichtig}
+
+$N$ ist nur ein Maßstabsfaktor \zeit{0:09}. Er legt die Größe der Funktion fest (Ergänzung: die Normierung, zum Beispiel $N=\sqrt{3/4\pi}$ für $p$), ändert aber weder Form noch Vorzeichen.
+
+\subsection{Form, Ausrichtung und Vorzeichen}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \fill[rotvz!30] (0,0) circle (1.0);
+    \draw[rotvz!80!black, thick] (0,0) circle (1.0);
+    \draw[gray] (-1.3,0) -- (1.3,0); \draw[gray] (0,-1.3) -- (0,1.3);
+    \node at (0,-1.7) {\small s};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \fill[rotvz!30] plot[domain=-90:90, samples=60] ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)}) -- cycle;
+    \fill[blauvz!30] plot[domain=90:270, samples=60] ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)}) -- cycle;
+    \draw[rotvz!80!black, thick, domain=-90:90, samples=60] plot ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)});
+    \draw[blauvz!80!black, thick, domain=90:270, samples=60] plot ({1.9*abs(cos(\x))*sin(\x)},{1.9*abs(cos(\x))*cos(\x)});
+    \draw[gray] (-1.3,0) -- (1.3,0); \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $z$};
+    \node[font=\small] at (0.55,1.05) {$+$}; \node[font=\small] at (0.55,-1.05) {$-$};
+    \node at (0,-2.5) {\small $p_z$ (Schnitt)};
+  \end{scope}
+  \begin{scope}[xshift=6.7cm]
+    \foreach \a/\c in {0/rotvz, 90/blauvz, 180/rotvz, 270/blauvz} {
+      \fill[\c!30] plot[domain=\a:\a+90, samples=50] ({1.9*abs(sin(2*\x))*cos(\x)},{1.9*abs(sin(2*\x))*sin(\x)}) -- cycle;
+      \draw[\c!80!black, thick, domain=\a:\a+90, samples=50] plot ({1.9*abs(sin(2*\x))*cos(\x)},{1.9*abs(sin(2*\x))*sin(\x)});
+    }
+    \draw[gray] (-2.1,0) -- (2.1,0) node[right] {\scriptsize $x$}; \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $y$};
+    \node at (0,-2.5) {\small $d_{xy}$ (Schnitt)};
+  \end{scope}
+  \begin{scope}[xshift=10.2cm]
+    \foreach \a/\c in {-45/rotvz, 45/blauvz, 135/rotvz, 225/blauvz} {
+      \fill[\c!30] plot[domain=\a:\a+90, samples=50] ({1.9*abs(cos(2*\x))*cos(\x)},{1.9*abs(cos(2*\x))*sin(\x)}) -- cycle;
+      \draw[\c!80!black, thick, domain=\a:\a+90, samples=50] plot ({1.9*abs(cos(2*\x))*cos(\x)},{1.9*abs(cos(2*\x))*sin(\x)});
+    }
+    \draw[gray] (-2.1,0) -- (2.1,0) node[right] {\scriptsize $x$}; \draw[gray] (0,-2.1) -- (0,2.1) node[above] {\scriptsize $y$};
+    \node at (0,-2.5) {\small $d_{x^2-y^2}$ (Schnitt)};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: Polarplot einiger Winkelfunktionen. Der Abstand vom Ursprung ist der Betrag der Winkelfunktion, die Farbe ihr Vorzeichen (rot $+$, blau $-$). Das ist die Winkelfunktion allein und keine Wahrscheinlichkeitskontur.}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{s:} kugelsymmetrisch, ein Orbital \zeit{0:01}.
+  \item \textbf{p:} drei Hanteln mit je zwei Lappen entlang $x$, $y$ und $z$, senkrecht zueinander. Die beiden Lappen sind durch eine Knotenebene getrennt und haben entgegengesetztes Vorzeichen.
+  \item \textbf{d:} fünf Orbitale. Vier ($d_{xy}$, $d_{xz}$, $d_{yz}$, $d_{x^2-y^2}$) haben vier Lappen mit abwechselndem Vorzeichen und sind nur gegeneinander gedreht. $d_{z^2}$ hat zwei Keulen auf der $z$-Achse und einen Ring in der $xy$-Ebene.
+  \item \textbf{f:} sieben Orbitale mit noch komplexerer Form, die mit $l$ weiter zunimmt \zeit{0:04}.
+\end{itemize}
+
+\begin{achtung}
+Der Dozent sagte, die Form sei \enquote{überall dieselbe}, nur die Ausrichtung im Raum unterscheide sich \zeit{0:45}. Das gilt für die vier Kleeblatt-Orbitale, \emph{nicht} für $d_{z^2}$. Es lässt sich nicht durch Drehen aus den anderen vier gewinnen.
+\end{achtung}
+
+\begin{wichtig}{Mitschrift: der Vermerk \enquote{f-Orbital nicht}, nach meiner Angabe: f-Orbitale sind nicht wichtig. Dozent: \zeit{0:01} zeigt das f-Orbital \enquote{nur mal so zum Anschauen}; eine Aussage zur Prüfung steht im Transkript nicht.}
+\textbf{Die f-Orbitale sind für diese Vorlesung nicht wichtig.} Daraus folgt kein Ausschluss aus der Prüfung, denn der Dozent hat dazu nichts gesagt.
+\end{wichtig}
+
+\subsection{Das Vorzeichen der Lappen}
+\label{sec:vorzeichen}
+
+\begin{wichtig}{Dozent: nannte die Frage ausdrücklich als Prüfungsfrage \zeit{1:12}. Das Transkript ist verstümmelt; klar sind: \enquote{Ein Lappen ist negativ, ein Lappen ist positiv, Wellenfunktion. Nicht etwa Ladung}, \enquote{immer wieder eine Prüfung, warum ist das bloß so minus}, \enquote{es ist nur das Vorzeichen der Wellenfunktion. Das ist etwas, was man einfach wissen muss.} Mitschrift: \enquote{Prüfungsfrage: Warum $-$ und $+$? Nicht Ladung, sondern Vorzeichen der Wellenfunktion.}}
+\textbf{Prüfungsfrage:} Warum haben die Orbitallappen unterschiedliche Vorzeichen?\\
+\textbf{Antwort:} Es ist nicht die elektrische Ladung, sondern \textbf{das Vorzeichen der Wellenfunktion} $\psi$.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Ausführlich.} Für die reellen Orbitale ist $\psi=R(r)\,Y(\theta,\varphi)$ eine reelle Funktion mit positiven und negativen Werten. Beim $p_z$-Orbital ist $\psi\propto R(r)\cos\theta$: oben ($\theta<90^\circ$) positiv, unten negativ, und auf der Ebene $\theta=90^\circ$ gleich null. Eine stetige Funktion muss beim Wechsel von $+$ nach $-$ durch null gehen. So entstehen die Knotenflächen. Das Elektron hat in beiden Lappen dieselbe Ladung. Die Dichte $\abs{\psi}^2\ge0$ ist in beiden Lappen eines p-Orbitals gleich groß, ein negatives $\psi$ bedeutet also keine negative Wahrscheinlichkeit. Nur das \emph{relative} Vorzeichen zweier Teile ist physikalisch bedeutsam: Bei der Überlagerung addiert man die $\psi$, und es gilt $\abs{\psi_A+\psi_B}^2=\abs{\psi_A}^2+\abs{\psi_B}^2+2\psi_A\psi_B$. Gleiche Vorzeichen verstärken (bindend), entgegengesetzte löschen aus (antibindend). Deshalb ist das Vorzeichen für die Molekülorbitale der nächsten Vorlesung wichtig \zeit{1:25}.
+\end{ergaenzung}
+
+\subsection{Das $3d_{z^2}$-Orbital aus der Winkelfunktion}
+\label{sec:dz2}
+
+Der Dozent zeigte an $3d_{z^2}$, wie aus einer trigonometrischen Funktion eine Orbitalgestalt wird \zeit{0:54}. Mit dem Maßstabsfaktor $5$ ist $r=f(\theta)=5\,(3\cos^2\theta-1)$. Man berechnet $f$ für Winkel von $0^\circ$ bis $90^\circ$, zeichnet zu jedem Winkel einen Strahl der Länge $\abs{f}$ und spiegelt das Bild. Weil $f$ nicht von $\varphi$ abhängt, entsteht die Form durch Drehen um die $z$-Achse.
+
+\begin{wichtig}{Dozent: \zeit{1:02}: \enquote{Außerdem wird niemand verlangen, dass Sie es ausrechnen} (Transkript lückenhaft), \enquote{Aber ich werde es eh nie machen.} Mitschrift: Vermerk mit Smiley neben der Wertetabelle, sinngemäß: kommt laut Dozent nicht in der Prüfung dran.}
+\textbf{Das Ausrechnen der Wertetabelle und das Zeichnen des Orbitals daraus ist nicht Prüfungsstoff.} Verstehen soll man, wie man aus Produktansatz und trigonometrischen Funktionen zu einer Orbitalgestalt kommt \zeit{1:02}. Der Maßstabsfaktor ist egal, \enquote{man kann genauso gut 2 nehmen}.
+\end{wichtig}
+
+Das Ergebnis: $f(0^\circ)=10$ (positiv, Keulen oben und unten), $f(90^\circ)=-5$ (negativ, Ring). Dazwischen liegen die Nullstellen bei $\cos\theta=\pm1/\sqrt3$, also bei $\theta=54{,}74^\circ$ und $125{,}26^\circ$ (der \enquote{magische Winkel}). Die Tafel nannte $54^\circ$ als Nullstelle. Das ist nur gerundet richtig, denn $f(54^\circ)=0{,}18$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+  \fill[rotvz!30] plot[domain=-54.7356:54.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[rotvz!30] plot[domain=125.2644:234.7356, samples=60] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[blauvz!30] plot[domain=54.7356:125.2644, samples=40] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \fill[blauvz!30] plot[domain=-125.2644:-54.7356, samples=40] ({abs(5*(3*(cos(\x))^2-1))*sin(\x)},{abs(5*(3*(cos(\x))^2-1))*cos(\x)}) -- cycle;
+  \draw[->] (0,-11) -- (0,11.6) node[above] {$z$};
+  \draw[->] (-11,0) -- (11.6,0) node[right] {$x$};
+  \foreach \s in {1,-1} \foreach \t in {1,-1}
+    \draw[dashed] (0,0) -- ({\s*11*sin(54.7356)},{\t*11*cos(54.7356)});
+  \node[rotvz!80!black] at (1.9,6.0) {$+$}; \node[rotvz!80!black] at (1.9,-6.0) {$+$};
+  \node[blauvz!80!black] at (4.5,0.9) {$-$}; \node[blauvz!80!black] at (-4.5,0.9) {$-$};
+\end{tikzpicture}
+\captionof{figure}{Eigene Zeichnung: Schnitt durch $f(\theta)=5(3\cos^2\theta-1)$. Gestrichelt: die Nullstellen bei $54{,}74^\circ$. Durch Drehen um $z$ entstehen zwei Keulen ($+$) und ein Ring ($-$).}
+\end{center}
+
+\begin{achtung}
+Der Polarplot der Winkelfunktion ist \emph{keine} 97-Prozent-Kontur. Er zeigt nur die Richtungsabhängigkeit. Die Wahrscheinlichkeitsdichte $\abs{\psi}^2=R^2\abs{Y}^2$ enthält auch den Radialteil und das Quadrat. Der Polarplot gibt Winkel, Nullstellen und Vorzeichen richtig wieder, nicht die Größe.
+\end{achtung}
