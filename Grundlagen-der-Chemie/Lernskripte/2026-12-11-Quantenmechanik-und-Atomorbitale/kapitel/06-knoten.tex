@@ -9,23 +9,27 @@ Es gibt zwei Arten, die man \enquote{ganz deutlich unterscheiden} muss \zeit{1:1
 
 \foto{tafel_knoten.jpg}{0.62}{Das Tafelbild der beiden Knotenformeln (Aufn.~\zeit{1:21}). Oben: \enquote{Anzahl innerer (gebogener) Knotenflächen pro Orbitallappen $\widehat=n-1$}, unten: \enquote{Anzahl der ebenen Knotenflächen $\widehat=l$}. An beiden Rahmen steht oben links ein rotes Kreuz im Kreis.}
 
-\begin{wichtig}{Dozent: an der Tafel beide Aussagen mit Rahmen und rotem Kreuz im Kreis (Foto, Abbildung oben), \zeit{1:03}: \enquote{eine Geschichte, die sehr, sehr wichtig ist}, \zeit{1:15}: \enquote{Das muss man ganz deutlich unterscheiden: diese inneren Knoten und die ebenen Knoten}. Mitschrift: beide Aussagen mit rotem Rahmen und Kreuz im Kreis, später ein roter Zusatz \enquote{Falsch} und \enquote{wahrsch.: $n-l-1$}. Der Dozent bemerkte selbst, dass die Formeln nicht stimmen, und korrigierte sich \zeit{1:20} bis \zeit{1:24}; was er danach an die Tafel schrieb, ist nicht dokumentiert.}
+\begin{wichtig}{\textbf{D:} beide Aussagen an der Tafel mit Rahmen und rotem Kreuz im Kreis (Foto oben); \zeit{1:03} \enquote{eine Geschichte, die sehr, sehr wichtig ist}; \zeit{1:15} \enquote{Das muss man ganz deutlich unterscheiden: diese inneren Knoten und die ebenen Knoten}. Der Dozent bemerkte selbst, dass die Formeln nicht stimmen, und korrigierte sich \zeit{1:20} bis \zeit{1:24}; was danach an der Tafel stand, ist nicht dokumentiert. \textbf{M:} beide Aussagen mit rotem Rahmen und Kreuz im Kreis, später \enquote{Falsch} und \enquote{wahrsch.: $n-l-1$}.}
 \textbf{Original der Tafel, \emph{falsch} in dieser Form:} (1)~Zahl der inneren (gebogenen) Knotenflächen $=n-1$. (2)~Zahl der ebenen Knotenflächen $=l$.
 
-\textbf{Korrekt für wasserstoffartige Atomorbitale:}
+\textbf{Korrekt für wasserstoffartige Atomorbitale in der reellen Darstellung:}
 \begin{equation}
   \underbrace{n-l-1}_{\text{radiale (kugelförmige) Knoten}}\;+\;\underbrace{l}_{\text{Winkelknoten}}\;=\;\underbrace{n-1}_{\text{Knoten insgesamt}}
   \label{eq:knoten}
 \end{equation}
 \begin{itemize}
   \item Die Zahl der radialen Knoten ist $n-l-1$. Die Tafelformel $n-1$ stimmt dafür nur bei s-Orbitalen ($l=0$).
-  \item Die Zahl der Winkelknoten ist $l$. Sie sind \emph{nicht immer eben}: $d_{z^2}$ hat zwei Kegelflächen bei $54{,}74^\circ$ und $125{,}26^\circ$.
+  \item Die Zahl der Winkelknoten ist $l$ (für die reellen Orbitale, siehe die Ergänzung unten). Sie sind \emph{nicht immer eben}: $d_{z^2}$ hat zwei Kegelflächen bei $54{,}74^\circ$ und $125{,}26^\circ$.
   \item $n-1$ ist die \emph{Gesamtzahl}, nicht die der inneren Knoten.
 \end{itemize}
 \end{wichtig}
 
 \begin{ergaenzung}
-\textbf{Begründung.} Der Radialteil ist $R_{nl}\propto r^l\,\eu^{-r/(na_0)}\cdot(\text{Polynom vom Grad }n-l-1)$. Ein solches Polynom hat $n-l-1$ Nullstellen, jede ist eine Kugelfläche. Der Faktor $r^l$ ist nur bei $r=0$ null und die Exponentialfunktion nie. Die Winkelfunktion $Y_l^m$ hat $\abs m$ Ebenen durch die $z$-Achse und $l-\abs m$ Kegel um die $z$-Achse als Nullstellen (der Kegel mit $\theta=90^\circ$ ist die $xy$-Ebene), zusammen $l$.
+\textbf{Radiale Knoten.} Der Radialteil ist $R_{nl}\propto r^l\,\eu^{-r/(na_0)}\cdot(\text{Polynom vom Grad }n-l-1)$. Das Polynom hat $n-l-1$ Nullstellen, jede ist eine Kugelfläche. Der Faktor $r^l$ ist nur bei $r=0$ null und die Exponentialfunktion nie.
+
+\textbf{Winkelknoten: reelle und komplexe Orbitale.} Die Aussage \enquote{$l$ Winkelknoten} gilt für die \emph{reellen} Orbitale (die der Tafel). Dort ist $\Phi\propto\cos(m\varphi)$ oder $\sin(m\varphi)$ mit $\abs m$ Ebenen durch die $z$-Achse. Dazu kommen $l-\abs m$ Kegel um die $z$-Achse, deren Öffnungswinkel die Nullstellen von $\Theta_l^{\abs m}(\theta)$ sind (ein Kegel mit $\theta=90^\circ$ ist die $xy$-Ebene). Zusammen sind es $\abs m+(l-\abs m)=l$.
+
+Die \emph{komplexen} Kugelflächenfunktionen $Y_l^m\propto\Theta_l^{\abs m}(\theta)\,\eu^{\iu m\varphi}$ verhalten sich anders: Es ist $\abs{\eu^{\iu m\varphi}}=1$, also verschwindet $\abs{Y_l^m}^2$ nur auf den $l-\abs m$ Kegeln (und für $m\neq0$ auf der $z$-Achse). Die $\abs m$ Knotenebenen gibt es dort nur im Real- und im Imaginärteil von $\psi$, nicht in der Dichte. Die Zahl $l$ zählt also die Knoten der reellen Orbitale oder der Real- und Imaginärteile, nicht die Nullstellen der Dichte eines komplexen $Y_l^m$.
 \end{ergaenzung}
 
 \begin{center}
@@ -44,8 +48,16 @@ Es gibt zwei Arten, die man \enquote{ganz deutlich unterscheiden} muss \zeit{1:1
   \bottomrule
 \end{tabular}
 \end{center}
-Die Radien gelten für Wasserstoff in Einheiten des Bohrschen Radius $a_0$. An $2p$ und $3d$ sieht man, dass die Tafelformel $n-1$ für radiale Knoten falsch ist: Sie gäbe für $2p$ einen und für $3d$ zwei radiale Knoten, in Wahrheit sind es keine. Der Dozent sagte selbst, $d$-Orbitale hätten \enquote{keine inneren Knotenflächen} \zeit{1:19}.
+Die Zahlen gelten für die reellen Orbitale. Die Radien gelten für Wasserstoff in Einheiten des Bohrschen Radius $a_0$. An $2p$ und $3d$ sieht man, dass die Tafelformel $n-1$ für radiale Knoten falsch ist: Sie gäbe für $2p$ einen und für $3d$ zwei radiale Knoten, in Wahrheit sind es keine. Der Dozent sagte selbst, $d$-Orbitale hätten \enquote{keine inneren Knotenflächen} \zeit{1:19}.
 
 \begin{merke}
 \textbf{Eigene Empfehlung.} Merke zuerst die Gesamtzahl $n-1$. Sie teilt sich in $l$ Winkelknoten und $n-l-1$ radiale Knoten. Prüfe jede Knotenaussage an $1s$, $2p$ und $3d$ gegen.
 \end{merke}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was ist eine Knotenfläche, und wie ändert sich $\psi$ beim Durchgang?
+  \item Wie viele radiale Knoten, Winkelknoten und Knoten insgesamt hat ein $4d$-Orbital?
+  \item Welche der beiden Tafelformeln (innere Knoten $=n-1$, ebene Knoten $=l$) ist wie zu korrigieren?
+\end{enumerate}
+\end{selbsttest}

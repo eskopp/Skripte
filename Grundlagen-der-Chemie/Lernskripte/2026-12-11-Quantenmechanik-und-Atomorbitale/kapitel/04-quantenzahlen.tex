@@ -24,13 +24,13 @@ Die Lösung der Schrödinger-Gleichung für das Elektron im Atom zerfällt in ei
 \]
 Das Volumenelement ist $\dif\tau=r^2\sin\theta\,\dif r\,\dif\theta\,\dif\varphi$. Der Faktor $r^2\sin\theta$ erklärt, warum die radiale Verteilung $D(r)$ den Faktor $r^2$ enthält.
 
-\textbf{Woher die Quantenzahlen kommen.} (a)~Nach einem Umlauf um die $z$-Achse muss $\Phi(\varphi+2\pi)=\Phi(\varphi)$ gelten, also $\Phi_m\propto\eu^{\iu m\varphi}$ mit ganzem $m$. Das ist dieselbe Bedingung wie bei der stehenden Welle auf der Kreisbahn. (b)~Die Winkelgleichung hat auf der ganzen Kugel nur dann endliche Lösungen, wenn $l=0,1,2,\dots$ und $\abs m\le l$ ist. (c)~Die Radialgleichung hat nur dann im Unendlichen verschwindende Lösungen, wenn $E=E_n$ und $l\le n-1$ ist.
+\textbf{Woher die Quantenzahlen kommen.} (a)~Nach einem Umlauf um die $z$-Achse muss $\Phi(\varphi+2\pi)=\Phi(\varphi)$ gelten, also $\Phi_m\propto\eu^{\iu m\varphi}$ mit ganzem $m$. Das ist dieselbe Bedingung wie bei der stehenden Welle auf der Kreisbahn. (b)~Die Winkelgleichung hat auf der ganzen Kugel nur dann endliche Lösungen, wenn $l=0,1,2,\dots$ und $\abs m\le l$ ist. (c)~Für gebundene Zustände ($E<0$) hat die Radialgleichung nur dann im Unendlichen verschwindende Lösungen, wenn $E=E_n$ und $l\le n-1$ ist.
 \end{ergaenzung}
 
 \subsection{Die drei Quantenzahlen}
 \label{sec:qzahlen}
 
-\begin{wichtig}{Dozent: \zeit{0:47}: \enquote{Diese Quantenzahlen-Geschichte, die müssten Sie schon auch wissen. Ja, das ist schon eine wichtige Geschichte.} An der Tafel Tabelle ohne Rahmen und Kreuz. Mitschrift: Tabelle mit schwarzem Kreuz im Kreis, in der Zeile $n=2$, $l=1$ die Werte $-1,0,+1$ gelb markiert.}
+\begin{wichtig}{\textbf{D:} \zeit{0:47} \enquote{Diese Quantenzahlen-Geschichte, die müssten Sie schon auch wissen. Ja, das ist schon eine wichtige Geschichte.} Tabelle an der Tafel ohne Rahmen und Kreuz. \textbf{M:} schwarzes Kreuz im Kreis an der Tabelle, in der Zeile $n=2$, $l=1$ die Werte $-1,0,+1$ gelb.}
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{ccc@{\qquad\qquad}ccc}
@@ -55,7 +55,7 @@ Zu jedem $l$ gehören $2l+1$ Werte von $m$, also $2l+1$ Orbitale. Zu jedem $n$ g
 
 \begin{center}
 \small
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}lcccc@{}}
   \toprule
   Unterschale & s & p & d & f \\
   \midrule
@@ -66,12 +66,35 @@ Zu jedem $l$ gehören $2l+1$ Werte von $m$, also $2l+1$ Orbitale. Zu jedem $n$ g
 \end{tabular}
 \end{center}
 
+\textbf{Was die Quantenzahlen physikalisch bedeuten.}
+\begin{ergaenzung}
+\begin{itemize}
+  \item $n$ legt beim Wasserstoffatom die Energie $E_n=-13{,}6\,\mathrm{eV}/n^2$ und die Größe des Orbitals fest. Bei Atomen mit mehreren Elektronen hängt die Energie auch von $l$ ab.
+  \item $l$ legt den \emph{Betrag} des Bahndrehimpulses fest: $\abs{\mathbf L}=\sqrt{l(l+1)}\,\hbar$.
+  \item $m$ legt die \emph{Komponente} des Bahndrehimpulses längs der $z$-Achse fest:
+  \begin{equation}
+    L_z=m\,\hbar,\qquad m=-l,\dots,+l .
+    \label{eq:lz}
+  \end{equation}
+  Dabei ist $\hbar=h/2\pi=1{,}055\cdot10^{-34}\,\mathrm{J\,s}$. Das Orbital $Y_l^m\propto\eu^{\iu m\varphi}$ ist eine Eigenfunktion von $\hat L_z=-\iu\hbar\,\partial/\partial\varphi$ mit dem Eigenwert $m\hbar$. Für $l=1$ gibt es drei erlaubte Einstellungen der $z$-Komponente: $-\hbar$, $0$, $+\hbar$. Der Name \enquote{Magnetquantenzahl} kommt daher, dass ein Magnetfeld in $z$-Richtung die Energie der Zustände je nach $m$ verschiebt (Zeeman-Effekt). Ohne Magnetfeld haben alle $m$ eines $l$ dieselbe Energie, deshalb ist die Ausrichtung der Orbitale im Raum zunächst willkürlich.
+\end{itemize}
+\textbf{Gültigkeit:} $L_z=m\hbar$ gilt für die komplexen Orbitale $Y_l^m$. Die reellen Orbitale $p_x$, $p_y$, $d_{xy}$ und andere (\enquote{ein Orbital je Achse}) sind Mischungen aus $+m$ und $-m$ und haben kein scharfes $L_z$. Nur $p_z$ und $d_{z^2}$ ($m=0$) sind reell und haben zugleich ein scharfes $m$.
+\end{ergaenzung}
+
 \textbf{Spin.} Die Spinquantenzahl (\enquote{die vierte}) folgt nicht aus den anderen, sondern wurde beobachtet \zeit{0:40}. Sie hat die Werte $m_s=\pm\tfrac12$. Nach dem Pauli-Prinzip passen deshalb höchstens zwei Elektronen mit entgegengesetztem Spin in ein Orbital, in eine Schale $2n^2$ Elektronen (2, 8, 18, \dots).
 
 \begin{achtung}
-An der Tafel stand hinter $n$ der Zusatz \enquote{Anzahl der Knotenflächen}. Das stimmt nicht: Die \emph{Gesamtzahl} der Knotenflächen ist $n-1$ (Abschnitt~\ref{sec:knoten}). Außerdem sind $p_x$ und $p_y$ (anders als $p_z$) keine Orbitale mit einem scharfen Wert von $m$, sondern reelle Mischungen von $m=+1$ und $m=-1$. Die Zuordnung \enquote{ein Wert von $m$, ein Orbital} gilt nur für die \emph{Zahl} der Orbitale.
+An der Tafel stand hinter $n$ der Zusatz \enquote{Anzahl der Knotenflächen}. Das stimmt nicht: Die \emph{Gesamtzahl} der Knotenflächen ist $n-1$ (Abschnitt~\ref{sec:knoten}). Außerdem gilt \enquote{ein Wert von $m$, ein Orbital} nur für die \emph{Zahl} der Orbitale, nicht für die Benennung nach den Achsen (siehe oben).
 \end{achtung}
 
 \begin{merke}
 \textbf{Eigene Empfehlung.} Rechne beim Üben zuerst die Zahl der Orbitale aus den Regeln~\eqref{eq:regeln}. Die Zuordnung zu den Formen (drei p-Hanteln, fünf d-Orbitale) merkst du dir danach über die Anschauung.
 \end{merke}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Nenne die Wertebereiche von $n$, $l$, $m$ und die Zahl der Orbitale für $n=4$.
+  \item Was legen $n$, $l$ und $m$ jeweils physikalisch fest? Wie lautet die Gleichung für $L_z$?
+  \item Was ist an den Tafelzeilen \enquote{$R(r)=$ Abstand} und \enquote{$\Theta-\Phi$} falsch?
+\end{enumerate}
+\end{selbsttest}

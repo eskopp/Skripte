@@ -4,7 +4,7 @@
 
 \textbf{Definition.} Ein Objekt zeigt einen \emph{Welle-Teilchen-Dualismus}, wenn es sich in manchen Versuchen wie ein Teilchen und in anderen wie eine Welle verhält. Das Elektron ist dafür das klassische Beispiel. Auch Licht zeigt beide Seiten (Teilchenseite: photoelektrischer Effekt).
 
-\begin{wichtig}{Dozent: an der Tafel roter Rahmen um den Satz \zeit{0:26}: \enquote{Das Elektron ist ein klassisches Beispiel dafür, dass wir hier Welle-Teilchen-Dualismus vorfinden. Ganz wichtig, das muss man natürlich wissen.} Mitschrift: \enquote{Welle-Teilchen-Dualismus} in Rot mit Kreuz im Kreis.}
+\begin{wichtig}{\textbf{D:} roter Rahmen an der Tafel; \zeit{0:26} \enquote{Das Elektron ist ein klassisches Beispiel dafür, dass wir hier Welle-Teilchen-Dualismus vorfinden. Ganz wichtig, das muss man natürlich wissen.} \textbf{M:} \enquote{Welle-Teilchen-Dualismus} in Rot mit Kreuz im Kreis.}
 \textbf{Das Elektron zeigt einen Welle-Teilchen-Dualismus.} Es ist \enquote{weder das eine noch das andere}, sondern hat Eigenschaften, die denen eines Teilchens ähneln, und andere, die denen einer Welle ähneln \zeit{0:27}. Eine griffige Erklärung gibt es im Moment nicht.
 \end{wichtig}
 
@@ -39,18 +39,18 @@ Der Dozent verband den Dualismus mit der Bohrschen Bahn \zeit{0:15}: Passt ein \
 \end{center}
 
 \begin{ergaenzung}
-Aus der Bedingung $2\pi r=n\lambda$ und $\lambda=h/(m\,v)$ folgt $m\,v\,r=n\hbar$ mit $\hbar=h/2\pi$ und $n=1,2,3,\dots$ Das ist die Bohrsche Drehimpulsbedingung. Jede Quantelung entsteht so: aus einer Wellengleichung und einer \emph{Randbedingung}, die nur bestimmte Wellen zulässt.
+Aus $2\pi r=n\lambda$ und $\lambda=h/(m\,v)$ folgt $m\,v\,r=n\hbar$ mit $\hbar=h/2\pi$ und $n=1,2,3,\dots$, die Bohrsche Drehimpulsbedingung. \textbf{Gültigkeit:} Das ist die Aussage des Bohrschen Modells mit festen Kreisbahnen. Die Quantenmechanik des Atoms ist anders: Der Betrag des Bahndrehimpulses ist $\sqrt{l(l+1)}\,\hbar$ mit $l\le n-1$, im Grundzustand ist er null und nicht $\hbar$. Das Bild der stehenden Welle auf der Kreisbahn erklärt das Prinzip der Quantelung, nicht die genauen Werte.
+
+\textbf{Wo es Quantelung gibt.} Die Energie ist gequantelt bei \emph{gebundenen} Zuständen, also bei Wellen, die durch Randbedingungen (stetig, endlich, im Unendlichen verschwindend) eingeschlossen sind. Ein freies Teilchen, zum Beispiel ein Elektron mit $E>0$ im Feld des Kerns, hat dagegen alle Energien (kontinuierliches Spektrum). \enquote{Jede Quantelung kommt aus Randbedingungen} gilt also nur für gebundene Zustände.
 \end{ergaenzung}
 
-\textbf{Exkurs Kundtsches Rohr.} Der Dozent zeigte die stehende Welle am Schall \zeit{0:16}: In einem Rohr mit verschiebbarem Kolben erzeugt eine Stimmgabel eine Schallwelle. Passt die Rohrlänge zur Wellenlänge, entsteht eine stehende Welle, und feines Pulver (Bärlapp-Sporen) sammelt sich an den Schwingungsknoten. Der Abstand zweier benachbarter Knoten ist $d=\lambda/2$, daraus folgt die Schallgeschwindigkeit $c=\lambda f=2\,d\,f$ ($f$ Frequenz der Stimmgabel in Hz, $c$ in m/s).
-
-\begin{achtung}
-Das Kundtsche Rohr \emph{veranschaulicht}, dass Randbedingungen eine stehende Welle erzwingen. Es misst Schall und nicht Orbitale.
-\end{achtung}
+\begin{vertiefung}{Kundtsches Rohr}
+Der Dozent zeigte die stehende Welle am Schall \zeit{0:16}: In einem Rohr mit Kolben erzeugt eine Stimmgabel eine Schallwelle. Passt die Rohrlänge, entsteht eine stehende Welle, und feines Pulver (Bärlapp-Sporen) sammelt sich an den Schwingungsknoten. Der Abstand zweier benachbarter Knoten ist $d=\lambda/2$, also $c=\lambda f=2\,d\,f$ ($f$ in Hz, $c$ in m/s). Das Rohr \emph{veranschaulicht}, dass Randbedingungen eine stehende Welle erzwingen. Es misst Schall und nicht Orbitale. Der Exkurs ist keine Prüfungsaussage des Dozenten.
+\end{vertiefung}
 
 \subsection{Die dreidimensionale Schrödinger-Gleichung}
 
-\begin{wichtig}{Dozent: \zeit{0:29}: \enquote{Das muss man jetzt unbedingt auswendig wissen, würde ich mal sagen.} An der Tafel ohne Rahmen und ohne Kreuz. Mitschrift: abgeschrieben mit dem Vermerk \enquote{Tafelbild, dankbar}, nicht als wichtig markiert.}
+\begin{wichtig}{\textbf{D:} \zeit{0:29} \enquote{Das muss man jetzt unbedingt auswendig wissen, würde ich mal sagen.} An der Tafel ohne Rahmen und Kreuz. \textbf{M:} abgeschrieben, Vermerk \enquote{Tafelbild, dankbar}, nicht als wichtig markiert.}
 \textbf{Dreidimensionale Schrödinger-Gleichung (Schreibweise der Tafel):}
 \begin{equation}
   \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}
@@ -65,9 +65,17 @@ Das Kundtsche Rohr \emph{veranschaulicht}, dass Randbedingungen eine stehende We
 \end{wichtig}
 
 \begin{ergaenzung}
-Mit $\hbar=h/2\pi$ und dem Laplace-Operator $\nabla^2$ lautet die Gleichung $\nabla^2\psi+\frac{2m}{\hbar^2}(E-V)\psi=0$, oder als Eigenwertgleichung mit dem Hamilton-Operator $\Hop=-\frac{\hbar^2}{2m}\nabla^2+V$:
+Mit $\hbar=h/2\pi$ und dem Laplace-Operator $\nabla^2$ lautet sie $\nabla^2\psi+\frac{2m}{\hbar^2}(E-V)\psi=0$, als Eigenwertgleichung mit dem Hamilton-Operator $\Hop=-\frac{\hbar^2}{2m}\nabla^2+V$:
 \[
   \Hop\,\psi=E\,\psi .
 \]
-Das ist die \emph{stationäre} (zeitunabhängige) Schrödinger-Gleichung. Sie gilt für ein Teilchen weit unter der Lichtgeschwindigkeit in einem zeitunabhängigen Potenzial. Lösungen $\psi$, die überall endlich sind und im Unendlichen verschwinden, gibt es nur für bestimmte Energien $E$. Das ist wieder Quantelung durch Randbedingungen. Im Wasserstoffatom ist $V(r)=-e^2/(4\pi\varepsilon_0 r)$ die Coulomb-Energie, und die erlaubten Energien sind $E_n=-13{,}6\,\mathrm{eV}/n^2$, wie im Bohrschen Modell.
+Das ist die \emph{stationäre} (zeitunabhängige) Schrödinger-Gleichung für ein Teilchen weit unter der Lichtgeschwindigkeit in einem zeitunabhängigen Potenzial. Mathematisch lösbar ist sie für fast jedes $E$. Physikalisch zulässig sind aber nur Lösungen, die überall stetig und endlich sind und sich normieren lassen. \textbf{Bei gebundenen Zuständen} ($E$ kleiner als der Wert von $V$ im Unendlichen) bleiben dadurch nur bestimmte Energien übrig. Im Wasserstoffatom ist $V(r)=-e^2/(4\pi\varepsilon_0 r)$, und die gebundenen Zustände haben $E_n=-13{,}6\,\mathrm{eV}/n^2$ wie im Bohrschen Modell. Für $E>0$ (Elektron nicht gebunden) gibt es Lösungen für jede Energie.
 \end{ergaenzung}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was besagt der Welle-Teilchen-Dualismus, und welche Gleichung verbindet beide Seiten?
+  \item Schreibe die dreidimensionale Schrödinger-Gleichung auf und nenne die Größen mit Einheit.
+  \item Warum ist die Energie im Atom gequantelt, bei einem freien Elektron aber nicht?
+\end{enumerate}
+\end{selbsttest}
