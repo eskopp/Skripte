@@ -4,6 +4,7 @@
 - Photos: crop them so that no person is visible, remove all metadata (`magick ... -strip`), keep them small (about 1500 px wide). Slides and boards belong to the lecturer, so the README states that the licence does not cover them.
 - Figures are drawn with TikZ. Use only packages of a normal TeX Live installation, no `chemfig`, `mhchem` or `siunitx`.
 - Layout: `<Course>/<date>-<topic>/skript.tex` with chapters in `kapitel/` and photos in `bilder/`, folder names with hyphens. Every main file starts with `\documentclass`, the workflow builds only those.
+- Title page: under the title a block states the subject (for a talk the event), the date of the lecture (talk), who gave it and the semester, for example `Fach`, `Vorlesung vom`, `Gehalten von`, `Semester`. Copy the block from an existing `skript.tex`.
 - Language: German, simple words, formal and clean definitions. No dashes as punctuation (Gedankenstriche).
 - Mark anything that is not certain in a box "Noch nicht sicher". Do not guess facts.
 - Never add contact data.
