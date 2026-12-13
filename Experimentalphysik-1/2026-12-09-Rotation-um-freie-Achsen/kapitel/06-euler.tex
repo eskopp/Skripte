@@ -7,7 +7,7 @@ Es geht darum, die Bewegungsgleichung eines starren Körpers mit freier Drehachs
 \[
   \vect{M}=\left(\frac{\mathrm{d}\vect{L}}{\mathrm{d}t}\right)_{\!\mathrm{Labor}} .
 \]
-Der Haken liegt im Trägheitstensor \zeit{0:48}. Der Körper dreht sich, also ändern sich im Laborsystem alle seine Einträge mit der Zeit. Man müsste $\vect{L}=\tens{I}(t)\,\vect{\omega}$ ableiten, und das ergibt eine \enquote{richtig komplizierte Gleichung} \zeit{0:48}. Die erste Idee ist deshalb, in ein \emph{körperfestes} System zu wechseln \zeit{0:50}. Dort ist der Trägheitstensor zeitlich konstant. Wählt man außerdem das Hauptachsensystem, hat er die Diagonalform \zeit{0:51}. Das körperfeste System nennt der Dozent $K$, das Laborsystem $L$.
+Der Haken liegt im Trägheitstensor \zeit{0:48}. Der Körper dreht sich, also ändern sich im Laborsystem alle seine Einträge mit der Zeit. Man müsste $\vect{L}=\tens{I}(t)\,\vect{\omega}$ ableiten, und das ergibt eine \enquote{richtig komplizierte Gleichung} \zeit{0:48}. Die erste Idee ist deshalb, in ein \emph{körperfestes} System zu wechseln \zeit{0:50}. Dort ist der Trägheitstensor zeitlich konstant. Wählt man außerdem das Hauptachsensystem, hat er die Diagonalform \zeit{0:51}. Das körperfeste System nennt Prof. Kröger $K$, das Laborsystem $L$.
 
 \section{Zeitableitung im rotierenden Bezugssystem}
 
@@ -19,7 +19,7 @@ Die Gleichung gilt für jeden Vektor $\vect{A}$, dessen Zeitableitung existiert 
 \[
   \left(\frac{\mathrm{d}\vect{A}}{\mathrm{d}t}\right)_{\!L}=\left(\frac{\mathrm{d}\vect{A}}{\mathrm{d}t}\right)_{\!K}+\vect{\omega}\times\vect{A} .
 \]
-Der Dozent zeigte die Herleitung nicht. Er gab sie als Übungsaufgabe für eine Kreisbewegung auf \zeit{0:52}. Auf der Tafel steht die Gleichung (Abbildung~\ref{fig:tafel-koerperfest}), das iPad des Dozenten zeigt sie ebenfalls (Abbildung~\ref{fig:ipad-koerperfest}).
+Prof. Kröger zeigte die Herleitung nicht. Er gab sie als Übungsaufgabe für eine Kreisbewegung auf \zeit{0:52}. Auf der Tafel steht die Gleichung (Abbildung~\ref{fig:tafel-koerperfest}), das iPad Prof. Krögers zeigt sie ebenfalls (Abbildung~\ref{fig:ipad-koerperfest}).
 
 \foto{tafel_koerperfest}{0.9}{tafel-koerperfest}{Tafel: Allgemeine Beschreibung der Rotation eines starren Körpers im körperfesten System. $\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_K=\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_L-\vect{\omega}\times\vect{L}$ und daraus $\vect{M}=\left(\mathrm{d}\vect{L}/\mathrm{d}t\right)_K+\vect{\omega}\times\vect{L}$.}{13:56}
 
@@ -41,13 +41,13 @@ Setzt man $\vect{A}=\vect{L}$ ein und benutzt $\vect{M}=(\mathrm{d}\vect{L}/\mat
 \]
 Das sind die \emph{Eulerschen Gleichungen} in vektorieller Form (Abbildung~\ref{fig:tafel-koerperfest}, benannt nach Leonhard Euler). Drehmoment $\vect{M}$, Winkelgeschwindigkeit $\vect{\omega}$ und Drehimpuls $\vect{L}$ sind im Laborsystem angegeben, und $\mathrm{d}\vect{L}/\mathrm{d}t$ im körperfesten System \zeit{0:53}.
 
-Der Dozent nannte einen Nachteil \zeit{0:54}: In der Gleichung treten Größen aus beiden Systemen auf, solche im Laborsystem ($\vect{\omega}$, $\vect{L}$) und eine im körperfesten System $(\mathrm{d}\vect{L}/\mathrm{d}t)_K$. Das gefällt ihm \enquote{noch nicht so richtig} \zeit{0:54}.
+Prof. Kröger nannte einen Nachteil \zeit{0:54}: In der Gleichung treten Größen aus beiden Systemen auf, solche im Laborsystem ($\vect{\omega}$, $\vect{L}$) und eine im körperfesten System $(\mathrm{d}\vect{L}/\mathrm{d}t)_K$. Das gefällt ihm \enquote{noch nicht so richtig} \zeit{0:54}.
 
 Auf Folie 66 steht der Ausweg: Es ist zeigbar, dass die Eulerschen Gleichungen im körperfesten System \emph{allein} lauten
 \[
   \boxed{\;\vect{M}=\tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}\;}
 \]
-Auf den Beweis ging der Dozent nicht ein \zeit{0:55}. Die Folie verweist auf ein Lehrbuch der Mechanik (F.~Scheck, \emph{Mechanics}, Springer 1999). Alle Größen sind dabei Komponenten im körperfesten System. Mit dieser Form wird gerechnet \zeit{0:55}. Nach der Mitschrift ist das Drehmoment $\vect{M}$ meist im Laborsystem gegeben. Für die Komponentengleichungen unten braucht man $M_a$, $M_b$, $M_c$ aber im Körpersystem, man muss es also dorthin umrechnen.
+Auf den Beweis ging Prof. Kröger nicht ein \zeit{0:55}. Die Folie verweist auf ein Lehrbuch der Mechanik (F.~Scheck, \emph{Mechanics}, Springer 1999). Alle Größen sind dabei Komponenten im körperfesten System. Mit dieser Form wird gerechnet \zeit{0:55}. Nach der Mitschrift ist das Drehmoment $\vect{M}$ meist im Laborsystem gegeben. Für die Komponentengleichungen unten braucht man $M_a$, $M_b$, $M_c$ aber im Körpersystem, man muss es also dorthin umrechnen.
 
 \begin{ergaenzung}
 \textbf{Warum das im Körpersystem stimmt.} Im Hauptachsensystem ist $\vect{L}=\tens{I}\vect{\omega}$ mit konstanter Matrix $\tens{I}$. Dann ist $(\mathrm{d}\vect{L}/\mathrm{d}t)_K=\tens{I}\,\dot{\vect{\omega}}$. Zudem ist $\dot{\vect{\omega}}$ in beiden Systemen gleich, denn $\vect{\omega}\times\vect{\omega}=\vect{0}$. Setzt man das in die vektorielle Form ein, entsteht die Gleichung der Folie 66. Das ist der Grund, warum man im Körpersystem rechnet: Der Tensor ist dort konstant.
