@@ -1,0 +1,142 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\newcommand{\angstrom}{\,\text{\AA}}
+
+\title{Grundlagen der Chemie\\[0.2em]\large Lernzettel zur Vorlesung vom 9.~Dezember 2026\\[0.1em]Sauerstoff, Wasserstoffperoxid, Ozon und chemische Oszillationen}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 9.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) hervorgehoben. Blau: Merksätze. Rot: Fehler. Orange: nicht gesichert. Der Dozent hat nichts ausdrücklich als prüfungsrelevant bezeichnet. Herleitungen, Beispiele und Aufgaben stehen im Lernskript und in der Langfassung zur Vorlesung vom 9.~Dezember 2026. Die Markierungen meiner Mitschrift sind in der Langfassung dieser Vorlesung nicht erfasst.
+
+\section*{1. Grundlagen: Kinetik, Oxidationszahlen, Redox}
+
+\begin{itemize}
+  \item \textbf{Thermodynamik} ($\Delta H<0$ exotherm, freiwillig bei $\Delta G=\Delta H-T\Delta S<0$) sagt nichts über die Geschwindigkeit. \textbf{Kinetik:} Aktivierungsenergie $E_\mathrm A$, Arrhenius $k=A\exp(-E_\mathrm A/RT)$.
+  \item \textbf{Katalysator:} senkt $E_\mathrm A$, wird nicht verbraucht, ändert weder $\Delta H$, $\Delta G$ noch das Gleichgewicht. \textbf{Metastabil:} thermodynamisch instabil, kinetisch gehemmt.
+  \item Geschwindigkeit wächst meist mit Konzentration und Oberfläche (Eisen in $\mathrm O_2$, Zigarette in flüssigem $\mathrm O_2$). Elementarschritt $\mathrm A+\mathrm B\to$: $v=k[\mathrm A][\mathrm B]$, sonst Ordnungen experimentell.
+  \item \textbf{Oxidationszahl} = Valenzelektronen des freien Atoms minus zugeordnete Elektronen. Bindungselektronen gehören ganz dem elektronegativeren Partner, bei gleichen Atomen wird geteilt, freie Paare gehören dem Atom. Buchführung, keine echte Ladung.
+\end{itemize}
+
+\begin{wichtig}{D: \zeit{0:23} \enquote{ein Essential}, man müsse wissen, was $\mathrm{H_2O_2}$ ist und wie es aussieht; an der Tafel $(-1)$ an den beiden Sauerstoffatomen.}
+\textbf{Sauerstoff in $\mathrm{H_2O_2}$ hat die Oxidationszahl $-1$} ($4+2+1=7$ zugeordnete Elektronen, frei $6$, also $6-7=-1$), Wasserstoff $+1$. Zum Vergleich: $\mathrm O$ in $\mathrm{H_2O}$ $-2$, in $\mathrm{O_2}$ $0$; $\mathrm{HClO_4}$: Chlor $+7$; $\mathrm{CrO_5}$: zwei Peroxogruppen und ein Oxo-$\mathrm O$, also $\mathrm{Cr}+6$.
+\end{wichtig}
+
+\begin{merke}
+\textbf{Redox:} Oxidation = Elektronenabgabe (Oxidationszahl steigt), Reduktion = Aufnahme. $\mathrm{H_2O_2}$ ($-1$) steht zwischen $\mathrm{H_2O}$ ($-2$) und $\mathrm{O_2}$ ($0$): redox-amphoter. Der Zerfall $2\,\mathrm{H_2O_2}\to2\,\mathrm{H_2O}+\mathrm{O_2}$ ist eine Disproportionierung.
+\end{merke}
+
+\section*{2. Wasserstoffperoxid}
+
+\begin{itemize}
+  \item \textbf{Aufbau:} $\mathrm{H{-}O{-}O{-}H}$, nicht flach, open-book-Struktur. $\mathrm{O{-}O}$ $1{,}49\angstrom$ (berechnet $1{,}48\angstrom$), Tafelwert $93{,}51^\circ$ (ob Bindungs- oder Diederwinkel, ist nicht geklärt).
+  \item \textbf{Eigenschaften:} stärker sauer als $\mathrm{H_2O}$ ($\mathrm pK_\mathrm s\approx11{,}6$ gegen $15{,}7$). Metastabil, zerfällt mit Katalysatoren (feine Metalle, $\mathrm{MnO_2}$), stark exotherm ($\approx-98\kJmol$ je Mol $\mathrm{H_2O_2}$). Salze: Peroxide $\mathrm{Na_2O_2}$, $\mathrm{BaO_2}$ mit $\mathrm{O_2^{2-}}$ ($\mathrm O$ bei $-1$).
+  \item \textbf{Herstellung:} Labor $\mathrm{BaO_2}+\mathrm{H_2SO_4}\to\mathrm{BaSO_4}\!\downarrow+\mathrm{H_2O_2}$ (starke Säure vertreibt schwache). Technisch Anthrachinonverfahren: Anthrachinon $+\mathrm{H_2}$ (Pd) $\to$ Anthrahydrochinon, $+\mathrm O_2\to$ Anthrachinon $+\mathrm{H_2O_2}$, das Molekül wird nicht verbraucht.
+  \item \textbf{Wirkung:} Oxidationsmittel (zu $\mathrm{H_2O}$ reduziert), bildet Peroxosäuren ($\mathrm{H_2S_2O_8}$: $\mathrm S+6$, zwei $\mathrm O$ bei $-1$, sechs bei $-2$), Perborat in Waschmitteln, $\mathrm{CrO_5}$ (tiefblau, Chromnachweis). In alkalischer Lösung Reduktionsmittel: $\mathrm{H_2O_2}+2\,\mathrm{OH^-}\to\mathrm O_2+2\,\mathrm{H_2O}+2\,e^-$. Was es ist, hängt vom Partner ab.
+  \item \textbf{Im Körper:} Stoffwechselprodukt und Zellgift. Superoxiddismutase bildet es, Katalase und Peroxidasen bauen es ab.
+\end{itemize}
+
+\begin{unsicher}
+Im Tafelfoto steht vor der Überschrift \enquote{Wasserstoffperoxid} ein Kreuz im Kreis. Ob es eine Hervorhebung des Dozenten für das \enquote{Essential} ist, ist nicht belegt (\emph{nicht gesichert}).
+\end{unsicher}
+
+\section*{3. Ozon}
+
+\begin{wichtig}{D: \zeit{0:40} \enquote{Das ist falsch, das ist ganz falsch} zum Dreiring; an der Tafel die Ringformel durchgestrichen.}
+\textbf{Ozon ist gewinkelt und kein Dreiring.} Zwei gleichwertige Grenzformeln (Resonanzpfeil $\longleftrightarrow$): mittleres $\mathrm O$ Formalladung $+1$, Einfachbindungs-$\mathrm O$ $-1$, Doppelbindungs-$\mathrm O$ $0$. Man verschiebt nur Elektronen, nie Atome.
+\end{wichtig}
+
+\begin{wichtig}{D: \zeit{0:54} Der Bindungswinkel ist kein Wert, den man sich merken muss; entscheidend ist die Bindungslänge zwischen Einfach- und Doppelbindung \zeit{0:55}.}
+Bindungswinkel $\mathrm{O{-}O{-}O}$ $116{,}49^\circ$ (nicht zu merken). Bindungslänge $1{,}278\angstrom$ zwischen $1{,}49\angstrom$ ($\mathrm{O{-}O}$ in $\mathrm{H_2O_2}$) und $1{,}21\angstrom$ ($\mathrm{O{=}O}$ in $\mathrm O_2$): 1,5-fach-Bindung, zwei gleich lange Bindungen.
+\end{wichtig}
+
+\begin{wichtig}{D: \zeit{0:57} \enquote{Ozon ist diamagnetisch, anders als Sauerstoff}; an der Tafel mit Ausrufezeichen.}
+\textbf{Ozon ist diamagnetisch, $\mathrm O_2$ ist paramagnetisch.} Paramagnetisch: ungepaarte Elektronen (bei $\mathrm O_2$ zwei in $\pi^*$, Triplett), diamagnetisch: alle gepaart.
+\end{wichtig}
+
+\begin{merke}
+\textbf{Mesomerie:} Das reale Molekül hat \emph{eine} Elektronenverteilung (Resonanzhybrid), die Grenzformeln sind kein Gemisch. MO-Bild: drei $p_\pi$-Orbitale (bindend, nichtbindend, antibindend), die ersten beiden mit je zwei Elektronen besetzt. Siedepunkt $-110{,}5\,^\circ\mathrm C$, Schmelzpunkt $-192{,}5\,^\circ\mathrm C$.
+\end{merke}
+
+\begin{itemize}
+  \item \textbf{Eigenschaften:} eines der stärksten Oxidationsmittel, zerstört Gummi, bleicht, tötet Bakterien, Atemgift, festes Ozon neigt zur Detonation. Entkeimt Wasser und zerfällt danach zu $\mathrm O_2$, anders als Chlor.
+  \item \textbf{Bildung:} $\mathrm O_2\to2\,\mathrm O$ ($+494\kJmol$), $2\,\mathrm O+2\,\mathrm O_2\to2\,\mathrm O_3$ ($-210\kJmol$), Summe $3\,\mathrm O_2\rightleftharpoons2\,\mathrm O_3$ $\Delta H=+284\kJmol$, \emph{endotherm}: Energiezufuhr nötig, elektrisch (Ozonisator, stille Entladung) oder photochemisch (UV, höhere Werte im Sommer). Ozon ist thermodynamisch instabil, nur kinetisch handhabbar.
+  \item \textbf{Stratosphäre:} $\lambda<242\nm$: $\mathrm O_2\to2\,\mathrm O$, $\lambda<310\nm$: $\mathrm O_3\to\mathrm O_2+\mathrm O$, das $\mathrm O$ bildet mit $\mathrm O_2$ wieder $\mathrm O_3$. Radikale (Chlor, $\mathrm{NO}$) bauen Ozon ab. Bodennah: $\mathrm{NO_2}+h\nu\to\mathrm{NO}+\mathrm O$, $\mathrm O+\mathrm O_2+\mathrm M\to\mathrm O_3+\mathrm M$, Ozon steigt erst durch flüchtige organische Verbindungen (Sommersmog).
+  \item \textbf{Benzol und Perchlorat:} Delokalisierung stabilisiert (Benzol aromatisch, Substitution statt Addition; $\mathrm{ClO_4^-}$: Ladung auf vier $\mathrm O$, Perchlorsäure sehr stark).
+  \item \textbf{Chemische Oszillation:} ein Stoff stößt bei seiner Entstehung die Rückreaktion an (positive Rückkopplung und verzögerte negative).
+\end{itemize}
+
+\section*{4. Typische Fehler und Wissensfragen}
+
+\begin{achtung}
+\begin{itemize}
+  \item Oxidationszahl $\ne$ Formalladung: Bindungselektronen ganz zum elektronegativeren Atom gegen je zur Hälfte. In $\mathrm O_3$ ist jedes $\mathrm O$ bei Oxidationszahl $0$, die Formalladungen sind $+1$, $0$, $-1$.
+  \item Ozon ist \emph{nicht aromatisch} (offenkettig, vier $\pi$-Elektronen, Aromatizität braucht einen Ring mit $4n+2$). Es wechselt nicht zwischen den Grenzformeln hin und her.
+  \item Ein Katalysator verschiebt das Gleichgewicht nicht. \enquote{Perchlorat reagiert nicht} ist kinetisch (inert) gemeint.
+  \item Tafelhalbgleichung $\mathrm{H_2O_2}\to\mathrm O_2+2\,\mathrm H^++2\,e^-$ ist die saure Schreibweise, alkalisch mit $\mathrm{OH^-}$.
+\end{itemize}
+\end{achtung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.2cm}p{10.4cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Oxidationszahl von $\mathrm O$ in $\mathrm{H_2O_2}$? & $-1$ ($6-7$ Elektronen). \\
+  Warum redox-amphoter? & $-1$ kann nach $-2$ reduziert oder nach $0$ oxidiert werden. \\
+  Zwei Herstellungswege für $\mathrm{H_2O_2}$? & $\mathrm{BaO_2}+\mathrm{H_2SO_4}$ (Labor), Anthrachinonverfahren (technisch). \\
+  Struktur von Ozon? & Gewinkelt, kein Ring, zwei gleich lange Bindungen ($1{,}278\angstrom$), Mesomerie. \\
+  Magnetismus von $\mathrm O_2$ und $\mathrm O_3$? & $\mathrm O_2$ paramagnetisch, $\mathrm O_3$ diamagnetisch. \\
+  Warum braucht Ozon ständig Energiezufuhr? & $3\,\mathrm O_2\rightleftharpoons2\,\mathrm O_3$ ist endotherm ($+284\kJmol$). \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
