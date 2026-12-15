@@ -19,13 +19,14 @@
       \fill (0,0) circle (0.07) node[below left] {\small $A$};
       \draw[->, very thick, blue!60!black] (0,0) -- (3.2,0) node[below right] {\small $\vect{L}$};
       \draw[->, very thick, blue!40!black, dashed] (0,0) -- ({3.2*cos(25)},{3.2*sin(25)}) node[above right] {\small $\vect{L}'$};
-      \draw[->, thick, red!70!black] (3.2,0) -- ({3.2*cos(25)},{3.2*sin(25)}) node[midway, right] {\small $\mathrm{d}\vect{L}$};
+      \draw[->, thick, orange!80!black] (3.2,0) -- ({3.2*cos(25)},{3.2*sin(25)}) node[midway, left] {\small $\Delta\vect{L}$};
+      \draw[->, very thick, red!70!black] (3.2,0) -- (3.2,1.0) node[right] {\small $\mathrm{d}\vect{L}$};
       \draw[->] (1.2,0) arc[start angle=0, end angle=25, radius=1.2];
       \node at (1.55,0.3) {\small $\mathrm{d}\varphi$};
       \draw[->, thick, red!70!black] (0,0) -- (0,1.5) node[above] {\small $\vect{M}$};
-      \node[align=left, right] at (4.5,0.5) {\small $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$\\\small $\parallel\vect{M}\perp\vect{L}$};
+      \node[align=left, right] at (4.5,0.5) {\small $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$\\\small $\mathrm{d}\vect{L}\parallel\vect{M}\perp\vect{L}$\\\small $\Delta\vect{L}\to\mathrm{d}\vect{L}$ für $\mathrm{d}t\to0$};
     \end{scope}
   \end{tikzpicture}
-  \caption{Der schwere Kreisel mit waagerechter Figurenachse (eigene Skizze, $\mathrm{d}\varphi$ stark vergrößert). Links: Hebelarm $\vect{r}$, Gewichtskraft $m\vect{g}$ und Drehimpuls $\vect{L}$. Das Drehmoment $\vect{M}$ steht senkrecht auf $\vect{r}$ und $m\vect{g}$, also auch senkrecht auf $\vect{L}$. Rechts von oben: $\mathrm{d}\vect{L}$ zeigt in Richtung von $\vect{M}$, der Betrag von $\vect{L}$ bleibt gleich, nur die Richtung dreht sich um $\mathrm{d}\varphi$.}
+  \caption{Der schwere Kreisel mit waagerechter Figurenachse (eigene Skizze, der Winkel ist stark vergrößert). Links: Hebelarm $\vect{r}$, Gewichtskraft $m\vect{g}$ und Drehimpuls $\vect{L}$. Das Drehmoment $\vect{M}$ steht senkrecht auf $\vect{r}$ und $m\vect{g}$, also auch senkrecht auf $\vect{L}$. Rechts von oben: Nach endlicher Zeit ist $\vect{L}'$ gegen $\vect{L}$ gedreht, die endliche Differenz $\Delta\vect{L}=\vect{L}'-\vect{L}$ (Sehne) steht nicht exakt senkrecht auf $\vect{L}$. Die infinitesimale Änderung $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$ ist tangential, steht senkrecht auf $\vect{L}$ und zeigt in Richtung von $\vect{M}$. Der Betrag von $\vect{L}$ bleibt gleich, nur die Richtung dreht sich.}
   \label{fig:schwererkreisel}
 \end{figure}
