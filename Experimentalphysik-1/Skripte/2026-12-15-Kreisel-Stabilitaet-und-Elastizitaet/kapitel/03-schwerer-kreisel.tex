@@ -10,7 +10,7 @@ Der Dozent führte neben dem drehmomentfreien Kreisel eine weitere Bewegung vor:
   \item Hält man das ruhende Rad an der Achse, fällt es herunter, sobald man die Achse loslässt.
   \item Hält man das schnell drehende Rad an der Achse, fällt es nicht herunter. Das Rad \enquote{weicht senkrecht zum Herunterfallen aus} \zeit{0:13}.
   \item Als Gegenprobe gegen den Verdacht, es klebe etwas an der Hand, hängte er die Achse in eine Schlinge. Auch dann fällt das drehende Rad nicht \zeit{0:13}.
-  \item Weil der Massenmittelpunkt von der Drehachse weg liegt, nennt man das einen \textbf{schweren Kreisel} \zeit{0:14}.
+  \item Weil der Massenmittelpunkt nicht im Aufhängepunkt liegt (der Dozent sagte, er sei \enquote{weg von der Drehachse}), nennt man das einen \textbf{schweren Kreisel} \zeit{0:14}.
 \end{itemize}
 Der Dozent bat die Studierenden, das Rad nach der Vorlesung selbst anzuwerfen und zu fühlen, was es heißt, die Richtung der Drehachse zu ändern: Man übt dann selbst ein Drehmoment aus, und das macht sich stark bemerkbar \zeit{0:14}. Meine Mitschrift hält das Experiment als \enquote{4.~Exp: Seil von der Decke, Achse, Reifen von Fahrrad} fest.
 
@@ -57,6 +57,8 @@ Dabei ist $L=\abs{\vect{L}}$ der Betrag des Drehimpulses. Er bleibt bei einem Dr
 Dabei ist $M$ der Betrag des äußeren Drehmoments, $I$ das Trägheitsmoment um die Figurenachse und $\omega$ die Winkelgeschwindigkeit der Eigenrotation um die Figurenachse. Mit anderen Worten: Wenn man das Drehmoment, das Trägheitsmoment und die Drehgeschwindigkeit kennt, kann man die Präzessionskreisfrequenz ausrechnen \zeit{0:26}.
 
 \textbf{Bemerkung (Tafel und Mitschrift):} Die Herleitung gilt für $\omega_P\ll\omega$.
+
+\textbf{Geltungsbereich dieser Form:} Sie folgt unmittelbar für eine \emph{waagerechte} Figurenachse, bei der $\vect{M}\perp\vect{L}$ und $\abs{\mathrm{d}\vect{L}}=L\,\mathrm{d}\varphi$ gilt. Für eine geneigte Achse gilt $\omega_P=M/(I\omega\sin\alpha)=m g r/(I\omega)$, siehe den Abschnitt zum Kinderkreisel.
 \end{wichtig}
 
 \begin{ergaenzung}
@@ -78,14 +80,14 @@ Dann ist $\abs{\dot{\vect{L}}}=L\sin\alpha\,\dot\varphi=M=m g r\sin\alpha$, und 
 \[
   \omega_P=\frac{m\,g\,r}{I\,\omega}.
 \]
-Dabei ist $I$ das Trägheitsmoment des Kinderkreisels um seine Figurenachse \zeit{0:28}. Die Präzessionsfrequenz hängt damit \emph{nicht} vom Neigungswinkel $\alpha$ ab. Bei gleichem Trägheitsmoment präzessiert ein schwererer Kreisel oder einer mit größerem Hebelarm schneller, ein schnellerer Kreisel (größeres $\omega$) präzessiert langsamer.
+Dabei ist $I$ das Trägheitsmoment des Kinderkreisels um seine Figurenachse \zeit{0:28}. Allgemein gilt $\omega_P=M/(I\omega\sin\alpha)$, für waagerechte Achse ($\alpha=90^\circ$) also $M/(I\omega)$. Die Präzessionsfrequenz hängt damit in der Näherung der langsamen Präzession \emph{nicht} vom Neigungswinkel $\alpha$ ab. Das gilt für $\sin\alpha\neq0$: Bei senkrechter Achse ($\alpha=0$) ist $M=0$, und die Kürzung ist nicht zulässig. Die exakte Gleichung weiter unten enthält $\cos\vartheta$ und zeigt eine kleine Winkelabhängigkeit. Bei gleichem Trägheitsmoment präzessiert ein schwererer Kreisel oder einer mit größerem Hebelarm schneller, ein schnellerer Kreisel (größeres $\omega$) präzessiert langsamer.
 
 \section{Gültigkeit: $\omega_P\ll\omega$}
 
-Der Dozent sagte, die Rechnung gelte für Präzessionskreisfrequenzen, die \emph{sehr viel kleiner} sind als die Kreisfrequenz der Drehung \zeit{0:28}. Andernfalls muss man aus beiden Kreisfrequenzen eine Gesamtkreisfrequenz $\omega_P+\omega_F$ bilden, wobei $\omega_F$ die Kreisfrequenz des Körpers bezüglich seiner Figurenachse ist. \enquote{Das kompliziert die ganze Geschichte etwas}, das behandelte er nicht \zeit{0:29}. Als Beispiel nannte er die Scheibe im Bohrer, bei der die Präzession bei hoher Drehzahl sehr viel kleiner war \zeit{0:29}.
+Der Dozent sagte, die Rechnung gelte für Präzessionskreisfrequenzen, die \emph{sehr viel kleiner} sind als die Kreisfrequenz der Drehung \zeit{0:28}. Andernfalls muss man die beiden Winkelgeschwindigkeiten als \emph{Vektoren} zur Gesamtwinkelgeschwindigkeit $\vect{\omega}_P+\vect{\omega}_F$ addieren, wobei $\omega_F$ die Winkelgeschwindigkeit des Körpers um seine Figurenachse ist. \enquote{Das kompliziert die ganze Geschichte etwas}, das behandelte er nicht \zeit{0:29}. Als Beispiel nannte er die Scheibe im Bohrer, bei der die Präzession bei hoher Drehzahl sehr viel kleiner war \zeit{0:29}.
 
 \begin{ergaenzung}
-\textbf{Wie gut ist die Näherung?} Für einen symmetrischen Kreisel mit den Trägheitsmomenten $I_1$ (senkrecht zur Figurenachse) und $I_3$ (um die Figurenachse) gilt für die gleichförmige Präzession unter dem Winkel $\vartheta$ zur Vertikalen die exakte Gleichung
+\textbf{Wie gut ist die Näherung?} Für einen symmetrischen Kreisel mit den Trägheitsmomenten $I_1$ (um eine Querachse durch den festen Aufhängepunkt) und $I_3$ (um die Figurenachse) gilt für die gleichförmige Präzession unter dem Winkel $\vartheta$ zur Vertikalen die exakte Gleichung
 \[
   I_1\cos\vartheta\;\omega_P^{2}-I_3\,\omega_3\,\omega_P+m\,g\,r=0,
 \]

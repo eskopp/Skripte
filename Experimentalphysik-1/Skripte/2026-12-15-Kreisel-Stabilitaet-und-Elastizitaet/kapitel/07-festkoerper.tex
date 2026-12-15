@@ -36,7 +36,7 @@ Um die Kraft $F$ und die Längenänderung $\Delta L$ ins Verhältnis zu setzen, 
 \[
   \frac{F}{A}=\sigma=E\cdot\varepsilon=E\,\frac{\Delta L}{L}.
 \]
-Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt, $\sigma$ die Zugspannung (Einheit $\mathrm{N/m^2}$), $\varepsilon=\Delta L/L$ die relative Dehnung (dimensionslos) und $E$ der Elastizitätsmodul (Einheit $\mathrm{N/m^2}$). Das Gesetz gilt nur im Proportionalitätsbereich (Abschnitt~\ref{sec:proportional}).
+Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt, $\sigma$ die Zugspannung (Einheit $\mathrm{N/m^2}$), $\varepsilon=\Delta L/L$ die relative Dehnung (dimensionslos) und $E$ der Elastizitätsmodul (Einheit $\mathrm{N/m^2}$). Das Gesetz gilt nur im Proportionalitätsbereich (Abschnitt~\ref{sec:proportional}), für einachsige Spannung im linear-elastischen Bereich.
 \end{wichtig}
 
 \section{Der Proportionalitätsbereich und die Fließgrenze}
@@ -59,9 +59,9 @@ Das Hookesche Gesetz gilt nur begrenzt \zeit{1:19}. Es gilt im \textbf{Proportio
       .. controls (5.2,3.5) and (5.8,3.6) .. (6.6,3.8);
     \draw[dashed] (2.4,0) -- (2.4,2.4);
     \draw[dashed] (4.2,0) -- (4.2,3.4);
-    \node[below] at (2.4,0) {\small Grenze der Proportionalität};
-    \node[below] at (4.9,-0.45) {\small Fließgrenze};
-    \draw[->] (4.5,-0.45) -- (4.2,-0.05);
+    \node[below left] at (2.9,0) {\small Grenze der Proportionalität};
+    \node[below] at (5.5,-0.5) {\small Fließgrenze};
+    \draw[->] (5.0,-0.5) -- (4.25,-0.05);
     \node[align=center] at (1.0,3.4) {\small elastisch\\\small $\sigma=E\,\varepsilon$};
     \node at (5.7,2.5) {\small plastisch};
   \end{tikzpicture}
@@ -71,12 +71,14 @@ Das Hookesche Gesetz gilt nur begrenzt \zeit{1:19}. Es gilt im \textbf{Proportio
 
 Auf der Folie steht dazu, was in dieser Stunde nur mündlich erklärt wurde: Der Dozent sagte, am Ende sei die Zugspannung \enquote{komplett weg} \zeit{1:20}. Was damit gemeint ist (Bruch des Körpers), sagte er nicht ausdrücklich. Das Transkript ist an der Stelle verstümmelt.
 
+\textbf{Drei Grenzen, die man unterscheiden muss.} In der Werkstoffkunde unterscheidet man (Literaturwissen, nicht aus der Vorlesung): Die \emph{Proportionalitätsgrenze} ist das Ende des geraden Bereichs von $\sigma(\varepsilon)$. Die \emph{Elastizitätsgrenze} ist die Grenze, bis zu der die Verformung nach Wegnahme der Kraft vollständig zurückgeht, sie kann etwas über der Proportionalitätsgrenze liegen. Die \emph{Fließgrenze} ist die Spannung, ab der eine merkliche plastische Verformung zurückbleibt. Bei vielen Metallen liegen die drei Grenzen dicht beieinander.
+
 \section{Querkontraktion}
 \label{sec:querkontraktion}
 
-Eine Verlängerung durch Zugkraft geht automatisch mit einer \textbf{Querkontraktion} einher \zeit{1:21}. Das kann man gut an einem Gummibärchen beobachten: Zieht man es auseinander, wird es nicht nur länger, sondern auch dünner \zeit{1:21}. Das gilt auch bei gewöhnlichen Festkörpern. Zur Längenänderung $\Delta L$ gehört eine Querkontraktion $\Delta D$ der Dicke $D$ \zeit{1:21}.
+Bei den üblichen Materialien geht eine Verlängerung durch Zugkraft mit einer \textbf{Querkontraktion} einher (der Dozent sagte \enquote{automatisch}; für auxetische Materialien trifft das nicht zu, siehe unten) \zeit{1:21}. Das kann man gut an einem Gummibärchen beobachten: Zieht man es auseinander, wird es nicht nur länger, sondern auch dünner \zeit{1:21}. Das gilt auch bei gewöhnlichen Festkörpern. Zur Längenänderung $\Delta L$ gehört eine Querkontraktion $\Delta D$ der Dicke $D$ \zeit{1:21}.
 
-Beides verknüpft man über die \textbf{Poissonzahl} $\mu$. Das Minuszeichen in der Definition sorgt dafür, dass $\mu$ für die üblichen Materialien positiv ist: Wird die Länge größer ($\Delta L/L>0$), nimmt die Dicke ab ($\Delta D/D<0$) \zeit{1:21}. Es gibt auch Materialien mit negativer Poissonzahl (auxetische Materialien), die beim Dehnen dicker werden. Für einen isotropen Körper liegt $\mu$ zwischen $-1$ und $\tfrac12$ (Literaturwissen, nicht aus der Vorlesung).
+Beides verknüpft man über die \textbf{Poissonzahl} $\mu$. Das Minuszeichen in der Definition sorgt dafür, dass $\mu$ für die üblichen Materialien positiv ist: Wird die Länge größer ($\Delta L/L>0$), nimmt die Dicke ab ($\Delta D/D<0$) \zeit{1:21}. Es gibt auch Materialien mit negativer Poissonzahl (auxetische Materialien), die beim Dehnen dicker werden. Für einen stabilen isotropen linear-elastischen Körper mit endlichen positiven elastischen Moduln liegt $\mu$ zwischen $-1$ und $\tfrac12$ (Literaturwissen, nicht aus der Vorlesung).
 
 \section{Kompression, Schub und die Definitionen}
 \label{sec:definitionen}

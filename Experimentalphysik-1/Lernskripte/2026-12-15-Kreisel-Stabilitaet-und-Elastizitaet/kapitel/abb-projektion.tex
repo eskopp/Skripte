@@ -1,0 +1,20 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.1]
+    \draw[dashed] (0,0) -- (0,3.6) node[above] {\small Vertikale};
+    \coordinate (T) at (1.6,2.77);
+    \draw[->, very thick, blue!60!black] (0,0) -- (T) node[above right] {\small $\vect{L}$};
+    \draw[dashed] (0,2.77) ellipse (1.6 and 0.45);
+    \draw[dotted] (0,2.77) -- (T);
+    \node[below] at (0.8,2.77) {\small $L\sin\alpha$};
+    \draw[->, thick, red!70!black] (T) -- (1.6,2.15) node[right] {\small $\mathrm{d}\vect{L}$};
+    \draw[->] (0,0.8) arc[start angle=90, end angle=60, radius=0.8];
+    \node at (0.25,1.05) {\small $\alpha$};
+    \fill (0,0) circle (0.06) node[below] {\small Aufhängepunkt};
+    \draw[->, thick, gray] (-2.3,2.77) -- (-2.3,2.2);
+    \node[gray, left] at (-2.3,2.5) {\small $\omega_P$};
+    \node[align=left, right] at (2.8,1.6) {\small $\vect{L}$ läuft auf einem Kreis\\\small mit dem Radius $L\sin\alpha$.\\\small $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$\\\small $M=mgr\sin\alpha$\\\small $\Rightarrow\ \omega_P=\dfrac{mgr}{I\omega}$};
+  \end{tikzpicture}
+  \caption{Der geneigte Kreisel (eigene Skizze): Die Figurenachse und $\vect{L}$ schließen den Winkel $\alpha$ mit der Vertikalen ein. $\vect{L}$ läuft auf einem Kreis mit dem Radius $L\sin\alpha$, nicht $L$. Deshalb steht in $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$ der Faktor $\sin\alpha$, der sich gegen den Faktor in $M=mgr\sin\alpha$ kürzt (für $\sin\alpha\neq0$).}
+  \label{fig:projektion}
+\end{figure}

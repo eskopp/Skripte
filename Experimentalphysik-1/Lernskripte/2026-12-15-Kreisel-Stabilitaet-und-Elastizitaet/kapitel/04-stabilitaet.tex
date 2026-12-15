@@ -17,6 +17,8 @@ Die Folie~84 zeigt dasselbe (Abbildung~\ref{fig:folie84}): links die Drehung um 
 
 Die Frage ist also: \emph{Welche der drei Achsen ist stabil, und warum?} Das beantworten die Eulerschen Gleichungen.
 
+\input{kapitel/abb-stabilitaet}
+
 \subsection{Mathematisch: Die Ausgangsgleichungen}
 
 Der Dozent stellt sich vor, man sei im Weltall, kaum Gravitation, und lasse den Körper los. Dann ist das äußere Drehmoment null, $\vect{M}=\vect{0}$ \zeit{0:34}. Die Hauptachsen seien so sortiert, dass $I_a<I_b<I_c$ gilt, alle drei Trägheitsmomente also verschieden sind. (Sind zwei gleich, ist der Körper ein symmetrischer Kreisel, und die Unterscheidung \enquote{mittlere Achse} entfällt.) Die Eulerschen Gleichungen im körperfesten Hauptachsensystem lauten dann
@@ -79,7 +81,7 @@ Wegen $BC\ge0$ ist der Faktor vor $\omega_b$ positiv. Das ist die Gleichung eine
 \[
   \omega_b(t)=\alpha\,\sin\!\bigl(\sqrt{BC}\;\omega_a\,t\bigr).
 \]
-Die Kreisfrequenz ist $\sqrt{BC}\,\omega_a$, und $\omega_b$ schwankt zwischen $+\alpha$ und $-\alpha$. Für $\omega_c$ gilt Entsprechendes. Die Störung bleibt klein: \textbf{stabil} \zeit{0:43}. (Allgemein steht in der Lösung noch eine Phase, $\sin(\sqrt{BC}\,\omega_a t+\varphi)$.)
+Die Kreisfrequenz ist $\sqrt{BC}\,\abs{\omega_a}$ (der Dozent nimmt $\omega_a>0$ an), und $\omega_b$ schwankt zwischen $+\alpha$ und $-\alpha$. Für $\omega_c$ gilt Entsprechendes. Die Störung bleibt klein: \textbf{stabil} \zeit{0:43}. (Allgemein steht in der Lösung noch eine Phase, $\sin(\sqrt{BC}\,\omega_a t+\varphi)$.)
 
 \foto{tafel_fall1.jpg}{0.95}{fall1}{Tafel zu Fall~1: $\omega_a=\text{const}$, $\omega_b(t)=\alpha\sin(\sqrt{BC}\,\omega_a t)$, \enquote{entsprechendes Ergebnis für $\omega_c$}, \enquote{stabiles Verhalten}. Der Anfang der ersten Zeile ist am Bildrand abgeschnitten.}
 
@@ -103,7 +105,7 @@ Das ist der entscheidende Unterschied: Hier steht ein \emph{Minus}. Der Dozent s
 \[
   \omega_a(t)=\alpha\,\exp\!\bigl(\sqrt{AC}\;\omega_b\,t\bigr).
 \]
-Die Störung wächst exponentiell, die Drehung um die $b$-Achse ist \textbf{instabil} \zeit{0:47}. Die Wachstumsrate ist $\lambda=\sqrt{AC}\,\omega_b$. (Die vollständige Lösung ist $\alpha_1e^{\lambda t}+\alpha_2e^{-\lambda t}$. Beginnt man mit $\omega_c(0)=0$, ist $\omega_a(t)=\omega_a(0)\cosh(\lambda t)$. Der wachsende Anteil bestimmt nach kurzer Zeit das Verhalten.)
+Die Störung wächst exponentiell, die Drehung um die $b$-Achse ist \textbf{instabil} \zeit{0:47}. Die Wachstumsrate ist $\lambda=\sqrt{AC}\,\abs{\omega_b}$ (der Dozent nimmt $\omega_b>0$ an). (Die vollständige Lösung ist $\alpha_1e^{\lambda t}+\alpha_2e^{-\lambda t}$. Beginnt man mit $\omega_c(0)=0$, ist $\omega_a(t)=\omega_a(0)\cosh(\lambda t)$. Der wachsende Anteil bestimmt nach kurzer Zeit das Verhalten.)
 
 \foto{tafel_fall2.jpg}{0.95}{fall2}{Tafel zu Fall~2: $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$ mit \enquote{$\geq0$} unter $AC\,\omega_b^2$, $\omega_a=\alpha\exp(\sqrt{AC}\,\omega_b t)$.}
 
@@ -118,7 +120,7 @@ Der Dozent sagte, man rechne ganz entsprechend wie in Fall~1 \zeit{0:48}. Die Re
   \ddot\omega_a=A\,\omega_c\,\dot\omega_b=A\,\omega_c\,(-B\,\omega_a\,\omega_c)=-A\,B\,\omega_c^{2}\,\omega_a.
 \]
 
-\textbf{Schritt 3.} Umgestellt: $\ddot\omega_a+A\,B\,\omega_c^{2}\,\omega_a=0$. Wegen $AB\ge0$ ist das eine harmonische Schwingung mit der Kreisfrequenz $\sqrt{AB}\,\omega_c$. Die Drehung um die $c$-Achse ist stabil.
+\textbf{Schritt 3.} Umgestellt: $\ddot\omega_a+A\,B\,\omega_c^{2}\,\omega_a=0$. Wegen $AB\ge0$ ist das eine harmonische Schwingung mit der Kreisfrequenz $\sqrt{AB}\,\abs{\omega_c}$. Die Drehung um die $c$-Achse ist stabil.
 
 \subsection{Zusammenfassung und Merkregel}
 
@@ -144,13 +146,13 @@ Das Stabilitätsergebnis der Vorlesung. Der Dozent hat es nicht ausdrücklich al
 An der Tafel steht zum Fall~2: \enquote{d.\,h. rasche Einstellung einer Drehung um die $a$-Achse}, und der Dozent sagte, der Körper neige dazu, in die Achse des kleinsten Trägheitsmoments hinüberzugehen \zeit{0:47}. Die Rechnung zeigt aber nur, dass die kleine Störung \emph{zunächst} exponentiell wächst. Was danach geschieht, steht nicht in der linearisierten Rechnung.
 
 \begin{achtung}
-\textbf{Korrektur.} Für einen idealen Körper ohne Reibung bleiben der Drehimpuls $\vect{L}$ und die Rotationsenergie erhalten. Die Drehung \emph{stellt sich nicht dauerhaft auf die $a$-Achse ein}. Ich habe die Eulerschen Gleichungen mit $I_a=1$, $I_b=2$, $I_c=3$, $\omega_b=1\,\mathrm{s^{-1}}$ und $\omega_a(0)=10^{-3}\,\mathrm{s^{-1}}$ numerisch über $60\,\mathrm{s}$ integriert: Der Anteil $\omega_a^2/\omega^2$ wächst bis höchstens $0{,}75$ und fällt wieder auf $10^{-6}$ zurück. Das Vorzeichen von $\omega_b$ wechselt, der Körper schlägt periodisch um.
+\textbf{Korrektur.} Für einen idealen Körper ohne Reibung bleiben der Drehimpuls $\vect{L}$ und die Rotationsenergie erhalten. Die Drehung \emph{stellt sich nicht dauerhaft auf die $a$-Achse ein}. Ich habe die Eulerschen Gleichungen mit $I_a=1$, $I_b=2$, $I_c=3$, $\omega_b=1\,\mathrm{s^{-1}}$ und $\omega_a(0)=10^{-3}\,\mathrm{s^{-1}}$ numerisch über $60\,\mathrm{s}$ integriert: Der Anteil $\omega_a^2/\omega^2$ wächst bis höchstens $0{,}75$ und fällt wieder auf $10^{-6}$ zurück. Das Vorzeichen von $\omega_b$ wechselt, der Körper schlägt periodisch um. Das ist das typische Verhalten für Anfangsbedingungen nahe der $b$-Achse, nicht das einzig mögliche: Exakt auf der $b$-Achse und ohne Störung bleibt die Drehung bestehen, und Anfangsbedingungen nahe der $a$- oder $c$-Achse geben nur kleine Schwingungen.
 
 Bei einem \emph{realen} Körper mit Energieverlusten (Reibung, Verformung) ist es anders. Bei festem Betrag des Drehimpulses ist die Energie
 \[
   E=\frac{L_a^2}{2I_a}+\frac{L_b^2}{2I_b}+\frac{L_c^2}{2I_c}\;\ge\;\frac{L^2}{2I_c},
 \]
-und das Minimum gehört zur Drehung um die Achse mit dem \emph{größten} Trägheitsmoment. Verliert der Körper Energie, strebt die Drehung deshalb gegen die $c$-Achse und nicht gegen die $a$-Achse (eigene Herleitung).
+und das Minimum gehört zur Drehung um die Achse mit dem \emph{größten} Trägheitsmoment. Verliert der Körper bei \emph{erhaltenem Gesamtdrehimpuls} Energie (innere Dissipation, kein äußeres Drehmoment), strebt die Drehung deshalb gegen die $c$-Achse und nicht gegen die $a$-Achse (eigene Herleitung).
 \end{achtung}
 
 \begin{ergaenzung}
@@ -165,7 +167,7 @@ In der Literatur heißt die Aussage über die instabile mittlere Achse auch \emp
 \end{ergaenzung}
 
 \begin{vertiefung}{Warum die mittlere Achse? Eine Anschauung über Energie und Drehimpuls}
-Im körperfesten System sind zwei Größen erhalten: der Betrag des Drehimpulses ($L_a^2+L_b^2+L_c^2=L^2$, eine Kugel) und die Energie ($\sum L_i^2/2I_i=E$, ein Ellipsoid). Jede Bewegung des Vektors $\vect{L}$ liegt auf der Schnittkurve von Kugel und Ellipsoid. Nahe der Achse mit dem kleinsten oder größten Trägheitsmoment sind diese Schnittkurven kleine geschlossene Kurven um die Achse: Die Drehung bleibt in der Nähe. Nahe der mittleren Achse kreuzen sich die Schnittkurven (ein Sattelpunkt), und kleine Abweichungen laufen weit weg. Das ist die geometrische Entsprechung der Vorzeichen $+$ und $-$ in den drei Gleichungen oben. Ich habe diese Anschauung nicht in der Vorlesung gesehen und nicht als Skizze ausgearbeitet, sie ist Standardstoff der Mechanik.
+Im körperfesten System sind zwei Größen erhalten: der Betrag des Drehimpulses ($L_a^2+L_b^2+L_c^2=L^2$, eine Kugel) und die Energie ($\sum L_i^2/2I_i=E$, ein Ellipsoid). Jede Bewegung des Vektors $\vect{L}$ liegt auf der Schnittkurve von Kugel und Ellipsoid. Nahe der Achse mit dem kleinsten oder größten Trägheitsmoment sind diese Schnittkurven kleine geschlossene Kurven um die Achse: Die Drehung bleibt in der Nähe. Nahe der mittleren Achse kreuzen sich die Schnittkurven (ein Sattelpunkt), und kleine Abweichungen laufen weit weg. Das ist die geometrische Entsprechung der Vorzeichen $+$ und $-$ in den drei Gleichungen oben. Weil diese Schnittkurven die ganze nichtlineare Bewegung beschreiben, folgt die Stabilität der Drehung um die Achse mit kleinstem oder größtem Trägheitsmoment auch ohne Linearisierung, und die Instabilität der mittleren Achse ebenso. Ich habe diese Anschauung nicht in der Vorlesung gesehen und nicht als Skizze ausgearbeitet, sie ist Standardstoff der Mechanik.
 \end{vertiefung}
 
 \begin{beispiel}{der Quader aus Aufgabe 2 der Langfassung}
@@ -185,7 +187,7 @@ Instabil ist also die Drehung um die Achse parallel zur $0{,}2$-Kante, die Kante
   \item Die \emph{mittlere Achse} ist die mit dem \emph{mittleren Trägheitsmoment}, nicht notwendig die mit der mittleren Kantenlänge. Bei einem Quader fällt beides zusammen, bei anderen Körpern nicht unbedingt.
   \item $A$, $B$, $C$ sind keine Achsen und keine Trägheitsmomente, sondern dimensionslose Zahlen.
   \item Die Rechnung gilt für \emph{kleine} Störungen. Wie die Bewegung danach weitergeht, sagt sie nicht.
-  \item Die Fälle~1 und~3 sind nur im Rahmen der Näherung stabil. Eine Schwingung heißt hier \enquote{stabil}, weil die Abweichung klein bleibt.
+  \item Die Stabilität der Achsen mit kleinstem und größtem Trägheitsmoment gilt nicht nur in der Linearisierung, sondern auch für die vollständige nichtlineare Dynamik. Sie folgt aus den Erhaltungsgrößen (siehe die Vertiefung). Eine Schwingung heißt hier \enquote{stabil}, weil die Abweichung klein bleibt.
 \end{itemize}
 \end{achtung}
 

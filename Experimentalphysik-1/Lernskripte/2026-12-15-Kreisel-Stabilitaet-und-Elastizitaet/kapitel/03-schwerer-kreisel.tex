@@ -9,7 +9,7 @@ Der Dozent empfahl, vor dem Verschrotten eines alten Fahrrads das Vorderrad ausz
   \item Hält man das \emph{schnell drehende} Rad an der Achse, fällt es nicht. Es \enquote{weicht senkrecht zum Herunterfallen aus} \zeit{0:13}.
   \item Er hängte das drehende Rad in eine Schlinge (Gegenprobe gegen den Verdacht, es klebe etwas an der Hand). Auch dann fällt es nicht \zeit{0:13}.
 \end{enumerate}
-Man nennt das einen \textbf{schweren Kreisel}, weil der Massenmittelpunkt von der Drehachse weg liegt \zeit{0:14}. Der Dozent bat darum, das Rad nach der Vorlesung selbst anzuwerfen und zu fühlen, wie stark man gegen die Richtungsänderung der Achse arbeitet \zeit{0:14}.
+Man nennt das einen \textbf{schweren Kreisel}, weil der Massenmittelpunkt nicht im Aufhängepunkt liegt (der Dozent sagte, er sei \enquote{weg von der Drehachse}) \zeit{0:14}. Der Dozent bat darum, das Rad nach der Vorlesung selbst anzuwerfen und zu fühlen, wie stark man gegen die Richtungsänderung der Achse arbeitet \zeit{0:14}.
 
 Das Ausweichen hat einen einfachen Grund, den man in drei Sätzen sagen kann:
 \begin{enumerate}
@@ -24,6 +24,8 @@ Ein weiterer Versuch war der Kinderkreisel, der nicht im Massenmittelpunkt aufge
 Der Kreisel sei symmetrisch und im Punkt $A$ aufgehängt (Folie~76, Abbildung~\ref{fig:folie76}). $\vect{r}$ zeigt von $A$ zum Massenmittelpunkt, dort greift die Gewichtskraft $m\vect{g}$ an.
 
 \foto{folie_schwerer_kreisel.jpg}{0.75}{folie76}{Folie~76: Der schwere symmetrische Kreisel. $\vect{M}$ steht senkrecht auf $\vect{r}$ und $m\vect{g}$, $\vect{L}$ und $\vect{\omega}$ zeigen entlang der Figurenachse.}
+
+\input{kapitel/abb-schwerer-kreisel}
 
 \textbf{Schritt 1: Das Drehmoment.} Es ist $\vect{M}=\vect{r}\times m\vect{g}$, mit dem Betrag $M=m\,g\,r$, wenn die Figurenachse waagerecht liegt. $\vect{M}$ steht nach der Definition des Kreuzprodukts senkrecht auf $\vect{r}$ und $\vect{g}$.
 
@@ -54,6 +56,8 @@ Links steht der \emph{Betrag der Ableitung des Vektors} $\vect{L}$. Der Betrag $
   \qquad\text{gültig für }\omega_P\ll\omega.
 \]
 Dabei sind $M$ der Betrag des äußeren Drehmoments ($\mathrm{N\,m}$), $L=I\omega$ der Drehimpuls ($\mathrm{kg\,m^2/s}$), $I$ das Trägheitsmoment um die Figurenachse ($\mathrm{kg\,m^2}$) und $\omega$ die Kreisfrequenz der Eigenrotation ($\mathrm{s^{-1}}$). Wenn man das Drehmoment, das Trägheitsmoment und die Drehgeschwindigkeit kennt, kann man damit die Präzessionskreisfrequenz ausrechnen \zeit{0:26}.
+
+\textbf{Geltungsbereich dieser Form:} Sie folgt unmittelbar für eine \emph{waagerechte} Figurenachse, bei der $\vect{M}\perp\vect{L}$ und $\abs{\mathrm{d}\vect{L}}=L\,\mathrm{d}\varphi$ gilt. Für eine geneigte Achse gilt $\omega_P=M/(I\omega\sin\alpha)=m g r/(I\omega)$, siehe den nächsten Abschnitt.
 \end{wichtig}
 
 \subsection{Der Kinderkreisel: Neigung ändert nichts}
@@ -66,13 +70,15 @@ $\vect{L}$ läuft jetzt auf einem Kreis mit dem Radius $L\sin\alpha$, nicht $L$.
 \[
   \omega_P=\frac{m\,g\,r}{I\,\omega}.
 \]
-$I$ ist das Trägheitsmoment um die Figurenachse. Die Präzessionsfrequenz hängt \emph{nicht} vom Neigungswinkel ab \zeit{0:28}.
+$I$ ist das Trägheitsmoment um die Figurenachse. Die Präzessionsfrequenz hängt (in dieser Näherung der langsamen Präzession) \emph{nicht} vom Neigungswinkel ab \zeit{0:28}. Das gilt für $\sin\alpha\neq0$: Bei senkrechter Achse ($\alpha=0$) ist $M=0$, und es gibt keine Präzession, die Kürzung ist dort nicht zulässig. Allgemein gilt $\omega_P=M/(I\omega\sin\alpha)$, und für waagerechte Achse ($\alpha=90^\circ$) ist das $M/(I\omega)$. Die exakte Gleichung unten enthält $\cos\vartheta$ und zeigt eine kleine Winkelabhängigkeit.
 
 \foto{folie_kinderkreisel.jpg}{0.75}{folie78}{Folie~78: Präzession des Kinderkreisels. $\mathrm{d}\vect{L}$ liegt auf einem Kreis mit dem Radius $\abs{\vect{L}}\sin\alpha$.}
 
+\input{kapitel/abb-projektion}
+
 \subsection{Gültigkeit und Voraussetzungen}
 
-\textbf{Die Bedingung $\omega_P\ll\omega$.} Der Dozent sagte, die Rechnung gelte nur für Präzessionskreisfrequenzen, die sehr viel kleiner sind als die Kreisfrequenz der Drehung \zeit{0:28}. Sonst müsste man aus beiden eine Gesamtkreisfrequenz $\omega_P+\omega_F$ bilden, das ist komplizierter, und er hat es nicht behandelt \zeit{0:29}. Die Voraussetzungen im Überblick:
+\textbf{Die Bedingung $\omega_P\ll\omega$.} Der Dozent sagte, die Rechnung gelte nur für Präzessionskreisfrequenzen, die sehr viel kleiner sind als die Kreisfrequenz der Drehung \zeit{0:28}. Sonst müsste man die beiden Winkelgeschwindigkeiten als \emph{Vektoren} zur Gesamtwinkelgeschwindigkeit $\vect{\omega}_P+\vect{\omega}_F$ addieren ($\omega_F$ gehört zur Eigenrotation um die Figurenachse), das ist komplizierter, und er hat es nicht behandelt \zeit{0:29}. Die Voraussetzungen im Überblick:
 \begin{itemize}
   \item symmetrischer Kreisel mit festem Aufhängepunkt,
   \item schnelle Eigenrotation, sodass $\vect{L}\approx I\omega$ entlang der Figurenachse zeigt,
@@ -85,7 +91,7 @@ $I$ ist das Trägheitsmoment um die Figurenachse. Die Präzessionsfrequenz häng
 \[
   I_1\cos\vartheta\;\omega_P^{2}-I_3\,\omega_3\,\omega_P+m\,g\,r=0,
 \]
-mit $I_1$ senkrecht zur Figurenachse, $I_3$ um sie und $\omega_3$ der Komponente von $\vect{\omega}$ entlang der Figurenachse. Für große $\omega_3$ ist die langsame Lösung $\approx m g r/(I_3\omega_3)$. Ich habe das mit $I_1=0{,}02\kgm$, $I_3=0{,}01\kgm$, $m=1\,\mathrm{kg}$, $r=0{,}1\,\mathrm{m}$, $\vartheta=40^\circ$, $\omega_3=2\pi\cdot50\,\mathrm{s^{-1}}$ nachgerechnet: exakt $0{,}3127\,\mathrm{s^{-1}}$, Näherung $0{,}3123\,\mathrm{s^{-1}}$, Abweichung $0{,}15\,\%$ bei $\omega_P/\omega\approx10^{-3}$. Bei $\omega_P/\omega\approx5\,\%$ ist die Abweichung dagegen schon einige Prozent groß (Aufgabe~\ref{aufg:kreisel}).
+mit $I_1$ als Trägheitsmoment um eine Querachse durch den \emph{festen Aufhängepunkt}, $I_3$ um die Figurenachse und $\omega_3$ der Komponente von $\vect{\omega}$ entlang der Figurenachse. Für große $\omega_3$ ist die langsame Lösung $\approx m g r/(I_3\omega_3)$. Ich habe das mit $I_1=0{,}02\kgm$, $I_3=0{,}01\kgm$, $m=1\,\mathrm{kg}$, $r=0{,}1\,\mathrm{m}$, $\vartheta=40^\circ$, $\omega_3=2\pi\cdot50\,\mathrm{s^{-1}}$ nachgerechnet: exakt $0{,}3127\,\mathrm{s^{-1}}$, Näherung $0{,}3123\,\mathrm{s^{-1}}$, Abweichung $0{,}15\,\%$ bei $\omega_P/\omega\approx10^{-3}$. Bei $\omega_P/\omega\approx5\,\%$ ist die Abweichung dagegen schon einige Prozent groß (Aufgabe~\ref{aufg:kreisel}).
 \end{ergaenzung}
 
 \begin{beispiel}{das Fahrradrad aus der Vorlesung}
@@ -105,14 +111,14 @@ Das Verhältnis $\omega_P/\omega=0{,}050$ ist klein, die Näherung ist brauchbar
 \begin{itemize}
   \item $I$ ist das Trägheitsmoment um die \emph{Figurenachse}, nicht um die Aufhängung.
   \item Die Präzession wird mit \emph{größerer} Drehzahl \emph{langsamer}, nicht schneller.
-  \item $\omega_P$ hängt nicht vom Neigungswinkel $\alpha$ ab, wohl aber das Drehmoment $M=m g r\sin\alpha$.
+  \item In der Näherung der langsamen Präzession hängt $\omega_P=mgr/(I\omega)$ nicht vom Neigungswinkel $\alpha$ ab (für $\sin\alpha\neq0$), wohl aber das Drehmoment $M=m g r\sin\alpha$. Die Form $\omega_P=M/(I\omega)$ gilt nur für waagerechte Achse.
   \item Links in der Herleitung steht $\abs{\mathrm{d}\vect{L}/\mathrm{d}t}$, nicht $\mathrm{d}L/\mathrm{d}t$. Der Betrag $L$ bleibt konstant.
 \end{itemize}
 \end{achtung}
 
 \begin{selbsttest}
-(a) Wie lautet die Präzessionskreisfrequenz, und was passiert, wenn man die Eigendrehzahl verdreifacht? (b) Warum ist $\vect{M}\perp\vect{L}$ und nicht $\vect{M}\parallel\vect{L}$? (c) Warum fällt das drehende Rad nicht?
+(a) Wie lautet die Präzessionskreisfrequenz (für geneigte und waagerechte Achse), und was passiert, wenn man die Eigendrehzahl verdreifacht? (b) Warum ist $\vect{M}\perp\vect{L}$ und nicht $\vect{M}\parallel\vect{L}$? (c) Warum fällt das drehende Rad nicht?
 \end{selbsttest}
 \begin{musterantwort}
-(a) $\omega_P=M/(I\omega)$. Bei dreifacher Drehzahl wird $\omega_P$ auf ein Drittel kleiner. (b) $\vect{M}=\vect{r}\times m\vect{g}$ steht senkrecht auf $\vect{r}$, und $\vect{L}$ zeigt entlang von $\vect{r}$. (c) Das Drehmoment ändert $\vect{L}$ nur seitlich, $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$ steht senkrecht auf $\vect{L}$. Die Achse wandert waagerecht im Kreis, statt nach unten zu kippen.
+(a) $\omega_P=M/(I\omega\sin\alpha)=mgr/(I\omega)$, für waagerechte Achse $M/(I\omega)$. Bei dreifacher Drehzahl wird $\omega_P$ auf ein Drittel kleiner. (b) $\vect{M}=\vect{r}\times m\vect{g}$ steht senkrecht auf $\vect{r}$, und $\vect{L}$ zeigt entlang von $\vect{r}$. (c) Das Drehmoment ändert $\vect{L}$ nur seitlich, $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$ steht senkrecht auf $\vect{L}$. Die Achse wandert waagerecht im Kreis, statt nach unten zu kippen.
 \end{musterantwort}

@@ -1,0 +1,39 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.95]
+    % Eigenrotation
+    \begin{scope}
+      \draw[dashed] (0,-1.1) -- (0,2.2);
+      \draw[thick, fill=gray!15] (0,0.5) ellipse (1.1 and 0.35);
+      \draw[->, thick, red!70!black] (-1.0,0.75) arc[start angle=200, end angle=-20, x radius=1.05, y radius=0.45];
+      \draw[->, very thick, blue!60!black] (0,1.2) -- (0,2.5) node[above] {$\vect{L}$};
+      \node at (0,-1.6) {\small Eigenrotation um die};
+      \node at (0,-2.0) {\small Figurenachse ($\omega$)};
+    \end{scope}
+    % Präzession
+    \begin{scope}[xshift=5.2cm]
+      \draw[dashed] (0,0) -- (0,3.1) node[above] {\small Vertikale};
+      \draw[dashed] (0,2.4) ellipse (1.1 and 0.3);
+      \coordinate (P) at (1.1,2.4);
+      \draw[very thick, blue!60!black] (0,0) -- (P) node[right] {\small Figurenachse};
+      \draw[->, thick, red!70!black] (-0.95,2.6) arc[start angle=200, end angle=330, x radius=1.1, y radius=0.3];
+      \fill (0,0) circle (0.06);
+      \node at (0,-0.4) {\small Aufhängepunkt};
+      \node at (0,-1.6) {\small Präzession: Figurenachse};
+      \node at (0,-2.0) {\small wandert um die Vertikale ($\omega_P$)};
+    \end{scope}
+    % Nutation
+    \begin{scope}[xshift=11.2cm]
+      \draw[->, very thick, blue!60!black] (0,0) -- (0,2.7) node[above] {\small $\vect{L}$ (raumfest)};
+      \draw[dashed] (0,2.2) ellipse (0.5 and 0.15);
+      \coordinate (Q) at (0.5,2.2);
+      \draw[thick, orange!80!black] (0,0) -- (Q) node[right] {\small Figurenachse};
+      \draw[->, thick, red!70!black] (-0.45,2.3) arc[start angle=200, end angle=330, x radius=0.5, y radius=0.15];
+      \fill (0,0) circle (0.06);
+      \node at (0,-1.6) {\small Nutation: Figurenachse};
+      \node at (0,-2.0) {\small nickt um die Drehimpulsachse};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Die drei Bewegungen im Vergleich (eigene Skizze). Links die Eigenrotation, in der Mitte die Präzession um die Vertikale (durch ein äußeres Drehmoment), rechts die Nutation um die raumfeste Drehimpulsachse (ohne Drehmoment möglich).}
+  \label{fig:dreibewegungen}
+\end{figure}
