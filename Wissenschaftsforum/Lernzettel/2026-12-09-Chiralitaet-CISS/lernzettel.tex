@@ -1,0 +1,141 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\newcommand{\kB}{k_\mathrm{B}}
+\newcommand{\meV}{\,\mathrm{meV}}
+\newcommand{\ueV}{\,\mu\mathrm{eV}}
+
+\title{Wissenschaftsforum\\[0.2em]\large Lernzettel zum Vortrag vom 9.~Dezember 2026\\[0.1em]Chiralitätsinduzierte Spinselektivität in supraleitenden Einzelmolekül-Kontakten}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Veranstaltung: & Wissenschaftsforum der TU Ilmenau\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vortrag vom: & 9.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Referenten ausdrücklich zum Merken hervorgehoben. Blau: Merksätze. Rot: typische Fehler. Orange: nicht gesichert. Der Vortrag war englisch und gehört zum Wissenschaftsforum. \textbf{Es gibt keine Prüfung dazu und keinen Prüfungshinweis}, der Lernzettel dient dem Verstehen und Einordnen. Der Referent hob nur eine Sache ausdrücklich hervor. Es gab Folien und keine Tafel. Das Transkript ist lückenhaft, die Messwerte stammen von den Folien. Herleitungen und Aufgaben stehen im Lernskript und in der Langfassung zum Vortrag vom 9.~Dezember 2026.
+
+\section*{1. Chiralität und CISS}
+
+\begin{itemize}
+  \item \textbf{Chiral:} nicht durch Drehen und Verschieben mit dem Spiegelbild zur Deckung zu bringen (linke und rechte Hand). Spiegelbildliche Formen: \emph{Enantiomere}. \emph{Racemat:} beide zu gleichen Teilen, optisch inaktiv. \emph{Homochiralität:} nur eine Händigkeit (Aminosäuren). Pasteur trennte händige Kristalle der Weinsäuresalze mit der Pinzette.
+  \item \textbf{CISS} (chirality-induced spin selectivity): bevorzugte Übertragung einer Spinrichtung beim Elektronentransport durch ein chirales, insbesondere helikales Molekül, für die Enantiomere entgegengesetzt. Maß: $\displaystyle P=\frac{I_\uparrow-I_\downarrow}{I_\uparrow+I_\downarrow}$, $-1\le P\le1$. Bevorzugt heißt nicht vollständig.
+  \item Gefunden 1999 (Photoelektronenspektroskopie an dünnen Filmen helikaler Moleküle). Der Vortrag betonte, dass der \emph{mikroskopische Ursprung nach 27 Jahren noch nicht geklärt} ist. Das Spulenbild (Elektron in der Schraube, Spin-Bahn-Kopplung) ist nur ein grobes Bild, \enquote{überhaupt nicht der endgültige Mechanismus}.
+  \item Anwendung: Sauerstoffreduktion. Der entartete Triplett-Grundzustand von $\mathrm O_2$ wird an einem chiralen Molekül aufgespalten, die Barrieren sinken (Angabe \enquote{einer von vier Fällen}, \enquote{100\,\% Effizienz} in der Aufnahme unklar).
+\end{itemize}
+
+\begin{achtung}
+\emph{Chiral} hat zwei Bedeutungen: räumliche Form (Chemie) und Chiralität des Feldes (Teilchenphysik). Helizität ist nur für masselose Teilchen fest, \enquote{Neutrinos nur linkshändig} ist eine Vereinfachung.
+\end{achtung}
+
+\section*{2. Das Experiment}
+
+\begin{merke}
+\textbf{Problem der Zwei-Kontakt-Messung:} Kehrt man die Magnetisierung um, ändern sich die Kennlinien. Das wird als CISS gedeutet. Aber das \emph{Kontaktpotential} der Moleküle hängt vom Enantiomer und von der Magnetisierung ab und ändert den Widerstand auch ohne CISS. Die Kennlinienänderung ist deshalb \emph{kein eindeutiger Beweis}. Motivation der Gruppe: CISS messen, \emph{ohne die Magnetisierung umzukehren}.
+\end{merke}
+
+\textbf{Aufbau:} Rastertunnelspektroskopie im Ultrahochvakuum bei knapp unter $5\,\mathrm K$, Pb(111)-Probe und Pb-Spitze (beide supraleitend), an der Spitze eine magnetische Verunreinigung (Cobaltocen, Spin-Dublett). Das Heptahelicen ($M$, $P$, sieben Ringe) liegt zwischen Spitze und Probe. Gemessen wird $\mathrm dI/\mathrm dV$ (bei supraleitender Spitze eine Faltung beider Zustandsdichten, nicht direkt die Probe).
+
+\textbf{Begriffe:} Cooper-Paar (gebundenes Elektronenpaar), BCS-Lücke $\Delta$ (kleinste Anregungsenergie, im reinen Supraleiter keine Zustände zwischen $-\Delta$ und $+\Delta$). Magnetische Verunreinigung (Austauschkopplung $J$) erzeugt in der Lücke Yu-Shiba-Rusinov-Zustände (YSR). Bei Spin $\tfrac12$, $s$-Wellen-Supraleiter und einem Streukanal ein einzelnes Paar. Aus den Amplituden der YSR-Zustände liest man ab, ob CISS wirkt. Thermische Repliken: der besetzte YSR-Zustand tunnelt schon bei $eV=\Delta-\varepsilon$.
+
+\begin{wichtig}{Referent, \zeit{23:21}: \enquote{zwei Dinge, die man sich merken soll}. Auf der Folie und gesprochen \zeit{23:02}, \zeit{23:30}. Das ist die einzige ausdrückliche Hervorhebung des Vortrags und kein Prüfungshinweis.}
+(1) Es gibt ein \textbf{einzelnes Paar} gebundener Zustände innerhalb der Energielücke, sie treten wegen der Elektron-Loch-Symmetrie paarweise auf. (2) Diese Zustände sind \textbf{spinpolarisiert}. Das wird im Experiment gebraucht.
+\end{wichtig}
+
+\section*{3. Messung, Deutung und offene Fragen}
+
+\textbf{Die einzige Formel \zeit{29:28}} zerlegt den Tunnelstrom in Spinanteile, mit Spitze $t$ und Probe $s$:
+\[
+  I=\tfrac12\bigl[(1+\alpha)I^{\uparrow}_{t\to s}+(1-\alpha)I^{\downarrow}_{t\to s}-(1-\alpha)I^{\uparrow}_{s\to t}-(1+\alpha)I^{\downarrow}_{s\to t}\bigr].
+\]
+$\alpha$ ist ein Anpassungsparameter für die Spinpolarisation des Tunnelstroms, nicht direkt gemessen. Idealisierte Grenzfälle: $\alpha=1$ ($M$ nur Spin up), $\alpha=-1$ ($P$ nur Spin down), $\alpha=0$ keine Polarisation. Erwartet wurden nur Unterschiede. Kontrolle mit der Cobaltocen-Spitze über Pb(111): $\alpha=0$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  Mittelwert von $\alpha$ (Folie) & $B=0$ & $B\neq0$ \\
+  \midrule
+  $(M)$-[7]H & $0{,}09\pm0{,}05$ & $0{,}06\pm0{,}03$ \\
+  $(P)$-[7]H & $0{,}12\pm0{,}03$ & $0{,}17\pm0{,}05$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Das Heptahelicen ordnet sich in enantiomerenreinen Domänen an. \textbf{Überraschend:} Schon bei $B=0$ ist $\alpha$ endlich, bei beiden positiv und ähnlich. Im Feld wird $\alpha$ beim $M$ kleiner, beim $P$ größer (nach dem Referenten signifikant, nicht von mir überprüft). $\alpha$ liegt weit von $\pm1$ entfernt (schwer handhabbare Kontakte, nur etwa zehn Spektren je Spitze).
+
+\begin{merke}
+\textbf{Messung und Deutung trennen.} Die Deutung ist die \emph{Idee der Gruppe}, kein bestätigter Mechanismus: Die Spinpolarisation am Molekülende erzeugt über die Austauschwechselwirkung ein inneres Feld, das das Cobaltocen-Dublett aufspaltet und den YSR-Zuständen aufgeprägt wird, daher $\alpha\neq0$ schon bei $B=0$. Ein äußeres Feld ist beim einen Enantiomer dem inneren entgegengerichtet ($\alpha$ sinkt), beim anderen gleichgerichtet ($\alpha$ steigt). Schlussfolgerungen: Zugang zu CISS ohne Magnetisierungsumkehr, CISS auf der Ebene eines einzelnen Enantiomers.
+\end{merke}
+
+\begin{unsicher}
+\emph{Nicht gesichert:} Die Folie nennt $\pm$, aber nicht, ob es Standardabweichungen oder Fehler des Mittelwerts sind, und die Signifikanz ist nicht nachgerechnet. Welche Veröffentlichung die Daten enthält, ist unbekannt. Zum Jahn-Teller-Effekt beim adsorbierten Cobaltocen sagte der Referent \enquote{I don't know}.
+\end{unsicher}
+
+\textbf{Offene Fragen} (vom Referenten genannt): Braucht CISS ein Nichtgleichgewicht? Die Gruppe misst bei sehr kleinen Spannungen um $1\meV$. Ist eine Gleichgewichts-Spinpolarisation in chiraler Materie erlaubt? Der Referent sagte, die Onsager-Casimir-Relationen verböten CISS im linearen Transport.
+
+\begin{achtung}
+Das ist eine Kurzfassung. Nach der Literatur betrifft die Einschränkung vor allem Magnetwiderstände in Zwei-Kontakt-Messungen bei linearer Antwort und vollständiger Umkehr von Feld oder Magnetisierung. Sie schließt nicht grundsätzlich aus, dass ein chirales System einen spinpolarisierten Strom erzeugt. Was gilt, hängt von der Messanordnung ab, die Frage ist umstritten. \enquote{Nahe am Gleichgewicht} ist zu prüfen: $1\,\mathrm{mV}$ entspricht $1\meV\approx2{,}3\,\kB T$ bei $5\,\mathrm K$.
+\end{achtung}
+
+\section*{4. Wissensfragen}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.4cm}p{10.2cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Was ist ein Racemat, warum optisch inaktiv? & Beide Enantiomere zu gleichen Teilen, die Drehungen heben sich auf. \\
+  Definiere CISS und $P$. & Bevorzugte Spinrichtung beim Transport durch ein chirales Molekül, $P=(I_\uparrow-I_\downarrow)/(I_\uparrow+I_\downarrow)$. \\
+  Was ist geklärt, was offen? & Effekt seit 1999 beobachtet, mikroskopischer Ursprung offen. \\
+  Warum beweist die Kennlinienänderung bei Magnetisierungsumkehr nicht CISS? & Das Kontaktpotential hängt vom Enantiomer und von der Magnetisierung ab und ändert den Widerstand auch ohne CISS. \\
+  Welche zwei Eigenschaften der YSR-Zustände braucht das Experiment? & Ein einzelnes Paar in der Lücke, spinpolarisiert. \\
+  Was misst $\alpha$, was ist überraschend? & Fitparameter der Spinpolarisation des Tunnelstroms. $\alpha\neq0$ schon bei $B=0$, Erklärung (Idee der Gruppe): inneres Austauschfeld, nicht bestätigt. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
