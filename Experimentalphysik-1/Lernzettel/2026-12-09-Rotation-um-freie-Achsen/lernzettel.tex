@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+\title{Experimentalphysik 1\\[0.2em]\large Lernzettel zur Vorlesung vom 9.~Dezember 2026\\[0.1em]Rotation starrer Körper um freie Achsen: Trägheitstensor, Hauptachsen und Kreisel}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Experimentalphysik 1\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 9.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) hervorgehoben. Blau: Merksätze. Rot: Fehler, auch Fehler der Folien. Orange: nicht gesichert. \enquote{Wissen} steht nur dort, wo der Dozent es so gesagt hat. Herleitungen, Rechnungen und Aufgaben stehen im Lernskript und in der Langfassung zur Vorlesung vom 9.~Dezember 2026. Die Markierungen meiner Mitschrift sind für diese Vorlesung in der Langfassung nicht erfasst.
+
+\section*{1. Feste Achse und Trägheitstensor}
+
+Feste Achse: $I=\sum\Delta m_i\,r_{\perp i}^2$ in $\kgm$, $W_\mathrm{rot}=\tfrac12I\omega^2$, $L=I\omega$ (nur die Komponente längs der Achse), $M=I\ddot\varphi=\dot L$.
+
+\begin{wichtig}{D: \zeit{0:04} \enquote{muss man kennen}, weil Tabellen meist nur $I_S$ angeben.}
+\textbf{Satz von Steiner:} $I_B=I_S+m\,a^2$ ($I_S$ um die Achse durch den Schwerpunkt, $I_B$ um die parallele Achse im Abstand $a$, $m$ Masse).
+\end{wichtig}
+
+\textbf{Freie Achse:} $\vect L=\tens I\,\vect\omega$ mit dem Trägheitstensor $\tens I$ (symmetrische $3\times3$-Matrix in $\kgm$): Diagonale $I_{xx}=\int(y^2+z^2)\dd m$ usw. (Trägheitsmomente), Nebendiagonale $I_{xy}=I_{yx}=-\int xy\dd m$ usw. (Deviationsmomente). Die Nebendiagonale koppelt die Komponenten, deshalb gilt im Allgemeinen $\vect L\not\parallel\vect\omega$. Sie sind parallel bei Drehung um eine Hauptachse.
+
+\begin{achtung}
+Folienfehler: \enquote{$I_{xy}=-I_{yx}$} ist falsch, der Tensor ist \emph{symmetrisch}, $I_{xy}=I_{yx}$. Die Buchstaben $\alpha,\beta$ bedeuten beim Kreisel etwas anderes als bei der Energieformel.
+\end{achtung}
+
+\textbf{Rotationsenergie:} $W_\mathrm{rot}=\tfrac12\vect\omega^{\mathsf T}\tens I\,\vect\omega$. Trägheitsmoment um die momentane Achse mit den Winkeln $\alpha,\beta,\gamma$ zu den Koordinatenachsen: $I=\cos^2\!\alpha\,I_{xx}+\dots+2\cos\alpha\cos\beta\,I_{xy}+\dots$
+
+\begin{wichtig}{D: \zeit{0:28} für die praktische Ausbildung \enquote{richtig wichtig}.}
+\textbf{Trägheitsellipsoid:} $1=\vect\varrho^{\mathsf T}\tens I\,\vect\varrho$ mit $\vect\varrho=\hat{\vect\omega}/\sqrt I$. $\vect\varrho$ zeigt in Richtung der Drehachse und hat die Länge $1/\sqrt I$, man liest das Trägheitsmoment um jede Achse ab.
+\end{wichtig}
+
+\begin{merke}
+Lange Halbachse $\Rightarrow$ \emph{kleines} Trägheitsmoment um diese Richtung (Länge $1/\sqrt I$).
+\end{merke}
+
+\section*{2. Hauptachsen, Kreiselarten, freie Achsen, Wuchten}
+
+\begin{wichtig}{D: \zeit{0:36} wird in der Experimentalphysik meist nicht explizit durchgerechnet, weder in Übungen noch in Prüfungen; \zeit{0:37} \enquote{man muss aber wissen, was die Begriffe bedeuten}.}
+\textbf{Wissen:} Hauptachsensystem (Achsen $a,b,c$), Hauptträgheitsmomente $I_a\le I_b\le I_c$ (Eigenwerte, $\tens I$ diagonal), Hauptachsentransformation (Diagonalisierung). \textbf{Nicht verlangt:} die Transformation ausrechnen.
+\end{wichtig}
+
+Dort ist $\vect L=(I_a\omega_a,I_b\omega_b,I_c\omega_c)$, $W_\mathrm{rot}=\tfrac12\sum I_i\omega_i^2=\sum L_i^2/(2I_i)$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Kreisel & Bedingung & Beispiel \\
+  \midrule
+  asymmetrisch & $I_a\neq I_b\neq I_c\neq I_a$ & $\mathrm{NO_2}$, Quader mit drei Kantenlängen \\
+  prolat symmetrisch & $I_a<I_b=I_c$ & Zigarre \\
+  oblat symmetrisch & $I_a=I_b<I_c$ & Scheibe \\
+  sphärisch & $I_a=I_b=I_c$ & Kugel, Würfel \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Trägheitssymmetrie ist nicht Körpersymmetrie (Würfel hat kugelförmiges Ellipsoid). Die Folien benennen prolat und oblat uneinheitlich (nur andere Achsenbuchstaben).
+
+\begin{wichtig}{D: Definition in rotem Rahmen auf der Folie, \zeit{0:44}.}
+\textbf{Freie Achsen:} Die Hauptträgheitsachsen $a,b,c$ heißen freie Achsen, weil sie auch ohne Lagerung bei fehlendem äußeren Drehmoment raumfest sind. Die Drehung ist stabil.
+\end{wichtig}
+
+\begin{merke}
+\enquote{Stabil} meint in der Vorlesung $\vect L\parallel\vect\omega$ ohne Kippmoment. Gegen kleine Störungen (ideal, ohne Energieverlust) sind die Achsen mit kleinstem und größtem Moment stabil, die mittlere nicht (Näheres in der Vorlesung vom 15.~Dezember). Mit Energieverlust ist nur die Achse mit dem \emph{größten} Moment asymptotisch stabil.
+\end{merke}
+
+\textbf{Wuchten.} \emph{Statisch:} Achse durch den Schwerpunkt, keine unwuchtbedingte Lagerkraft (Gewicht trägt das Lager trotzdem). \emph{Dynamisch:} Zentrifugalkräfte schräg zur Achse bilden ein Kräftepaar $M=2dF_\mathrm{TZ}$, das die Achse kippen will. Es verschwindet, wenn die Drehachse eine Hauptachse ist. Man ändert die Massenverteilung (Gewichte an der Felge), bis die Achse eine Hauptachse ist.
+
+\section*{3. Eulersche Gleichungen und der symmetrische Kreisel}
+
+Im Körpersystem $K$ ist $\tens I$ konstant: $\vect M=\bigl(\dd\vect L/\dd t\bigr)_K+\vect\omega\times\vect L=\tens I\,\dot{\vect\omega}+\vect\omega\times\vect L$ (Folie 66, Beweis nicht gezeigt). Hauptachsenkomponenten:
+\[
+  I_a\dot\omega_a+(I_c-I_b)\omega_b\omega_c=M_a,\quad
+  I_b\dot\omega_b+(I_a-I_c)\omega_c\omega_a=M_b,\quad
+  I_c\dot\omega_c+(I_b-I_a)\omega_a\omega_b=M_c .
+\]
+Gekoppelt. $M_a,M_b,M_c$ sind Komponenten im Körpersystem, ein im Laborsystem gegebenes $\vect M$ ist umzurechnen.
+
+\begin{wichtig}{D: \zeit{1:03} ausdrücklicher Hinweis auf einen häufigen Sprachfehler; \zeit{1:02} \enquote{Beispiele sind wichtig}.}
+\textbf{Der Kreisel ist drehmomentfrei, nicht kräftefrei.} Es dürfen Kräfte wirken, nur ihr Drehmoment um den Schwerpunkt muss null sein.
+\end{wichtig}
+
+Symmetrisch: $I_a=I_b\neq I_c$, Figurenachse $c$. Mit $M=0$ sind $\vect L$ und $W_\mathrm{rot}$ konstant, $L_a^2+L_b^2+L_c^2=C_1$, $\sum L_i^2/I_i=C_2$. Dann $\omega_c=C=\text{konst.}$ und
+\[
+  \omega_a=A\cos\Omega t,\quad\omega_b=A\sin\Omega t,\quad\Omega=\frac{I_c-I_a}{I_a}\,\omega_c .
+\]
+$\vect\omega$ läuft im Körpersystem auf einem Kreis um die Figurenachse: \textbf{Nutation} mit der Kreisfrequenz $\Omega$ (in der Literatur oft \enquote{freie Präzession}). Drei Kegel: \emph{Nutationskegel} (Figurenachse um $\vect L$, Öffnungswinkel $2\alpha$), \emph{Raumkegel} (Rastpolkegel, $\vect\omega$ um $\vect L$) und \emph{Körperkegel} (Gangpolkegel), der auf dem Raumkegel abrollt. Winkel: $\tan\alpha=\dfrac{I_a}{I_c}\tan\beta$, $\sin\beta=A/\omega$ konstant ($\alpha$: Figurenachse zu $\vect L$, $\beta$: $\vect\omega$ zur Figurenachse). Gültig für $M=0$, $I_a=I_b\neq I_c$. Sphärischer Kreisel: $\Omega=0$, keine Nutation.
+
+\begin{wichtig}{D: ausdrückliche Aussagen \zeit{1:28}.}
+\textbf{Probeklausur:} Montag 14.~Dezember 2026, 15:00 bis 16:30 Uhr, in der Übung. Das Stoffgebiet ist \enquote{etwas größer als bisher}. Das Format (\enquote{Klausur mit Test}) ist unklar.
+\end{wichtig}
+
+\section*{4. Typische Fehler und Wissensfragen}
+
+\begin{achtung}
+\begin{itemize}
+  \item $\vect L=I\vect\omega$ mit einer Zahl gilt nur für die Achsenkomponente oder auf einer Hauptachse, sonst $\tens I$ (Matrix).
+  \item \enquote{Kräftefrei} statt \enquote{drehmomentfrei}.
+  \item Das Trägheitsellipsoid hat die Halbachse $1/\sqrt I$, nicht $I$.
+  \item Trägheitssymmetrie (gleiche $I$) ist nicht Körpersymmetrie. Statisches Wuchten genügt nicht, die Achse muss eine Hauptachse sein.
+\end{itemize}
+\end{achtung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.4cm}p{10.2cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Wann gilt $\vect L\parallel\vect\omega$? & Bei Drehung um eine Hauptachse (alle Nebenelemente null) oder Kugelsymmetrie. \\
+  Was zeigt das Trägheitsellipsoid? & Länge $1/\sqrt I$ in Richtung der Drehachse, damit $I$ um jede Achse. \\
+  Was ist eine freie Achse? & Eine Hauptträgheitsachse, raumfest bei fehlendem Drehmoment. \\
+  Kreiselarten? & asymmetrisch, prolat ($I_a<I_b=I_c$), oblat ($I_a=I_b<I_c$), sphärisch. \\
+  Was vereinfacht sich beim symmetrischen, drehmomentfreien Kreisel? & $\omega_c$ konstant, $\omega_a,\omega_b$ schwingen mit $\Omega=\frac{I_c-I_a}{I_a}\omega_c$ (Nutation). \\
+  Unterschied statisches und dynamisches Wuchten? & Statisch: Achse durch den Schwerpunkt. Dynamisch: zusätzlich Achse $=$ Hauptachse, kein Kippmoment. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
