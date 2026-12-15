@@ -1,0 +1,181 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\eu}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\Hop}{\hat H}
+
+\title{Grundlagen der Chemie\\[0.2em]\large Lernzettel zur Vorlesung vom 11.~Dezember 2026\\[0.1em]Quantenmechanik, Atomorbitale und stehende Wellen}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 11.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) oder in meiner Mitschrift (\textbf{M}) hervorgehoben. Blau: Merksätze. Rot: Fehler, auch Fehler an der Tafel. Orange: nicht gesichert. \enquote{Prüfungsfrage} und \enquote{wissen} stehen nur dort, wo der Dozent es so gesagt hat. Herleitungen, Rechnungen und Aufgaben stehen im Lernskript und in der Langfassung zur Vorlesung vom 11.~Dezember 2026.
+
+\section*{1. Dualismus, Schrödinger-Gleichung, Dichte}
+
+\begin{wichtig}{D: roter Rahmen; \zeit{0:26} \enquote{Ganz wichtig, das muss man natürlich wissen}. M: in Rot mit Kreuz im Kreis.}
+\textbf{Das Elektron zeigt einen Welle-Teilchen-Dualismus:} weder Teilchen noch Welle, mit Eigenschaften von beiden. Verbindung: $\lambda=h/p\approx h/(m\,v)$ ($v\ll c$), $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$. Quantelung der Bohrschen Bahnen: Es passt ein ganzzahliges Vielfaches der Wellenlänge auf die Bahn (stehende Welle).
+\end{wichtig}
+
+\begin{wichtig}{D: \zeit{0:29} \enquote{unbedingt auswendig wissen}, an der Tafel ohne Rahmen. M: abgeschrieben, nicht markiert.}
+$\displaystyle\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}+\frac{8\pi^2 m}{h^2}(E-V)\psi=0$ \quad ($x,y,z$ in $\mathrm m$, $\psi$ Wellenfunktion, $m$ Masse, $E$ Gesamtenergie, $V$ potenzielle Energie in $\mathrm J$). Gleichwertig $\Hop\psi=E\psi$. Stationär, nichtrelativistisch. Im Wasserstoffproblem sind die \emph{gebundenen} Zustände ($E<0$) gequantelt, $E_n=-13{,}6\eV/n^2$.
+\end{wichtig}
+
+\begin{wichtig}{D: roter Rahmen, \zeit{0:37} \enquote{ganz wichtige Geschichte für uns Chemiker} (keine Prüfungsaussage). M: roter Rahmen, Kreuz im Kreis, \enquote{Wichtig}.}
+\textbf{Bornsche Deutung:} $\dif P\propto\abs{\psi}^2\dif\tau$ ($\dif\tau=\dif x\,\dif y\,\dif z$). $\abs{\psi}^2$ ist die Aufenthaltswahrscheinlichkeitsdichte, nie negativ.
+\end{wichtig}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.8cm}p{3.1cm}p{1.4cm}p{8.8cm}@{}}
+  \toprule
+  Größe & Zeichen & Einheit & Bedeutung \\
+  \midrule
+  Wellenfunktion & $\psi(\mathbf r)$ & $\mathrm m^{-3/2}$ & kann negativ sein, keine Wahrscheinlichkeit \\
+  Dichte & $\abs{\psi}^2$ & $\mathrm m^{-3}$ & Wahrscheinlichkeit je Volumen, $\ge0$ \\
+  Wahrscheinlichkeit & $P=\int_V\abs{\psi}^2\dif\tau$ & ohne & zwischen 0 und 1; $\int\abs{\psi}^2\dif\tau=1$ nur für gebundene Zustände \\
+  Radiale Verteilung & $D(r)=r^2R(r)^2$ & $\mathrm m^{-1}$ & je Abstand $r$; 1s: Maximum von $D$ bei $a_0=0{,}0529\nm$, von $\abs{\psi}^2$ am Kern \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Kontur: Es gibt keine 100-Prozent-Kontur (das Orbital reicht unendlich weit), man zeichnet z.\,B. $97\,\%$ ($1s$: $3{,}49\,a_0=0{,}185\nm$). Die Punktwolke zeigt \emph{ein} Elektron. $\psi$ wird nie null, außer auf den Knotenflächen.
+
+\begin{unsicher}
+\emph{Nicht gesichert:} Ob das rote Kreuz bei \zeit{1:09} bis \zeit{1:10} (\enquote{ganz fundamentale Geschichte, die man wissen muss}) zur Aussage \enquote{Punktdichte entspricht der Aufenthaltswahrscheinlichkeit} gehört (Transkript verstümmelt, nicht an der Tafel). Die Aussage ist fachlich richtig. Die Mücke an der Laterne ist nur ein Bild, das Elektron hat im Orbital keinen scharfen Ort.
+\end{unsicher}
+
+\section*{2. Produktansatz und Quantenzahlen}
+
+$\psi_{nlm}=R_{nl}(r)\cdot Y_l^m(\theta,\varphi)$, $Y=\Theta\cdot\Phi$. Radialteil: Größe (gehört zu $n$). Winkelteil: Form und Ausrichtung, trigonometrische Funktionen.
+
+\begin{achtung}
+Tafelfehler: \enquote{$R(r)=$ Abstand} (der Abstand ist $r$, $R(r)$ ist eine Funktion) und \enquote{$\Theta-\Phi$} (es gehört ein \emph{Produkt} dazwischen). Hinter $n$ stand \enquote{Anzahl der Knotenflächen}: falsch, gesamt $n-1$.
+\end{achtung}
+
+\begin{wichtig}{D: \zeit{0:47} \enquote{müssten Sie schon auch wissen}, Tabelle ohne Rahmen. M: Kreuz im Kreis, in der Zeile $n=2$, $l=1$ die Werte $-1,0,+1$ gelb.}
+$n=1,2,3,\dots$ (Hauptquantenzahl, Größe), $l=0,\dots,n-1$ (Nebenquantenzahl, Form), $m=-l,\dots,+l$ (Magnetquantenzahl, Ausrichtung). Je $l$ gibt es $2l+1$ Orbitale (s 1, p 3, d 5, f 7), je $n$ gibt es $n^2$.
+\end{wichtig}
+
+\begin{merke}
+$\abs{\mathbf L}=\sqrt{l(l+1)}\,\hbar$ gilt für alle Orbitale zu $l$ (auch $p_x$, $p_y$). $L_z=m\hbar$ ist scharf bei den komplexen $Y_l^m$ und bei allen reellen Orbitalen mit $m=0$ (s, $p_z$, $d_{z^2}$), nicht bei $p_x$, $p_y$. Spin $m_s=\pm\frac12$ wurde beobachtet, Pauli: höchstens zwei Elektronen je Orbital, $2n^2$ je Schale. Bohrsche Bedingung $m\,v\,r=n\hbar$ ist Modell mit Kreisbahnen, in der Quantenmechanik ist $\abs{\mathbf L}$ im Grundzustand null.
+\end{merke}
+
+\section*{3. Formen, Vorzeichen, Knoten}
+
+\begin{wichtig}{D: \zeit{0:48} \enquote{es wäre gut zu wissen, dass es trigonometrische Funktionen sind, aber welche, das müssen Sie nicht auswendig wissen, zumindest nicht in meiner Prüfung}. M: abgeschrieben, ohne Kreuz.}
+\textbf{Wissen:} Winkelanteile sind trigonometrische Funktionen. \textbf{Nicht wissen:} welche.
+\end{wichtig}
+
+\begin{wichtig}{D: nannte die Frage als Prüfungsfrage \zeit{1:12} (Transkript verstümmelt): \enquote{Nicht etwa Ladung}, \enquote{es ist nur das Vorzeichen der Wellenfunktion. Das muss man einfach wissen}. M: \enquote{Prüfungsfrage: Warum $-$ und $+$?}}
+\textbf{Prüfungsfrage:} Warum haben Orbitallappen unterschiedliche Vorzeichen? \textbf{Antwort:} Es ist nicht die Ladung, sondern das \emph{Vorzeichen der Wellenfunktion} $\psi$. Beim Wechsel von $+$ nach $-$ geht $\psi$ durch null (Knotenfläche). Das relative Vorzeichen entscheidet später über bindend (gleich) und antibindend (entgegengesetzt).
+\end{wichtig}
+
+\begin{wichtig}{D: \zeit{1:02} \enquote{Außerdem wird niemand verlangen, dass Sie es ausrechnen} (Transkript lückenhaft), \enquote{ich werde es eh nie machen}. M: Vermerk mit Smiley, sinngemäß: nicht in der Prüfung.}
+\textbf{Das Ausrechnen der Wertetabelle zu $3d_{z^2}$ und das Zeichnen daraus ist nicht Prüfungsstoff.} Verstehen: Aus Produktansatz und Winkelfunktion entsteht die Gestalt ($d_{z^2}$: zwei Keulen $+$, ein Ring $-$, Kegel bei $54{,}74^\circ$ und $125{,}26^\circ$).
+\end{wichtig}
+
+\begin{wichtig}{M (nur Mitschrift): \enquote{f-Orbital nicht}, nach meiner Angabe nicht wichtig. D: \zeit{0:01} nur \enquote{zum Anschauen}, keine Aussage zur Prüfung.}
+\textbf{f-Orbitale} (sieben, noch komplexere Form) sind für diese Vorlesung nicht wichtig. Das ist meine Einordnung, kein Ausschluss durch den Dozenten.
+\end{wichtig}
+
+Formen: s Kugel; p drei Hanteln entlang $x,y,z$ mit Knotenebene und entgegengesetzten Vorzeichen; d fünf Orbitale, vier Kleeblätter ($d_{xy},d_{xz},d_{yz},d_{x^2-y^2}$, nur gegeneinander gedreht), $d_{z^2}$ fällt heraus (Keulen und Ring). Der Polarplot einer Winkelfunktion ist keine 97-Prozent-Kontur.
+
+\begin{wichtig}{D: beide Aussagen an der Tafel mit Rahmen und rotem Kreuz im Kreis; \zeit{1:03} \enquote{sehr, sehr wichtig}; \zeit{1:15} \enquote{das muss man ganz deutlich unterscheiden: innere Knoten und ebene Knoten}. Der Dozent bemerkte selbst, dass die Formeln nicht stimmen \zeit{1:20} bis \zeit{1:24}. M: roter Rahmen, Kreuz, später \enquote{Falsch}, \enquote{wahrsch.: $n-l-1$}.}
+\textbf{Knotenfläche:} $\psi=0$, Vorzeichenwechsel, $\abs{\psi}^2=0$. \textbf{Tafel (falsch in dieser Form):} innere Knoten $n-1$, ebene Knoten $l$. \textbf{Korrekt} (reelle wasserstoffartige Orbitale):
+\[
+  \underbrace{n-l-1}_{\text{radial (Kugelschalen)}}+\underbrace{l}_{\text{Winkelknoten (Ebenen oder Kegel)}}=\underbrace{n-1}_{\text{gesamt}}.
+\]
+\end{wichtig}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  Orbital & radial $n-l-1$ & Winkel $l$ & gesamt $n-1$ & Hinweis \\
+  \midrule
+  1s, 2s, 3s & 0, 1, 2 & 0 & 0, 1, 2 & \\
+  2p, 3p & 0, 1 & 1 & 1, 2 & \\
+  3d, 4d & 0, 1 & 2 & 2, 3 & $d_{z^2}$: Kegel \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Bei den komplexen $Y_l^m$ hat die Dichte nur die $l-\abs m$ Kegel, die $\abs m$ Ebenen gibt es nur im Real- und Imaginärteil. Merke zuerst $n-1$, dann die Aufteilung, und prüfe an $1s$, $2p$, $3d$.
+
+\section*{4. Typische Fehler und Wissensfragen}
+
+\begin{achtung}
+\begin{itemize}
+  \item $\psi$ ist keine Wahrscheinlichkeit. Erst $\int\abs{\psi}^2\dif\tau$ über ein Volumen ist eine.
+  \item Das Maximum von $D(r)$ ist nicht der Ort der größten Dichte.
+  \item Die Quantelung gilt im Wasserstoffproblem für gebundene Zustände, nicht für $E>0$. Streuzustände sind nicht auf $1$ normierbar.
+  \item $n$ ist nicht die Zahl der Knotenflächen. Nicht alle d-Orbitale haben dieselbe Form.
+\end{itemize}
+\end{achtung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.4cm}p{10.2cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Warum haben Orbitallappen verschiedene Vorzeichen? & Vorzeichen von $\psi$, nicht Ladung. \\
+  Wie viele Orbitale gehören zu $n=3$? & $n^2=9$ ($1+3+5$). \\
+  Was legen $n$, $l$, $m$ fest? & Größe und Energie, Form und $\abs{\mathbf L}$, Ausrichtung und $L_z$. \\
+  Knoten von $4d$? & radial $1$, Winkel $2$, gesamt $3$. \\
+  Was bedeutet $\abs{\psi}^2\dif\tau$? & Wahrscheinlichkeit, das Elektron im Volumen $\dif\tau$ zu finden (dimensionslos). \\
+  Warum keine 100-Prozent-Kontur? & $P(r<R)<1$ für jedes endliche $R$. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
