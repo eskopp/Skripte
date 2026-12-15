@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\title{Experimentalphysik 1\\[0.2em]\large Lernzettel zur Vorlesung vom 15.~Dezember 2026\\[0.1em]Kreisel, Stabilität freier Drehachsen und Elastizität}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Experimentalphysik 1\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 15.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) oder in meiner Mitschrift (\textbf{M}) hervorgehoben. Blau: Merksätze und eigene Empfehlungen. Rot: Fehler. Orange: nicht gesichert. Herleitungen, Rechnungen und Aufgaben stehen im Lernskript (\enquote{Lernskript zur Vorlesung vom 15.~Dezember 2026}) und in der Langfassung.
+
+\section*{1. Drei Bewegungen eines Kreisels}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.2cm}p{5.2cm}p{4.6cm}p{4.6cm}@{}}
+  \toprule
+  Bewegung & Was bewegt sich? & Ursache & Beispiel \\
+  \midrule
+  \textbf{Eigenrotation} $\omega$ & Körper dreht um die Figurenachse & Anwerfen, liefert $L$ & Fahrradrad \\
+  \textbf{Präzession} $\omega_P$ & Figurenachse wandert langsam um die Vertikale & äußeres Drehmoment $M\neq0$ (im Sinn der Vorlesung) & Rad in der Schlinge, Kinderkreisel, Erdachse \\
+  \textbf{Nutation} & Figurenachse nickt um die raumfeste Drehimpulsachse & Anstoß, \emph{kein} Drehmoment nötig & Kreisel auf der Spitze, Farbscheibe \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+$\mathrm{d}\vect{L}/\mathrm{d}t=\vect{M}$: $\vect{L}$ ändert sich in Richtung von $\vect{M}$, nicht in Richtung der Kraft. Drehmomentfrei: $\vect{L}=\text{const}$. Kardanischer Kreisel: drehmomentfrei, aber \emph{nicht} kräftefrei. $\vect{L}\parallel\vect{\omega}$ nur auf Hauptachsen. Bei fester Achse gilt $L_{\mathrm{Achse}}=I_{\mathrm{Achse}}\omega$. Eulersche Gleichungen: $\tens{I}\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}$, alle Größen im körperfesten System.
+\end{merke}
+
+\section*{2. Schwerer Kreisel}
+
+\begin{wichtig}{D: gerahmte Formel auf Folie~77, Klammer an der Tafel, Bedingung ausdrücklich gesagt \zeit{0:28}. M: Randnotiz, Rahmen um die Bemerkung.}
+\textbf{Präzessionskreisfrequenz:} $\displaystyle\omega_P=\frac{M}{L}=\frac{M}{I\omega}$ für waagerechte Figurenachse, geneigt $\displaystyle\omega_P=\frac{M}{I\omega\sin\alpha}=\frac{mgr}{I\omega}$ ($\sin\alpha\neq0$).\\
+$M$ in $\mathrm{N\,m}$, $I$ in $\mathrm{kg\,m^2}$ um die \emph{Figurenachse}, $\omega,\omega_P$ in $\mathrm{s^{-1}}$, $r$ Abstand Massenmittelpunkt zu Aufhängepunkt. \textbf{Gültig} für symmetrischen Kreisel, festen Aufhängepunkt, $\omega_P\ll\omega$. Schnelleres Drehen $\Rightarrow$ langsamere Präzession.
+\end{wichtig}
+
+\section*{3. Stabilität freier Drehachsen ($\vect{M}=\vect{0}$, $I_a<I_b<I_c$)}
+
+\begin{wichtig}{D: Rahmen an der Tafel um die Definitionen.}
+$\displaystyle A=\frac{I_b-I_c}{I_a},\; B=\frac{I_a-I_c}{I_b},\; C=\frac{I_a-I_b}{I_c}$, alle $\le0$, dimensionslos. Damit $\dot\omega_a=A\omega_b\omega_c$, $\dot\omega_b=-B\omega_a\omega_c$, $\dot\omega_c=C\omega_a\omega_b$. Also $AB,BC,AC\ge0$.
+\end{wichtig}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Drehung nahe der Achse mit & Gleichung der Störung & Ergebnis \\
+  \midrule
+  $I_a$ (kleinstes) & $\ddot\omega_b+BC\,\omega_a^2\,\omega_b=0$ & Schwingung, $\sqrt{BC}\,\abs{\omega_a}$: \textbf{stabil} \\
+  $I_b$ (mittleres) & $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$ & $\lambda=\sqrt{AC}\,\abs{\omega_b}$, $\cosh$: \textbf{instabil} \\
+  $I_c$ (größtes) & $\ddot\omega_a+AB\,\omega_c^2\,\omega_a=0$ & Schwingung, $\sqrt{AB}\,\abs{\omega_c}$: \textbf{stabil} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+Stabil: kleinstes und größtes Trägheitsmoment. Instabil: das mittlere. Die Rechnung gilt für \emph{kleine} Störungen ($\omega_b\omega_c\approx0$, linearisiert). Ideal (ohne Reibung): $\vect{L}$ und Energie erhalten, der Körper schlägt typischerweise periodisch um und stellt sich \emph{nicht} auf die $a$-Achse ein. Mit Energieverlust bei erhaltenem $\vect{L}$: Ziel ist die Achse mit dem \emph{größten} $I$. $A$, $B$, $C$ sind Zahlen, keine Achsen.
+\end{merke}
+
+\section*{4. Kreisel unter Zwang und Erde}
+
+\textbf{Gefesselter Kreisel:} Achse $B$ fest an die drehende Plattform gebunden. Die Kreiselachse stellt sich zur Plattformachse ein, Endlage: $\vect{\omega}$, $\vect{L}$ und $B$-Achse komplanar. Idealisiert zeigt der Kreiselkompass zum geographischen Norden (technisch: Meridianrichtung, mit Dämpfung und Schwerkraftkopplung).
+
+\begin{wichtig}{D: ausdrückliche Aussage \zeit{1:10}, Transkript teilweise verstümmelt.}
+\textbf{Äquatorwulst:} Die Präzession der Erdachse setzt einen Äquatorwulst voraus. Bei einer idealen Kugel heben sich die Drehmomente auf, es gäbe keine Präzession.
+\end{wichtig}
+
+Platonisches Jahr $25\,850$ Jahre (Folie), $\omega_P/\omega\approx10^{-7}$. Sonne und Mond tragen bei (Mond etwa $2{,}2$-fach: $34{,}46''$ und $15{,}95''$ pro Jahr, Williams 1994). Nutation der Erdachse: Hauptanteil $18{,}6$ Jahre. Das Drehmoment ist über das Jahr nicht konstant ($M=0$ an den Äquinoktien).
+
+\section*{5. Elastizität}
+
+\begin{wichtig}{D: gerahmte Formel auf Folie~3, Hinweis zur senkrechten Kraft \zeit{1:19}. M: blauer Rahmen um $F/A$.}
+\textbf{Hookesches Gesetz:} $\displaystyle\frac FA=\sigma=E\,\varepsilon=E\,\frac{\Delta L}{L}$. $F$ \emph{senkrecht} zur Fläche $A$. $\sigma,E$ in $\mathrm{N/m^2}$, $\varepsilon$ dimensionslos. Gilt für einachsige Spannung im Proportionalitätsbereich.
+\end{wichtig}
+
+\begin{wichtig}{M: blauer Rahmen um die Gleichung, \enquote{Definitionen vervollständigen}. Vom Dozenten nicht hervorgehoben.}
+\textbf{Kompressibilität:} $\displaystyle\kappa=\frac1K=\frac{3}{E}(1-2\mu)$, $K=-\dfrac{\Delta p}{\Delta V/V}$, $\mu=-\dfrac{\Delta D/D}{\Delta L/L}$. $\kappa$ in $\mathrm{m^2/N}$. Isotrop, kleine Verformung, $-1<\mu<\tfrac12$.
+\end{wichtig}
+
+\begin{wichtig}{M: blaue Ellipse um den Abschnitt. D: Hinweis, dass die Kraft tangential angreift \zeit{1:23}.}
+\textbf{Scherung:} $\displaystyle\tau=\frac FA=G\,\alpha$, $F$ \emph{tangential} zur Fläche, $\alpha$ Scherwinkel in rad, $\tau,G$ in $\mathrm{N/m^2}$.
+\end{wichtig}
+
+Beziehungen (isotrop): $G=\dfrac{E}{2(1+\mu)}$, $K=\dfrac{E}{3(1-2\mu)}$. Proportionalitätsgrenze $\to$ Elastizitätsgrenze $\to$ Fließgrenze (danach plastisch). Federmodell: $k=EA/L$. Bei den üblichen Materialien $\mu>0$ (Querkontraktion), auxetische Materialien haben $\mu<0$.
+
+\section*{6. Typische Fehler}
+
+\begin{achtung}
+\begin{itemize}
+  \item Tafel: \enquote{$\vect{M}\parallel\vect{L}$} ist falsch, es gilt $\vect{M}=\vect{r}\times m\vect{g}\perp\vect{L}$. Links steht $\abs{\mathrm{d}\vect{L}/\mathrm{d}t}$, der Betrag $L$ bleibt konstant.
+  \item $I$ in $\omega_P=M/(I\omega)$ ist das Trägheitsmoment um die \emph{Figurenachse}. Die Form $M/(I\omega)$ gilt nur für waagerechte Achse.
+  \item Nutation (kein Drehmoment, um $\vect{L}$) nicht mit Präzession (Drehmoment, um die Vertikale) verwechseln.
+  \item Zugspannung: Kraft \emph{senkrecht}. Schubspannung: Kraft \emph{tangential}.
+  \item Mittlere Achse = mittleres Trägheitsmoment. Hookesches Gesetz nur im Proportionalitätsbereich.
+\end{itemize}
+\end{achtung}
+
+\section*{7. Wissensfragen}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.2cm}p{10.4cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Warum fällt das drehende Rad nicht? & $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t\perp\vect{L}$: $\vect{L}$ dreht seitlich weg, die Achse präzediert. \\
+  Wie ändert sich $\omega_P$ bei doppelter Drehzahl? & Sie halbiert sich ($\omega_P\propto1/\omega$). \\
+  Welche Achse ist instabil, warum? & Die mittlere: $\ddot\omega_a-AC\omega_b^2\omega_a=0$, Exponentialfunktion. \\
+  Was bedeutet \enquote{nahezu gleich $b$-Achse}? & $\omega_b$ groß, $\omega_a,\omega_c$ klein, Produkte vernachlässigt. \\
+  Wo steht der Kreiselkompass nach dem Einstellen? & Achse parallel zur Plattformachse (Erde: Nord, Meridian). \\
+  Warum präzediert die Erdachse? & Drehmoment von Sonne und Mond auf den geneigten Äquatorwulst. \\
+  Zugspannung gegen Schubspannung? & $\sigma=F_\perp/A$, $\tau=F_\parallel/A$. \\
+  Wie lautet $K$ in $E$ und $\mu$? & $K=E/\bigl(3(1-2\mu)\bigr)$, $\kappa=1/K$. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{wichtig}{D: ausdrückliche Aussagen in der Aufnahme \zeit{1:26} bis \zeit{1:27}.}
+\textbf{Klausur:} 120 Minuten, nicht 90. Es gibt immer \emph{genau eine} \enquote{Wir wissen was}-Aufgabe (auswendig Gelerntes), sie soll man \enquote{auf jeden Fall machen}. Die übrigen Aufgaben liegen auf dem Niveau der Übungsaufgaben.
+\end{wichtig}
+
+\begin{unsicher}
+Termin (5.~März 2027) und Zahl der Aufgaben sind \emph{nicht gesichert} (Transkript verstümmelt). Der Dozent nannte keine Themen ausdrücklich \enquote{prüfungsrelevant}.
+\end{unsicher}
+
+\end{document}
