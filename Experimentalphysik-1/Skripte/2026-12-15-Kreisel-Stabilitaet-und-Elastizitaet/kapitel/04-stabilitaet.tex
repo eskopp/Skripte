@@ -1,0 +1,160 @@
+\chapter{Stabilität freier Drehachsen}
+\label{chap:stabilitaet}
+
+Dieses Kapitel gehört zu Abschnitt (d) \enquote{Stabilität der freien Achsen} der Vorlesung. Die Frage lautet: Ein Körper rotiert drehmomentfrei um eine Achse. Man stört die Drehung ein wenig. Bleibt die Drehung nahe an der ursprünglichen Achse (stabil), oder entfernt sie sich davon (instabil)?
+
+\section{Das Video und Folie 84}
+
+Der Dozent zeigte ein Video, in dem ein Professor mit einer Hochgeschwindigkeitskamera die Rotation eines Quaders um seine drei Hauptachsen filmt \zeit{0:31}. Auf meinem Foto steht der Titel \enquote{Stabilität der Rotation eines momentenfreien Kreisels um die drei Hauptträgheitsachsen}, der Kanal ist \enquote{Technische Universität Berlin}. Die Untertitel des Videos waren im Hörsaal schlecht zu lesen \zeit{0:33}. Das Foto zeigt eine Person, es steht deshalb nicht im Skript.
+
+Beobachtet wurde Folgendes \zeit{0:33}:
+\begin{itemize}
+  \item Dreht man den Quader um die erste stabile Achse, bleibt die Drehung die ganze Zeit um diese Achse.
+  \item Dasselbe gilt für die dritte Achse.
+  \item Bei der Achse in der Mitte \enquote{wandert} der Quader: Die Drehachse bleibt nicht, wo sie war.
+\end{itemize}
+
+\foto{folie_instabile_achsen.jpg}{0.75}{folie84}{Folie~84: Instabile freie Achsen. Rotation um Achsen mit mittlerem Trägheitsmoment. Links der Quader mit der Drehung um die Achse~$b$ (\enquote{instabil}), rechts der Zustand, in den er übergeht (\enquote{stabil}).}{17:38}
+
+Das wollen wir mit den Eulerschen Gleichungen verstehen \zeit{0:34}.
+
+\section{Aufgabe und Eulersche Gleichungen für $\vect{M}=\vect{0}$}
+
+Der Dozent machte es sich einfach: Man stelle sich ins Weltall, wo es kaum Gravitation gibt, und lasse den Körper los. Dann ist er kräftefrei und drehmomentfrei, das äußere Drehmoment ist null \zeit{0:34}. Meine Mitschrift schreibt dazu \enquote{im All (gravitationslos)}.
+
+Die Hauptachsen seien so sortiert, dass $I_a\le I_b\le I_c$ gilt. An der Tafel stehen dann die Eulerschen Gleichungen im körperfesten Hauptachsensystem (in der Mitschrift als \enquote{speziell: $M=0$} markiert):
+\begin{align*}
+  I_a\,\dot\omega_a &= (I_b-I_c)\,\omega_b\,\omega_c,\\
+  I_b\,\dot\omega_b &= (I_c-I_a)\,\omega_c\,\omega_a,\\
+  I_c\,\dot\omega_c &= (I_a-I_b)\,\omega_a\,\omega_b.
+\end{align*}
+Beim Anschreiben unterliefen dem Dozenten einige Vorzeichen- und Indexfehler, die er selbst bemerkte (\enquote{irgendwas stimmt hier nicht}) und korrigierte \zeit{0:36}. Der Stand an der Tafel ist richtig, und die drei Gleichungen stimmen mit der Ergänzung in Kapitel~\ref{chap:rueckblick} überein.
+
+\section{Die Hilfsgrößen $A$, $B$, $C$}
+\label{sec:hilfsgroessen}
+
+Um die Gleichungen übersichtlich zu schreiben, führt der Dozent drei Abkürzungen ein (Abbildung~\ref{fig:hilfsgroessen}). Meine Mitschrift enthält dazu die Notiz, dass ich \enquote{das, was er da an die Seite geschrieben hat} und \enquote{$A$, $B$, $C$ = Hauptträgheitsachsen} nachtragen will. Das ist eine Verwechslung: $A$, $B$, $C$ sind \emph{keine} Achsen, sondern Zahlen, die sich aus Verhältnissen der Trägheitsmomente ergeben. Die Achsen heißen $a$, $b$, $c$.
+
+\foto{tafel_hilfsgroessen.jpg}{0.9}{hilfsgroessen}{Tafel mit den Abkürzungen $A$, $B$, $C$ im Rahmen (rechts). Links davon die Zeilen aus dem Rückblick.}{17:40}
+
+\begin{wichtig}{Dozent: Die Definitionen stehen an der Tafel in einem Rahmen (Foto, Abbildung~\ref{fig:hilfsgroessen}). Meine Mitschrift hat die Rahmen nicht übernommen (Notiz \enquote{Bild: Seite}), die Herkunft ist deshalb nur der Dozent.}
+\textbf{Abkürzungen für die Stabilitätsanalyse}
+\[
+  A:=\frac{I_b-I_c}{I_a}\le0,\qquad
+  B:=\frac{I_a-I_c}{I_b}\le0,\qquad
+  C:=\frac{I_a-I_b}{I_c}\le0.
+\]
+Dabei sind $I_a\le I_b\le I_c$ die Hauptträgheitsmomente. Die Eulerschen Gleichungen für $\vect{M}=\vect{0}$ lauten damit
+\[
+  \dot\omega_a=A\,\omega_b\,\omega_c,\qquad
+  \dot\omega_b=-B\,\omega_a\,\omega_c,\qquad
+  \dot\omega_c=C\,\omega_a\,\omega_b.
+\]
+Alle drei Größen sind kleiner oder gleich null. Daraus folgen $AC\ge0$, $BC\ge0$ und $AB\ge0$, und das entscheidet über stabil oder instabil.
+\end{wichtig}
+
+\section{Fall 1: Drehung nahe der $a$-Achse (kleinstes Trägheitsmoment)}
+\label{sec:fall1}
+
+Der Körper dreht nahezu um die $a$-Achse, $\vect{\omega}\approx(\omega_a,0,0)$ \zeit{0:37}. Dann sind $\omega_b$ und $\omega_c$ klein, ihr Produkt ist noch viel kleiner, und es gilt
+\[
+  \dot\omega_a=A\,\omega_b\,\omega_c\approx0\quad\Rightarrow\quad\omega_a\approx\text{const.}
+\]
+Das ist, was der Dozent meint mit \enquote{$\omega_a$ ist konstant} \zeit{0:40}. Nun leitet man die zweite Gleichung noch einmal ab und setzt die dritte ein:
+\[
+  \ddot\omega_b=-B\,\omega_a\,\dot\omega_c=-B\,C\,\omega_a^{2}\,\omega_b
+  \qquad\Longleftrightarrow\qquad
+  \ddot\omega_b+B\,C\,\omega_a^{2}\,\omega_b=0.
+\]
+Wegen $BC\ge0$ ist das die Gleichung einer harmonischen Schwingung \zeit{0:41}. Ihre Lösung ist
+\[
+  \omega_b(t)=\alpha\,\sin\!\bigl(\sqrt{BC}\;\omega_a\,t\bigr),
+\]
+also schwankt $\omega_b$ zwischen $+\alpha$ und $-\alpha$, und für $\omega_c$ gilt entsprechend dasselbe \zeit{0:42}. Das ist \textbf{stabiles Verhalten}: Die Störung bleibt beschränkt \zeit{0:43}.
+
+\foto{tafel_fall1.jpg}{0.98}{fall1}{Tafel zu Fall~1: $\omega_a$ bleibt konstant, $\omega_b$ führt eine harmonische Schwingung aus, $\omega_b(t)=\alpha\sin(\sqrt{BC}\,\omega_a t)$, \enquote{entsprechendes Ergebnis für $\omega_c$}, \enquote{stabiles Verhalten}. Der Anfang der ersten Zeile ist am Bildrand abgeschnitten.}{17:51}
+
+Das ist die Stelle, an der meine Mitschrift \enquote{hier fehlt was Großes} anmerkt: die Lösung der harmonischen Schwingung und die Aussage \enquote{stabil}.
+
+\begin{ergaenzung}
+Die Lösung $\omega_b(t)=\alpha\sin(\sqrt{BC}\,\omega_at)$ gilt für den Anfangswert $\omega_b(0)=0$. Allgemein steht in der Lösung eine Phase, $\alpha\sin(\sqrt{BC}\,\omega_at+\varphi)$. Die Kreisfrequenz $\sqrt{BC}\,\omega_a$ ändert sich dadurch nicht. Die Schwingungsdauer ist $2\pi/(\sqrt{BC}\,\omega_a)$.
+\end{ergaenzung}
+
+\section{Fall 2: Drehung nahe der $b$-Achse (mittleres Trägheitsmoment)}
+\label{sec:fall2}
+
+Jetzt dreht der Körper nahezu um die $b$-Achse \zeit{0:44}. Es sind $\omega_a,\omega_c\approx0$, und $\omega_b$ ist konstant, denn $\dot\omega_b=-B\omega_a\omega_c\approx0$ \zeit{0:45}. Man leitet die erste Gleichung ab:
+\[
+  \ddot\omega_a=A\,\omega_b\,\dot\omega_c=A\,C\,\omega_b^{2}\,\omega_a
+  \qquad\Longleftrightarrow\qquad
+  \ddot\omega_a-A\,C\,\omega_b^{2}\,\omega_a=0.
+\]
+Der Dozent betonte den Unterschied zum ersten Fall: \enquote{Hier kommt ein Minus, vorhin stand ein Plus} \zeit{0:46}. Wegen $AC\ge0$ ist die Lösung jetzt keine Schwingung, sondern eine Exponentialfunktion:
+\[
+  \omega_a=\alpha\,\exp\!\bigl(\sqrt{AC}\;\omega_b\,t\bigr).
+\]
+Die Störung wächst also \emph{exponentiell}. Die Drehung um die $b$-Achse stellt sich rasch auf eine Drehung um die $a$-Achse ein \zeit{0:47}.
+
+\foto{tafel_fall2.jpg}{0.98}{fall2}{Tafel zu Fall~2: \enquote{$\omega$ nahezu gleich $b$-Achse (mittleres $I$)}, $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$ mit \enquote{$\geq0$} unter $AC\,\omega_b^2$, $\omega_a=\alpha\exp(\sqrt{AC}\,\omega_b\,t)$, \enquote{d.\,h. rasche Einstellung einer Drehung um $a$-Achse}.}{17:49}
+
+Ein Körper, der anfangs ganz um die Achse mittleren Trägheitsmoments gedreht wird, neigt also dazu, in die Achse des kleinsten Trägheitsmoments überzugehen. Die $b$-Achse ist \textbf{keine stabile Achse} \zeit{0:47}. Das ist die Antwort auf meine Notiz \enquote{auch keine Ahnung, bitte Tafelbild einfügen}.
+
+\begin{ergaenzung}
+Die vollständige Lösung ist $\omega_a(t)=\alpha_1\,e^{\lambda t}+\alpha_2\,e^{-\lambda t}$ mit $\lambda=\sqrt{AC}\,\omega_b$. Der Term mit $e^{+\lambda t}$ wächst und bestimmt nach kurzer Zeit das Verhalten. Die Näherung gilt nur, solange $\omega_a$ und $\omega_c$ klein bleiben. Sobald sie wachsen, ist die Linearisierung nicht mehr erlaubt, und der Körper \enquote{kippt} in eine Bewegung, die man mit den vollständigen Eulerschen Gleichungen rechnen muss.
+\end{ergaenzung}
+
+\section{Fall 3: Drehung nahe der $c$-Achse (größtes Trägheitsmoment)}
+
+Der Dozent sagte, für die Achse des größten Trägheitsmoments rechne man ganz entsprechend wie im ersten Fall \zeit{0:48}, und das Ergebnis sei stabil. Die Rechnung stand nicht an der Tafel.
+
+\begin{ergaenzung}
+Für $\vect{\omega}\approx(0,0,\omega_c)$ ist $\omega_c\approx\text{const}$, denn $\dot\omega_c=C\omega_a\omega_b\approx0$. Dann folgt
+\[
+  \ddot\omega_a=A\,\omega_c\,\dot\omega_b=-A\,B\,\omega_c^{2}\,\omega_a
+  \qquad\Longleftrightarrow\qquad
+  \ddot\omega_a+A\,B\,\omega_c^{2}\,\omega_a=0.
+\]
+Wegen $AB\ge0$ ist das eine harmonische Schwingung. Die Drehung um die $c$-Achse ist also stabil, mit der Kreisfrequenz $\sqrt{AB}\,\omega_c$.
+\end{ergaenzung}
+
+\section{Was heißt \enquote{nahezu gleich}?}
+\label{sec:nahezu}
+
+Meine Mitschrift hat bei \enquote{nahezu gleich $b$-Achse} das Wort eingekreist und eine Frage dazugeschrieben. Die Handschrift ist schwer zu lesen. Ich lese die Frage als: \enquote{Was bedeutet hier \enquote{nahezu gleich}?}
+
+Gemeint ist: Die Winkelgeschwindigkeit $\vect{\omega}$ zeigt fast in Richtung der betrachteten Achse. Der Anteil entlang dieser Achse ist groß, die Anteile entlang der beiden anderen Achsen sind \emph{klein} gegen ihn. Im ersten Fall ist $\abs{\omega_b},\abs{\omega_c}\ll\abs{\omega_a}$. Das nennt man eine \textbf{kleine Störung}. Der Dozent schreibt dafür \enquote{$\omega_b,\omega_c\approx0$}.
+
+Weil die Störungen klein sind, darf man Produkte aus zwei Störungen weglassen ($\omega_b\omega_c\approx0$). Die Gleichungen werden dadurch \emph{linear} und lassen sich lösen. Die Frage, ob die Drehung stabil ist, bedeutet dann: Bleiben diese kleinen Störungen klein (Fall~1 und~3), oder wachsen sie (Fall~2)?
+
+\begin{unsicher}
+Ich habe die Notiz am Rand nur teilweise lesen können. Mein Lesevorschlag (\enquote{Was bedeutet nahezu gleich?}) ist eine Deutung. Wenn die Notiz etwas anderes meint, steht die Antwort darauf nicht in diesem Abschnitt.
+\end{unsicher}
+
+\section{Ergebnis}
+
+\begin{empfehlung}
+Merken, welche Achse stabil ist, geht am besten über das Trägheitsmoment der Achse:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Drehung um die Achse mit & Verhalten & Folge einer kleinen Störung\\
+  \midrule
+  kleinstem Trägheitsmoment $I_a$ & stabil & Schwingung um die Achse\\
+  mittlerem Trägheitsmoment $I_b$ & \textbf{instabil} & exponentielles Wegkippen\\
+  größtem Trägheitsmoment $I_c$ & stabil & Schwingung um die Achse\\
+  \bottomrule
+\end{tabular}
+\end{center}
+Der Dozent nannte dieses Ergebnis in der Vorlesung nicht ausdrücklich eine Prüfungsfrage. Die Herleitung mit den Eulerschen Gleichungen steht an der Tafel, das Ergebnis ist die zentrale Aussage dieses Kapitels.
+\end{empfehlung}
+
+\begin{ergaenzung}
+\textbf{Zahlen zur Kontrolle.} Ich habe die Eulerschen Gleichungen für $M=0$ numerisch integriert, mit $I_a=1$, $I_b=2$, $I_c=3$ (in beliebigen Einheiten). Daraus ergeben sich $A=B=-1$ und $C=-1/3$.
+\begin{itemize}
+  \item Fall~1 mit $\omega_a=10\,\mathrm{s^{-1}}$ und $\omega_b(0)=10^{-3}\,\mathrm{s^{-1}}$: Die gemessene Kreisfrequenz von $\omega_b$ ist $5{,}7735\,\mathrm{s^{-1}}$, die Formel $\sqrt{BC}\,\omega_a$ gibt $5{,}7735\,\mathrm{s^{-1}}$.
+  \item Fall~2 mit $\omega_b=10\,\mathrm{s^{-1}}$ und $\omega_a(0)=10^{-6}\,\mathrm{s^{-1}}$: Nach $1\,\mathrm{s}$ ist $\omega_a$ um den Faktor $160{,}83$ gewachsen. Die Formel $\cosh(\sqrt{AC}\,\omega_b\,t)$ gibt ebenfalls $160{,}83$.
+  \item Fall~3: Die Störungen bleiben auf $10^{-3}\,\mathrm{s^{-1}}$ beschränkt.
+  \item Drehimpuls und Rotationsenergie sind in der Rechnung auf 14 Stellen konstant.
+\end{itemize}
+In der Literatur heißt die Aussage über die instabile mittlere Achse auch \emph{intermediate axis theorem} oder Dschanibekow-Effekt.
+\end{ergaenzung}

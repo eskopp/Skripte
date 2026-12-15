@@ -1,0 +1,86 @@
+\chapter{Rückblick und Überblick}
+\label{chap:rueckblick}
+
+\section{Der Rückblick zu Beginn}
+
+Die Vorlesung begann mit einer Zusammenfassung der letzten Stunde. Der Dozent schrieb vier Stichpunkte an die Tafel (Abbildung~\ref{fig:uebersicht}) und sprach sie durch \zeit{0:00}:
+
+\foto{tafel_uebersicht.jpg}{0.95}{uebersicht}{Tafel zu Beginn: Trägheitstensor, Trägheitsellipsoid, Eulersche Gleichungen und die Nutationsbewegung des drehmomentfreien symmetrischen Kreisels.}{17:05}
+
+\begin{itemize}
+  \item \textbf{Trägheitstensor $\tens{I}$.} Er verknüpft Drehimpuls und Winkelgeschwindigkeit: $\vect{L}=\tens{I}\,\vect{\omega}$. Die doppelte Unterstreichung zeigt an, dass es sich um einen Tensor handelt, also um eine Matrix \zeit{0:00}. Die Rotationsenergie ist $W_{\mathrm{rot}}=\tfrac12\,\vect{\omega}^{T}\tens{I}\,\vect{\omega}$.
+  \item \textbf{Folge des Tensorcharakters.} Die Gleichung sieht aus wie bei der Drehung um eine feste Achse. Weil $\tens{I}$ aber ein Tensor ist, zeigen $\vect{L}$ und $\vect{\omega}$ im Allgemeinen \emph{nicht} mehr in dieselbe Richtung \zeit{0:01}.
+  \item \textbf{Trägheitsellipsoid.} Es ist die Fläche $1=\vect{\rho}^{T}\tens{I}\,\vect{\rho}$. Entlang einer Richtung $\vect{\rho}$ liest man an der Spitze des Vektors den Wert $1/\sqrt{I}$ für das Trägheitsmoment in dieser Richtung ab \zeit{0:02}.
+  \item \textbf{Eulersche Gleichungen.} $\tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}$. Der Dozent sagte, sie seien \enquote{vom Himmel gefallen}, weil er sie nicht bewiesen habe \zeit{0:03}.
+\end{itemize}
+
+Die Eulerschen Gleichungen \enquote{brauchen wir und werden wir heute brauchen}, um die Dynamik des Kreisels zu durchleuchten \zeit{0:02}. Ihr Vorteil ist, dass sie im körperfesten Bezugssystem gelten. Dort ist der Trägheitstensor eine Matrix mit zeitlich konstanten Einträgen, und im besten Fall ist dieses System das Hauptachsensystem, in dem $\tens{I}$ nur Einträge auf der Diagonale hat \zeit{0:03}.
+
+\begin{empfehlung}
+Die Eulerschen Gleichungen sind der Werkzeugkasten für den Rest der Vorlesung. Der Dozent hat sie nicht ausdrücklich als wichtig oder prüfungsrelevant bezeichnet, nur als etwas, das \enquote{wir heute brauchen}. Deshalb steht dieser Kasten in Blau.
+\[
+  \tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}.
+\]
+Die linke Seite steht im körperfesten System~$K$, das äußere Drehmoment~$\vect{M}$ im Laborsystem~$L$ (Klammern \enquote{in K} und \enquote{in L} an der Tafel). Die Gleichung ist deshalb noch keine Gleichung in einem einzigen System, \enquote{aber das Beste, was wir machen können} \zeit{0:04}.
+\end{empfehlung}
+
+\begin{ergaenzung}
+Im Hauptachsensystem lauten die Eulerschen Gleichungen in Komponenten
+\begin{align*}
+  I_a\dot\omega_a &= (I_b-I_c)\,\omega_b\omega_c + M_a,\\
+  I_b\dot\omega_b &= (I_c-I_a)\,\omega_c\omega_a + M_b,\\
+  I_c\dot\omega_c &= (I_a-I_b)\,\omega_a\omega_b + M_c.
+\end{align*}
+Das ist die Form, die der Dozent in Kapitel~\ref{chap:stabilitaet} für $\vect{M}=\vect{0}$ benutzt (Tafel, Abbildung~\ref{fig:hilfsgroessen}). Sie folgt aus $\vect{\omega}\times\vect{L}$ mit $\vect{L}=(I_a\omega_a,I_b\omega_b,I_c\omega_c)$.
+\end{ergaenzung}
+
+\section{Ablauf der Vorlesung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lp{9.3cm}l@{}}
+  \toprule
+  Aufnahme & Thema & Kapitel \\
+  \midrule
+  \zeit{0:00} & Rückblick: Tensor, Ellipsoid, Eulersche Gleichungen & \ref{chap:rueckblick} \\
+  \zeit{0:05} & Versuche zum drehmomentfreien Kreisel, Sichtbarmachen der momentanen Drehachse & \ref{chap:versuche} \\
+  \zeit{0:11} & Schwerer Kreisel, Fahrradrad, Kinderkreisel, kardanischer Kreisel & \ref{chap:schwerer} \\
+  \zeit{0:20} & Herleitung der Präzessionsfrequenz (Folien 76 bis 78) & \ref{chap:schwerer} \\
+  \zeit{0:30} & Stabilität freier Achsen, Video, Eulersche Gleichungen (Folie 84) & \ref{chap:stabilitaet} \\
+  \zeit{0:48} & Kardanisch aufgehängter Kreisel, Kreisel unter Zwang (Folien 85 und 86) & \ref{chap:zwang} \\
+  \zeit{1:02} & Kreiselkompass (Folie 87) & \ref{chap:zwang} \\
+  \zeit{1:07} & Die Erde als symmetrischer Kreisel (bis Folie 91) & \ref{chap:erde} \\
+  \zeit{1:13} & Kapitel 6: Festkörper, Hookesches Gesetz, Querkontraktion, Kompression, Scherung & \ref{chap:festkoerper} \\
+  \zeit{1:25} & Klausur, Wackelstein & \ref{chap:klausur} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Folien 72 bis 75 der Rotation um freie Achsen (Nutation, Rastpolkegel) standen schon im Skript zur Vorlesung vom 9.~Dezember. Der Dozent knüpfte hier an sie an.
+
+\section{Meine Arbeitsnotizen und wo sie erledigt sind}
+\label{sec:arbeitsnotizen}
+
+Meine Mitschrift enthält blaue Randnotizen, die Aufgaben für dieses Skript sind. Sie zählen nicht als Hervorhebung. Die Tabelle zeigt, wo jede Notiz abgearbeitet ist.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{6.4cm}p{6.6cm}@{}}
+  \toprule
+  Notiz in der Mitschrift & Erledigt in \\
+  \midrule
+  \enquote{2.~Exp: Das Bild + Video} (Sichtbarmachen der Drehachse) & Abschnitt~\ref{sec:drehachse}, Abbildung~\ref{fig:sichtbar}. Das Video liegt nur lokal vor, im Repository sind keine Aufnahmen. \\
+  \enquote{3.~Exp: Schwebender Kreisel ?} & Abschnitt~\ref{sec:magnet}. \\
+  \enquote{Hier fehlt was Großes, bitte aus Bild ergänzen} (Fall 1) & Abschnitt~\ref{sec:fall1} mit Tafelfoto, Abbildung~\ref{fig:fall1}. \\
+  \enquote{Bild: Seite, das was er da an die Seite geschrieben hat, bzw. A, B, C = Hauptträgheitsachsen} & Abschnitt~\ref{sec:hilfsgroessen}, Abbildung~\ref{fig:hilfsgroessen}. $A$, $B$, $C$ sind Abkürzungen für Verhältnisse von Trägheitsmomenten und keine Achsen. \\
+  \enquote{Was ist das hier in \,\enquote{nahezu gleich}?} (Fall 2, \enquote{nahezu gleich} eingekreist; die Handschrift ist schwer zu lesen) & Abschnitt~\ref{sec:nahezu}. \\
+  \enquote{Auch keine Ahnung, bitte Tafelbild einfügen} (Ende von Fall 2) & Abbildung~\ref{fig:fall2}, Abschnitt~\ref{sec:fall2}. \\
+  \enquote{Aufsicht: ich kann nicht malen, deswegen auch hier nur das Tafelbild} und \enquote{Seitenansicht: bitte nimm das Tafelbild, auch Skizze von Tafel $\vect{\omega}$, $\vect{L}$ und B-Achse sind komplanar} & Abschnitt~\ref{sec:zwang}, Abbildung~\ref{fig:aufsicht}. \\
+  \enquote{Bitte Definitionen vervollständigen} (Querkontraktion, Kasten mit $\kappa=1/K=\frac3E(1-2\mu)$) & Abschnitt~\ref{sec:definitionen}. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Randnotizen \enquote{Folie 85 kurz behandelt} und \enquote{Folie 86 nur kurz behandelt} sind Hinweise auf den Umfang und keine Aufgaben. Der Vermerk \enquote{neue Präsentation} bei Folie~3 der Festkörper bedeutet, dass die Folien zu Kapitel~6 neu nummeriert sind (Folie~1 ist die erste Folie von Kapitel~6).

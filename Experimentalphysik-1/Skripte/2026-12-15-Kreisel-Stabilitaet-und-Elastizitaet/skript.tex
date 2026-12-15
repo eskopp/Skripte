@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Vektoren, Tensoren, Ableitungen
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 17:00 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Marke, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[5]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Eigene Aufnahme in der Vorlesung, #5 Uhr.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres, Hervorhebung
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{empfehlung}{colback=blue!5, colframe=blue!50!black, title=Merke (eigene Empfehlung), fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Experimentalphysik 1\\[0.4em]\Large Skript zur Vorlesung vom 15.~Dezember 2026\\[0.2em]Kreiselbewegung, Stabilität freier Drehachsen und Elastizität}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Experimentalphysik 1\\
+    Vorlesung vom: & 15.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 15.~Dezember 2026 nach. Sie schloss die Rotation starrer Körper ab und begann das Kapitel über Festkörper. Behandelt wurden der drehmomentfreie und der schwere symmetrische Kreisel mit der Präzessionsfrequenz, die Stabilität freier Drehachsen aus den Eulerschen Gleichungen, der kardanisch aufgehängte Kreisel, der Kreisel unter Zwang mit dem Kreiselkompass, die Erde als symmetrischer Kreisel und zuletzt das Hookesche Gesetz mit Querkontraktion, Kompression und Scherung. Das Skript folgt dem Gang der Vorlesung, ergänzt die Tafelrechnungen Zeile für Zeile und rechnet alle Formeln nach. Wo die Tafel oder die Aufnahme unklar ist, steht das im Text.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+Die Vorlesung \enquote{Experimentalphysik 1} hält Prof. Dr. Jörg Kröger. Wo im Skript \enquote{der Dozent} steht, ist er gemeint.
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von mehreren Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen: Standardwissen der Mechanik, Herleitungen und eigene Rechnungen. Sie standen nicht in der Vorlesung. Alle Formeln und Zahlen sind nachgerechnet, Zahlenwerte aus der Literatur sind als solche gekennzeichnet.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Aussagen, die ich nicht belegen kann, oder Stellen, an denen die Aufnahme nicht zu verstehen war.
+  \item \textbf{Blaue Kästen} enthalten Merksätze und eigene Lernempfehlungen. Rote Kästen warnen vor typischen Fehlern.
+\end{itemize}
+
+\textbf{Violette Kästen} mit dem Titel \enquote{Besonders wichtig} enthalten Inhalte, die der Dozent oder meine Mitschrift ausdrücklich hervorgehoben haben. Unter jedem Kasten steht, \emph{von wem} die Hervorhebung stammt. Es gibt zwei Herkünfte:
+\begin{itemize}
+  \item \textbf{Dozent:} ein Rahmen an der Tafel oder auf der Folie oder eine ausdrückliche Aussage in der Aufnahme.
+  \item \textbf{Eigene Mitschrift:} Rahmen, Markierung oder Randnotiz in meiner handschriftlichen Mitschrift. Das ist meine eigene Gewichtung und keine Aussage des Dozenten.
+\end{itemize}
+Eigene Lernempfehlungen stehen \emph{nicht} in einem violetten Kasten, sondern in einem blauen Merkkasten mit dem Vermerk \enquote{eigene Empfehlung}. Eine Übersicht aller Hervorhebungen steht in Kapitel~\ref{chap:uebersicht}.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 17:00 Uhr. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn, also 18:12 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme. Zwischen 0:52 und 0:56 ist die Aufnahme lückenhaft, der Dozent machte Platz an der Tafel.
+
+\textbf{Abweichungen von den Folien und der Tafel.} Einzelne Aussagen an der Tafel sind nicht korrekt (Abschnitt~\ref{sec:fehlerliste}). Das Skript korrigiert nichts stillschweigend: Es zeigt zuerst, was an der Tafel stand, und danach die richtige Aussage.
+
+\textbf{Schreibweise.} Vektoren stehen fett ($\vect{L}$, $\vect{\omega}$), der Trägheitstensor als fetter Großbuchstabe ($\tens{I}$). Die Hauptachsen heißen $a$, $b$, $c$, die zugehörigen Trägheitsmomente $I_a\le I_b\le I_c$. Die Winkelgeschwindigkeit der Eigenrotation heißt $\omega$, die der Präzession $\omega_P$.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Fotos, Mitschrift und Aufnahme. Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme und die automatisch erzeugte Zusammenfassung. Das Transkript verwechselt oft Fachwörter (zum Beispiel \enquote{Rezession} statt Präzession). Zahlen und Formeln habe ich nur übernommen, wenn sie mit den Fotos der Tafel oder einer eigenen Rechnung übereinstimmen. Die Zusammenfassung zählt nicht als Hervorhebung.
+
+\input{kapitel/01-rueckblick}
+\input{kapitel/02-kreisel-versuche}
+\input{kapitel/03-schwerer-kreisel}
+\input{kapitel/04-stabilitaet}
+\input{kapitel/05-kardanisch-zwang}
+\input{kapitel/06-erde}
+\input{kapitel/07-festkoerper}
+\input{kapitel/08-klausur}
+\input{kapitel/09-uebungen}
+\input{kapitel/10-uebersicht}
+\input{kapitel/11-anhang}
+
+\end{document}
