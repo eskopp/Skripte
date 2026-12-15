@@ -1,0 +1,185 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\kJmol}{\,\mathrm{kJ\,mol^{-1}}}
+\newcommand{\eV}{\,\mathrm{eV}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\wz}{\,\mathrm{cm^{-1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\title{Grundlagen der Chemie\\[0.2em]\large Lernzettel zur Vorlesung vom 27.~November 2026\\[0.1em]Bohrsches Atommodell, Strahlung, Spektroskopie und Welle-Teilchen-Dualismus}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 27.~November 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) oder in meiner Mitschrift (\textbf{M}) hervorgehoben. Blau: Merksätze. Rot: Fehler. Orange: nicht gesichert. Der Dozent hat in dieser Vorlesung nichts ausdrücklich als prüfungsrelevant bezeichnet. Herleitungen, Rechnungen und Aufgaben stehen im Lernskript und in der Langfassung zur Vorlesung vom 27.~November 2026.
+
+\section*{1. Das Bohrsche Modell (Wasserstoff, $Z=1$)}
+
+\textbf{Postulat:} Auf den erlaubten Bahnen ($n=1,2,3,\dots$) strahlt das Elektron \emph{nicht} (klassisch müsste es als beschleunigte Ladung in den Kern stürzen). Das Modell ist ein Rechenmodell, die vollständige Erklärung liefert die Quantenmechanik. Es gilt nur für Atome mit einem Elektron, für wasserstoffartige Ionen mit $Z$: $r_n\propto n^2/Z$, $v_n\propto Z/n$, $E_n=-Z^2\cdot13{,}6\eV/n^2$.
+
+\begin{wichtig}{D: Rahmen an der Tafel, kein rotes Kreuz; \zeit{0:05} \enquote{die wichtige Gleichung für die Geschwindigkeit}. M: gelb markiert.}
+$\displaystyle v_n=\frac1n\cdot\frac{e^2}{2h\varepsilon_0}\approx\frac1n\cdot2{,}18\cdot10^{6}\,\mathrm{m\,s^{-1}}$ \quad ($n$ Quantenzahl, $e$ Elementarladung, $h$ Plancksches Wirkungsquantum, $\varepsilon_0$ elektrische Feldkonstante).
+\end{wichtig}
+
+\begin{wichtig}{D: Rahmen an der Tafel, kein rotes Kreuz; \zeit{0:15} \enquote{was entscheidend ist, ist 1 durch $n^2$}. M: gelb markiert.}
+$\displaystyle E_n=-\frac{m e^4}{8\varepsilon_0^2h^2}\cdot\frac1{n^2}$ \quad ($m$ Elektronenmasse). Je höher $n$, desto schwächer ist das Elektron gebunden. $E\to0$ für $n\to\infty$ (Seriengrenze, danach Kontinuum).
+\end{wichtig}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}cccc@{}}
+  \toprule
+  $n$ & $r_n$ in $\mathrm{nm}$ & $v_n$ in $\mathrm{km/s}$ & $E_n$ in $\mathrm{eV}$ \\
+  \midrule
+  1 & 0,053 & 2188 & $-13{,}61$ \\
+  2 & 0,212 & 1094 & $-3{,}40$ \\
+  3 & 0,476 & 729 & $-1{,}51$ \\
+  4 & 0,847 & 547 & $-0{,}85$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+$r_n\propto n^2$, $v_n\propto1/n$, $E_n\propto-1/n^2$. Die Bahnen rücken räumlich auseinander, die Energieniveaus energetisch zusammen. $E_1=-13{,}6\eV=-1313\kJmol$, die Ionisierungsenergie ist $+13{,}6\eV$. Im Modell gilt $m\,v\,r=n\hbar$, in der Quantenmechanik ist der Bahndrehimpuls $\sqrt{l(l+1)}\,\hbar$ mit $l\le n-1$ (Grundzustand: null).
+\end{merke}
+
+\section*{2. Strahlung und Lichtquanten}
+
+\begin{wichtig}{D: Rahmen und rotes Kreuz an der Tafel; \zeit{0:48} \enquote{Diese Gleichung merken Sie sich bitte}. M: gelb markiert.}
+$c=\lambda\cdot\nu$ \quad ($c$ Lichtgeschwindigkeit im Vakuum in $\mathrm{m\,s^{-1}}$, $\lambda$ Wellenlänge in $\mathrm m$, $\nu$ Frequenz in $\mathrm{Hz}=\mathrm{s^{-1}}$).
+\end{wichtig}
+
+\begin{wichtig}{D: Zitat mit rotem Kreuz, Gleichung mit Rahmen und rotem Kreuz; \zeit{0:51} \enquote{auch das sollte man natürlich wissen}. M: \enquote{Max Planck (1900)} gelb mit Kreuz und Randvermerk \enquote{Wichtig}, Gleichung gelb.}
+$E=h\cdot\nu$, \quad $h=6{,}626\cdot10^{-34}\,\mathrm{J\,s}$. Ein System sendet Strahlung in kleinsten Paketen (Lichtquanten, Photonen) aus. Mit $\nu=c/\lambda$: $E=hc/\lambda$.
+\end{wichtig}
+
+\begin{wichtig}{D: Rahmen und rotes Kreuz an der Tafel, in der Aufnahme ohne eigene Betonung \zeit{0:42}. M: gelb markiert.}
+$E=m\cdot c^2$: Energie und Masse sind gleichwertig. Genau: $E_0=m_0c^2$ ist die Ruheenergie, allgemein $E=\gamma m_0c^2$.
+\end{wichtig}
+
+\section*{3. Spektren und Anregung}
+
+Ein Elektron fällt von einer höheren auf eine tiefere Bahn und gibt die Energiedifferenz als Licht ab (feste Farbe, Linienspektrum). Übergänge auf dieselbe untere Bahn bilden eine Serie.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrr@{}}
+  \toprule
+  Serie & untere Bahn $n_\mathrm u$ & erste Linie & Seriengrenze \\
+  \midrule
+  Lyman & 1 & $121{,}6\nm$ (UV) & $91{,}2\nm$ \\
+  Balmer & 2 & $656{,}5\nm$ (rot) & $364{,}7\nm$ \\
+  Paschen & 3 & $1876\nm$ (IR) & $821\nm$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+\textbf{Eigene Empfehlung} (nicht vom Dozenten hervorgehoben): Rydberg-Formel $\tilde\nu=R_\mathrm H\left(\dfrac1{n_\mathrm u^2}-\dfrac1{n_\mathrm o^2}\right)$, $R_\mathrm H=109\,678\wz$, $n_\mathrm o>n_\mathrm u$. Gilt für Wasserstoff, für Ionen mit $Z^2$ multiplizieren. Wellenzahl $\tilde\nu=1/\lambda$ in $\wz$, $E=hc\tilde\nu$.
+\end{merke}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Anregung (typisch, kein universelles Gesetz) & Energie laut Vorlesung & Strahlung \\
+  \midrule
+  Translation & $0$ bis $12\kJmol$ & keine genannt \\
+  Rotation & bis etwa $4\kJmol$ & Mikrowellen \\
+  Schwingung & bis etwas über $100\kJmol$ & Infrarot \\
+  Elektronisch & bis über $1200\kJmol$ & UV, sichtbar \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+IR misst die Absorption, Raman gestreutes Licht (Polarisierbarkeit, Laser). Ionisation: das Elektron wird ganz entfernt.
+
+\begin{wichtig}{D: ausdrückliche Aussage \zeit{1:05}, \enquote{Das ist schon wichtig}. Nicht an der Tafel, nicht in meiner Mitschrift.}
+\textbf{Sonnenschutz:} UV-Strahlung kann Bindungen zerstören, ein Sonnenbrand ist ein Strahlenschaden. Der Mittagssonne nur mit passendem Schutz aussetzen.
+\end{wichtig}
+
+\section*{4. Welle-Teilchen-Dualismus}
+
+\begin{wichtig}{D: Schlusssatz mit Ausrufezeichen an der Tafel; \zeit{1:19} \enquote{so fundamental, dass man das einfach wissen muss}. M: \enquote{Welle Teilchen Dualismus} mit Kreuz, unterstrichen.}
+Jedes bewegte Objekt kann als Welle beschrieben werden: $\displaystyle\lambda=\frac hp$, für $v\ll c$ gilt $p=m\cdot v$. Je größer der Impuls, desto kleiner die Wellenlänge.
+\end{wichtig}
+
+\begin{wichtig}{D: \zeit{1:09}, sinngemäß \enquote{gehört zur Allgemeinbildung}. Nicht an der Tafel, nicht in meiner Mitschrift. Noch nicht eingeführt.}
+\textbf{Heisenbergsche Unschärferelation:} Ihre Bedeutung für das Weltbild soll man kennen. Die Behandlung folgt in der nächsten Stunde.
+\end{wichtig}
+
+\begin{merke}
+Bohrsche Bedingung als stehende Welle: $n\lambda=2\pi r_n$ führt mit $\lambda=h/(mv)$ auf $m\,v\,r_n=nh/2\pi$. Für Licht gilt $E=pc$ (die Tafelherleitung mit $E=mc^2$ für ein Photon ist eine Abkürzung), $\lambda=h/p$ für Teilchen mit Masse ist de Broglies Hypothese (1924).
+\end{merke}
+
+\section*{5. Typische Fehler und Wissensfragen}
+
+\begin{achtung}
+\begin{itemize}
+  \item Das Bohrsche Modell gilt \emph{nicht} für Mehrelektronenatome und ist kein Beweis der Quantenmechanik.
+  \item Bahnen rücken mit $n^2$ auseinander, Energien rücken mit $1/n^2$ zusammen. Die Ionisierungsenergie ist positiv, $E_1$ negativ.
+  \item $p=mv$ nur für $v\ll c$. $E=hc/\lambda$ braucht $\lambda$ in Metern.
+  \item Zentrifugalkraft ist die Scheinkraft, im Modell wirkt die Zentripetalkraft.
+\end{itemize}
+\end{achtung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.4cm}p{10.2cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Welches Postulat braucht Bohr? & Auf erlaubten Bahnen strahlt das Elektron nicht. \\
+  Wie hängen $r_n$, $v_n$, $E_n$ von $n$ ab? & $n^2$, $1/n$, $-1/n^2$. \\
+  Was ist eine Serie? & Übergänge auf dieselbe untere Bahn (Lyman 1, Balmer 2, Paschen 3). \\
+  Energie von Licht der Wellenlänge $\lambda$? & $\nu=c/\lambda$, $E=h\nu=hc/\lambda$. \\
+  Welche Anregung gehört zu Infrarot? & Schwingung (Rotation: Mikrowellen, elektronisch: UV und sichtbar). \\
+  Was besagt der Dualismus? & Bewegtes Objekt ist als Welle beschreibbar, $\lambda=h/p$. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
