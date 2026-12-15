@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{../../Skripte/2026-12-15-Kreisel-Stabilitaet-und-Elastizitaet/bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Schreibweisen
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten seit Beginn, Beginn 17:00 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto der Langfassung: Datei, Breite, Marke, Beschriftung
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Eigene Aufnahme in der Vorlesung.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{empfehlung}{colback=blue!5, colframe=blue!50!black, title=Merke (eigene Empfehlung), fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{musterantwort}{colback=green!5, colframe=green!40!black, boxrule=1.2pt, title={Musterantwort (eigene Ergänzung)}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{vertiefung}[1]{colback=gray!8, colframe=gray!60!black, title={Freiwillige Vertiefung: #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{selbsttest}{colback=cyan!5, colframe=cyan!50!black, title=Selbsttest (zuerst ohne Blick in den Text beantworten), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Experimentalphysik 1\\[0.4em]\Large Lernskript zur Vorlesung vom 15.~Dezember 2026\\[0.2em]Kreisel, Stabilität freier Drehachsen und Elastizität}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Experimentalphysik 1\\
+    Dokument: & Lernskript (Lernfassung)\\
+    Vorlesung vom: & 15.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Lernen und für die Klausurvorbereitung, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\tableofcontents
+
+\section*{Wie du mit diesem Skript arbeitest}
+\addcontentsline{toc}{section}{Wie du mit diesem Skript arbeitest}
+
+Das Lernskript soll dir helfen, den Stoff der Vorlesung zu \emph{verstehen}, nicht nur zu wiederholen. Es erklärt jedes Thema in zwei Schritten: zuerst anschaulich mit den Versuchen aus der Vorlesung, danach mathematisch, mit allen Zwischenschritten. Es ist die Lernfassung zur ausführlichen Langfassung (\enquote{Skript zur Vorlesung vom 15.~Dezember 2026}). Es ist ohne die Langfassung lesbar. Die Fotos stammen aus ihr.
+
+\textbf{Lernziele.} Nach dem Durcharbeiten kannst du
+\begin{itemize}
+  \item Eigenrotation, Präzession und Nutation eines Kreisels sicher unterscheiden und jeweils sagen, wodurch sie entstehen,
+  \item die Präzessionsfrequenz $\omega_P=M/(I\omega)$ herleiten und ihre Gültigkeitsgrenzen nennen,
+  \item erklären, warum die Drehung um die Achse mit dem mittleren Trägheitsmoment instabil ist, die um die beiden anderen Hauptachsen aber stabil,
+  \item den Kreisel unter Zwang und den Kreiselkompass erklären,
+  \item die Präzession der Erdachse als Wirkung eines Drehmoments auf den Äquatorwulst deuten,
+  \item das Hookesche Gesetz mit Querkontraktion, Kompression und Scherung anwenden und die elastischen Konstanten ineinander umrechnen.
+\end{itemize}
+
+\textbf{Die Kästen.} Jede Aussage gehört zu einer von mehreren Sorten, die man an der Farbe erkennt:
+\begin{itemize}
+  \item \textbf{Normaler Text} erklärt den Stoff der Vorlesung. Zeitstempel wie \zeit{0:19} verweisen auf die Tonaufnahme.
+  \item \textbf{Violette Kästen} (\enquote{Besonders wichtig}) enthalten Inhalte, die der Dozent oder meine Mitschrift ausdrücklich hervorgehoben haben. Unter jedem Kasten steht die Herkunft: \textbf{D} für den Dozenten (Rahmen an Tafel oder Folie, ausdrückliche Aussage), \textbf{M} für meine eigene Mitschrift (Rahmen, Ellipse, Randnotiz).
+  \item \textbf{Blaue Kästen} enthalten Merksätze und eigene Lernempfehlungen. Eigene Empfehlungen sind nie violett, damit die echten Hervorhebungen nicht verwässert werden.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen, Rechenbeispiele und Musterantworten. Sie standen nicht in der Vorlesung.
+  \item \textbf{Cyanfarbene Kästen} sind Selbsttests. Beantworte sie zuerst ohne Blick in den Text, die Musterantwort steht direkt darunter.
+  \item \textbf{Rote Kästen} warnen vor typischen Fehlern, auch vor Fehlern, die an der Tafel standen.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) kennzeichnen Aussagen, die ich nicht belegen kann.
+\end{itemize}
+
+\textbf{Korrekturen zur Vorlesung.} Einige Aussagen an der Tafel oder in der Aufnahme waren nicht korrekt (Präzession: $\vect{M}\perp\vect{L}$ statt $\vect{M}\parallel\vect{L}$, der kardanische Kreisel ist nicht kräftefrei, die mittlere Achse stellt sich nicht dauerhaft auf die $a$-Achse ein, die Nutationsperiode der Erde). Dieses Skript übernimmt die Korrekturen der Langfassung und zeigt sie immer zuerst als Vergleich: erst was gesagt wurde, dann was richtig ist.
+
+\section*{Übersicht: alle hervorgehobenen Inhalte}
+\addcontentsline{toc}{section}{Übersicht: alle hervorgehobenen Inhalte}
+
+Die Tabelle fasst alle Hervorhebungen zusammen. \textbf{D}: Dozent, \textbf{M}: meine Mitschrift. Ein Inhalt, der nicht gesichert ist, trägt den Vermerk \enquote{nicht gesichert}.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.9cm}p{3.7cm}p{5.9cm}r@{}}
+  \toprule
+  Inhalt & Gleichung & Herkunft & Abschn. \\
+  \midrule
+  Präzessionskreisfrequenz & $\omega_P=\dfrac{M}{L}=\dfrac{M}{I\omega}$, gültig für $\omega_P\ll\omega$ & \textbf{D:} gerahmte Formel auf Folie~77, Anführungszeichen und Klammer an der Tafel, Bedingung ausdrücklich gesagt \zeit{0:28}. \textbf{M:} Randnotiz, Rahmen um die Bemerkung. & \ref{sec:praezession} \\
+  Hilfsgrößen der Stabilitätsanalyse & $A=\frac{I_b-I_c}{I_a}$, $B=\frac{I_a-I_c}{I_b}$, $C=\frac{I_a-I_b}{I_c}$, alle $\le0$ & \textbf{D:} Rahmen an der Tafel. & \ref{sec:stabil} \\
+  Äquatorwulst und Präzession der Erde & keine & \textbf{D:} ausdrückliche Aussage \zeit{1:10} (Transkript teilweise verstümmelt). & \ref{sec:erde} \\
+  Hookesches Gesetz & $\dfrac FA=\sigma=E\varepsilon$, $F$ senkrecht zur Fläche & \textbf{D:} gerahmte Formel auf Folie~3, Hinweis \zeit{1:19}. \textbf{M:} blauer Rahmen um $F/A$. & \ref{sec:hooke} \\
+  Kompressibilität & $\kappa=\dfrac1K=\dfrac3E(1-2\mu)$ & \textbf{M:} blauer Rahmen. Vom Dozenten nicht hervorgehoben. & \ref{sec:kompression} \\
+  Scherung & $\tau=\dfrac FA$, $G\alpha=\tau$, $F$ tangential & \textbf{M:} blaue Ellipse. \textbf{D:} Hinweis zur tangentialen Kraft \zeit{1:23}. & \ref{sec:scherung} \\
+  Klausurhinweise & 120 Minuten, eine \enquote{Wir wissen was}-Aufgabe, Termin 5.~März & \textbf{D:} ausdrückliche Aussagen \zeit{1:26} bis \zeit{1:27}. Termin und Aufgabenzahl \emph{nicht gesichert}. & \ref{sec:klausur} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Nicht hervorgehoben, aber zentral: die Eulerschen Gleichungen und das Stabilitätsergebnis. Der Dozent hat sie nicht ausdrücklich als wichtig bezeichnet, deshalb stehen sie in blauen Kästen als eigene Empfehlung.
+
+\input{kapitel/01-grundbegriffe}
+\input{kapitel/02-freier-kreisel}
+\input{kapitel/03-schwerer-kreisel}
+\input{kapitel/04-stabilitaet}
+\input{kapitel/05-zwang-kompass}
+\input{kapitel/06-erde}
+\input{kapitel/07-elastizitaet}
+\input{kapitel/08-aufgaben}
+\input{kapitel/09-formeln}
+
+\end{document}

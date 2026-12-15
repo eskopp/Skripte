@@ -1,0 +1,80 @@
+\section{Übungsaufgaben mit ausführlichen Musterlösungen}
+\label{sec:aufgaben}
+
+Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom Dozenten, und es sind keine Aufgaben aus bewerteten Übungsblättern. Sie wiederholen nicht die Selbsttests und nicht die Rechenbeispiele aus dem Text. Alle Zahlenwerte habe ich mit einem Programm nachgerechnet. Der Elastizitätsmodul von Stahl ($210\,\mathrm{GPa}$), von Aluminium ($70\,\mathrm{GPa}$) und die Poissonzahl von Stahl ($0{,}3$) sind gängige Literaturwerte, die in der Vorlesung nicht genannt wurden. Versuche jede Aufgabe zuerst ohne die Lösung.
+
+\subsection{Aufgaben}
+
+\begin{enumerate}[label=\textbf{Aufgabe \arabic*.}, leftmargin=*, itemsep=0.9em]
+  \item \label{aufg:kreisel}\textbf{Spielkreisel.} Ein Spielkreisel hat die Masse $m=0{,}050\,\mathrm{kg}$ und das Trägheitsmoment $I=2{,}0\cdot10^{-5}\kgm$ um seine Figurenachse. Sein Massenmittelpunkt liegt $r=0{,}030\,\mathrm{m}$ über der Spitze, auf der er steht. Er dreht mit $20\,\mathrm{Hz}$ um seine Figurenachse und steht schräg.
+  \begin{enumerate}[label=(\alph*)]
+    \item Berechne $\omega$, den Drehimpuls $L$ und die Präzessionskreisfrequenz $\omega_P$.
+    \item Wie groß ist die Umlaufdauer der Präzession? Wie ändert sie sich, wenn die Drehfrequenz auf $40\,\mathrm{Hz}$ steigt?
+    \item Prüfe die Bedingung $\omega_P\ll\omega$. Der Kreisel habe zusätzlich das Trägheitsmoment $I_1=3{,}0\cdot10^{-5}\kgm$ senkrecht zur Figurenachse und stehe unter $\vartheta=30^\circ$ zur Vertikalen. Vergleiche mit der exakten langsamen Lösung der Gleichung $I_1\cos\vartheta\,\omega_P^2-I\omega\,\omega_P+m g r=0$.
+  \end{enumerate}
+
+  \item \textbf{Stabilität eines Quaders.} Ein Quader der Masse $m=0{,}50\,\mathrm{kg}$ hat die Kanten $0{,}050\,\mathrm{m}$, $0{,}10\,\mathrm{m}$ und $0{,}25\,\mathrm{m}$. Für eine Achse parallel zu einer Kante gilt $I=m(y^2+z^2)/12$, mit $y$ und $z$ als Längen der beiden anderen Kanten.
+  \begin{enumerate}[label=(\alph*)]
+    \item Bestimme $I_a<I_b<I_c$ und die Hilfsgrößen $A$, $B$, $C$.
+    \item Der Quader dreht nahe der Achse mit dem \emph{kleinsten} Trägheitsmoment mit $20\,\mathrm{s^{-1}}$. Berechne Kreisfrequenz und Schwingungsdauer der kleinen Störung.
+    \item Er dreht nun nahe der Achse mit dem \emph{mittleren} Trägheitsmoment mit $\omega_b=20\,\mathrm{s^{-1}}$ und $\omega_c(0)=0$. Berechne die Wachstumsrate $\lambda$ und die Zeit, in der eine Störung auf das Zehnfache wächst.
+  \end{enumerate}
+
+  \item \textbf{Aluminiumstab.} Ein Aluminiumstab ($E=70\,\mathrm{GPa}$) hat die Länge $L=0{,}50\,\mathrm{m}$ und den Durchmesser $d=8{,}0\,\mathrm{mm}$. Er wird mit $F=2{,}0\,\mathrm{kN}$ gezogen.
+  \begin{enumerate}[label=(\alph*)]
+    \item Berechne $\sigma$, $\varepsilon$ und $\Delta L$.
+    \item Berechne die Federkonstante $k$ des Stabes.
+  \end{enumerate}
+
+  \item \textbf{Schub.} Ein Stahlblock ($E=210\,\mathrm{GPa}$, $\mu=0{,}3$) hat die Seitenfläche $5{,}0\,\mathrm{cm}\times5{,}0\,\mathrm{cm}$ und die Höhe $h=5{,}0\,\mathrm{cm}$. Auf die Deckfläche wirkt tangential die Kraft $1{,}0\,\mathrm{kN}$, die Grundfläche ist festgehalten.
+  \begin{enumerate}[label=(\alph*)]
+    \item Berechne die Schubspannung, den Schubmodul und den Scherwinkel.
+    \item Um welche Strecke verschiebt sich die Deckfläche gegen die Grundfläche?
+  \end{enumerate}
+
+  \item \textbf{Kompression.} Ein Stahlklotz wird allseitig mit dem Überdruck $100\,\mathrm{MPa}$ belastet (Daten wie in Aufgabe~4). Berechne die relative Volumenänderung.
+
+  \item \textbf{Erde.} Um welchen Winkel dreht sich die Erdachse durch die Präzession in $100$ Jahren, wenn die Periode $25\,850$ Jahre beträgt? Vergleiche mit der Drehung der Erde in einer Sekunde.
+
+  \item \textbf{Fehler finden.} Ein Mitstudent schreibt: \enquote{Weil $\vect{M}\parallel\vect{L}$ ist, ändert sich $\vect{L}$ nur im Betrag.} Und: \enquote{Der Quader stellt sich nach dem Umkippen auf die Achse des kleinsten Trägheitsmoments ein.} Und: \enquote{Der Kreiselkompass zeigt zum magnetischen Nordpol.} Finde und korrigiere die Fehler.
+\end{enumerate}
+
+\subsection{Musterlösungen}
+
+\textbf{Zu Aufgabe 1.}
+\begin{enumerate}[label=(\alph*)]
+  \item Die Kreisfrequenz ist $\omega=2\pi\cdot20\,\mathrm{s^{-1}}=125{,}7\,\mathrm{s^{-1}}$. Der Drehimpuls ist $L=I\omega=2{,}0\cdot10^{-5}\cdot125{,}7\,\mathrm{kg\,m^2/s}=2{,}51\cdot10^{-3}\,\mathrm{kg\,m^2/s}$. Der Kreisel steht schräg, deshalb ist das Drehmoment $M=m g r\sin\alpha$ und $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$. Der Faktor $\sin\alpha$ kürzt sich, und es bleibt $\omega_P=m g r/(I\omega)=0{,}050\cdot9{,}81\cdot0{,}030/(2{,}51\cdot10^{-3})\,\mathrm{s^{-1}}=5{,}85\,\mathrm{s^{-1}}$.
+  \item $T=2\pi/\omega_P=1{,}07\,\mathrm{s}$. Bei $40\,\mathrm{Hz}$ verdoppelt sich $\omega$, also halbiert sich $\omega_P$ auf $2{,}93\,\mathrm{s^{-1}}$, und die Umlaufdauer verdoppelt sich auf $2{,}15\,\mathrm{s}$.
+  \item $\omega_P/\omega=5{,}85/125{,}7=0{,}047$, also $4{,}7\,\%$. Die Näherung ist noch brauchbar, aber nicht genau. Die exakte Gleichung ist $I_1\cos\vartheta\,\omega_P^2-I\omega\,\omega_P+m g r=0$ mit $I_1\cos30^\circ=2{,}60\cdot10^{-5}\kgm$, $I\omega=2{,}51\cdot10^{-3}\,\mathrm{kg\,m^2/s}$ und $m g r=1{,}47\cdot10^{-2}\,\mathrm{N\,m}$. Die kleine Lösung ist $6{,}26\,\mathrm{s^{-1}}$. Die Abweichung zur Näherung $5{,}85\,\mathrm{s^{-1}}$ beträgt $+7\,\%$. Das zeigt, dass $\omega_P/\omega\approx5\,\%$ nur eine grobe Genauigkeit liefert.
+\end{enumerate}
+Hinweis: Für die schräge Lage kürzt sich $\sin\alpha$ in $M=m g r\sin\alpha$ gegen $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$. Die Formel $\omega_P=m g r/(I\omega)$ ist also für jeden Neigungswinkel gleich.
+
+\textbf{Zu Aufgabe 2.}
+\begin{enumerate}[label=(\alph*)]
+  \item Achse parallel zur $0{,}25$-Kante: $I=0{,}5\,(0{,}05^2+0{,}10^2)/12=5{,}21\cdot10^{-4}\kgm$. Achse parallel zur $0{,}10$-Kante: $I=0{,}5\,(0{,}05^2+0{,}25^2)/12=2{,}71\cdot10^{-3}\kgm$. Achse parallel zur $0{,}05$-Kante: $I=0{,}5\,(0{,}10^2+0{,}25^2)/12=3{,}02\cdot10^{-3}\kgm$. Also $I_a=5{,}21\cdot10^{-4}$, $I_b=2{,}71\cdot10^{-3}$, $I_c=3{,}02\cdot10^{-3}$ (alles in $\kgm$). Damit $A=(I_b-I_c)/I_a=-0{,}600$, $B=(I_a-I_c)/I_b=-0{,}923$, $C=(I_a-I_b)/I_c=-0{,}724$.
+  \item Nahe der $a$-Achse ist $\ddot\omega_b+BC\,\omega_a^2\,\omega_b=0$. Die Kreisfrequenz ist $\sqrt{BC}\,\omega_a=\sqrt{0{,}668}\cdot20\,\mathrm{s^{-1}}=16{,}4\,\mathrm{s^{-1}}$. Die Schwingungsdauer ist $T=2\pi/16{,}4\,\mathrm{s}=0{,}384\,\mathrm{s}$. Ich habe das numerisch mit den vollständigen Eulerschen Gleichungen gegengeprüft: $T=0{,}384\,\mathrm{s}$.
+  \item Nahe der $b$-Achse ist $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$. Es ist $AC=0{,}434$, $\sqrt{AC}=0{,}659$, also $\lambda=\sqrt{AC}\,\omega_b=13{,}2\,\mathrm{s^{-1}}$. Mit $\omega_c(0)=0$ ist $\dot\omega_a(0)=0$, also $\omega_a(t)=\omega_a(0)\cosh(\lambda t)$. Das Zehnfache ist erreicht bei $t=\operatorname{arcosh}(10)/\lambda=2{,}993/13{,}2\,\mathrm{s}=0{,}227\,\mathrm{s}$. Die numerische Lösung ergibt bei diesem Zeitpunkt den Faktor $10{,}0$.
+\end{enumerate}
+
+\textbf{Zu Aufgabe 3.}
+\begin{enumerate}[label=(\alph*)]
+  \item Der Querschnitt ist $A=\pi d^2/4=5{,}03\cdot10^{-5}\,\mathrm{m^2}$. Die Spannung ist $\sigma=F/A=2000/5{,}03\cdot10^{-5}\,\mathrm{Pa}=39{,}8\,\mathrm{MPa}$. Die Dehnung ist $\varepsilon=\sigma/E=39{,}8\cdot10^{6}/70\cdot10^{9}=5{,}68\cdot10^{-4}$. Die Verlängerung ist $\Delta L=\varepsilon L=0{,}284\,\mathrm{mm}$.
+  \item $k=EA/L=70\cdot10^9\cdot5{,}03\cdot10^{-5}/0{,}50\,\mathrm{N/m}=7{,}04\cdot10^{6}\,\mathrm{N/m}$. Probe: $F/k=2000/7{,}04\cdot10^6\,\mathrm{m}=0{,}284\,\mathrm{mm}$.
+\end{enumerate}
+
+\textbf{Zu Aufgabe 4.}
+\begin{enumerate}[label=(\alph*)]
+  \item Fläche $A=0{,}050\cdot0{,}050\,\mathrm{m^2}=2{,}5\cdot10^{-3}\,\mathrm{m^2}$. Schubspannung $\tau=F/A=1000/2{,}5\cdot10^{-3}\,\mathrm{Pa}=0{,}40\,\mathrm{MPa}$. Schubmodul $G=E/\bigl(2(1+\mu)\bigr)=210/2{,}6\,\mathrm{GPa}=80{,}8\,\mathrm{GPa}$. Scherwinkel $\alpha=\tau/G=0{,}40\cdot10^6/80{,}8\cdot10^9=4{,}95\cdot10^{-6}$.
+  \item Die Verschiebung der Deckfläche ist $\Delta x=\alpha\,h=4{,}95\cdot10^{-6}\cdot0{,}050\,\mathrm{m}=2{,}5\cdot10^{-7}\,\mathrm{m}=0{,}25\,\mathrm{\mu m}$ (kleine Winkel, $\tan\alpha\approx\alpha$).
+\end{enumerate}
+
+\textbf{Zu Aufgabe 5.} Das Kompressionsmodul ist $K=E/\bigl(3(1-2\mu)\bigr)=210/1{,}2\,\mathrm{GPa}=175\,\mathrm{GPa}$. Aus $K=-p/(\Delta V/V)$ folgt $\Delta V/V=-p/K=-100\cdot10^6/175\cdot10^9=-5{,}7\cdot10^{-4}$. Das Volumen sinkt um $0{,}057\,\%$. Die Kompressibilität ist $\kappa=5{,}71\cdot10^{-12}\,\mathrm{Pa^{-1}}$, und $\kappa\,p=5{,}7\cdot10^{-4}$ bestätigt das Ergebnis.
+
+\textbf{Zu Aufgabe 6.} Der Winkel in $100$ Jahren ist $360^\circ\cdot100/25\,850=1{,}39^\circ$. In einer Sekunde dreht sich die Erde um $360^\circ/86\,164=4{,}18\cdot10^{-3\,\circ}$, das sind $15{,}0''$. Die Präzession in $100$ Jahren ($1{,}39^\circ$) entspricht also nur dem, was die Eigenrotation in etwa $5{,}5$ Minuten schafft. Das zeigt noch einmal, dass $\omega_P\ll\omega$ ist.
+
+\textbf{Zu Aufgabe 7.}
+\begin{enumerate}[label=(\alph*)]
+  \item \enquote{$\vect{M}\parallel\vect{L}$, $\vect{L}$ ändert nur den Betrag} ist falsch. Es gilt $\vect{M}\perp\vect{L}$, und $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$ steht senkrecht auf $\vect{L}$. Der Betrag $L$ bleibt konstant, nur die Richtung ändert sich. Wäre $\vect{M}\parallel\vect{L}$, würde nur der Betrag wachsen, und es gäbe keine Präzession.
+  \item Die Aussage ist falsch für einen idealen Körper. Die Drehung um die Achse mit dem mittleren Trägheitsmoment ist instabil, aber der Körper schlägt periodisch um und stellt sich nicht auf die $a$-Achse ein (Drehimpuls und Energie bleiben erhalten). Bei Energieverlust strebt die Drehung zur Achse mit dem \emph{größten} Trägheitsmoment, nicht zur Achse mit dem kleinsten.
+  \item Der Kreiselkompass zeigt zum \emph{geographischen} Nordpol (Drehachse der Erde), nicht zum magnetischen.
+\end{enumerate}

@@ -1,0 +1,58 @@
+\section{Der drehmomentfreie symmetrische Kreisel}
+\label{sec:freier}
+
+\subsection{Anschaulich: Versuche}
+
+\textbf{Versuch 1: der Kreisel auf der Spitze.} Der Dozent zeigte einen symmetrischen Kreisel, dessen Massenmittelpunkt ungefähr in der Spitze liegt \zeit{0:05}. Auf der Spitze gelagert ist er näherungsweise drehmomentfrei: Die Schwerkraft greift im Massenmittelpunkt an und hat deshalb keinen Hebelarm. Man kann den Kreisel anwerfen und dann schräg stellen, ohne dass er umkippt. Der Dozent stieß ihn an. Dann sieht man: Die Figurenachse kippt dauernd, sie \enquote{nickt}. Das ist die \textbf{Nutation} \zeit{0:06}. Der Drehimpuls bleibt dabei nach Betrag und Richtung fest, obwohl die Figurenachse dauernd ihre Richtung ändert. (Die Spitze lag in einer Mulde, der Kreisel war nicht perfekt austariert, deshalb gelang der Versuch nur eingeschränkt.)
+
+\textbf{Versuch 2: die momentane Drehachse sichtbar machen.} Auf der Folie~75 ist eine Farbscheibe in drei Sektoren geteilt (rot, weiß, schwarz). Sie sitzt am Kreisel (Abbildung~\ref{fig:sichtbar}). Der Metallstab in der Mitte ist die Figurenachse \zeit{0:07}. Dreht man den Kreisel an und stößt ihn an, dass er nutiert, passiert Folgendes:
+\begin{itemize}
+  \item Weit weg von der Drehachse sind die Bahngeschwindigkeiten groß, die Farben verwischen zu einem Mischton.
+  \item In der Nähe des Durchstoßpunktes der \emph{momentanen Drehachse} ist die Bahngeschwindigkeit klein, deshalb sieht man dort die Farbsektoren \zeit{0:08}.
+  \item Dieser Durchstoßpunkt wandert auf der Scheibe. Er fällt nicht mit dem Punkt zusammen, an dem die Figurenachse durchstößt \zeit{0:09}.
+\end{itemize}
+
+\foto{folie_sichtbarmachung.jpg}{0.98}{sichtbar}{Folie~75 und das projizierte Bild der Farbscheibe. Die Farbsegmentierung ist nur dort zu erkennen, wo die momentane Drehachse durchstößt.}
+
+\textbf{Versuch 3: der kardanisch aufgehängte Kreisel.} Der blaue Edelstahlkreisel hat zwei Rahmenachsen und die Drehachse, und alle drei Achsen schneiden sich im Massenmittelpunkt. Egal, wie man den Rahmen kippt, bleibt die Drehimpulsachse im Raum fest \zeit{0:16}. Er ist drehmomentfrei gelagert.
+
+\begin{achtung}
+Der Dozent nannte den kardanischen Kreisel \enquote{kräftefrei und drehmomentfrei} \zeit{0:16}. \emph{Drehmomentfrei} ist richtig, \emph{kräftefrei} nicht: Die Schwerkraft und die Lagerkräfte wirken weiter und heben sich auf. Entscheidend ist, dass das resultierende Drehmoment um den Massenmittelpunkt null ist.
+\end{achtung}
+
+\subsection{Mathematisch: Warum bleibt $\vect{L}$ fest, und was nutiert?}
+
+\textbf{Schritt 1: Erhaltung des Drehimpulses.} Aus $\mathrm{d}\vect{L}/\mathrm{d}t=\vect{M}$ und $\vect{M}=\vect{0}$ folgt $\vect{L}=\text{const}$. Der Drehimpuls ist im Raum fest, nach Betrag und Richtung.
+
+\textbf{Schritt 2: Was heißt dann Nutation?} Dreht der Körper genau um die Figurenachse, liegen Figurenachse, $\vect{\omega}$ und $\vect{L}$ in einer Richtung, und es nutiert nichts. Stößt man den Kreisel an, sind $\vect{\omega}$ und die Figurenachse nicht mehr parallel zu $\vect{L}$. Weil $\vect{L}$ raumfest ist, muss sich die Figurenachse bewegen: Sie läuft auf einem Kegel um die feste Drehimpulsachse. Dieser Kegel heißt \textbf{Nutationskegel}. Die momentane Drehachse läuft gleichzeitig auf einem zweiten Kegel (Rastpolkegel, siehe das Skript zur Vorlesung vom 9.~Dezember).
+
+\textbf{Schritt 3: Die Eulerschen Gleichungen.} Im Hauptachsensystem des Körpers lauten sie
+\begin{align*}
+  I_a\,\dot\omega_a &= (I_b-I_c)\,\omega_b\,\omega_c + M_a,\\
+  I_b\,\dot\omega_b &= (I_c-I_a)\,\omega_c\,\omega_a + M_b,\\
+  I_c\,\dot\omega_c &= (I_a-I_b)\,\omega_a\,\omega_b + M_c.
+\end{align*}
+In Kurzform: $\tens{I}\,\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}$.
+
+\begin{empfehlung}
+Die Eulerschen Gleichungen sind der Werkzeugkasten dieser Stunde \zeit{0:02}. Der Dozent hat sie nicht ausdrücklich als wichtig bezeichnet, deshalb stehen sie in Blau. Er sagte, er habe sie nicht bewiesen, sie seien \enquote{vom Himmel gefallen} \zeit{0:03}.
+
+\textbf{Bezugssysteme.} Die linke Seite steht im \emph{körperfesten} System $K$. Dort ist der Trägheitstensor zeitlich konstant, im Hauptachsensystem hat er nur Einträge auf der Diagonale. Ein äußeres Drehmoment ist dagegen meist im Laborsystem $L$ gegeben. Für eine Rechnung in Komponenten muss man $\vect{M}$ in das körperfeste System umrechnen. Die Gleichungen gelten nur, wenn alle Größen im selben System stehen. Der Dozent sagte, das sei \enquote{das Beste, was wir machen können} \zeit{0:04}.
+\end{empfehlung}
+
+\begin{vertiefung}{Die Nutationsfrequenz des symmetrischen Kreisels}
+Für einen symmetrischen Kreisel gelte $I_a=I_b=I_1$ und $I_c=I_3$ (Figurenachse~$c$), und es sei $\vect{M}=\vect{0}$. Die dritte Eulersche Gleichung sagt $\dot\omega_3=0$, also ist $\omega_3$ konstant. Die ersten beiden werden zu
+\[
+  \dot\omega_1=-\lambda\,\omega_2,\qquad
+  \dot\omega_2=+\lambda\,\omega_1,\qquad
+  \lambda=\frac{I_3-I_1}{I_1}\,\omega_3.
+\]
+Die Komponenten $(\omega_1,\omega_2)$ drehen sich also im körperfesten System mit der Kreisfrequenz $\lambda$ im Kreis. Der Vektor $\vect{\omega}$ läuft auf einem Kegel um die Figurenachse. Im Raum läuft die Figurenachse auf einem Kegel um $\vect{L}$ mit der Kreisfrequenz $L/I_1$. Beide Aussagen sind Standardergebnisse (Herleitung über die Eulerwinkel), die in der Vorlesung am 9.~Dezember mit dem Nutationskegel gezeigt, aber hier nicht neu hergeleitet wurden.
+\end{vertiefung}
+
+\begin{selbsttest}
+(a) Warum bleibt die Drehimpulsachse beim kardanisch aufgehängten Kreisel im Raum fest? (b) Warum kann man die momentane Drehachse mit der Farbscheibe sichtbar machen? (c) Warum ist \enquote{kräftefrei} für den kardanischen Kreisel falsch?
+\end{selbsttest}
+\begin{musterantwort}
+(a) Alle drei Achsen schneiden sich im Massenmittelpunkt, es gibt kein Drehmoment, also gilt $\mathrm{d}\vect{L}/\mathrm{d}t=\vect{0}$. (b) Nahe dem Durchstoßpunkt der momentanen Drehachse ist die Bahngeschwindigkeit $v=\omega r$ klein, dort verwischen die Farben nicht. (c) Die Schwerkraft und die Lagerkräfte wirken weiter, nur das Drehmoment um den Massenmittelpunkt verschwindet.
+\end{musterantwort}

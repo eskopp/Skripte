@@ -1,0 +1,154 @@
+\section{Festkörper und Elastizität}
+\label{sec:elastizitaet}
+
+\subsection{Anschaulich: Ein Festkörper ist ein Gitter aus Federn}
+
+Mit Kapitel~6 beginnt der Dozent das Thema Festkörper, Flüssigkeiten und Gase \zeit{1:13}. Die meisten Festkörper sind kristallin: Die Atome sitzen an wohlbestimmten Orten und sind untereinander gebunden \zeit{1:15}. Man stellt das gern durch Federn dar, die die Atome verbinden. Ihre Federkonstanten $k_1$, $k_2$, $k_3$ können in den drei Raumrichtungen verschieden sein (Abbildung~\ref{fig:federmodell}).
+
+\foto{folie_federmodell.jpg}{0.7}{federmodell}{Folie~2 von Kapitel~6: Federmodell des Festkörpers.}
+
+Weil man über Federn schon viel gehört hat, denkt man sofort an das Hookesche Kraftgesetz. Man findet es am Festkörper wieder \zeit{1:16}. Das ist die Grundidee dieses Abschnitts: Zieht man an einem Stab, dehnt er sich wie eine Feder.
+
+\subsection{Das Hookesche Gesetz}
+\label{sec:hooke}
+
+\textbf{Versuch (Gedankenversuch).} Man spannt einen Stab am einen Ende ein und zieht am anderen mit der Kraft $F$. Die Länge ändert sich um $\Delta L$ \zeit{1:17}. Folie~3 (Abbildung~\ref{fig:hooke}) schreibt den Befund als $F=E\,A\,\Delta L/L$ mit $[E]=\mathrm{N/m^2}$.
+
+\foto{folie_hooke.jpg}{0.75}{hooke}{Folie~3 von Kapitel~6: Hookesches Gesetz mit der Definition der relativen Dehnung und der gerahmten Formel $\sigma=E\cdot\varepsilon$.}
+
+\textbf{Definitionen.}
+\begin{itemize}
+  \item \textbf{Relative Dehnung:} $\varepsilon=\Delta L/L$, dimensionslos.
+  \item \textbf{Zugspannung:} $\sigma=F/A$ mit der Kraft $F$, die \emph{senkrecht} auf die Querschnittsfläche $A$ wirkt, Einheit $\mathrm{N/m^2}$ \zeit{1:18}.
+  \item \textbf{Elastizitätsmodul} $E$: der Proportionalitätsfaktor, Einheit $\mathrm{N/m^2}$.
+\end{itemize}
+
+\begin{wichtig}{D: gerahmte Formel $\sigma=E\cdot\varepsilon$ auf Folie~3 (Abbildung~\ref{fig:hooke}). Ausdrücklicher Hinweis in der Aufnahme \zeit{1:19}, dass man bei dem Quotienten aufpassen müsse, weil die Kraft senkrecht auf der Fläche steht und das bei der Scherung anders ist (Transkript an dieser Stelle teilweise verstümmelt). M: blauer Rahmen um den Quotienten $F/A$ mit Skizze der Fläche $A$ und der senkrechten Kraft $F$.}
+\textbf{Hookesches Gesetz für die Zugspannung}
+\[
+  \frac{F}{A}=\sigma=E\cdot\varepsilon=E\,\frac{\Delta L}{L}.
+\]
+Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt ($\mathrm{N}$), $A$ die Querschnittsfläche ($\mathrm{m^2}$), $\sigma$ die Zugspannung ($\mathrm{N/m^2}$), $\varepsilon=\Delta L/L$ die relative Dehnung (dimensionslos) und $E$ der Elastizitätsmodul ($\mathrm{N/m^2}$). Das Gesetz gilt nur im Proportionalitätsbereich.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Verbindung zum Federgesetz.} Aus $F=E\,A\,\Delta L/L$ folgt $F=k\,\Delta L$ mit der Federkonstanten $k=EA/L$. Ein dickerer ($A$ größer) oder kürzerer ($L$ kleiner) Stab ist also eine steifere Feder.
+\end{ergaenzung}
+
+\begin{beispiel}{ein Stahldraht}
+Ein Stahldraht ($E=210\,\mathrm{GPa}$, Literaturwert) mit $L=2{,}0\,\mathrm{m}$ und $d=1{,}0\,\mathrm{mm}$ wird mit $F=100\,\mathrm{N}$ belastet. Der Querschnitt ist $A=\pi d^2/4=7{,}85\cdot10^{-7}\,\mathrm{m^2}$. Die Spannung ist $\sigma=F/A=127\,\mathrm{MPa}$, die Dehnung $\varepsilon=\sigma/E=6{,}06\cdot10^{-4}$, die Verlängerung $\Delta L=\varepsilon L=1{,}21\,\mathrm{mm}$.
+\end{beispiel}
+
+\subsection{Der Proportionalitätsbereich und die Fließgrenze}
+
+Das Hookesche Gesetz gilt nur begrenzt \zeit{1:19}. Es gilt im \textbf{Proportionalitätsbereich}: Dort ergibt die Auftragung von $\sigma$ gegen $\varepsilon$ eine Gerade (Abbildung~\ref{fig:spannung}), und die Steigung ist $E$. Verlässt man diesen Bereich, dehnt sich der Körper weiter, aber es geschehen Änderungen im Festkörper selbst. Man kommt zur \textbf{Fließgrenze} \zeit{1:20}. Innerhalb des linearen Bereichs sind die Verformungen \textbf{elastisch} (der Körper geht in die Ausgangsform zurück), jenseits der Fließgrenze \textbf{plastisch} \zeit{1:20}.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    \draw[->] (0,0) -- (7,0) node[right] {$\varepsilon$};
+    \draw[->] (0,0) -- (0,4.4) node[above] {$\sigma$};
+    \draw[thick, blue!60!black] (0,0) -- (2.4,2.4);
+    \draw[thick, blue!60!black] (2.4,2.4) .. controls (3.1,3.1) and (3.6,3.3) .. (4.2,3.4)
+      .. controls (5.2,3.5) and (5.8,3.6) .. (6.6,3.8);
+    \draw[dashed] (2.4,0) -- (2.4,2.4);
+    \draw[dashed] (4.2,0) -- (4.2,3.4);
+    \node[below] at (2.4,0) {\small Grenze der Proportionalität};
+    \node[below] at (4.9,-0.45) {\small Fließgrenze};
+    \draw[->] (4.5,-0.45) -- (4.2,-0.05);
+    \node[align=center] at (1.0,3.4) {\small elastisch\\\small $\sigma=E\,\varepsilon$};
+    \node at (5.7,2.5) {\small plastisch};
+  \end{tikzpicture}
+  \caption{Schematische Skizze (eigene Zeichnung, nicht die Folie): Zugspannung gegen relative Dehnung.}
+  \label{fig:spannung}
+\end{figure}
+
+\subsection{Querkontraktion}
+
+Eine Verlängerung geht automatisch mit einer \textbf{Querkontraktion} einher. Das sieht man gut an einem Gummibärchen: Zieht man es auseinander, wird es nicht nur länger, sondern auch dünner \zeit{1:21}. Zur Längenänderung $\Delta L$ gehört eine Änderung $\Delta D$ der Dicke $D$.
+
+Beides verknüpft man über die \textbf{Poissonzahl} $\mu$ (dimensionslos):
+\[
+  \mu=-\frac{\Delta D/D}{\Delta L/L}.
+\]
+Das Minuszeichen sorgt dafür, dass $\mu$ für die üblichen Materialien positiv ist: Wird die Länge größer ($\Delta L/L>0$), nimmt die Dicke ab ($\Delta D/D<0$) \zeit{1:21}. Es gibt auch Materialien mit negativer Poissonzahl (auxetische Materialien), die beim Dehnen dicker werden. Für einen isotropen Körper liegt $\mu$ zwischen $-1$ und $\tfrac12$ (Literaturwissen, nicht aus der Vorlesung).
+
+\begin{beispiel}{der Stahldraht von eben}
+Mit $\mu=0{,}3$ ist $\Delta d=-\mu\,\varepsilon\,d=-0{,}3\cdot6{,}06\cdot10^{-4}\cdot1{,}0\,\mathrm{mm}=-1{,}8\cdot10^{-4}\,\mathrm{mm}$. Der Draht wird um $0{,}18\,\mathrm{\mu m}$ dünner.
+\end{beispiel}
+
+\subsection{Kompression}
+\label{sec:kompression}
+
+Das \textbf{Kompressionsmodul} $K$ ist der Druck, den man auf den Körper ausübt, geteilt durch die relative Volumenänderung \zeit{1:22}:
+\[
+  K=-\frac{\Delta p}{\Delta V/V}.
+\]
+$\Delta p$ ist die Druckänderung ($\mathrm{N/m^2}$), $\Delta V/V$ die relative Volumenänderung. Bei Druckerhöhung ist $\Delta V<0$, das Minuszeichen macht $K$ positiv. Die \textbf{Kompressibilität} $\kappa=1/K$ ist der Kehrwert \zeit{1:22}.
+
+\begin{wichtig}{M: blauer Rahmen um die Gleichung, daneben die Aufgabe \enquote{Bitte Definitionen vervollständigen}. Der Dozent nannte die Beziehungen zwischen den Größen \zeit{1:24}, hob diese Gleichung aber nicht hervor. Die Herkunft ist also nur meine Mitschrift.}
+\textbf{Kompressibilität}
+\[
+  \kappa=\frac{1}{K}=\frac{3}{E}\,(1-2\mu).
+\]
+Dabei sind $K$ das Kompressionsmodul, $E$ der Elastizitätsmodul (beide in $\mathrm{N/m^2}$), $\mu$ die Poissonzahl und $\kappa$ die Kompressibilität ($\mathrm{m^2/N}$). Gültig für einen isotropen Körper und kleine Verformungen. Ich habe sie nachgerechnet, sie ist äquivalent zu $K=E/\bigl(3(1-2\mu)\bigr)$.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Herleitung von $K=E/(3(1-2\mu))$.} Für einen isotropen Körper gilt in jeder Richtung $\varepsilon_x=\bigl[\sigma_x-\mu(\sigma_y+\sigma_z)\bigr]/E$ und entsprechend für $y$ und $z$. Wirkt allseitig der Druck $p$, ist $\sigma_x=\sigma_y=\sigma_z=-p$, also $\varepsilon_x=\varepsilon_y=\varepsilon_z=-p\,(1-2\mu)/E$. Für kleine Dehnungen ist $\Delta V/V=3\varepsilon_x=-3p\,(1-2\mu)/E$. Damit wird $K=-p/(\Delta V/V)=E/\bigl(3(1-2\mu)\bigr)$ und $\kappa=3(1-2\mu)/E$. Daraus folgt auch, dass $\mu<\tfrac12$ sein muss, damit $K$ positiv ist.
+\end{ergaenzung}
+
+\subsection{Scherung}
+\label{sec:scherung}
+
+Bei der Scherung bleibt die Kraft nicht senkrecht zur Fläche: Man definiert die \textbf{Schubspannung} $\tau=F/A$, wobei die Kraft $F$ \emph{tangential} zur Fläche $A$ angreift \zeit{1:23}. Das ist genau umgekehrt zur Zugspannung. Der \textbf{Schubmodul} $G$ ist durch $G=\tau/\alpha$ gegeben, wobei $\alpha$ der \textbf{Scherwinkel} ist, der Winkel, um den sich der Körper verformt \zeit{1:24}.
+
+\begin{wichtig}{M: blaue Ellipse um den ganzen Abschnitt \enquote{c) Scherung $\tau$}, mit der Skizze der Fläche $A$ und der tangentialen Kraft $F$ und der Zeile \enquote{$G\alpha=\tau=F/A$}. D: ausdrücklicher Hinweis in der Aufnahme \zeit{1:23}, dass die Kraft tangential zur Fläche angreifen muss.}
+\textbf{Scherung (Schubspannung und Schubmodul)}
+\[
+  \tau=\frac{F}{A},\qquad G\,\alpha=\tau=\frac{F}{A}.
+\]
+Dabei ist $F$ die zur Fläche $A$ \emph{tangentiale} Kraft ($\mathrm{N}$), $\tau$ die Schubspannung ($\mathrm{N/m^2}$), $\alpha$ der Scherwinkel (Bogenmaß, kleine Winkel) und $G$ der Schubmodul ($\mathrm{N/m^2}$).
+\end{wichtig}
+
+\begin{unsicher}
+Der Dozent nannte einen Namen für $G$, den das Transkript nicht wiedergibt. In der Literatur heißt $G$ Schubmodul (auch Schermodul oder Torsionsmodul). Ich habe diesen Namen eingesetzt, kann aber nicht belegen, welchen der Dozent verwendete.
+\end{unsicher}
+
+\subsection{Die Beziehungen zwischen $E$, $G$, $K$ und $\mu$}
+
+Der Dozent sagte, zwischen diesen Größen gebe es Beziehungen, die man ableiten könne \zeit{1:24}. Das geschah in dieser Stunde nicht. Für einen isotropen Körper und kleine Verformungen gilt
+\[
+  G=\frac{E}{2\,(1+\mu)},\qquad K=\frac{E}{3\,(1-2\mu)}.
+\]
+
+\begin{ergaenzung}
+\textbf{Herleitung von $G$.} Eine reine Scherung mit der Schubspannung $\tau$ ist gleichwertig zu zwei Hauptspannungen $+\tau$ und $-\tau$ in einer um $45^\circ$ gedrehten Richtung. Die Dehnung in der Richtung von $+\tau$ ist $\varepsilon_1=\bigl[\tau-\mu(-\tau)\bigr]/E=\tau\,(1+\mu)/E$. Der Scherwinkel ist doppelt so groß, $\alpha=2\varepsilon_1=2\tau\,(1+\mu)/E$. Daraus folgt $G=\tau/\alpha=E/\bigl(2(1+\mu)\bigr)$.
+\end{ergaenzung}
+
+\begin{beispiel}{Stahl}
+Mit $E=210\,\mathrm{GPa}$ und $\mu=0{,}3$: $G=210/(2\cdot1{,}3)\,\mathrm{GPa}=80{,}8\,\mathrm{GPa}$, $K=210/(3\cdot0{,}4)\,\mathrm{GPa}=175\,\mathrm{GPa}$, $\kappa=1/K=5{,}71\cdot10^{-12}\,\mathrm{Pa^{-1}}$.
+\end{beispiel}
+
+\begin{ergaenzung}
+Der Schubmodul spielt im Praktikum eine Rolle: Im Versuch M7 (Torsionsmodul) wird er an einem tordierten Draht bestimmt. Die Torsion eines Drahtes wollte der Dozent in der nächsten Stunde behandeln \zeit{1:25}.
+\end{ergaenzung}
+
+\subsection{Typische Fehler}
+
+\begin{achtung}
+\begin{itemize}
+  \item Bei der Zugspannung steht die Kraft \emph{senkrecht} auf der Fläche, bei der Scherung \emph{tangential}. Das ist der häufigste Verwechslungsfehler.
+  \item $\varepsilon$ und $\mu$ sind dimensionslos, $E$, $K$, $G$ und die Spannungen haben die Einheit $\mathrm{N/m^2}$, $\kappa$ hat $\mathrm{m^2/N}$.
+  \item Das Hookesche Gesetz gilt nur im Proportionalitätsbereich, nicht über die Fließgrenze hinaus.
+  \item Das Vorzeichen: $\mu$ ist für übliche Materialien positiv, obwohl in der Definition ein Minuszeichen steht.
+  \item Die Näherung $\Delta V/V=(1-2\mu)\varepsilon$ gilt nur für kleine Dehnungen, besonders bei $\mu$ nahe $0{,}5$ (Gummi) ist sie ungenau.
+\end{itemize}
+\end{achtung}
+
+\begin{selbsttest}
+(a) Wie unterscheiden sich Zugspannung und Schubspannung? (b) Wie lautet $\kappa$ in $E$ und $\mu$? (c) Was passiert jenseits der Fließgrenze? (d) Warum wird ein Gummibärchen beim Dehnen dünner, und was misst die Poissonzahl?
+\end{selbsttest}
+\begin{musterantwort}
+(a) Die Zugspannung $\sigma=F_\perp/A$ hat eine Kraft senkrecht zur Fläche, die Schubspannung $\tau=F_\parallel/A$ eine tangentiale. (b) $\kappa=3(1-2\mu)/E$. (c) Die Verformung ist plastisch, der Körper geht nach Wegnahme der Kraft nicht mehr in die Ausgangsform zurück, und das Hookesche Gesetz gilt nicht mehr. (d) Bei einer Längsdehnung zieht sich der Körper quer zusammen (Querkontraktion). Die Poissonzahl $\mu=-(\Delta D/D)/(\Delta L/L)$ misst das Verhältnis der relativen Querkontraktion zur relativen Dehnung.
+\end{musterantwort}

@@ -1,0 +1,88 @@
+\section{Formelsammlung mit Gültigkeitsbedingungen}
+\label{sec:formeln}
+
+\subsection{Kreisel und Drehbewegung}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{3.3cm}p{3.6cm}p{4.3cm}p{4.2cm}@{}}
+  \toprule
+  Größe & Formel & Formelzeichen und Einheiten & Gültigkeit \\
+  \midrule
+  Drehimpuls & $\vect{L}=\tens{I}\,\vect{\omega}$ & $L$ in $\mathrm{kg\,m^2/s}$, $\tens{I}$ in $\mathrm{kg\,m^2}$, $\omega$ in $\mathrm{s^{-1}}$ & Starrer Körper. $\vect{L}\parallel\vect{\omega}$ nur auf Hauptachsen. \\
+  Rotationsenergie & $W_{\mathrm{rot}}=\tfrac12\,\vect{\omega}^{T}\tens{I}\,\vect{\omega}$ & $W$ in $\mathrm{J}$ & Starrer Körper. \\
+  Bewegungsgleichung & $\dfrac{\mathrm{d}\vect{L}}{\mathrm{d}t}=\vect{M}$ & $M$ in $\mathrm{N\,m}$ & Inertialsystem, Drehmoment um denselben Punkt wie $\vect{L}$. \\
+  Drehmoment der Schwerkraft & $\vect{M}=\vect{r}\times m\vect{g}$, $M=mgr\sin\alpha$ & $r$ in $\mathrm{m}$, $m$ in $\mathrm{kg}$ & $\alpha$: Winkel zwischen $\vect{r}$ und Vertikaler. \\
+  Eulersche Gleichungen & $\tens{I}\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}$ & wie oben & Alle Größen im \emph{körperfesten} System, $\vect{M}$ dorthin umrechnen. Im Hauptachsensystem ist $\tens{I}$ diagonal. \\
+  \textbf{Präzessionskreisfrequenz} & $\omega_P=\dfrac{M}{L}=\dfrac{M}{I\omega}$, Kinderkreisel $\omega_P=\dfrac{mgr}{I\omega}$ & $\omega_P$, $\omega$ in $\mathrm{s^{-1}}$, $I$ Trägheitsmoment um die \emph{Figurenachse} & Symmetrischer Kreisel, fester Aufhängepunkt, schnelle Eigenrotation $\omega_P\ll\omega$. Unabhängig vom Neigungswinkel. \\
+  \textbf{Hilfsgrößen} & $A=\frac{I_b-I_c}{I_a}$, $B=\frac{I_a-I_c}{I_b}$, $C=\frac{I_a-I_b}{I_c}$ & dimensionslos, alle $\le0$ & $I_a<I_b<I_c$, alle verschieden. \\
+  Euler, $\vect{M}=\vect{0}$ & $\dot\omega_a=A\omega_b\omega_c$, $\dot\omega_b=-B\omega_a\omega_c$, $\dot\omega_c=C\omega_a\omega_b$ & $\omega$ in $\mathrm{s^{-1}}$ & Körperfestes Hauptachsensystem, drehmomentfrei. \\
+  Stabil, Fall~1 und~3 & $\ddot\omega+(\text{positiv})\,\omega=0$, Frequenz $\sqrt{BC}\,\omega_a$ bzw.\ $\sqrt{AB}\,\omega_c$ & $\omega_a$ bzw.\ $\omega_c$ in $\mathrm{s^{-1}}$ & Kleine Störungen nahe der Achse mit $I_a$ bzw.\ $I_c$. \\
+  \textbf{Instabil, Fall~2} & $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$, $\lambda=\sqrt{AC}\,\omega_b$, mit $\omega_c(0)=0$: $\omega_a=\omega_a(0)\cosh\lambda t$ & $\lambda$ in $\mathrm{s^{-1}}$ & Nur anfangs (linearisiert). Idealer Körper schlägt periodisch um. Realer strebt zur Achse mit $I_c$. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Elastizität}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{3.3cm}p{3.6cm}p{4.3cm}p{4.2cm}@{}}
+  \toprule
+  Größe & Formel & Formelzeichen und Einheiten & Gültigkeit \\
+  \midrule
+  Relative Dehnung & $\varepsilon=\Delta L/L$ & dimensionslos & Kleine Verformung. \\
+  \textbf{Hookesches Gesetz} & $\dfrac FA=\sigma=E\varepsilon$ & $\sigma$, $E$ in $\mathrm{N/m^2}$, $F$ in $\mathrm{N}$, $A$ in $\mathrm{m^2}$ & Nur im Proportionalitätsbereich, $F$ \emph{senkrecht} zur Fläche. \\
+  Federkonstante des Stabes & $k=EA/L$ & $k$ in $\mathrm{N/m}$ & Wie oben. \\
+  Poissonzahl & $\mu=-\dfrac{\Delta D/D}{\Delta L/L}$ & dimensionslos & Isotrop, $-1<\mu<\tfrac12$. Üblich positiv, auxetisch negativ. \\
+  Kompressionsmodul & $K=-\dfrac{\Delta p}{\Delta V/V}$ & $K$ in $\mathrm{N/m^2}$ & Kleine Volumenänderung. \\
+  \textbf{Kompressibilität} & $\kappa=\dfrac1K=\dfrac{3(1-2\mu)}{E}$ & $\kappa$ in $\mathrm{m^2/N}$ & Isotrop, kleine Verformung. \\
+  \textbf{Scherung} & $\tau=\dfrac FA=G\alpha$ & $\tau$, $G$ in $\mathrm{N/m^2}$, $\alpha$ im Bogenmaß & $F$ \emph{tangential} zur Fläche, kleine Winkel. \\
+  Beziehungen & $G=\dfrac{E}{2(1+\mu)}$, $K=\dfrac{E}{3(1-2\mu)}$ & wie oben & Isotrop, kleine Verformung. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Erde}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}p{3.3cm}p{3.6cm}p{4.3cm}p{4.2cm}@{}}
+  \toprule
+  Größe & Wert & Formelzeichen und Einheiten & Hinweis \\
+  \midrule
+  Platonisches Jahr & $25\,850$ Jahre (Folie) & Präzessionsperiode & Präzession: Wulst und Drehmoment. \\
+  Präzessionsrate & $\omega_P=2\pi/T\approx7{,}7\cdot10^{-12}\,\mathrm{s^{-1}}$ & $T$ in Sekunden & $\omega_P/\omega\approx1{,}1\cdot10^{-7}$. \\
+  Nutation & Hauptanteil rund $18{,}6$ Jahre & Literatur & Die Vorlesung nannte \enquote{unter einem Jahr}. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Klausurhinweise und offene Punkte}
+\label{sec:klausur}
+
+\begin{wichtig}{D: ausdrückliche Aussagen in der Aufnahme. Dauer \zeit{1:26}, \enquote{Wir wissen was}-Aufgabe \zeit{1:26} bis \zeit{1:27}, Termin \zeit{1:27}. M: keine Notiz in der Mitschrift. Die Aussagen sind nicht überall klar zu verstehen (siehe den orangen Kasten darunter).}
+\textbf{Hinweise zur Klausur}
+\begin{itemize}
+  \item Die Klausur dauert \textbf{120 Minuten}, nicht 90 \zeit{1:26}.
+  \item In jeder Klausur gibt es \textbf{genau eine Aufgabe} \enquote{Wir wissen was}. Sie verlangt, \emph{auswendig Gelerntes} wiederzugeben. Der Dozent sagte, man solle diese Aufgabe \enquote{auf jeden Fall machen} \zeit{1:27}.
+  \item Die übrigen Aufgaben liegen typischerweise auf dem Niveau der wöchentlichen Übungsaufgaben \zeit{1:27}.
+  \item Die Klausur findet Anfang März statt, der Dozent nannte den \textbf{5.~März} (2027) \zeit{1:27}.
+\end{itemize}
+\end{wichtig}
+
+\begin{unsicher}
+Bei \zeit{1:27} lautet das Transkript \enquote{Fünfter, Dritter} und \enquote{Anfang März}. Daraus folgt der 5.~März, \emph{nicht gesichert}, denn ich habe es nicht gegen eine schriftliche Ankündigung geprüft. Die Zahl der Aufgaben bezieht sich vermutlich auf die Probeklausur und ist für die echte Klausur \emph{nicht gesichert}. Der Dozent hat in dieser Stunde keine Themen ausdrücklich als \enquote{prüfungsrelevant} bezeichnet. Die Aussage zu den Beziehungen zwischen $E$, $G$, $K$ und $\mu$ (\zeit{1:25}, vermutlich \enquote{in der Klausur nicht nötig}) ist im Transkript verstümmelt und \emph{nicht gesichert}.
+\end{unsicher}
+
+\begin{empfehlung}
+Wenn du auswendig lernen willst, was für eine \enquote{Wir wissen was}-Aufgabe in Frage kommt: die Definitionen aus der Formelsammlung (Präzessionsfrequenz, $A$, $B$, $C$, Hookesches Gesetz, Scherung), die Merkregel für die stabilen und instabilen Achsen und die Unterscheidung von Eigenrotation, Präzession und Nutation. Das ist meine Empfehlung, keine Aussage des Dozenten.
+\end{empfehlung}
+
+\textbf{Noch offene Punkte.} Die Folien zu Querkontraktion, Kompression und Scherung habe ich nicht fotografiert, die Definitionen dort stammen aus der Aufnahme und der Literatur. Die Erklärung der Endkonfiguration beim Kreisel unter Zwang und der Ablauf des Plattformversuchs sind nur teilweise belegt. Die Dämpfung beim Kreiselkompass und der Bezug zu M7 sind Literaturwissen und nicht gegen eine Quelle geprüft. Das Video zum Versuch mit der Farbscheibe liegt nur lokal vor.

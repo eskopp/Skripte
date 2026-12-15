@@ -1,0 +1,81 @@
+\section{Grundbegriffe: Drei Bewegungen, die man nicht verwechseln darf}
+\label{sec:grundbegriffe}
+
+\subsection{Anschaulich: Was macht ein Kreisel?}
+
+Ein Kreisel ist ein starrer Körper, der schnell um eine Achse rotiert. In der Vorlesung gab es viele Kreisel: einen Spielkreisel auf der Spitze, ein Fahrrad-Vorderrad mit beschwerter Felge, einen kardanisch aufgehängten Edelstahlkreisel (blau gelagert) und eine Farbscheibe auf einer Achse (Abbildung~\ref{fig:aufbau}).
+
+\foto{versuch_aufbau.jpg}{0.95}{aufbau}{Der Versuchstisch: Aufbau mit Querstange (links), blauer kardanischer Kreisel, Fahrrad-Vorderrad, Drehscheibe.}
+
+An ihnen sieht man \emph{drei verschiedene Bewegungen}, die man leicht durcheinanderbringt. Der ganze Stoff dieser Stunde hängt davon ab, dass du sie sauber trennst.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.6cm}p{4.4cm}p{3.4cm}p{4.2cm}@{}}
+  \toprule
+  Bewegung & Was bewegt sich? & Wodurch entsteht sie? & Beispiel aus der Vorlesung \\
+  \midrule
+  \textbf{Eigenrotation} (Spin) & Der Körper dreht sich um seine \emph{Figurenachse} mit der Winkelgeschwindigkeit $\omega$. & Anwerfen. Sie liefert den Drehimpuls $L$. & Das angeworfene Fahrradrad, der drehende Kreisel. \\
+  \textbf{Präzession} & Die \emph{Figurenachse} wandert langsam auf einem Kegel um die Vertikale (um die Richtung der Schwerkraft). Der Drehimpuls selbst ändert dauernd seine Richtung. & Ein \emph{äußeres Drehmoment} $\vect{M}\neq\vect{0}$, zum Beispiel die Schwerkraft am Hebelarm. & Das Rad in der Schlinge, der Kinderkreisel, die Erdachse. \\
+  \textbf{Nutation} & Die \emph{Figurenachse} nickt, sie läuft auf einem Kegel um die Drehimpulsachse. Der Drehimpuls bleibt dabei im Raum fest. & Ein Anstoß gegen die Achse, wenn die Anfangsdrehung nicht genau um die Figurenachse erfolgt. Es braucht \emph{kein} Drehmoment. & Der Dozent stößt den Kreisel auf der Spitze an, die Farbscheibe. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{merke}
+\textbf{Der Kernunterschied.} Die Präzession braucht ein äußeres Drehmoment, die Nutation nicht. Der drehmomentfreie Kreisel kann nutieren, aber nicht präzedieren. Der schwere Kreisel kann beides gleichzeitig, und das ist die \enquote{allgemeine Bewegung eines Kreisels} \zeit{0:15}. Die Eigenrotation ist die schnellste der drei Bewegungen, die Präzession ist langsam ($\omega_P\ll\omega$).
+
+\textbf{Begriffe in anderen Büchern.} Die Vorlesung nennt das Nicken der Figurenachse um die Drehimpulsachse des drehmomentfreien Kreisels \emph{Nutation}. Manche Lehrbücher nennen dieselbe Bewegung \enquote{reguläre Präzession}. In diesem Skript gilt die Sprechweise der Vorlesung.
+\end{merke}
+
+\subsection{Die Begriffe}
+
+\textbf{Drehimpuls und Drehmoment.} Der Drehimpuls $\vect{L}$ misst, wie viel Drehung ein Körper hat. Das Drehmoment $\vect{M}=\vect{r}\times\vect{F}$ misst, wie stark eine Kraft $\vect{F}$ am Hebelarm $\vect{r}$ den Körper zu drehen versucht. Zwischen beiden besteht die Bewegungsgleichung der Drehung
+\[
+  \frac{\mathrm{d}\vect{L}}{\mathrm{d}t}=\vect{M}.
+\]
+Sie sagt: Der Drehimpuls ändert sich \emph{in Richtung des Drehmoments}. Das ist \emph{nicht} die Richtung der Kraft, und genau das macht Kreisel überraschend.
+
+\textbf{Drehmomentfrei} heißt $\vect{M}=\vect{0}$ um den Massenmittelpunkt. Dann ist $\vect{L}$ konstant nach Betrag und Richtung. \textbf{Schwerer Kreisel} heißt: Der Massenmittelpunkt liegt nicht im Aufhängepunkt, die Schwerkraft erzeugt ein Drehmoment.
+
+\textbf{Symmetrischer Kreisel} heißt: Zwei Hauptträgheitsmomente sind gleich. Die dritte Achse ist die \textbf{Figurenachse}. \textbf{Hauptträgheitsachsen} $a$, $b$, $c$ sind die drei zueinander senkrechten Achsen, bei denen $\vect{L}$ und $\vect{\omega}$ parallel sind. Wir ordnen sie so, dass $I_a<I_b<I_c$ gilt.
+
+\textbf{Trägheitstensor.} Bei einer Drehung um eine \emph{feste} Achse gilt $\vect{L}=I\vect{\omega}$ mit einer Zahl $I$. Dreht der Körper frei, ist $I$ ein Tensor (eine Matrix) $\tens{I}$, und es gilt $\vect{L}=\tens{I}\,\vect{\omega}$. Dann sind $\vect{L}$ und $\vect{\omega}$ \emph{im Allgemeinen nicht parallel} \zeit{0:01}. Nur auf den Hauptachsen sind sie parallel.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Formelzeichen & Bedeutung & Einheit \\
+  \midrule
+  $\vect{L}$, $L$ & Drehimpuls, sein Betrag & $\mathrm{kg\,m^2/s}$ \\
+  $\vect{M}$, $M$ & Drehmoment, sein Betrag & $\mathrm{N\,m}$ \\
+  $\vect{\omega}$, $\omega$ & Winkelgeschwindigkeit der Eigenrotation, ihr Betrag & $\mathrm{s^{-1}}$ (rad/s) \\
+  $\omega_P$ & Kreisfrequenz der Präzession & $\mathrm{s^{-1}}$ \\
+  $I$ & Trägheitsmoment um eine Achse & $\mathrm{kg\,m^2}$ \\
+  $\tens{I}$ & Trägheitstensor & $\mathrm{kg\,m^2}$ \\
+  $I_a<I_b<I_c$ & Hauptträgheitsmomente & $\mathrm{kg\,m^2}$ \\
+  $m$, $g$ & Masse, Fallbeschleunigung ($9{,}81\,\mathrm{m/s^2}$) & $\mathrm{kg}$, $\mathrm{m/s^2}$ \\
+  $r$ & Abstand Massenmittelpunkt zu Aufhängepunkt & $\mathrm{m}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Typische Fehler}
+
+\begin{achtung}
+\begin{itemize}
+  \item \enquote{Der Kreisel fällt nicht, weil die Schwerkraft nicht wirkt.} Falsch: Die Schwerkraft wirkt und erzeugt das Drehmoment. Es ändert aber $\vect{L}$ in eine seitliche Richtung, deshalb weicht der Kreisel seitlich aus.
+  \item Nutation und Präzession gleichsetzen. Die Nutation ist das Nicken um die \emph{Drehimpulsachse} und braucht kein Drehmoment, die Präzession ist das Wandern der Figurenachse um die \emph{Vertikale} und braucht ein Drehmoment.
+  \item $\vect{L}\parallel\vect{\omega}$ ohne Prüfung annehmen. Das gilt nur auf einer Hauptachse oder bei Kugelsymmetrie.
+\end{itemize}
+\end{achtung}
+
+\begin{selbsttest}
+(a) Nenne eine Bewegung, die auch beim drehmomentfreien Kreisel auftritt, und eine, die nur beim schweren Kreisel auftritt. (b) In welche Richtung ändert sich $\vect{L}$, wenn ein Drehmoment $\vect{M}$ wirkt? (c) Wann sind $\vect{L}$ und $\vect{\omega}$ parallel?
+\end{selbsttest}
+\begin{musterantwort}
+(a) Die Nutation tritt auch beim drehmomentfreien Kreisel auf, die Präzession nur beim schweren Kreisel (mit Drehmoment). (b) In Richtung von $\vect{M}$, denn $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$. (c) Wenn die Drehachse eine Hauptträgheitsachse ist oder der Körper kugelsymmetrisch ist.
+\end{musterantwort}
