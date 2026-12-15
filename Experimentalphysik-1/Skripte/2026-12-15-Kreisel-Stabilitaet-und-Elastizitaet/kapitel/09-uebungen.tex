@@ -17,7 +17,7 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
   \begin{enumerate}[label=(\alph*)]
     \item Bestimme die drei Hauptträgheitsmomente $I_a\le I_b\le I_c$ und sage, um welche Achse die Drehung instabil ist.
     \item Berechne $A$, $B$, $C$.
-    \item Der Quader dreht nahezu um die instabile Achse mit $\omega_b=10\,\mathrm{s^{-1}}$. Berechne die Wachstumsrate $\lambda=\sqrt{AC}\,\omega_b$ der kleinen Störung und die Zeit, in der sie auf das Zehnfache wächst.
+    \item Der Quader dreht nahezu um die instabile Achse mit $\omega_b=10\,\mathrm{s^{-1}}$. Anfangs gelte $\omega_c(0)=0$ und eine kleine Störung $\omega_a(0)$. Berechne die Wachstumsrate $\lambda=\sqrt{AC}\,\omega_b$ und die Zeit, in der $\omega_a$ auf das Zehnfache von $\omega_a(0)$ wächst.
   \end{enumerate}
 
   \item \textbf{Stahldraht.} Ein Stahldraht ($E=210\,\mathrm{GPa}$) hat die Länge $L=2{,}0\,\mathrm{m}$ und den Durchmesser $d=1{,}0\,\mathrm{mm}$. Er wird mit $F=100\,\mathrm{N}$ belastet.
@@ -47,14 +47,14 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
 \begin{enumerate}[label=(\alph*)]
   \item $\omega=2\pi\cdot5{,}0\,\mathrm{s^{-1}}=31{,}4\,\mathrm{s^{-1}}$. $M=m\,g\,r=3{,}0\cdot9{,}81\cdot0{,}20\,\mathrm{N\,m}=5{,}89\,\mathrm{N\,m}$. $L=I\omega=0{,}12\cdot31{,}4\,\mathrm{kg\,m^2/s}=3{,}77\,\mathrm{kg\,m^2/s}$.
   \item $\omega_P=M/L=5{,}89/3{,}77\,\mathrm{s^{-1}}=1{,}56\,\mathrm{s^{-1}}$. Die Umlaufdauer ist $T=2\pi/\omega_P=4{,}0\,\mathrm{s}$.
-  \item $\omega_P/\omega=0{,}050$. Die Bedingung ist mit $5\,\%$ nur mäßig gut erfüllt. Die Formel ist hier brauchbar, aber nicht sehr genau. Verdoppelt man die Drehfrequenz, halbiert sich $\omega_P$ auf $0{,}78\,\mathrm{s^{-1}}$ und das Verhältnis auf $2{,}5\,\%$.
+  \item $\omega_P/\omega=0{,}050$. Die Bedingung ist mit $5\,\%$ nur mäßig gut erfüllt. Die Formel ist hier brauchbar, aber nicht sehr genau. Verdoppelt man die Drehfrequenz, halbiert sich $\omega_P$ auf $0{,}78\,\mathrm{s^{-1}}$. Das Verhältnis sinkt auf ein Viertel, denn $\omega_P/\omega=M/(I\omega^2)$: Es wird $1{,}2\,\%$.
 \end{enumerate}
 
 \textbf{Zu Aufgabe 2.}
 \begin{enumerate}[label=(\alph*)]
   \item Achse parallel zur Kante $0{,}3\,\mathrm{m}$: $I=(0{,}1^2+0{,}2^2)/12=4{,}17\cdot10^{-3}\kgm$. Parallel zur Kante $0{,}2\,\mathrm{m}$: $I=(0{,}1^2+0{,}3^2)/12=8{,}33\cdot10^{-3}\kgm$. Parallel zur Kante $0{,}1\,\mathrm{m}$: $I=(0{,}2^2+0{,}3^2)/12=10{,}83\cdot10^{-3}\kgm$. Also $I_a=4{,}17$, $I_b=8{,}33$ und $I_c=10{,}83$ (jeweils in $10^{-3}\kgm$). Instabil ist die Drehung um die Achse mit dem mittleren Trägheitsmoment, hier die Achse parallel zur Kante von $0{,}2\,\mathrm{m}$.
   \item $A=(I_b-I_c)/I_a=-0{,}600$, $B=(I_a-I_c)/I_b=-0{,}800$, $C=(I_a-I_b)/I_c=-0{,}385$. Alle drei sind negativ, wie es sein muss.
-  \item $AC=0{,}231$, $\sqrt{AC}=0{,}480$, also $\lambda=4{,}80\,\mathrm{s^{-1}}$. Die Zeit bis zum Zehnfachen ist $t=\ln10/\lambda=0{,}48\,\mathrm{s}$. Ich habe das mit einer numerischen Lösung der Eulerschen Gleichungen gegengeprüft: Sie stimmt mit $\cosh(\lambda t)$ überein.
+  \item $AC=0{,}231$, $\sqrt{AC}=0{,}480$, also $\lambda=4{,}80\,\mathrm{s^{-1}}$. Mit $\omega_c(0)=0$ ist $\dot\omega_a(0)=0$, und die Lösung der linearisierten Gleichung ist $\omega_a(t)=\omega_a(0)\cosh(\lambda t)$. Das Zehnfache ist erreicht bei $t=\operatorname{arcosh}(10)/\lambda=2{,}993/4{,}80\,\mathrm{s}=0{,}62\,\mathrm{s}$. Die Näherung durch die reine Exponentialfunktion, $t=\ln10/\lambda=0{,}48\,\mathrm{s}$, ist erst für spätere Zeiten brauchbar. Die numerische Lösung der Eulerschen Gleichungen stimmt mit $\cosh(\lambda t)$ überein.
 \end{enumerate}
 
 \textbf{Zu Aufgabe 3.}
@@ -66,7 +66,7 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
 
 \textbf{Zu Aufgabe 4.} $G=E/\bigl(2(1+\mu)\bigr)=80{,}8\,\mathrm{GPa}$. $K=E/\bigl(3(1-2\mu)\bigr)=175\,\mathrm{GPa}$. $\kappa=1/K=3(1-2\mu)/E=5{,}71\cdot10^{-12}\,\mathrm{Pa^{-1}}$.
 
-\textbf{Zu Aufgabe 5.} $\Delta d=-\mu\,\varepsilon\,d=-0{,}45\cdot0{,}02\cdot10\,\mathrm{mm}=-0{,}09\,\mathrm{mm}$. Exakt: $\Delta V/V=(1+\varepsilon)(1-\mu\varepsilon)^2-1=1{,}7\cdot10^{-3}$. Näherung: $(1-2\mu)\varepsilon=2{,}0\cdot10^{-3}$. Die Näherung weicht hier um etwa $16\,\%$ ab, weil $(1-2\mu)$ klein ist und die Terme zweiter Ordnung dann wichtig werden. Für Gummi mit $\mu$ nahe $0{,}5$ ist die Volumenänderung nahezu null.
+\textbf{Zu Aufgabe 5.} $\Delta d=-\mu\,\varepsilon\,d=-0{,}45\cdot0{,}02\cdot10\,\mathrm{mm}=-0{,}09\,\mathrm{mm}$. Exakt: $\Delta V/V=(1+\varepsilon)(1-\mu\varepsilon)^2-1=1{,}72\cdot10^{-3}$. Näherung: $(1-2\mu)\varepsilon=2{,}0\cdot10^{-3}$. Die Näherung weicht hier um etwa $16\,\%$ ab, weil $(1-2\mu)$ klein ist und die Terme zweiter Ordnung dann wichtig werden. Für Gummi mit $\mu$ nahe $0{,}5$ ist die Volumenänderung nahezu null.
 
 \textbf{Zu Aufgabe 6.} $\tau=F/A=500/(2{,}0\cdot10^{-4})\,\mathrm{Pa}=2{,}5\,\mathrm{MPa}$. $\alpha=\tau/G=2{,}5\cdot10^{6}/80{,}8\cdot10^{9}=3{,}1\cdot10^{-5}$ (im Bogenmaß).
 

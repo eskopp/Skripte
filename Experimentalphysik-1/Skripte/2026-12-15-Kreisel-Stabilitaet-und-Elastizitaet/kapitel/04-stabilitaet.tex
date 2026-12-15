@@ -22,7 +22,7 @@ Das wollen wir mit den Eulerschen Gleichungen verstehen \zeit{0:34}.
 
 Der Dozent machte es sich einfach: Man stelle sich ins Weltall, wo es kaum Gravitation gibt, und lasse den Körper los. Dann ist er kräftefrei und drehmomentfrei, das äußere Drehmoment ist null \zeit{0:34}. Meine Mitschrift schreibt dazu \enquote{im All (gravitationslos)}.
 
-Die Hauptachsen seien so sortiert, dass $I_a\le I_b\le I_c$ gilt. An der Tafel stehen dann die Eulerschen Gleichungen im körperfesten Hauptachsensystem (in der Mitschrift als \enquote{speziell: $M=0$} markiert):
+Die Hauptachsen seien so sortiert, dass $I_a<I_b<I_c$ gilt, alle drei Trägheitsmomente also verschieden sind. Sind zwei gleich (symmetrischer Kreisel), gibt es die Unterscheidung \enquote{mittlere Achse} nicht. An der Tafel stehen dann die Eulerschen Gleichungen im körperfesten Hauptachsensystem (in der Mitschrift als \enquote{speziell: $M=0$} markiert):
 \begin{align*}
   I_a\,\dot\omega_a &= (I_b-I_c)\,\omega_b\,\omega_c,\\
   I_b\,\dot\omega_b &= (I_c-I_a)\,\omega_c\,\omega_a,\\
@@ -93,11 +93,17 @@ Der Dozent betonte den Unterschied zum ersten Fall: \enquote{Hier kommt ein Minu
 \[
   \omega_a=\alpha\,\exp\!\bigl(\sqrt{AC}\;\omega_b\,t\bigr).
 \]
-Die Störung wächst also \emph{exponentiell}. Die Drehung um die $b$-Achse stellt sich rasch auf eine Drehung um die $a$-Achse ein \zeit{0:47}.
+Die Störung wächst also \emph{exponentiell}. Der Dozent schloss daraus \enquote{rasche Einstellung einer Drehung um die $a$-Achse} (so steht es an der Tafel, Abbildung~\ref{fig:fall2}) \zeit{0:47}. Das gilt nur für den Anfang der Bewegung, siehe den roten Kasten weiter unten.
 
 \foto{tafel_fall2.jpg}{0.98}{fall2}{Tafel zu Fall~2: \enquote{$\omega$ nahezu gleich $b$-Achse (mittleres $I$)}, $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$ mit \enquote{$\geq0$} unter $AC\,\omega_b^2$, $\omega_a=\alpha\exp(\sqrt{AC}\,\omega_b\,t)$, \enquote{d.\,h. rasche Einstellung einer Drehung um $a$-Achse}.}{17:49}
 
-Ein Körper, der anfangs ganz um die Achse mittleren Trägheitsmoments gedreht wird, neigt also dazu, in die Achse des kleinsten Trägheitsmoments überzugehen. Die $b$-Achse ist \textbf{keine stabile Achse} \zeit{0:47}. Das ist die Antwort auf meine Notiz \enquote{auch keine Ahnung, bitte Tafelbild einfügen}.
+Der Dozent sagte dazu, ein Körper, der anfangs um die Achse mittleren Trägheitsmoments gedreht wird, neige dazu, in die Achse des kleinsten Trägheitsmoments hinüberzugehen \zeit{0:47}. Sicher ist: Die $b$-Achse ist \textbf{keine stabile Achse} \zeit{0:47}, die kleine Störung wächst zunächst exponentiell. Das ist die Antwort auf meine Notiz \enquote{auch keine Ahnung, bitte Tafelbild einfügen}.
+
+\begin{achtung}
+\textbf{Korrektur zur Tafel.} Die Aussage \enquote{Einstellung einer Drehung um die $a$-Achse} gilt nur für die ersten Momente der Linearisierung. Für einen idealen Körper ohne Reibung bleiben Drehimpuls und Rotationsenergie erhalten, und die Drehung \emph{stellt sich nicht dauerhaft auf die $a$-Achse ein}. Ich habe die Eulerschen Gleichungen mit $I_a=1$, $I_b=2$, $I_c=3$, $\omega_b=1\,\mathrm{s^{-1}}$ und $\omega_a(0)=10^{-3}\,\mathrm{s^{-1}}$ numerisch über $60\,\mathrm{s}$ integriert: Der Anteil $\omega_a^2/\omega^2$ wächst bis höchstens $0{,}75$ und fällt wieder auf $10^{-6}$ zurück. Das Vorzeichen von $\omega_b$ wechselt, der Körper schlägt periodisch um.
+
+Bei einem \emph{realen} Körper mit Energieverlusten (Reibung, Verformung) ist es anders. Bei festem Betrag des Drehimpulses ist die Energie $E=L_a^2/(2I_a)+L_b^2/(2I_b)+L_c^2/(2I_c)\ge L^2/(2I_c)$, und das Minimum gehört zur Drehung um die Achse mit dem \emph{größten} Trägheitsmoment. Verliert der Körper Energie, strebt die Drehung deshalb gegen die $c$-Achse und nicht gegen die $a$-Achse (eigene Herleitung, nicht aus der Vorlesung).
+\end{achtung}
 
 \begin{ergaenzung}
 Die vollständige Lösung ist $\omega_a(t)=\alpha_1\,e^{\lambda t}+\alpha_2\,e^{-\lambda t}$ mit $\lambda=\sqrt{AC}\,\omega_b$. Der Term mit $e^{+\lambda t}$ wächst und bestimmt nach kurzer Zeit das Verhalten. Die Näherung gilt nur, solange $\omega_a$ und $\omega_c$ klein bleiben. Sobald sie wachsen, ist die Linearisierung nicht mehr erlaubt, und der Körper \enquote{kippt} in eine Bewegung, die man mit den vollständigen Eulerschen Gleichungen rechnen muss.
@@ -140,7 +146,7 @@ Merken, welche Achse stabil ist, geht am besten über das Trägheitsmoment der A
   Drehung um die Achse mit & Verhalten & Folge einer kleinen Störung\\
   \midrule
   kleinstem Trägheitsmoment $I_a$ & stabil & Schwingung um die Achse\\
-  mittlerem Trägheitsmoment $I_b$ & \textbf{instabil} & exponentielles Wegkippen\\
+  mittlerem Trägheitsmoment $I_b$ & \textbf{instabil} & anfangs exponentielles Wegkippen\\
   größtem Trägheitsmoment $I_c$ & stabil & Schwingung um die Achse\\
   \bottomrule
 \end{tabular}
