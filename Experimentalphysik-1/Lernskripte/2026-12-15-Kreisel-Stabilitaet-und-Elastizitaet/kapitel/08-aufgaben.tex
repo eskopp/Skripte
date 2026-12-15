@@ -10,7 +10,7 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
   \begin{enumerate}[label=(\alph*)]
     \item Berechne $\omega$, den Drehimpuls $L$ und die Präzessionskreisfrequenz $\omega_P$.
     \item Wie groß ist die Umlaufdauer der Präzession? Wie ändert sie sich, wenn die Drehfrequenz auf $40\,\mathrm{Hz}$ steigt?
-    \item Prüfe die Bedingung $\omega_P\ll\omega$. Der Kreisel habe zusätzlich das Trägheitsmoment $I_1=3{,}0\cdot10^{-5}\kgm$ senkrecht zur Figurenachse und stehe unter $\vartheta=30^\circ$ zur Vertikalen. Vergleiche mit der exakten langsamen Lösung der Gleichung $I_1\cos\vartheta\,\omega_P^2-I\omega\,\omega_P+m g r=0$.
+    \item Prüfe die Bedingung $\omega_P\ll\omega$. Der Kreisel habe zusätzlich das Trägheitsmoment $I_1=3{,}0\cdot10^{-5}\kgm$ bezüglich einer Querachse durch den Aufhängepunkt und stehe unter $\vartheta=30^\circ$ zur Vertikalen. Vergleiche mit der exakten langsamen Lösung der Gleichung $I_1\cos\vartheta\,\omega_P^2-I\omega\,\omega_P+m g r=0$.
   \end{enumerate}
 
   \item \textbf{Stabilität eines Quaders.} Ein Quader der Masse $m=0{,}50\,\mathrm{kg}$ hat die Kanten $0{,}050\,\mathrm{m}$, $0{,}10\,\mathrm{m}$ und $0{,}25\,\mathrm{m}$. Für eine Achse parallel zu einer Kante gilt $I=m(y^2+z^2)/12$, mit $y$ und $z$ als Längen der beiden anderen Kanten.
@@ -34,7 +34,7 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
 
   \item \textbf{Kompression.} Ein Stahlklotz wird allseitig mit dem Überdruck $100\,\mathrm{MPa}$ belastet (Daten wie in Aufgabe~4). Berechne die relative Volumenänderung.
 
-  \item \textbf{Erde.} Um welchen Winkel dreht sich die Erdachse durch die Präzession in $100$ Jahren, wenn die Periode $25\,850$ Jahre beträgt? Vergleiche mit der Drehung der Erde in einer Sekunde.
+  \item \textbf{Erde.} Um welchen Winkel ändert sich der Präzessionsazimut der Erdachse in $100$ Jahren, wenn die Periode $25\,850$ Jahre beträgt? Wie groß ist dann der räumliche Winkel zwischen der Achsenrichtung zu Beginn und nach $100$ Jahren (Neigung der Achse zum Pol der Ekliptik $23{,}5^\circ$)? Vergleiche den Azimutwinkel mit der Drehung der Erde in einer Sekunde.
 
   \item \textbf{Fehler finden.} Ein Mitstudent schreibt: \enquote{Weil $\vect{M}\parallel\vect{L}$ ist, ändert sich $\vect{L}$ nur im Betrag.} Und: \enquote{Der Quader stellt sich nach dem Umkippen auf die Achse des kleinsten Trägheitsmoments ein.} Und: \enquote{Der Kreiselkompass zeigt zum magnetischen Nordpol.} Finde und korrigiere die Fehler.
 \end{enumerate}
@@ -47,7 +47,7 @@ Die Aufgaben sind eigene Aufgaben zum Stoff dieser Stunde. Sie stammen nicht vom
   \item $T=2\pi/\omega_P=1{,}07\,\mathrm{s}$. Bei $40\,\mathrm{Hz}$ verdoppelt sich $\omega$, also halbiert sich $\omega_P$ auf $2{,}93\,\mathrm{s^{-1}}$, und die Umlaufdauer verdoppelt sich auf $2{,}15\,\mathrm{s}$.
   \item $\omega_P/\omega=5{,}85/125{,}7=0{,}047$, also $4{,}7\,\%$. Die Näherung ist noch brauchbar, aber nicht genau. Die exakte Gleichung ist $I_1\cos\vartheta\,\omega_P^2-I\omega\,\omega_P+m g r=0$ mit $I_1\cos30^\circ=2{,}60\cdot10^{-5}\kgm$, $I\omega=2{,}51\cdot10^{-3}\,\mathrm{kg\,m^2/s}$ und $m g r=1{,}47\cdot10^{-2}\,\mathrm{N\,m}$. Die kleine Lösung ist $6{,}26\,\mathrm{s^{-1}}$. Die Abweichung zur Näherung $5{,}85\,\mathrm{s^{-1}}$ beträgt $+7\,\%$. Das zeigt, dass $\omega_P/\omega\approx5\,\%$ nur eine grobe Genauigkeit liefert.
 \end{enumerate}
-Hinweis: Für die schräge Lage kürzt sich $\sin\alpha$ in $M=m g r\sin\alpha$ gegen $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$. Die Formel $\omega_P=m g r/(I\omega)$ ist also für jeden Neigungswinkel gleich.
+Hinweis: Für die schräge Lage ($\sin\alpha\neq0$) kürzt sich $\sin\alpha$ in $M=m g r\sin\alpha$ gegen $\abs{\mathrm{d}\vect{L}}=L\sin\alpha\,\mathrm{d}\varphi$. Die Formel $\omega_P=m g r/(I\omega)$ ist also für jeden Neigungswinkel gleich.
 
 \textbf{Zu Aufgabe 2.}
 \begin{enumerate}[label=(\alph*)]
@@ -70,11 +70,11 @@ Hinweis: Für die schräge Lage kürzt sich $\sin\alpha$ in $M=m g r\sin\alpha$ 
 
 \textbf{Zu Aufgabe 5.} Das Kompressionsmodul ist $K=E/\bigl(3(1-2\mu)\bigr)=210/1{,}2\,\mathrm{GPa}=175\,\mathrm{GPa}$. Aus $K=-p/(\Delta V/V)$ folgt $\Delta V/V=-p/K=-100\cdot10^6/175\cdot10^9=-5{,}7\cdot10^{-4}$. Das Volumen sinkt um $0{,}057\,\%$. Die Kompressibilität ist $\kappa=5{,}71\cdot10^{-12}\,\mathrm{Pa^{-1}}$, und $\kappa\,p=5{,}7\cdot10^{-4}$ bestätigt das Ergebnis.
 
-\textbf{Zu Aufgabe 6.} Der Winkel in $100$ Jahren ist $360^\circ\cdot100/25\,850=1{,}39^\circ$. In einer Sekunde dreht sich die Erde um $360^\circ/86\,164=4{,}18\cdot10^{-3\,\circ}$, das sind $15{,}0''$. Die Präzession in $100$ Jahren ($1{,}39^\circ$) entspricht also nur dem, was die Eigenrotation in etwa $5{,}5$ Minuten schafft. Das zeigt noch einmal, dass $\omega_P\ll\omega$ ist.
+\textbf{Zu Aufgabe 6.} Der Präzessionsazimut ändert sich in $100$ Jahren um $\Delta=360^\circ\cdot100/25\,850=1{,}39^\circ$. Das ist der Umlaufwinkel auf dem Präzessionskegel. Der räumliche Winkel $\gamma$ zwischen den beiden Achsenrichtungen ist kleiner, weil die Achse auf einem Kegel mit dem halben Öffnungswinkel $\varepsilon=23{,}5^\circ$ läuft. Für zwei Punkte auf dem Kegel gilt $\cos\gamma=\cos^2\varepsilon+\sin^2\varepsilon\,\cos\Delta$, also $\gamma=2\arcsin\bigl(\sin\varepsilon\,\sin(\Delta/2)\bigr)\approx\sin\varepsilon\cdot\Delta=0{,}399\cdot1{,}39^\circ=0{,}55^\circ$. In einer Sekunde dreht sich die Erde um $360^\circ/86\,164=4{,}18\cdot10^{-3}$ Grad, das sind $15{,}0''$. Der Azimut der Präzession in $100$ Jahren entspricht der Eigenrotation in etwa $5{,}5$ Minuten. Das zeigt noch einmal, dass $\omega_P\ll\omega$ ist.
 
 \textbf{Zu Aufgabe 7.}
 \begin{enumerate}[label=(\alph*)]
   \item \enquote{$\vect{M}\parallel\vect{L}$, $\vect{L}$ ändert nur den Betrag} ist falsch. Es gilt $\vect{M}\perp\vect{L}$, und $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$ steht senkrecht auf $\vect{L}$. Der Betrag $L$ bleibt konstant, nur die Richtung ändert sich. Wäre $\vect{M}\parallel\vect{L}$, würde nur der Betrag wachsen, und es gäbe keine Präzession.
   \item Die Aussage ist falsch für einen idealen Körper. Die Drehung um die Achse mit dem mittleren Trägheitsmoment ist instabil, aber der Körper schlägt periodisch um und stellt sich nicht auf die $a$-Achse ein (Drehimpuls und Energie bleiben erhalten). Bei Energieverlust strebt die Drehung zur Achse mit dem \emph{größten} Trägheitsmoment, nicht zur Achse mit dem kleinsten.
-  \item Der Kreiselkompass zeigt zum \emph{geographischen} Nordpol (Drehachse der Erde), nicht zum magnetischen.
+  \item Der Kreiselkompass zeigt nach \emph{geographisch} Nord, nicht zum magnetischen Nordpol. Die Vorlesung idealisiert das als Richtung der Erdachse, genauer ist es die horizontale Nordrichtung (Meridian), außerhalb des Äquators nicht dieselbe Richtung wie die Erdachse.
 \end{enumerate}

@@ -1,0 +1,35 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=0.95]
+    % Quader mit Achsen
+    \begin{scope}
+      \draw[thick] (0,0) rectangle (3.2,1.3);
+      \draw[thick] (0.8,0.55) -- (4.0,0.55) -- (4.0,1.85) -- (0.8,1.85) -- cycle;
+      \draw[thick] (3.2,0) -- (4.0,0.55);
+      \draw[thick] (3.2,1.3) -- (4.0,1.85);
+      \draw[thick] (0,1.3) -- (0.8,1.85);
+      \draw[thick, dashed, gray] (0,0) -- (0.8,0.55);
+      \coordinate (M) at (2.0,0.925);
+      \draw[->, thick, red!70!black] (-0.5,0.925) -- (4.6,0.925) node[right] {$a$};
+      \draw[->, thick, green!40!black] (2.0,-0.5) -- (2.0,2.3) node[above] {$b$};
+      \draw[->, thick, blue!60!black] (1.55,0.6) -- (2.8,1.4) node[above right] {$c$};
+      \node[align=center, text width=4.6cm] at (2.0,-1.5) {\footnotesize $a$: längste Kante, kleinstes $I_a$\\ $b$: mittlere Kante, mittleres $I_b$\\ $c$: kürzeste Kante, größtes $I_c$};
+    \end{scope}
+    % Schwingung (stabil)
+    \begin{scope}[xshift=6.9cm]
+      \draw[->] (0,0) -- (3.6,0) node[right] {\small $t$};
+      \draw[->] (0,-1.1) -- (0,1.3) node[above] {\small $\omega_b$};
+      \draw[thick, blue!60!black, domain=0:3.5, samples=80, smooth] plot (\x, {0.8*sin(\x*3 r)});
+      \node[align=center, text width=3.2cm] at (1.8,-1.8) {\footnotesize Fall 1 und 3: Schwingung, die Störung bleibt klein (stabil)};
+    \end{scope}
+    % Wachstum (instabil)
+    \begin{scope}[xshift=11.5cm]
+      \draw[->] (0,0) -- (3.6,0) node[right] {\small $t$};
+      \draw[->] (0,-0.3) -- (0,2.4) node[above] {\small $\omega_a$};
+      \draw[thick, red!70!black, domain=0:3.4, samples=60, smooth] plot (\x, {0.12*cosh(\x*1.1)});
+      \node[align=center, text width=3.2cm] at (1.8,-1.8) {\footnotesize Fall 2: exponentielles Wachstum ($\cosh$, instabil, nur anfangs gültig)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Stabilität der drei Hauptachsen (eigene Skizze, schematisch). Links der Quader mit den Achsen. Mitte: Nahe der Achse mit kleinstem oder größtem Trägheitsmoment schwingt die kleine Komponente der Winkelgeschwindigkeit. Rechts: Nahe der mittleren Achse wächst sie exponentiell, solange die Linearisierung gilt.}
+  \label{fig:stabilitaet}
+\end{figure}

@@ -28,7 +28,7 @@ Weil man über Federn schon viel gehört hat, denkt man sofort an das Hookesche 
 \[
   \frac{F}{A}=\sigma=E\cdot\varepsilon=E\,\frac{\Delta L}{L}.
 \]
-Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt ($\mathrm{N}$), $A$ die Querschnittsfläche ($\mathrm{m^2}$), $\sigma$ die Zugspannung ($\mathrm{N/m^2}$), $\varepsilon=\Delta L/L$ die relative Dehnung (dimensionslos) und $E$ der Elastizitätsmodul ($\mathrm{N/m^2}$). Das Gesetz gilt nur im Proportionalitätsbereich.
+Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt ($\mathrm{N}$), $A$ die Querschnittsfläche ($\mathrm{m^2}$), $\sigma$ die Zugspannung ($\mathrm{N/m^2}$), $\varepsilon=\Delta L/L$ die relative Dehnung (dimensionslos) und $E$ der Elastizitätsmodul ($\mathrm{N/m^2}$). Das Gesetz gilt nur im Proportionalitätsbereich, für einachsige Spannung im linear-elastischen Bereich.
 \end{wichtig}
 
 \begin{ergaenzung}
@@ -38,6 +38,8 @@ Dabei ist $F$ die Kraft, die \emph{senkrecht} auf die Fläche $A$ wirkt ($\mathr
 \begin{beispiel}{ein Stahldraht}
 Ein Stahldraht ($E=210\,\mathrm{GPa}$, Literaturwert) mit $L=2{,}0\,\mathrm{m}$ und $d=1{,}0\,\mathrm{mm}$ wird mit $F=100\,\mathrm{N}$ belastet. Der Querschnitt ist $A=\pi d^2/4=7{,}85\cdot10^{-7}\,\mathrm{m^2}$. Die Spannung ist $\sigma=F/A=127\,\mathrm{MPa}$, die Dehnung $\varepsilon=\sigma/E=6{,}06\cdot10^{-4}$, die Verlängerung $\Delta L=\varepsilon L=1{,}21\,\mathrm{mm}$.
 \end{beispiel}
+
+\input{kapitel/abb-elastizitaet}
 
 \subsection{Der Proportionalitätsbereich und die Fließgrenze}
 
@@ -53,9 +55,9 @@ Das Hookesche Gesetz gilt nur begrenzt \zeit{1:19}. Es gilt im \textbf{Proportio
       .. controls (5.2,3.5) and (5.8,3.6) .. (6.6,3.8);
     \draw[dashed] (2.4,0) -- (2.4,2.4);
     \draw[dashed] (4.2,0) -- (4.2,3.4);
-    \node[below] at (2.4,0) {\small Grenze der Proportionalität};
-    \node[below] at (4.9,-0.45) {\small Fließgrenze};
-    \draw[->] (4.5,-0.45) -- (4.2,-0.05);
+    \node[below left] at (2.9,0) {\small Grenze der Proportionalität};
+    \node[below] at (5.5,-0.5) {\small Fließgrenze};
+    \draw[->] (5.0,-0.5) -- (4.25,-0.05);
     \node[align=center] at (1.0,3.4) {\small elastisch\\\small $\sigma=E\,\varepsilon$};
     \node at (5.7,2.5) {\small plastisch};
   \end{tikzpicture}
@@ -63,15 +65,23 @@ Das Hookesche Gesetz gilt nur begrenzt \zeit{1:19}. Es gilt im \textbf{Proportio
   \label{fig:spannung}
 \end{figure}
 
+\textbf{Drei Grenzen, die man unterscheiden muss.} Die Vorlesung sprach vom Proportionalitätsbereich und von der Fließgrenze \zeit{1:19}. In der Werkstoffkunde unterscheidet man (Literaturwissen, nicht aus der Vorlesung):
+\begin{itemize}
+  \item \textbf{Proportionalitätsgrenze:} Bis hier ist $\sigma$ proportional zu $\varepsilon$ (die Kurve ist eine Gerade).
+  \item \textbf{Elastizitätsgrenze:} Bis hier geht die Verformung nach Wegnahme der Kraft vollständig zurück. Sie kann etwas über der Proportionalitätsgrenze liegen, denn auch eine leicht gekrümmte Kurve kann noch vollständig elastisch sein.
+  \item \textbf{Fließgrenze:} Ab hier bleibt eine merkliche plastische Verformung zurück, das Material \enquote{fließt}.
+\end{itemize}
+Bei vielen Metallen liegen die drei Grenzen dicht beieinander, bei anderen Materialien deutlich getrennt.
+
 \subsection{Querkontraktion}
 
-Eine Verlängerung geht automatisch mit einer \textbf{Querkontraktion} einher. Das sieht man gut an einem Gummibärchen: Zieht man es auseinander, wird es nicht nur länger, sondern auch dünner \zeit{1:21}. Zur Längenänderung $\Delta L$ gehört eine Änderung $\Delta D$ der Dicke $D$.
+Bei den üblichen Materialien geht eine Verlängerung mit einer \textbf{Querkontraktion} einher (der Dozent sagte \enquote{automatisch}, siehe unten die Ausnahme der auxetischen Materialien). Das sieht man gut an einem Gummibärchen: Zieht man es auseinander, wird es nicht nur länger, sondern auch dünner \zeit{1:21}. Zur Längenänderung $\Delta L$ gehört eine Änderung $\Delta D$ der Dicke $D$.
 
 Beides verknüpft man über die \textbf{Poissonzahl} $\mu$ (dimensionslos):
 \[
   \mu=-\frac{\Delta D/D}{\Delta L/L}.
 \]
-Das Minuszeichen sorgt dafür, dass $\mu$ für die üblichen Materialien positiv ist: Wird die Länge größer ($\Delta L/L>0$), nimmt die Dicke ab ($\Delta D/D<0$) \zeit{1:21}. Es gibt auch Materialien mit negativer Poissonzahl (auxetische Materialien), die beim Dehnen dicker werden. Für einen isotropen Körper liegt $\mu$ zwischen $-1$ und $\tfrac12$ (Literaturwissen, nicht aus der Vorlesung).
+Das Minuszeichen sorgt dafür, dass $\mu$ für die üblichen Materialien positiv ist: Wird die Länge größer ($\Delta L/L>0$), nimmt die Dicke ab ($\Delta D/D<0$) \zeit{1:21}. Es gibt auch Materialien mit negativer Poissonzahl (auxetische Materialien), die beim Dehnen dicker werden. Für einen stabilen isotropen linear-elastischen Körper mit endlichen positiven elastischen Moduln liegt $\mu$ zwischen $-1$ und $\tfrac12$ (Literaturwissen, nicht aus der Vorlesung).
 
 \begin{beispiel}{der Stahldraht von eben}
 Mit $\mu=0{,}3$ ist $\Delta d=-\mu\,\varepsilon\,d=-0{,}3\cdot6{,}06\cdot10^{-4}\cdot1{,}0\,\mathrm{mm}=-1{,}8\cdot10^{-4}\,\mathrm{mm}$. Der Draht wird um $0{,}18\,\mathrm{\mu m}$ dünner.

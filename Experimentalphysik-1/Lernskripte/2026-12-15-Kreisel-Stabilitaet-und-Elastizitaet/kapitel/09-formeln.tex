@@ -16,11 +16,11 @@
   Bewegungsgleichung & $\dfrac{\mathrm{d}\vect{L}}{\mathrm{d}t}=\vect{M}$ & $M$ in $\mathrm{N\,m}$ & Inertialsystem, Drehmoment um denselben Punkt wie $\vect{L}$. \\
   Drehmoment der Schwerkraft & $\vect{M}=\vect{r}\times m\vect{g}$, $M=mgr\sin\alpha$ & $r$ in $\mathrm{m}$, $m$ in $\mathrm{kg}$ & $\alpha$: Winkel zwischen $\vect{r}$ und Vertikaler. \\
   Eulersche Gleichungen & $\tens{I}\dot{\vect{\omega}}+\vect{\omega}\times\vect{L}=\vect{M}$ & wie oben & Alle Größen im \emph{körperfesten} System, $\vect{M}$ dorthin umrechnen. Im Hauptachsensystem ist $\tens{I}$ diagonal. \\
-  \textbf{Präzessionskreisfrequenz} & $\omega_P=\dfrac{M}{L}=\dfrac{M}{I\omega}$, Kinderkreisel $\omega_P=\dfrac{mgr}{I\omega}$ & $\omega_P$, $\omega$ in $\mathrm{s^{-1}}$, $I$ Trägheitsmoment um die \emph{Figurenachse} & Symmetrischer Kreisel, fester Aufhängepunkt, schnelle Eigenrotation $\omega_P\ll\omega$. Unabhängig vom Neigungswinkel. \\
+  \textbf{Präzessionskreisfrequenz} & $\omega_P=\dfrac{M}{L}=\dfrac{M}{I\omega}$ (waagerechte Achse). Geneigt: $\omega_P=\dfrac{M}{I\omega\sin\alpha}=\dfrac{mgr}{I\omega}$ & $\omega_P$, $\omega$ in $\mathrm{s^{-1}}$, $I$ Trägheitsmoment um die \emph{Figurenachse} & Symmetrischer Kreisel, fester Aufhängepunkt, schnelle Eigenrotation $\omega_P\ll\omega$, $\sin\alpha\neq0$. In dieser Näherung unabhängig vom Neigungswinkel. \\
   \textbf{Hilfsgrößen} & $A=\frac{I_b-I_c}{I_a}$, $B=\frac{I_a-I_c}{I_b}$, $C=\frac{I_a-I_b}{I_c}$ & dimensionslos, alle $\le0$ & $I_a<I_b<I_c$, alle verschieden. \\
   Euler, $\vect{M}=\vect{0}$ & $\dot\omega_a=A\omega_b\omega_c$, $\dot\omega_b=-B\omega_a\omega_c$, $\dot\omega_c=C\omega_a\omega_b$ & $\omega$ in $\mathrm{s^{-1}}$ & Körperfestes Hauptachsensystem, drehmomentfrei. \\
-  Stabil, Fall~1 und~3 & $\ddot\omega+(\text{positiv})\,\omega=0$, Frequenz $\sqrt{BC}\,\omega_a$ bzw.\ $\sqrt{AB}\,\omega_c$ & $\omega_a$ bzw.\ $\omega_c$ in $\mathrm{s^{-1}}$ & Kleine Störungen nahe der Achse mit $I_a$ bzw.\ $I_c$. \\
-  \textbf{Instabil, Fall~2} & $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$, $\lambda=\sqrt{AC}\,\omega_b$, mit $\omega_c(0)=0$: $\omega_a=\omega_a(0)\cosh\lambda t$ & $\lambda$ in $\mathrm{s^{-1}}$ & Nur anfangs (linearisiert). Idealer Körper schlägt periodisch um. Realer strebt zur Achse mit $I_c$. \\
+  Stabil, Fall~1 und~3 & $\ddot\omega+(\text{positiv})\,\omega=0$, Frequenz $\sqrt{BC}\,\abs{\omega_a}$ bzw.\ $\sqrt{AB}\,\abs{\omega_c}$ & $\omega_a$ bzw.\ $\omega_c$ in $\mathrm{s^{-1}}$ & Kleine Störungen nahe der Achse mit $I_a$ bzw.\ $I_c$. Stabil auch in der vollen nichtlinearen Dynamik. \\
+  \textbf{Instabil, Fall~2} & $\ddot\omega_a-AC\,\omega_b^2\,\omega_a=0$, $\lambda=\sqrt{AC}\,\abs{\omega_b}$, mit $\omega_c(0)=0$: $\omega_a=\omega_a(0)\cosh\lambda t$ & $\lambda$ in $\mathrm{s^{-1}}$ & Nur anfangs (linearisiert). Idealer Körper schlägt typischerweise periodisch um. Realer Körper strebt bei erhaltenem $\vect{L}$ und Energieverlust zur Achse mit $I_c$. \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -36,9 +36,9 @@
   Größe & Formel & Formelzeichen und Einheiten & Gültigkeit \\
   \midrule
   Relative Dehnung & $\varepsilon=\Delta L/L$ & dimensionslos & Kleine Verformung. \\
-  \textbf{Hookesches Gesetz} & $\dfrac FA=\sigma=E\varepsilon$ & $\sigma$, $E$ in $\mathrm{N/m^2}$, $F$ in $\mathrm{N}$, $A$ in $\mathrm{m^2}$ & Nur im Proportionalitätsbereich, $F$ \emph{senkrecht} zur Fläche. \\
+  \textbf{Hookesches Gesetz} & $\dfrac FA=\sigma=E\varepsilon$ & $\sigma$, $E$ in $\mathrm{N/m^2}$, $F$ in $\mathrm{N}$, $A$ in $\mathrm{m^2}$ & Einachsige Spannung, linear-elastischer Bereich (Proportionalitätsbereich), $F$ \emph{senkrecht} zur Fläche. \\
   Federkonstante des Stabes & $k=EA/L$ & $k$ in $\mathrm{N/m}$ & Wie oben. \\
-  Poissonzahl & $\mu=-\dfrac{\Delta D/D}{\Delta L/L}$ & dimensionslos & Isotrop, $-1<\mu<\tfrac12$. Üblich positiv, auxetisch negativ. \\
+  Poissonzahl & $\mu=-\dfrac{\Delta D/D}{\Delta L/L}$ & dimensionslos & Stabil, isotrop, linear-elastisch: $-1<\mu<\tfrac12$. Üblich positiv, auxetisch negativ. \\
   Kompressionsmodul & $K=-\dfrac{\Delta p}{\Delta V/V}$ & $K$ in $\mathrm{N/m^2}$ & Kleine Volumenänderung. \\
   \textbf{Kompressibilität} & $\kappa=\dfrac1K=\dfrac{3(1-2\mu)}{E}$ & $\kappa$ in $\mathrm{m^2/N}$ & Isotrop, kleine Verformung. \\
   \textbf{Scherung} & $\tau=\dfrac FA=G\alpha$ & $\tau$, $G$ in $\mathrm{N/m^2}$, $\alpha$ im Bogenmaß & $F$ \emph{tangential} zur Fläche, kleine Winkel. \\

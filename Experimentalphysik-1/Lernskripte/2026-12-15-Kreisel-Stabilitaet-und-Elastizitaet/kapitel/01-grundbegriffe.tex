@@ -17,14 +17,16 @@ An ihnen sieht man \emph{drei verschiedene Bewegungen}, die man leicht durcheina
   Bewegung & Was bewegt sich? & Wodurch entsteht sie? & Beispiel aus der Vorlesung \\
   \midrule
   \textbf{Eigenrotation} (Spin) & Der Körper dreht sich um seine \emph{Figurenachse} mit der Winkelgeschwindigkeit $\omega$. & Anwerfen. Sie liefert den Drehimpuls $L$. & Das angeworfene Fahrradrad, der drehende Kreisel. \\
-  \textbf{Präzession} & Die \emph{Figurenachse} wandert langsam auf einem Kegel um die Vertikale (um die Richtung der Schwerkraft). Der Drehimpuls selbst ändert dauernd seine Richtung. & Ein \emph{äußeres Drehmoment} $\vect{M}\neq\vect{0}$, zum Beispiel die Schwerkraft am Hebelarm. & Das Rad in der Schlinge, der Kinderkreisel, die Erdachse. \\
+  \textbf{Präzession} & Die \emph{Figurenachse} wandert langsam auf einem Kegel um die Vertikale (um die Richtung der Schwerkraft). Der Drehimpuls selbst ändert dauernd seine Richtung. & Im Sinn der Vorlesung ein \emph{äußeres Drehmoment} $\vect{M}\neq\vect{0}$, zum Beispiel die Schwerkraft am Hebelarm. & Das Rad in der Schlinge, der Kinderkreisel, die Erdachse. \\
   \textbf{Nutation} & Die \emph{Figurenachse} nickt, sie läuft auf einem Kegel um die Drehimpulsachse. Der Drehimpuls bleibt dabei im Raum fest. & Ein Anstoß gegen die Achse, wenn die Anfangsdrehung nicht genau um die Figurenachse erfolgt. Es braucht \emph{kein} Drehmoment. & Der Dozent stößt den Kreisel auf der Spitze an, die Farbscheibe. \\
   \bottomrule
 \end{tabular}
 \end{center}
 
+\input{kapitel/abb-drei-bewegungen}
+
 \begin{merke}
-\textbf{Der Kernunterschied.} Die Präzession braucht ein äußeres Drehmoment, die Nutation nicht. Der drehmomentfreie Kreisel kann nutieren, aber nicht präzedieren. Der schwere Kreisel kann beides gleichzeitig, und das ist die \enquote{allgemeine Bewegung eines Kreisels} \zeit{0:15}. Die Eigenrotation ist die schnellste der drei Bewegungen, die Präzession ist langsam ($\omega_P\ll\omega$).
+\textbf{Der Kernunterschied.} Im Sinn der Vorlesung braucht die Präzession ein äußeres Drehmoment, die Nutation nicht. Der drehmomentfreie Kreisel kann nutieren, aber nicht präzedieren. Der schwere Kreisel kann beides gleichzeitig, und das ist die \enquote{allgemeine Bewegung eines Kreisels} \zeit{0:15}. Die Eigenrotation ist die schnellste der drei Bewegungen, die Präzession ist langsam ($\omega_P\ll\omega$).
 
 \textbf{Begriffe in anderen Büchern.} Die Vorlesung nennt das Nicken der Figurenachse um die Drehimpulsachse des drehmomentfreien Kreisels \emph{Nutation}. Manche Lehrbücher nennen dieselbe Bewegung \enquote{reguläre Präzession}. In diesem Skript gilt die Sprechweise der Vorlesung.
 \end{merke}
@@ -39,9 +41,9 @@ Sie sagt: Der Drehimpuls ändert sich \emph{in Richtung des Drehmoments}. Das is
 
 \textbf{Drehmomentfrei} heißt $\vect{M}=\vect{0}$ um den Massenmittelpunkt. Dann ist $\vect{L}$ konstant nach Betrag und Richtung. \textbf{Schwerer Kreisel} heißt: Der Massenmittelpunkt liegt nicht im Aufhängepunkt, die Schwerkraft erzeugt ein Drehmoment.
 
-\textbf{Symmetrischer Kreisel} heißt: Zwei Hauptträgheitsmomente sind gleich. Die dritte Achse ist die \textbf{Figurenachse}. \textbf{Hauptträgheitsachsen} $a$, $b$, $c$ sind die drei zueinander senkrechten Achsen, bei denen $\vect{L}$ und $\vect{\omega}$ parallel sind. Wir ordnen sie so, dass $I_a<I_b<I_c$ gilt.
+\textbf{Symmetrischer Kreisel} heißt: Zwei Hauptträgheitsmomente sind gleich. Die dritte Achse ist die \textbf{Figurenachse}. \textbf{Hauptträgheitsachsen} $a$, $b$, $c$ sind die drei zueinander senkrechten Achsen, bei denen $\vect{L}$ und $\vect{\omega}$ parallel sind. Für die Stabilitätsanalyse (Abschnitt~\ref{sec:stabil}) ordnen wir sie so, dass $I_a<I_b<I_c$ gilt, alle drei also verschieden sind. Beim symmetrischen Kreisel sind zwei Trägheitsmomente gleich.
 
-\textbf{Trägheitstensor.} Bei einer Drehung um eine \emph{feste} Achse gilt $\vect{L}=I\vect{\omega}$ mit einer Zahl $I$. Dreht der Körper frei, ist $I$ ein Tensor (eine Matrix) $\tens{I}$, und es gilt $\vect{L}=\tens{I}\,\vect{\omega}$. Dann sind $\vect{L}$ und $\vect{\omega}$ \emph{im Allgemeinen nicht parallel} \zeit{0:01}. Nur auf den Hauptachsen sind sie parallel.
+\textbf{Trägheitstensor.} Dreht ein Körper um eine feste Achse, gilt für die Komponente des Drehimpulses \emph{entlang dieser Achse} $L_{\mathrm{Achse}}=I_{\mathrm{Achse}}\,\omega$ mit einer Zahl $I_{\mathrm{Achse}}$. Der vollständige Drehimpulsvektor folgt dagegen aus dem Trägheitstensor $\tens{I}$ (einer Matrix): $\vect{L}=\tens{I}\,\vect{\omega}$. Dann sind $\vect{L}$ und $\vect{\omega}$ \emph{im Allgemeinen nicht parallel} \zeit{0:01}. Sie sind parallel, wenn die Drehachse eine Hauptträgheitsachse ist (oder bei Kugelsymmetrie). Dreht ein Körper um eine feste Achse, die keine Hauptachse ist, zeigt $\vect{L}$ nicht entlang der Achse. Das ist der Grund für das Wuchten von Rädern.
 
 \begin{center}
 \small

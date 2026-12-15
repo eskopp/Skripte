@@ -1,0 +1,31 @@
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale=1.0]
+    % Seitenansicht
+    \begin{scope}
+      \node[above] at (2,1.9) {\small Seitenansicht};
+      \fill (0,0) circle (0.07) node[below left] {\small $A$};
+      \draw[->, thick, green!40!black] (0,-0.12) -- (3.0,-0.12) node[midway, below] {\small $\vect{r}$};
+      \draw[->, very thick, blue!60!black] (0,0.12) -- (3.8,0.12) node[right] {\small $\vect{L}$};
+      \fill[gray!50] (3.0,0) circle (0.12);
+      \draw[->, thick, red!70!black] (3.0,0) -- (3.0,-1.5) node[right] {\small $m\vect{g}$};
+      \node[circle, draw, inner sep=1pt, red!70!black] at (0.55,0.85) {\small $\times$};
+      \node[red!70!black, right] at (0.75,0.85) {\small $\vect{M}=\vect{r}\times m\vect{g}$ zeigt in die Zeichenebene};
+      \draw[thick] (3.0,0.45) -- (3.0,-0.45);
+    \end{scope}
+    % Aufsicht
+    \begin{scope}[xshift=7.6cm, yshift=-0.7cm]
+      \node[above] at (2,2.6) {\small Aufsicht (von oben)};
+      \fill (0,0) circle (0.07) node[below left] {\small $A$};
+      \draw[->, very thick, blue!60!black] (0,0) -- (3.2,0) node[below right] {\small $\vect{L}$};
+      \draw[->, very thick, blue!40!black, dashed] (0,0) -- ({3.2*cos(25)},{3.2*sin(25)}) node[above right] {\small $\vect{L}'$};
+      \draw[->, thick, red!70!black] (3.2,0) -- ({3.2*cos(25)},{3.2*sin(25)}) node[midway, right] {\small $\mathrm{d}\vect{L}$};
+      \draw[->] (1.2,0) arc[start angle=0, end angle=25, radius=1.2];
+      \node at (1.55,0.3) {\small $\mathrm{d}\varphi$};
+      \draw[->, thick, red!70!black] (0,0) -- (0,1.5) node[above] {\small $\vect{M}$};
+      \node[align=left, right] at (4.5,0.5) {\small $\mathrm{d}\vect{L}=\vect{M}\,\mathrm{d}t$\\\small $\parallel\vect{M}\perp\vect{L}$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Der schwere Kreisel mit waagerechter Figurenachse (eigene Skizze, $\mathrm{d}\varphi$ stark vergrößert). Links: Hebelarm $\vect{r}$, Gewichtskraft $m\vect{g}$ und Drehimpuls $\vect{L}$. Das Drehmoment $\vect{M}$ steht senkrecht auf $\vect{r}$ und $m\vect{g}$, also auch senkrecht auf $\vect{L}$. Rechts von oben: $\mathrm{d}\vect{L}$ zeigt in Richtung von $\vect{M}$, der Betrag von $\vect{L}$ bleibt gleich, nur die Richtung dreht sich um $\mathrm{d}\varphi$.}
+  \label{fig:schwererkreisel}
+\end{figure}
