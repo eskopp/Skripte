@@ -27,8 +27,8 @@ jobs:
             dir="$(dirname "$file")"
             name="$(basename "$file" .tex)"
             IFS=/ read -r course kind topic rest <<< "${dir#./}"
-            if [[ -z "$topic" || -n "$rest" || ! "$kind/$name" =~ ^(Skripte/skript|Lernskripte/lernskript)$ ]]; then
-              echo "Unexpected location: $file (expected <Course>/Skripte/<Topic>/skript.tex or <Course>/Lernskripte/<Topic>/lernskript.tex)"
+            if [[ -z "$topic" || -n "$rest" || ! "$kind/$name" =~ ^(Skripte/skript|Lernskripte/lernskript|Lernzettel/lernzettel)$ ]]; then
+              echo "Unexpected location: $file (expected <Course>/Skripte/<Topic>/skript.tex, <Course>/Lernskripte/<Topic>/lernskript.tex or <Course>/Lernzettel/<Topic>/lernzettel.tex)"
               exit 1
             fi
             target="dist/${course}__${kind}__${topic}.pdf"
