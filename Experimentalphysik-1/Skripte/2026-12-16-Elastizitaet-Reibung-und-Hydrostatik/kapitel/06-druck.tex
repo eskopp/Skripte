@@ -1,0 +1,105 @@
+\chapter{Ruhende Flüssigkeiten: Rotationsparaboloid und statischer Druck}
+\label{chap:druck}
+
+\section{Beginn der Hydrostatik}
+
+Mit den festen Körpern war die Vorlesung fertig \zeit{0:55:15}. Es folgt Kapitel~6.2, die \textbf{Hydrostatik}, also ruhende Flüssigkeiten. Im siebten Kapitel soll es um Hydrodynamik, also strömende Flüssigkeiten, gehen. Davon lässt der Dozent zunächst die Finger \zeit{0:55:34}.
+
+Als Physiker betrachtet man zunächst die ideale Welt, um Gesetzmäßigkeiten zu finden. In einer \textbf{idealen Flüssigkeit} gibt es keine Reibung und keine Oberflächeneffekte. Atome und Moleküle sind frei verschiebbar \zeit{0:56:15}. Die Folge: Die Oberfläche einer idealen Flüssigkeit steht immer \emph{senkrecht zur wirkenden Gesamtkraft} \zeit{0:56:42}.
+
+\folie{folie_29_hydrostatik_ideal.jpg}{0.7}{folie-ideal}{Folie~29: Ruhende Flüssigkeiten. Links Flüssigkeit im Gefäß mit waagerechter Oberfläche (Gewichtskraft $mg$), rechts die rotierende Flüssigkeit mit gekrümmter Oberfläche, bei der Zentrifugalkraft $F_1=m\omega^2r$ und Gewichtskraft $F_2=mg$ wirken.}
+
+Der Dozent brachte das Beispiel einer Kaffeetasse \zeit{0:56:51}. Stellt man sie auf den Tisch, bleibt die Oberfläche parallel zum Boden, also senkrecht zur Schwerkraft. Hält man sie schräg, verschieben sich die Teilchen, bis alles senkrecht zur Gesamtkraft steht und keine Kraft mehr die Oberfläche verformen kann \zeit{0:57:12}. Dreht man die Tasse um die Achse (in der Mensa ausprobierbar), sieht man eine gekrümmte Oberfläche \zeit{0:57:33}.
+
+\section{Das Rotationsparaboloid}
+\label{sec:parabel}
+
+Wie sieht die Oberfläche der rotierenden Flüssigkeit aus? Der Dozent fragte nach der Steigung im Punkt $A=(r,z)$ \zeit{0:58:30}. Sie ist $\tan\alpha=\mathrm{d}z/\mathrm{d}r$, wobei $\alpha$ der Winkel der Oberflächentangente zur Waagerechten ist. Aus dem Kräftedreieck: Auf ein herausgegriffenes Flüssigkeitsteilchen wirken die Gewichtskraft $mg$ nach unten und, weil es mitrotiert, die Zentrifugalkraft $m\omega^2r$ nach außen \zeit{0:59:03}. Die Oberfläche steht senkrecht zur Resultierenden, also \zeit{0:59:27}
+\[
+  \tan\alpha=\frac{m\omega^{2}r}{mg}=\frac{\omega^{2}r}{g}=\frac{\mathrm{d}z}{\mathrm{d}r}.
+\]
+Die Masse $m$ kürzt sich. Durch Integration findet man $z(r)$ \zeit{1:00:02}:
+\[
+  z(r)=\frac{\omega^{2}}{g}\int r\,\mathrm{d}r=\frac{\omega^{2}}{2g}\,r^{2}+c .
+\]
+Das ist eine \textbf{Parabel}. Dreht sich das Ganze um die $z$-Achse, entsteht ein Rotationskörper, das \emph{Rotationsparaboloid} \zeit{1:00:33}.
+
+\begin{wichtig}{Eigene Mitschrift: gelb markiert ist das Ergebnis $z(r)=\frac{\omega^2}{2g}r^2+c$ mit der Randnotiz \enquote{Ast einer Parabel}. Vom Dozenten nicht ausdrücklich hervorgehoben.}
+\textbf{Form der Oberfläche einer rotierenden Flüssigkeit}
+\[
+  z(r)=\frac{\omega^{2}}{2g}\,r^{2}+c .
+\]
+$\omega$ ist die Winkelgeschwindigkeit der Rotation, $g$ der Ortsfaktor, $r$ der Abstand von der Drehachse und $c$ eine Integrationskonstante (die Höhe in der Mitte). Die Rechnung gilt für eine ideale Flüssigkeit im stationären Zustand, die wie ein starrer Körper mit $\omega$ mitrotiert.
+\end{wichtig}
+
+\begin{beispiel}{Kaffeetasse im Rührschwung}
+Eine Tasse mit dem Radius $4\,\mathrm{cm}$ rotiert mit $2$ Umdrehungen pro Sekunde, also $\omega=4\pi\,\mathrm{rad/s}$. Dann steht der Rand um $\Delta z=\omega^{2}R^{2}/(2g)=(4\pi)^{2}\cdot0{,}04^{2}/(2\cdot9{,}81)\,\mathrm{m}=1{,}3\,\mathrm{cm}$ höher als die Mitte (die Rechnung nimmt an, dass die Flüssigkeit starr mitrotiert).
+\end{beispiel}
+
+\section{Statischer Druck}
+
+Der Dozent führte den \textbf{statischen Druck} ein, weil es hinterher auch einen dynamischen Druck geben wird \zeit{1:01:25}. Wirkt eine Kraft senkrecht auf eine Fläche, gilt
+\[
+  p=\frac FA,\qquad[p]=\frac{\mathrm N}{\mathrm{m}^2}=\mathrm{Pa}\ (\text{Pascal}).
+\]
+
+\begin{wichtig}{Dozent: roter Rahmen um die Definition auf Folie~30 (\enquote{Wirkt eine Kraft $F$ senkrecht auf eine Fläche der Größe $A$, dann lautet der statische Druck $p=F/A$}). Eigene Mitschrift: \enquote{Statischer Druck, $p=F/A$, $[p]=N/m^2=\text{Pa}=\text{Pascal}$}, ohne Markierung.}
+\textbf{Statischer Druck}
+\[
+  p=\frac{F}{A},\qquad[p]=\mathrm{N/m^2}=\mathrm{Pa}.
+\]
+Die Kraft $F$ steht \emph{senkrecht} auf der Fläche $A$. Der Druck ist ein Skalar, keine Richtungsgröße.
+\end{wichtig}
+
+\section{Die Kraft auf ein Flüssigkeitsteilchen}
+
+Wie groß ist die Kraft auf ein beliebig herausgegriffenes Flüssigkeitsteilchen \zeit{1:02:25}? Man betrachtet einen kleinen Quader mit den Kanten $\mathrm{d}x$, $\mathrm{d}y$, $\mathrm{d}z$ (Folie~31). In $x$-Richtung wirkt links der Druck $p$ auf die Fläche $\mathrm{d}y\,\mathrm{d}z$, rechts der Druck $p+\frac{\partial p}{\partial x}\mathrm{d}x$ (lineare Näherung) \zeit{1:03:05}. Die resultierende Kraftkomponente ist \zeit{1:04:18}
+\[
+  F_x=p\,\mathrm{d}y\,\mathrm{d}z-\Bigl(p+\frac{\partial p}{\partial x}\,\mathrm{d}x\Bigr)\mathrm{d}y\,\mathrm{d}z=-\frac{\partial p}{\partial x}\,\underbrace{\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}_{=\mathrm{d}V}.
+\]
+Der Term $p\,\mathrm{d}y\,\mathrm{d}z$ hebt sich weg, es bleibt nur die Ableitung \zeit{1:05:12}. Analog gilt $F_y=-\frac{\partial p}{\partial y}\mathrm{d}V$ und $F_z=-\frac{\partial p}{\partial z}\mathrm{d}V$ \zeit{1:05:43}. Zusammen als Vektor \zeit{1:06:07}:
+\[
+  \vect{F}=-\nabla p\,\mathrm{d}V .
+\]
+
+\foto{tafel_druckkraft_gradient.jpg}{0.85}{tafel-druck}{Tafel: Die Kraft auf das Flüssigkeitsteilchen, $F_y=-\frac{\partial p}{\partial y}\mathrm{d}V$, $F_z=-\frac{\partial p}{\partial z}\mathrm{d}V$, $\vect{F}=0\Rightarrow\nabla p=0$ und das Ergebnis $\vect{F}=-\nabla p\,\mathrm{d}V$ (gerahmt).}{14:10}
+
+\folie{folie_31_kraft_fluessigkeitsteilchen.jpg}{0.65}{folie-teilchen}{Folie~31: Kraft auf ein beliebig herausgegriffenes Flüssigkeitsteilchen, $\vect{F}=-\mathrm{grad}\,p\cdot\mathrm{d}V$ (gerahmt).}
+
+\begin{wichtig}{Dozent: gerahmte Formel $\vect{F}=-\mathrm{grad}\,p\cdot\mathrm{d}V$ auf Folie~31 und an der Tafel (Rahmen in der Abbildung); ausdrücklicher Satz \enquote{für eine endliche Kraft braucht es einen Druckgradienten} \zeit{1:06:35}. Eigene Mitschrift: $\vect{F}=-\nabla p\,\mathrm{d}V$ ohne Markierung.}
+\textbf{Kraft auf ein Flüssigkeitselement}
+\[
+  \vect{F}=-\nabla p\,\mathrm{d}V,\qquad\vect{F}=\vect{0}\ \Longrightarrow\ \nabla p=\vect{0}.
+\]
+Eine Kraft auf das Flüssigkeitsteilchen gibt es nur, wenn der Druck sich im Raum ändert (Druckgradient). Ohne weitere Kräfte (ohne Schwerkraft) ist der Druck in der ruhenden Flüssigkeit konstant.
+\end{wichtig}
+
+\section{Isotrope Druckverteilung und hydraulische Presse}
+
+Im Gleichgewicht muss die Gesamtkraft null sein, also gibt es in der Flüssigkeit keine Druckgradienten, der Druck ist \emph{konstant} \zeit{1:06:44}. Das spiegelt das Bauchgefühl: Hat man einen Ballon mit Löchern, der mit Flüssigkeit gefüllt ist, und übt einen Druck aus, verteilt sich dieser Druck \textbf{isotrop}, also unabhängig von der Raumrichtung. Das zeigen die Wasserflecken, die überall um den Ballon herum in gleicher Weise entstehen \zeit{1:07:12}.
+
+\folie{folie_32_isotrope_druckverteilung.jpg}{0.6}{folie-isotrop}{Folie~32: Isotrope Druckverteilung in ruhender Flüssigkeit, $\mathrm{grad}\,p=0$. Ein Stempel drückt auf den Ballon, die Wasserflecken zeigen, dass der Druck in alle Richtungen gleich ist.}
+
+Dass sich der Druck in der ganzen Flüssigkeit gleich ausbreitet, nutzt die \textbf{hydraulische Presse}, ein weiteres Beispiel für eine einfache mechanische Maschine (wie der Hebel) \zeit{1:08:05}. Sie besteht aus einem Gefäß mit Öl oder Wasser und zwei Stempeln mit verschiedenen Querschnittsflächen $A_1$ und $A_2$. Der kleine Stempel erzeugt einen Druck, der sich isotrop ausbreitet und auf den großen Stempel wirkt \zeit{1:08:35}. Mit dem Druck $p=F_1/A_1=F_2/A_2$ folgt
+\[
+  \frac{F_1}{F_2}=\frac{A_1}{A_2}.
+\]
+Man kann damit große Lasten heben oder Bolzen sprengen \zeit{1:08:56}. Der Dozent sagte, man spreche von einer \enquote{Maschine}, wenn sie ein Kraftverhältnis hat \zeit{1:09:25}. Die Presse im Hörsaal war kaputt, ihre Vorführung soll im nächsten Jahr folgen \zeit{1:08:09}.
+
+\folie{folie_33_hydraulische_presse.jpg}{0.6}{folie-presse}{Folie~33: Hydraulische Presse mit Vorratsgefäß, zwei Ventilen und den Kolben mit den Flächen $A_1$ und $A_2$. Gerahmt: $F_1/F_2=A_1/A_2$.}
+
+\begin{wichtig}{Dozent: gerahmte Formel $F_1/F_2=A_1/A_2$ auf Folie~33 \zeit{1:09:56}. Eigene Mitschrift: blauer Rahmen um $F_1/F_2=A_1/A_2$ mit einem eingekreisten Kreuz (\enquote{Maschine: Hydraulische Presse, Folie~33}).}
+\textbf{Kraftverhältnis der hydraulischen Presse}
+\[
+  p=\text{const}=\frac{F_1}{A_1}=\frac{F_2}{A_2}\quad\Longrightarrow\quad\frac{F_1}{F_2}=\frac{A_1}{A_2}.
+\]
+Gilt für eine ruhende, inkompressible Flüssigkeit, wenn die Höhenunterschiede zwischen den Kolben vernachlässigt werden. $F_1$ und $F_2$ sind die Kräfte auf die Kolben mit den Flächen $A_1$ und $A_2$.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Energieerhaltung bei der Presse.} Was man an Kraft gewinnt, verliert man am Weg. Verschiebt sich der kleine Kolben um $s_1$ und der große um $s_2$, so ist das verdrängte Volumen gleich, $A_1s_1=A_2s_2$ (inkompressible Flüssigkeit). Die Arbeit $F_1s_1=pA_1s_1=pA_2s_2=F_2s_2$ bleibt erhalten. Beispiel: Bei $A_1/A_2=1/100$ und $F_1=50\,\mathrm N$ ist $F_2=5000\,\mathrm N$, aber der große Kolben bewegt sich nur $1/100$ so weit.
+\end{ergaenzung}
+
+\begin{unsicher}
+Das Transkript zu \enquote{Hebel als Maschine} und \enquote{Kraftverhältnis} ist bei \zeit{1:09:25} bis \zeit{1:09:56} teilweise verstümmelt. Die Beschreibung der Presse im Transkript (\enquote{Öl und Wasser}, \enquote{Bolzen springen}) habe ich nur sinngemäß übernommen. Der Satz \enquote{Auch physische Maschine} ist nicht zu verstehen. Die Aussage, die Presse sei \enquote{gerade kaputt, aber im nächsten Jahr repariert}, bezieht sich auf die Vorführung im Hörsaal.
+\end{unsicher}

@@ -1,0 +1,76 @@
+\chapter{Biegung eines Balkens}
+\label{chap:biegung}
+
+\section{Die Fragestellung}
+
+Als nächste Verformung nannte der Dozent die Biegung, die vor allem in den Ingenieurwissenschaften eine Rolle spielt \zeit{0:17:20}. Man befestigt einen Stab (Balken) an einem Ende und lässt am anderen Ende eine Kraft $\vect{F}_0$ wirken \zeit{0:17:45}. Dass sich der Stab biegt, überrascht nicht. Die Fragen sind: Wie weit biegt er sich, kann man das vorhersagen, und wann und wo bricht er \zeit{0:18:06}? Dafür betrachtet man einen Balken mit rechteckigem Querschnitt $b\cdot d$ (Breite $b$, Höhe $d$) und der Länge $L$ \zeit{0:18:21}.
+
+\folie{folie_10_biegung_balken.jpg}{0.6}{folie-balken}{Folie~10: Ein Balken (Querschnitt $b\cdot d$) ist bei $x=0$ eingespannt, am Ende $x=L$ wirkt die Kraft $\vect{F}_0$. Die gestrichelte Linie ist die neutrale Faser.}
+
+\section{Die neutrale Faser}
+
+Bei der Biegung wird der Balken auf der \emph{oberen} Seite gedehnt und auf der \emph{unteren} Seite gestaucht \zeit{0:19:04}. Dazwischen liegt die \textbf{neutrale Faser}: Sie behält ihre ursprüngliche Länge und erleidet keine Dehnung \zeit{0:19:25}. Der Balken liegt zwischen $z=+d/2$ und $z=-d/2$, die neutrale Faser bei $z=0$ \zeit{0:18:42}.
+
+\folie{folie_11_neutrale_faser.jpg}{0.7}{folie-faser}{Folie~11: Zur Definition der neutralen Faser. Die gekrümmten Kanten werden durch Kreisbögen mit dem Krümmungsradius $r$ ersetzt (im Skript $R_\mathrm{K}$). Obere Kante $(r+d/2)\varphi$, untere $(r-d/2)\varphi$, neutrale Faser $\ell=r\varphi$.}
+
+Der Balken wehrt sich gegen die Verformung wie eine gespannte oder gestauchte Feder: Je stärker man ihn verformt, desto größer wird die rückstellende Kraft \zeit{0:19:52}. Es baut sich ein Gegenmoment auf, das schließlich die äußere Kraft ausgleicht \zeit{0:20:07}.
+
+\section{Dehnung und Zugspannung im Abstand \texorpdfstring{$z$}{z}}
+
+Die Länge der neutralen Faser ist $\ell=R_\mathrm{K}\varphi$ mit dem Krümmungsradius $R_\mathrm{K}$ und dem Bogenwinkel $\varphi$. Die obere Kante hat die Länge $(R_\mathrm{K}+d/2)\varphi$, die untere $(R_\mathrm{K}-d/2)\varphi$ \zeit{0:20:24}. Eine Schicht im Abstand $z$ über der neutralen Faser wird deshalb um
+\[
+  \Delta\ell(z)=z\,\varphi=z\,\frac{\ell}{R_\mathrm{K}}
+\]
+gedehnt \zeit{0:21:52}. Aus dem Hookeschen Gesetz folgt die dazu erforderliche Zugspannung \zeit{0:22:40}:
+\[
+  \sigma=E\,\frac{\Delta\ell}{\ell}=E\,\frac{z}{R_\mathrm{K}}.
+\]
+Unterhalb der neutralen Faser wird der Balken gestaucht. Dort braucht es den Druck $p=-\sigma=-E\,|z|/R_\mathrm{K}$ \zeit{0:23:17}. Die Folie schreibt es mit dem Betrag $|z|$ (Folie~12).
+
+\section{Kraft und Drehmoment einer Schicht}
+
+Man schneidet eine rechteckige Schicht der Breite $b$, der Höhe $\mathrm{d}z$ im Abstand $z$ von der neutralen Faser heraus (Abbildung~\ref{fig:tafel-biegung}). Auf sie wirkt senkrecht zur Fläche die Kraft \zeit{0:26:03}
+\[
+  \mathrm{d}F=\sigma\,b\,\mathrm{d}z=\frac{bE}{R_\mathrm{K}}\,z\,\mathrm{d}z,
+\]
+denn $b\,\mathrm{d}z$ ist das Flächenstück $\mathrm{d}A$ \zeit{0:26:35}. Diese Kraft erzeugt ein Drehmoment um die $y$-Achse (die Achse, um die gebogen wird). Der Hebelarm ist $z$ \zeit{0:27:41}:
+\[
+  \mathrm{d}M_y=z\,\mathrm{d}F=\frac{bE}{R_\mathrm{K}}\,z^{2}\,\mathrm{d}z .
+\]
+
+\foto{tafel_biegung_dehnung.jpg}{0.85}{tafel-biegung}{Tafel zur Biegung: $\Delta\ell(z)=z\varphi=z\ell/r$, erforderliche Zugspannung $\sigma=E\,\Delta\ell/\ell=E\,z/r$, unterhalb der neutralen Faser $p=-\sigma=-E|z|/r$ und die Kraft auf die rechteckige Schicht.}{13:30}
+
+Das gesamte Drehmoment ergibt sich durch Integration über den Querschnitt von $z=-d/2$ bis $z=+d/2$. Wieder bleibt ein einfaches Polynom \zeit{0:29:02}:
+\[
+  M_y=\frac{bE}{R_\mathrm{K}}\int_{-d/2}^{d/2}z^{2}\,\mathrm{d}z=\frac{E\,b\,d^{3}}{12\,R_\mathrm{K}}.
+\]
+
+\foto{tafel_biegung_drehmoment.jpg}{0.85}{tafel-biegung2}{Tafel: $\mathrm{d}M_y=z\,\mathrm{d}F=\frac{bE}{r}z^2\mathrm{d}z$ und das Ergebnis $M_y=\frac{Ebd^3}{12r}$. Rechts die Gleichgewichtsbedingung an der Stelle $x$ des Balkens.}{13:34}
+
+\section{Das Gleichgewicht und die größte Krümmung}
+
+Der Körper antwortet mit einem Gegenmoment, bis sich ein Gleichgewicht einstellt, hoffentlich bevor der Balken bricht \zeit{0:29:46}. Das innere Moment $Ebd^{3}/(12R_\mathrm{K})$ muss dem äußeren Moment der Kraft $\vect{F}_0$ am Hebelarm $L-x$ entsprechen \zeit{0:30:29}. Die Tafel schreibt mit der Vorzeichenkonvention der Krümmung
+\[
+  \frac{E\,b\,d^{3}}{12\,R_\mathrm{K}}=-(L-x)\,F_0\quad\Longleftrightarrow\quad\frac{1}{R_\mathrm{K}}=-\frac{12\,F_0}{E\,b\,d^{3}}\,(L-x).
+\]
+Die Krümmung ist am \textbf{Einspannpunkt $x=0$} am größten \zeit{0:31:42}: Dort ist der Hebelarm $L-x=L$ am längsten. Für den Betrag gilt $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$.
+
+\begin{wichtig}{Dozent: Die Tafel hält als Ergebnis fest \enquote{maximale Krümmung $1/r$ liegt an $x=0$} (Tafelfoto), der Dozent erklärte es mit dem größten Hebelarm \zeit{0:31:42}. Das Transkript ordnet den ersten Satz einem anderen Sprecher zu, der Sinn ist durch die Tafel gesichert. Auf der Folie~10 ist der Balken mit der Einspannung und der Kraft gezeichnet (roter Rahmen um die Zeichnung). Eigene Mitschrift: keine Markierung zur Biegung außer dem Verweis auf Folie~10 und~11.}
+\textbf{Die Biegung ist am Einspannpunkt am größten.} Dort ist das Moment der äußeren Kraft maximal, deshalb auch die Krümmung $1/R_\mathrm{K}\propto(L-x)$, die Dehnung der Randfaser $\varepsilon=d/(2R_\mathrm{K})$ und damit die Gefahr des Bruchs.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Durchbiegung und Bruchstelle} (eigene Rechnung, nicht aus der Vorlesung). Für kleine Durchbiegungen $y(x)$ ist die Krümmung $1/R_\mathrm{K}\approx y''(x)$. Mit $y(0)=0$ und $y'(0)=0$ (eingespannt) folgt aus $y''=12F_0(L-x)/(Ebd^3)$ durch zweimaliges Integrieren
+\[
+  y(x)=\frac{F_0}{E\,b\,d^{3}}\bigl(6Lx^{2}-2x^{3}\bigr),\qquad y(L)=\frac{4\,F_0\,L^{3}}{E\,b\,d^{3}}.
+\]
+Beispiel: Ein Stahllineal ($E=210\,\mathrm{GPa}$) mit $L=0{,}3\,\mathrm{m}$, $b=25\,\mathrm{mm}$, $d=1\,\mathrm{mm}$ biegt sich unter $F_0=1\,\mathrm{N}$ am Ende um $y(L)=2{,}06\,\mathrm{cm}$. Wegen $d^{3}$ im Nenner ist ein dünnes Lineal sehr viel weicher als ein dickes: Verdoppelt man die Dicke, biegt es sich nur noch ein Achtel so stark. Die größte Zugspannung sitzt an der Oberseite bei $x=0$: $\sigma_{\max}=E\,\tfrac{d}{2R_\mathrm{K}}=6F_0L/(bd^2)$. \emph{Gültigkeit:} kleine Durchbiegung $|y'|\ll1$, linear-elastisches Material, dünner Balken ($d\ll L$), die Kraft wirkt am freien Ende senkrecht zur Balkenachse.
+\end{ergaenzung}
+
+\begin{achtung}
+\textbf{$d^{3}$, nicht $d$.} Die Steifigkeit des Balkens wächst mit der \emph{dritten} Potenz der Höhe, weil die Randfasern den größten Hebelarm haben und am stärksten gedehnt werden. Ein hochkant gestelltes Brett trägt deshalb viel mehr als ein flach liegendes.
+\end{achtung}
+
+\begin{unsicher}
+Zwischen \zeit{0:24:09} und \zeit{0:25:58} beschreibt der Dozent die Skizze des Balkenstücks (Koordinaten $x$, $y$, $z$). Das Transkript ist dort verstümmelt. Die Vertauschung \enquote{Y und X} bei \zeit{0:27:09} bezieht sich auf die Achsenbezeichnung: Die Biegung erfolgt um die $y$-Achse, die Kraft wirkt entlang $z$. Der Satz um \zeit{0:32:29} (\enquote{It's the risk, where}) ist unverständlich und nicht übernommen.
+\end{unsicher}

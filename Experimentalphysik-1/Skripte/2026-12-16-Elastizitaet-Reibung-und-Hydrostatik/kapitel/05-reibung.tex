@@ -1,0 +1,100 @@
+\chapter{Reibung zwischen festen Körpern}
+\label{chap:reibung}
+
+\section{Warum die Reibung hier hineingehört}
+
+Zur Reibung leitete der Dozent mit der Bemerkung über, dass große Reibung zwischen Festkörpern hilfreich ist, zum Beispiel wenn man auf Eis landet \zeit{0:39:13}. Man kennt die Begriffe aus der Schule. Es gibt drei Arten: Haftreibung, Gleitreibung und Rollreibung. Meine Mitschrift enthält dazu nur die Notiz \enquote{kurzer Exkurs zur Reibung, bis Folie~26} und die Skizze eines großen Rades auf einem Feld (\enquote{Traktorreifen auf Feld}). Deshalb gibt es in diesem Kapitel \emph{keine} Hervorhebungen aus der Mitschrift, alle Hervorhebungen stammen von den Folien und aus der Aufnahme.
+
+\section{Haftreibung}
+\label{sec:haft}
+
+Der experimentelle Befund: Man hat einen Körper und lässt eine endliche Kraft auf ihn wirken. Nach dem bisherigen Verständnis müsste ihn die Kraft beschleunigen. Beobachtet wird, dass der Körper völlig unbeeindruckt liegen bleibt, bis die Kraft eine gewisse Schwelle erreicht und er sich in beschleunigte Bewegung setzt \zeit{0:39:47}. Die von außen wirkende Kraft muss die \emph{Haftreibungskraft} überwinden \zeit{0:40:14}. Sie wird mit der Normalkraft verknüpft, mit der der Körper auf die Unterlage drückt, über den \textbf{Haftreibungskoeffizienten} $\mu_H$ \zeit{0:40:42}.
+
+\folie{folie_21_haftreibung.jpg}{0.65}{folie-haft}{Folie~21: Experimenteller Befund. Der Körper setzt sich für $F\ge F_H$ in Bewegung. Die Normalkraft $F_N=mg$ ist links bei flacher, rechts bei hochkant gestellter Lage gleich.}
+
+\begin{wichtig}{Dozent: roter Rahmen um die Formel $F_H=\mu_H F_N$ auf Folie~22 (Zusatz: \enquote{$\mu_H$: Haftreibungskoeffizient (dimensionslos)}). Der Dozent sagte außerdem ausdrücklich, dass $\mu_H$ dimensionslos und eine Materialgröße ist \zeit{0:41:02}. Eigene Mitschrift: keine Markierung.}
+\textbf{Haftreibungskraft}
+\[
+  F_H=\mu_H\,F_N,\qquad[\mu_H]=1 .
+\]
+$F_N$ ist die Normalkraft, die der Körper auf die Unterlage ausübt. Der Körper bewegt sich, sobald die äußere Kraft $F\ge F_H$ ist. $\mu_H$ hängt vom Material der sich berührenden Körper und von der Oberflächenbeschaffenheit ab, \emph{nicht} von der Größe der Auflagefläche (Folie~21 zeigt beide Lagen mit gleicher Normalkraft).
+\end{wichtig}
+
+Dass $\mu_H$ vom Material abhängt, macht einen Unterschied, ob man Gummi auf Asphalt oder Stahl auf Stahl hat. Mikroskopisch haben die Oberflächen lauter kleine Zacken, in der Größenordnung von etwa zehn Mikrometern, die ineinandergreifen \zeit{0:41:12} (Folie~22 zeigt das als Zahnung der Flächen $A$ und $B$).
+
+\section{Bestimmung von \texorpdfstring{$\mu_H$}{mu\_H} mit der schiefen Ebene}
+
+Der Dozent führte einen Versuch vor: ein Klotz mit einer glatten Holzfläche und einer Fläche mit Schmirgelpapier auf einer schiefen Ebene \zeit{0:42:02}. Er stellte die Neigung so ein, dass der Klotz gerade anfängt zu rutschen (leichtes Klopfen hilft, den kritischen Winkel zu überwinden) \zeit{0:42:21}. Der Winkel, bei dem das gerade passiert, ist der kritische Winkel $\alpha_{\max}$. Mit der glatten Fläche ist die Reibungszahl eine ganz andere, die Ebene muss flacher gestellt werden \zeit{0:42:54}. So bestimmt man $\mu_H$ für verschiedene Materialkombinationen \zeit{0:43:10}.
+
+\foto{versuch_schiefe_ebene.jpg}{0.55}{schiefe-ebene}{Die schiefe Ebene aus Holz mit Klotz vor Beginn der Vorlesung.}{12:42}
+
+Die Rechnung dazu \zeit{0:47:06}: Die Hangabtriebskraft $mg\sin\alpha$ ist gerade gleich der Haftreibungskraft, also $\mu_H F_N=\mu_H\,mg\cos\alpha$. Beim maximalen Winkel $\alpha_{\max}$ beginnt der Körper zu gleiten:
+\[
+  mg\sin\alpha_{\max}=\mu_H\,mg\cos\alpha_{\max}\quad\Longrightarrow\quad\mu_H=\tan\alpha_{\max}.
+\]
+Der eingestellte Winkel liefert damit direkt die Zahl $\mu_H$ \zeit{0:47:55}.
+
+\folie{folie_23_haftreibung_bestimmung.jpg}{0.55}{folie-haftbestimmung}{Folie~23: Der Körper beginnt zu gleiten, falls $mg\sin\alpha_{\max}=\mu_H\,mg\cos\alpha_{\max}$, also $\mu_H=\tan\alpha_{\max}$.}
+
+\begin{beispiel}{Kritische Winkel}
+Für $\mu_H=0{,}5$ ist $\alpha_{\max}=\arctan0{,}5=26{,}6^\circ$, für $\mu_H=0{,}8$ ist $\alpha_{\max}=38{,}7^\circ$. Die Masse des Körpers fällt heraus: Ein schwerer und ein leichter Körper aus demselben Material rutschen beim selben Winkel.
+\end{beispiel}
+
+\section{Gleitreibung}
+
+Die Gleitreibung ist völlig analog, nur muss sich der Körper relativ zur Unterlage bewegen. Deshalb spielt für $\mu_G$ auch die Relativgeschwindigkeit eine Rolle \zeit{0:48:11}. Ansonsten ist sie materialabhängig, $\mu_G$ ist eine dimensionslose Zahl, und über $F_G=\mu_G F_N$ definiert \zeit{0:48:28}.
+
+\begin{wichtig}{Dozent: roter Rahmen um die Formel $F_G=\mu_G F_N$ auf Folie~24 und der Satz \enquote{Es gilt $\mu_G<\mu_H$}, den der Dozent auch ausdrücklich sagte \zeit{0:48:41}. Eigene Mitschrift: keine Markierung.}
+\textbf{Gleitreibungskraft}
+\[
+  F_G=\mu_G\,F_N,\qquad\mu_G<\mu_H .
+\]
+Es ist schwieriger, einen ruhenden Körper in Bewegung zu setzen, als einen bereits gleitenden in Bewegung zu halten \zeit{0:48:44}. $\mu_G$ hängt zusätzlich von der Relativgeschwindigkeit ab.
+\end{wichtig}
+
+Der Dozent nannte als Alltagsbeispiel den Schlitten, den man mit Last hinter sich herzieht: Am Anfang ist es schwer, ihn überhaupt in Bewegung zu setzen, doch wenn er gleitet, lässt er sich einfach ziehen \zeit{0:49:03}.
+
+\section{Rollreibung}
+\label{sec:roll}
+
+Bei der Rollreibung muss man aufpassen. Es sieht so aus, als wäre es die gleiche analytische Beziehung, aber das ist es nicht: Der Rollreibungskoeffizient $\mu_R$ ist eine \emph{dimensionsbehaftete} Größe, denn $\mu_R F_N$ ist ein \textbf{Drehmoment} \zeit{0:49:24}.
+
+\folie{folie_25_rollreibung.jpg}{0.6}{folie-roll}{Folie~25: Rollreibung. $M_R=\mu_R F_N$ (Drehmoment um die Berührungslinie), $[\mu_R]=\mathrm{m}$. Das Rad drückt eine kleine Mulde in die Unterlage und muss sie überwinden. Die Normalkraft $F_N=mg$ und die elastische Rückstellkraft $F_e$ greifen nicht in einem Punkt an.}
+
+Woher kommt das? Der Dozent hatte dazu ein kleines Experiment mitgebracht \zeit{0:49:54}. Ein Zylinder wird mit einem Kraftmesser auf zwei Unterlagen gezogen. Auf einer harten Fläche ist die nötige Kraft sehr klein (der Dozent sagte \enquote{zwei Zehntel} Newton) \zeit{0:50:58}. Legt man die Rolle auf eine weiche Unterlage, einen Schwamm, sinkt sie ein und muss ständig diese Delle überwinden \zeit{0:51:11}. Der Kraftmesser mit $1\,\mathrm{N}$ Bereich reichte nicht, ein stärkerer mit bis zu $3\,\mathrm{N}$ wurde nötig, und der Zylinder setzte sich erst bei etwa $1{,}5$ bis $2\,\mathrm{N}$ in Bewegung \zeit{0:51:57}. Die Rollreibung hängt also wesentlich von der Unterlage ab \zeit{0:52:19}.
+
+\foto{versuch_schwamm_zylinder.jpg}{0.6}{schwamm}{Der Versuch zur Rollreibung: Ein Metallzylinder mit Faden liegt auf einem Schwamm. Der Zylinder sinkt etwas ein und muss die Mulde überwinden.}{12:42}
+
+\begin{unsicher}
+Die Zahlen im Transkript sind verstümmelt (\enquote{4 Newton, 5 Newton, wie 0,6, 5, oh}, \enquote{über ein Newton}, \enquote{bis drei Newton}, \enquote{bei zwei}) \zeit{0:51:43}. Ich konnte nur die Größenordnung entnehmen: Auf der harten Fläche etwa $0{,}2\,\mathrm{N}$, auf dem Schwamm mehr als $1\,\mathrm{N}$ bis etwa $2\,\mathrm{N}$. Die Videos \texttt{rollreibung\_schwamm} liegen nur lokal vor.
+\end{unsicher}
+
+Die Folie~26 (A.~Recknagel, Physik, Mechanik) erklärt das Drehmoment: Um das Rad mit konstanter Geschwindigkeit zu bewegen, muss eine Kraft an der Drehachse horizontal so angreifen, dass sie dem Drehmoment $M_R=rF_R$ ($r$ Radius des Rades, $F_R$ Zwangskraft der verformten Unterlage) ein entgegengesetzt gleich großes Drehmoment bietet. Die Rollreibungskraft ist $F_R=M_R/r$ \zeit{0:53:22}.
+
+\folie{folie_26_rollreibung_drehmoment.jpg}{0.7}{folie-roll2}{Folie~26: Warum wird die Rollreibung über ein Drehmoment definiert? Das Rad verformt die Unterlage; die Zwangskraft greift in $B$ statt in $A$ an und erzeugt das Drehmoment $M_R=rF_R$.}
+
+Zur Frage, ob man besser mit einem kleinen oder großen Rad über einen unebenen Acker fährt, antwortete das Publikum: groß \zeit{0:53:56}. Das hängt damit zusammen, dass man Unebenheiten mit dem größeren Hebelarm leichter überwindet, im Sinne des Kraftaufwands, und passt zu $F_R=M_R/r$.
+
+\section{Bestimmung von \texorpdfstring{$\mu_R$}{mu\_R} und Kugellager}
+
+Ein gleiches Experiment mit der schiefen Ebene bestimmt den Rollreibungskoeffizienten, mit der Vorsicht, dass hier ein Drehmoment wirken muss \zeit{0:54:18} (Folie~27).
+
+\folie{folie_27_rollreibungskoeffizient.jpg}{0.6}{folie-roll3}{Folie~27: Bestimmung des Rollreibungskoeffizienten mit der schiefen Ebene, $\mu_R=r\tan\alpha_{\max}$ (roter Rahmen). Der Angriffspunkt $B$ der Normalkraft $F_N$ liegt neben dem Auflagepunkt.}
+
+\begin{wichtig}{Dozent: roter Rahmen um die Formel $M_R=\mu_R F_N$ auf Folie~25 und um $\mu_R=r\tan\alpha_{\max}$ auf Folie~27. Der Dozent hob außerdem ausdrücklich hervor, dass $\mu_R$ \emph{dimensionsbehaftet} ist, weil $\mu_R F_N$ ein Drehmoment ist \zeit{0:49:31}. Eigene Mitschrift: keine Markierung.}
+\textbf{Rollreibung}
+\[
+  M_R=\mu_R\,F_N,\quad[\mu_R]=\mathrm{m},\qquad F_R=\frac{M_R}{r}=\frac{\mu_R}{r}\,F_N,\qquad\mu_R=r\tan\alpha_{\max}.
+\]
+$M_R$ ist das Drehmoment um die Berührungslinie, $F_N$ die Normalkraft, $r$ der Radius des Rades und $F_R$ die Kraft, die das Rad am Rollen hindert. $\mu_R$ ist eine \emph{Länge}.
+\end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Warum $\mu_R=r\tan\alpha_{\max}$.} Auf der schiefen Ebene liegt der Angriffspunkt $B$ der Normalkraft wegen der Verformung ein Stück $\mu_R$ vor dem Auflagepunkt $A$ (dem Fußpunkt des Lots vom Schwerpunkt). Beim kritischen Winkel halten sich um $A$ die Momente die Waage: Die Hangabtriebskraft $mg\sin\alpha$ greift im Schwerpunkt im Abstand $r$ an, die Normalkraft $mg\cos\alpha$ im Abstand $\mu_R$, und die tangentiale Kraft in $B$ liefert um $A$ kein Moment. Also $mg\sin\alpha\cdot r=\mu_R\,mg\cos\alpha$, das heißt $\mu_R=r\tan\alpha_{\max}$ (eigene Rechnung, Übereinstimmung mit der Folie). Beispiel: Ein Wagenrad mit $\mu_R=2\,\mathrm{mm}$, $F_N=10\,000\,\mathrm{N}$ und $r=0{,}35\,\mathrm{m}$ braucht zur Überwindung der Rollreibung $F_R=\mu_R F_N/r=57\,\mathrm{N}$. Die Näherung gilt für kleine $\mu_R/r$.
+\end{ergaenzung}
+
+Die technische Anwendung der kleinen Rollreibung sind die \textbf{Kugellager} \zeit{0:54:18}: Wann immer man Körper möglichst reibungsfrei gegeneinander bewegen will, ersetzt man Gleiten durch Rollen und senkt so die Reibung.
+
+\begin{empfehlung}
+Merke die Dimensionen: $\mu_H$ und $\mu_G$ sind Zahlen, $\mu_R$ ist eine Länge. Das ist die häufigste Fehlerquelle bei der Reibung. Die Reibung wird auch in den Übungen behandelt, der Dozent sagte, mehr sage er zum festen Körper nicht \zeit{0:55:01}.
+\end{empfehlung}

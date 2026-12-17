@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Vektoren, Tensoren, Ableitungen
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten:Sekunden seit Beginn, Beginn 13:02 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto mit Bildunterschrift: Datei, Breite, Marke, Beschriftung, Uhrzeit der Aufnahme
+\newcommand{\foto}[5]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Eigene Aufnahme, #5 Uhr.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Folie des Dozenten: Datei, Breite, Marke, Beschriftung
+\newcommand{\folie}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Folie des Dozenten.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres, Hervorhebung
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{empfehlung}{colback=blue!5, colframe=blue!50!black, title=Merke (eigene Empfehlung), fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Experimentalphysik 1\\[0.4em]\Large Skript zur Vorlesung vom 16.~Dezember 2026\\[0.2em]Elastizität, Reibung und Hydrostatik}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Experimentalphysik 1\\
+    Vorlesung vom: & 16.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 16.~Dezember 2026 nach. Sie setzte das Kapitel über Festkörper fort und begann die Hydrostatik. Nach einem kurzen Rückblick auf den Kreisel behandelte sie die Torsion eines Drahtes mit dem Richtmoment, die Biegung eines Balkens mit der neutralen Faser, die elastische Hysterese, die Härte, die drei Arten der Reibung zwischen festen Körpern und danach die ruhenden Flüssigkeiten: das Rotationsparaboloid, den statischen Druck, die hydraulische Presse, den Schweredruck und seine Anwendungen bis zum Weinheber. Vor der Vorlesung wurden außerdem die Versuche zum Kreisel wiederholt, die am Vortag nicht geklappt hatten (Kapitel~\ref{chap:exkurs}). Das Skript folgt dem Gang der Vorlesung, ergänzt die Tafelrechnungen Zeile für Zeile und rechnet alle Formeln nach. Wo die Tafel oder die Aufnahme unklar ist, steht das im Text.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+Die Vorlesung \enquote{Experimentalphysik 1} hält Prof. Kröger. Wo im Skript \enquote{der Dozent} steht, ist er gemeint.
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von mehreren Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{1:05:12} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen: Standardwissen, Herleitungen und eigene Rechnungen. Sie standen nicht in der Vorlesung. Alle Formeln und Zahlen sind nachgerechnet.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Aussagen, die ich nicht belegen kann, oder Stellen, an denen die Aufnahme nicht zu verstehen war.
+  \item \textbf{Blaue Kästen} enthalten Merksätze und eigene Lernempfehlungen. Rote Kästen warnen vor typischen Fehlern.
+\end{itemize}
+
+\textbf{Violette Kästen} mit dem Titel \enquote{Besonders wichtig} enthalten Inhalte, die der Dozent oder meine Mitschrift ausdrücklich hervorgehoben haben. Unter jedem Kasten steht, \emph{von wem} die Hervorhebung stammt:
+\begin{itemize}
+  \item \textbf{Dozent:} ein roter Rahmen auf der Folie, eine Unterstreichung oder ein Rahmen an der Tafel oder eine ausdrückliche Aussage in der Aufnahme.
+  \item \textbf{Eigene Mitschrift:} Rahmen, Markierung oder Randnotiz in meiner handschriftlichen Mitschrift. Das ist meine eigene Gewichtung und keine Aussage des Dozenten.
+\end{itemize}
+Eigene Lernempfehlungen stehen \emph{nicht} in einem violetten Kasten, sondern in einem blauen Merkkasten mit dem Vermerk \enquote{eigene Empfehlung}. Eine Übersicht aller Hervorhebungen steht in Kapitel~\ref{chap:uebersicht}. Ein Prüfungshinweis wurde in dieser Stunde nicht gegeben.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 13:02 Uhr, die Vorlesung selbst ist erst ab dem Zeitstempel \zeit{0:00:05} zu hören. Ein Stempel \zeit{1:05:12} bedeutet 1~Stunde 5~Minuten 12~Sekunden nach Beginn. Zwischen \zeit{0:43:28} und \zeit{0:47:06} fehlt ein Stück der Aufnahme, der Dozent führte den Versuch zur Haftreibung vor. Der Exkurs vor der Vorlesung wurde getrennt aufgenommen und hat eigene Zeitstempel (Beginn 12:53 Uhr).
+
+\textbf{Schreibweise.} Vektoren stehen fett ($\vect{L}$, $\vect{M}$). Der Krümmungsradius des gebogenen Balkens heißt hier $R_\mathrm{K}$ (auf der Folie $r$), damit er nicht mit dem Drahtradius $R$ und der Dichte $\rho$ verwechselt wird. Die Kraft auf eine Fläche, die senkrecht steht, heißt Druck $p$, tangential Schubspannung $\tau$.
+
+\textbf{Abweichungen von der Folie und der Tafel.} Einzelne Aussagen an der Tafel und im Transkript sind nicht korrekt oder unklar (Abschnitt~\ref{sec:fehlerliste}). Das Skript korrigiert nichts stillschweigend.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Fotos, Mitschrift und Aufnahme. Zwei Quellen sind fehleranfällig: das automatische Transkript (es verwechselt viele Fachwörter, zum Beispiel \enquote{Kreisel} und \enquote{Kreis}, \enquote{Schermodul} und \enquote{Schermobil}) und die automatisch erzeugte Zusammenfassung. Zahlen und Formeln habe ich nur übernommen, wenn sie mit Folie, Tafelfoto oder eigener Rechnung übereinstimmen. Die Zusammenfassung zählt nicht als Hervorhebung.
+
+\input{kapitel/01-rueckblick-exkurs}
+\input{kapitel/02-torsion}
+\input{kapitel/03-biegung}
+\input{kapitel/04-hysterese-haerte}
+\input{kapitel/05-reibung}
+\input{kapitel/06-druck}
+\input{kapitel/07-schweredruck}
+\input{kapitel/08-uebungen}
+\input{kapitel/09-uebersicht}
+\input{kapitel/10-anhang}
+
+\end{document}
