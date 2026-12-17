@@ -3,7 +3,7 @@
 
 Alle Ergebnistabellen des Vortrags sind \emph{Regressionen}. Wer einen Geradenfit mit Fehlerbalken kennt, kann sie lesen.
 
-\textbf{Das Modell.} Für Unternehmen $i$ im Jahr $t$ wird
+\textbf{Das Modell} (meine Rekonstruktion: Die Folien nennen Kontrollen, feste Effekte, bereinigtes $R^{2}$ und nach Unternehmen gruppierte Standardfehler, aber nicht ausdrücklich eine lineare Schätzung nach kleinsten Quadraten). Für Unternehmen $i$ im Jahr $t$ wird
 \[
   y_{i,t+1}=\beta\,\mathrm{Index}_{i,t}+\gamma^{\top}\mathbf{x}_{i,t}+\mu_{g(i),t}+\varepsilon_{i,t+1}
 \]
@@ -21,11 +21,11 @@ Koeffizient $0{,}0136$, $t=17{,}54$, also $\mathrm{SE}=0{,}0136/17{,}54=0{,}0007
 
 \textbf{Feste Effekte heißen Mittelwerte abziehen.} \enquote{Branche mal Jahr} zieht den Mittelwert aller Unternehmen derselben Branche im selben Jahr ab. Der \emph{Unternehmens-Effekt} zieht den Mittelwert über die eigenen Jahre des Unternehmens ab, es wird also jedes Unternehmen nur mit sich selbst verglichen. Beispiel: Unternehmen A hat die Indexwerte $1,2,3$ und das Ergebnis $4,4,4$, Unternehmen B die Indexwerte $5,6,7$ und das Ergebnis $8,8,8$. Alle sechs Punkte zusammen ergeben die Steigung $24/28\approx0{,}86$. Mit Unternehmens-Effekt sind die bereinigten Ergebnisse alle null, die Steigung ist $0$. Der scheinbare Zusammenhang kam nur vom Unterschied zwischen den Unternehmen. Bleibt ein Zusammenhang mit Unternehmens-Effekt bestehen, ist er nicht durch feste Eigenschaften erklärbar. Bei der Gewinnfrage (Tabelle~4) bleibt er bestehen: ROIC $0{,}0026$ ohne und $0{,}0034$ mit Unternehmens-Effekt.
 
-\textbf{Geclusterte Standardfehler.} Beobachtungen desselben Unternehmens hängen zusammen. Rechnete man, als wären alle unabhängig, wäre $t$ zu groß. Die Folien nennen Standardfehler \enquote{nach Unternehmen gruppiert}. Für $m$ Beobachtungen je Unternehmen mit Korrelation $\rho$ wächst die Varianz um den Designeffekt $D=1+(m-1)\rho$ (Beispiel: $m=8$, $\rho=0{,}4$: $D=3{,}8$, der $t$-Wert sinkt um $\sqrt{3{,}8}\approx1{,}95$). \emph{Gültigkeit:} gleich große Gruppen, gleiche Korrelation. Unabhängigkeit der Unternehmen untereinander ist eine Annahme, die in einer Krise wie Corona verletzt sein kann.
+\textbf{Geclusterte Standardfehler.} Beobachtungen desselben Unternehmens hängen zusammen. Rechnete man, als wären alle unabhängig, wäre der Standardfehler zu klein und $|t|$ zu groß. Maßgeblich ist dann eher die Zahl der Unternehmen als die Zahl der Zeilen. Die Folien nennen Standardfehler \enquote{nach Unternehmen gruppiert}. Für $m$ Beobachtungen je Unternehmen mit Korrelation $\rho$ wächst die Varianz um den Designeffekt $D=1+(m-1)\rho$ (Beispiel: $m=8$, $\rho=0{,}4$: $D=3{,}8$, der $t$-Wert sinkt um $\sqrt{3{,}8}\approx1{,}95$). \emph{Gültigkeit:} gleich große Gruppen, gleiche Korrelation. Unabhängigkeit der Unternehmen untereinander ist eine Annahme, die in einer Krise wie Corona verletzt sein kann.
 
 \subsection{Statistische Signifikanz und wirtschaftliche Relevanz}
 
-Der $t$-Wert sagt, wie sicher ein Effekt von null verschieden ist, nicht, wie groß er ist. Wegen $\mathrm{SE}\propto1/\sqrt{N}$ werden bei vielen Beobachtungen auch winzige Effekte signifikant: Eine Korrelation von $r=0{,}02$ ergibt bei $N=42\,672$ schon $t\approx4{,}1$, bei $N=100$ nur $t\approx0{,}2$. Man braucht die \emph{Effektgröße}.
+Ein großer Betrag von $t$ ist unter den Modellannahmen stärkere Evidenz gegen die Nullhypothese \enquote{wahrer Koeffizient null}. Er sagt nicht, wie groß der Effekt ist, und beweist weder die Richtigkeit des Modells noch eine Ursache. Bei \emph{unabhängigen} Beobachtungen gilt $\mathrm{SE}\propto1/\sqrt{N}$, dann werden bei vielen Beobachtungen auch winzige Effekte signifikant: Eine Korrelation von $r=0{,}02$ ergibt bei $N=42\,672$ schon $t\approx4{,}1$, bei $N=100$ nur $t\approx0{,}2$. Bei geclusterten Paneldaten zählen die Zeilen eines Unternehmens nicht als unabhängig. Man braucht die \emph{Effektgröße}.
 
 Die Folien vergleichen drei Indexpunkte. Nach Folie 19 ist die Standardabweichung des Index 2,39, drei Punkte sind also etwa 1,3 Standardabweichungen.
 
@@ -55,5 +55,5 @@ Die typischen Werte sind aus den Koeffizienten und den Prozentangaben der Folie 
   \item Warum ist der Test mit Unternehmens-Effekt strenger?
   \item Warum kann ein großer $t$-Wert zu einem kleinen Effekt gehören?
 \end{enumerate}
-\par\textbf{Muster:} (1)~Änderung des Ergebnisses je Indexpunkt bei sonst gleichen Kontrollen. $t=\hat\beta/\mathrm{SE}$, Signal durch Rauschen. (2)~Feste Eigenschaften des Unternehmens fallen heraus, nur die Änderung innerhalb des Unternehmens zählt. (3)~$\mathrm{SE}\propto1/\sqrt{N}$: Bei sehr vielen Beobachtungen ist das Rauschen klein, auch ein winziger Effekt hebt sich ab. Die Größe sagt $\hat\beta$.
+\par\textbf{Muster:} (1)~Änderung des Ergebnisses je Indexpunkt bei sonst gleichen Kontrollen. $t=\hat\beta/\mathrm{SE}$, Verhältnis von Signal zu Rauschen, großer Betrag heißt stärkere Evidenz gegen \enquote{wahrer Wert null}. (2)~Feste Eigenschaften des Unternehmens fallen heraus, nur die Änderung innerhalb des Unternehmens zählt. (3)~Bei unabhängigen Beobachtungen gilt $\mathrm{SE}\propto1/\sqrt{N}$: Bei sehr vielen Beobachtungen ist das Rauschen klein, auch ein winziger Effekt hebt sich ab. Die Größe sagt $\hat\beta$, der Betrag von $t$ nur, wie gut sich der Koeffizient mit null verträgt.
 \end{selbsttest}
