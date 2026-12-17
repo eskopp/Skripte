@@ -1,0 +1,59 @@
+\section{Regressionen lesen}
+\label{sec:regression}
+
+Alle Ergebnistabellen des Vortrags sind \emph{Regressionen}. Wer einen Geradenfit mit Fehlerbalken kennt, kann sie lesen.
+
+\textbf{Das Modell.} Für Unternehmen $i$ im Jahr $t$ wird
+\[
+  y_{i,t+1}=\beta\,\mathrm{Index}_{i,t}+\gamma^{\top}\mathbf{x}_{i,t}+\mu_{g(i),t}+\varepsilon_{i,t+1}
+\]
+angepasst. $y$ ist die Ergebnisgröße im \emph{Folgejahr}, $\mathbf{x}$ die Kontrollvariablen (hier der Wert von $y$ im selben Jahr und 15 weitere Größen), $\mu_{g(i),t}$ ein fester Wert je Branche und Jahr und $\varepsilon$ der Rest. Die Koeffizienten minimieren $\sum\varepsilon^{2}$ (kleinste Quadrate). Der Koeffizient $\beta$ ist die Steigung \enquote{bei sonst gleichen Bedingungen}: Man zieht aus $y$ und aus dem Index den Teil ab, den die Kontrollen erklären, und fittet eine Gerade durch die Reste (Satz von Frisch, Waugh und Lovell). Das entspricht einer partiellen Korrelation.
+
+\textbf{Standardfehler und $t$-Wert.} In der einfachsten Form ist
+\[
+  \mathrm{SE}(\hat\beta)=\frac{\sigma_\varepsilon}{\sqrt{N}\,\sigma_{\tilde X}},\qquad t=\frac{\hat\beta}{\mathrm{SE}(\hat\beta)} .
+\]
+$\sigma_\varepsilon$ ist die Streuung der Reste, $\sigma_{\tilde X}$ die des bereinigten Index, $N$ die Zahl der Beobachtungen. Der $t$-Wert ist ein Verhältnis von Signal zu Rauschen. \emph{Gültigkeit:} unabhängige Beobachtungen und bei großem $N$ näherungsweise normalverteilte Schätzer. Die Sterne der Folien: $^{***}$ (1\,\%, etwa $\lvert t\rvert>2{,}58$), $^{**}$ (5\,\%, $>1{,}96$), $^{*}$ (10\,\%, $>1{,}65$).
+
+\begin{beispiel}{Aus Tabelle~2 (Folie 23)}
+Koeffizient $0{,}0136$, $t=17{,}54$, also $\mathrm{SE}=0{,}0136/17{,}54=0{,}00078$ bei $N=42\,672$. Die Bedeutung: 1,36 Euro mehr Ausgaben je 100 Euro Vermögen. Das ist auf dem 1-Prozent-Niveau deutlich, weil $t\gg2{,}58$.
+\end{beispiel}
+
+\textbf{Feste Effekte heißen Mittelwerte abziehen.} \enquote{Branche mal Jahr} zieht den Mittelwert aller Unternehmen derselben Branche im selben Jahr ab. Der \emph{Unternehmens-Effekt} zieht den Mittelwert über die eigenen Jahre des Unternehmens ab, es wird also jedes Unternehmen nur mit sich selbst verglichen. Beispiel: Unternehmen A hat die Indexwerte $1,2,3$ und das Ergebnis $4,4,4$, Unternehmen B die Indexwerte $5,6,7$ und das Ergebnis $8,8,8$. Alle sechs Punkte zusammen ergeben die Steigung $24/28\approx0{,}86$. Mit Unternehmens-Effekt sind die bereinigten Ergebnisse alle null, die Steigung ist $0$. Der scheinbare Zusammenhang kam nur vom Unterschied zwischen den Unternehmen. Bleibt ein Zusammenhang mit Unternehmens-Effekt bestehen, ist er nicht durch feste Eigenschaften erklärbar. Bei der Gewinnfrage (Tabelle~4) bleibt er bestehen: ROIC $0{,}0026$ ohne und $0{,}0034$ mit Unternehmens-Effekt.
+
+\textbf{Geclusterte Standardfehler.} Beobachtungen desselben Unternehmens hängen zusammen. Rechnete man, als wären alle unabhängig, wäre $t$ zu groß. Die Folien nennen Standardfehler \enquote{nach Unternehmen gruppiert}. Für $m$ Beobachtungen je Unternehmen mit Korrelation $\rho$ wächst die Varianz um den Designeffekt $D=1+(m-1)\rho$ (Beispiel: $m=8$, $\rho=0{,}4$: $D=3{,}8$, der $t$-Wert sinkt um $\sqrt{3{,}8}\approx1{,}95$). \emph{Gültigkeit:} gleich große Gruppen, gleiche Korrelation. Unabhängigkeit der Unternehmen untereinander ist eine Annahme, die in einer Krise wie Corona verletzt sein kann.
+
+\subsection{Statistische Signifikanz und wirtschaftliche Relevanz}
+
+Der $t$-Wert sagt, wie sicher ein Effekt von null verschieden ist, nicht, wie groß er ist. Wegen $\mathrm{SE}\propto1/\sqrt{N}$ werden bei vielen Beobachtungen auch winzige Effekte signifikant: Eine Korrelation von $r=0{,}02$ ergibt bei $N=42\,672$ schon $t\approx4{,}1$, bei $N=100$ nur $t\approx0{,}2$. Man braucht die \emph{Effektgröße}.
+
+Die Folien vergleichen drei Indexpunkte. Nach Folie 19 ist die Standardabweichung des Index 2,39, drei Punkte sind also etwa 1,3 Standardabweichungen.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4.2cm}p{4.6cm}p{3.4cm}p{3.0cm}@{}}
+  \toprule
+  Größe & Effekt für 3 Punkte & Vergleichsgröße & relativ \\
+  \midrule
+  Gewinn je 100 Euro (ROIC, Tab.~4) & $3\cdot0{,}26=0{,}78$ Euro & 7,50 Euro & $+10{,}4\,\%$ \\
+  Prognosefehler (Tab.~5) & $-0{,}021$ & typisch $0{,}125$ & $-16{,}8\,\%$ \\
+  Uneinigkeit (Tab.~5) & $-0{,}0072$ & typisch $0{,}083$ & $-8{,}7\,\%$ \\
+  Kursreaktion (Tab.~6) & & Reaktion bei vagen Unternehmen & $-9$ bis $-14\,\%$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Die typischen Werte sind aus den Koeffizienten und den Prozentangaben der Folie zurückgerechnet. Ob ein Effekt \enquote{groß} ist, ist eine fachliche Bewertung, kein Rechenergebnis. Das bereinigte $R^{2}$ der Tabellen ist hoch (0,36 bis 0,86), weil der Wert des Ergebnisses im selben Jahr als Kontrolle eingeht. Den Zuwachs von $R^{2}$ durch den Index zeigen die Folien nicht.
+
+\begin{achtung}
+\textbf{Prozent und Prozentpunkte:} \enquote{1,4} ist 1,36 \emph{Prozentpunkte} des Vermögens, etwa $+54\,\%$ gegenüber dem Median 2,5\,\%. \enquote{Ein Viertel mehr Übernahmen} heißt im Mittel $+0{,}26$ Abschlüsse je Jahr (eine mehr in vier Jahren), keine $+25\,\%$. Der Referent sagte später \enquote{zehn Übernahmen im Jahr, ein Viertel mehr} \zeit{29:11}, das passt nicht dazu und ist nicht auflösbar. \enquote{9 bis 14\,\% kleinere Reaktion} heißt 9 bis 14\,\% der Reaktion, nicht Prozentpunkte.
+\end{achtung}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was bedeutet $\beta$ in der Regression, und was die $t$-Statistik?
+  \item Warum ist der Test mit Unternehmens-Effekt strenger?
+  \item Warum kann ein großer $t$-Wert zu einem kleinen Effekt gehören?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Änderung des Ergebnisses je Indexpunkt bei sonst gleichen Kontrollen. $t=\hat\beta/\mathrm{SE}$, Signal durch Rauschen. (2)~Feste Eigenschaften des Unternehmens fallen heraus, nur die Änderung innerhalb des Unternehmens zählt. (3)~$\mathrm{SE}\propto1/\sqrt{N}$: Bei sehr vielen Beobachtungen ist das Rauschen klein, auch ein winziger Effekt hebt sich ab. Die Größe sagt $\hat\beta$.
+\end{selbsttest}

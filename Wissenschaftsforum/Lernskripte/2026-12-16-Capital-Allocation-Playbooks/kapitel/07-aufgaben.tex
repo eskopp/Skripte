@@ -10,6 +10,12 @@
   \item Der Koeffizient für die Kapitalrendite ist 0,0030 je Indexpunkt. Welche Änderung ergibt sich bei einem Sprung des Index von 2,0 auf 5,0, und warum ist das nur eine Schätzung im beobachteten Bereich?
   \item Prognosefehler bei Unternehmen mit internem Nachfolger vor/nach dem Wechsel: 0,30/0,22. Bei Vergleichsunternehmen ohne Wechsel: 0,30/0,28. Berechne den Differenz-in-Differenzen-Effekt und nenne die nötige Annahme.
   \item Welche Aussagen sind durch den Vortrag gedeckt? (a)~Wer Regeln nennt, wird dadurch besser. (b)~Genannte Regeln enthalten Information über künftiges Verhalten, die Entscheidungen und Zahlen nicht erklären. (c)~Unternehmen mit niedrigem Index haben keine Regeln. (d)~Der Index misst nicht, ob eine Regel gut ist.
+  \item Von 50\,000 Antworten sind 1\,\% Ja der Menschen. Ein Modell hat Recall 80\,\% und erzeugt bei 0,5\,\% der Nein-Antworten ein falsches Ja. Berechne TP, FN, FP, Precision, $F_1$ und die Trefferquote.
+  \item Der Recall 80\,\% wurde an 120 Ja-Fällen gemessen. Berechne die Standardabweichung $\sqrt{x(1-x)/n}$ und ein ungefähres 95-Prozent-Intervall ($\pm1{,}96$ Standardabweichungen). Welche Annahme steckt darin?
+  \item Der wahre Index hat die Varianz 4, das Messrauschen die Varianz 1. Berechne die Dämpfung $\lambda$ und die gemessene Steigung, wenn die wahre $0{,}5$ ist.
+  \item Unternehmen A hat die Indexwerte $1,2,3$ und die Ergebnisse $2,3,4$, Unternehmen B die Indexwerte $4,5,6$ und die Ergebnisse $6,7,8$. Berechne die Steigung (a)~aller sechs Punkte, (b)~mit Unternehmens-Effekt. Wie lesen Sie den Unterschied?
+  \item Der Koeffizient für die Kapitalrendite mit Unternehmens-Effekt ist 0,0034 je Indexpunkt, die Standardabweichung des Index 2,39. Wie groß ist der Effekt je Standardabweichung (Euro je 100 Euro Kapital), und wie viel sind es für drei Punkte?
+  \item Beurteile: (a)~\enquote{Die Marktbewertung stieg, also verdienten die Unternehmen in der Krise mehr.} (b)~\enquote{Die Marge war nicht besser, also war die höhere Bewertung ein Irrtum.} (c)~\enquote{Es gibt einen einzigen Schock, also sind etwa 5\,000 Unternehmen 5\,000 unabhängige Beobachtungen.}
 \end{enumerate}
 
 \subsection*{Lösungen}
@@ -24,4 +30,10 @@
   \item $3{,}0\cdot0{,}0030=0{,}009$, also 0,9 Euro je 100 Euro Kapital. Die Regression wurde nur im Bereich der beobachteten Indexwerte geschätzt und ist linear. Darüber hinaus gibt es keine Aussage.
   \item $\widehat{\delta}=(0{,}22-0{,}30)-(0{,}28-0{,}30)=-0{,}08+0{,}02=-0{,}06$. Annahme: Ohne Wechsel hätten beide Gruppen dieselbe Entwicklung genommen (parallele Trends), und der Wechsel ändert nur die Kommunikation.
   \item Gedeckt sind (b) und (d). (a)~ist eine Ursachenaussage, (c)~eine Aussage über Unternehmen ohne genannte Regeln, beide sagt die Studie ausdrücklich nicht.
+  \item Ja: $0{,}01\cdot50\,000=500$. $\mathrm{TP}=0{,}8\cdot500=400$, $\mathrm{FN}=100$. Nein: $49\,500$, $\mathrm{FP}=0{,}005\cdot49\,500\approx248$. Precision $400/648\approx0{,}62$, Recall $0{,}8$, $F_1=2\cdot0{,}62\cdot0{,}8/(1{,}42)\approx0{,}70$. Trefferquote $1-(100+248)/50\,000\approx99{,}3\,\%$. Die Trefferquote klingt sehr gut, aber nur etwa 62\,\% der Modell-Ja stimmen.
+  \item $\sqrt{0{,}8\cdot0{,}2/120}\approx0{,}0365$, das Intervall ist $80\,\%\pm7{,}2$ Prozentpunkte. Annahme: unabhängige Ja-Fälle und näherungsweise normalverteilter Anteil. Bei wenigen oder abhängigen Fällen ist die Unsicherheit größer.
+  \item $\lambda=4/(4+1)=0{,}8$, gemessen $0{,}5\cdot0{,}8=0{,}4$. Zufälliges Rauschen schwächt die Steigung ab.
+  \item (a)~$\sum(x-\bar x)(y-\bar y)=22$, $\sum(x-\bar x)^{2}=17{,}5$, Steigung $\approx1{,}26$. (b)~Mit Unternehmens-Effekt ist in beiden Unternehmen $\tilde x=-1,0,1$ und $\tilde y=-1,0,1$, die Steigung ist $1$. Der Zusammenhang besteht auch innerhalb der Unternehmen, der gemeinsame Wert 1,26 ist zu groß, weil B auch ein höheres Niveau hat.
+  \item $0{,}0034\cdot2{,}39\approx0{,}0081$, also etwa 0,81 Euro je 100 Euro Kapital je Standardabweichung. Für drei Punkte $3\cdot0{,}0034=0{,}0102$, also etwa 1,02 Euro.
+  \item (a)~Nein: Die Bewertung misst Erwartungen, die Marge das realisierte Ergebnis. (b)~Nein: Eine Erwartung kann sich später erfüllen, die Folien zeigen es nicht. Der Befund betrifft die Wahrnehmung des Marktes. (c)~Nein: Bei einem Schock, der alle trifft, sind die Unternehmen nicht unabhängig, die große Zahl täuscht Aussagekraft vor.
 \end{enumerate}

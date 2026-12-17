@@ -1,15 +1,24 @@
-\section{Wie gut ist das Modell?}
+\section{Wie gut ist die Messung?}
 \label{sec:guete}
+
+Dieser Abschnitt behandelt das Sprachmodell wie ein Messgerät. Das ist der Teil des Vortrags, der sich am meisten auf andere Wissenschaften übertragen lässt.
+
+\begin{merke}
+\textbf{Übersetzung.} Das Modell ist ein \emph{Detektor}, der in jedem Textabschnitt entscheidet: Signal (Ja) oder Untergrund (Nein). Die Menschen liefern die \emph{Referenz}. \emph{Recall} ist die Nachweiswahrscheinlichkeit (Effizienz), \emph{Precision} die Reinheit der ausgewählten Ereignisse, falsch positive Antworten sind der Untergrund, der Anteil der Ja ist die \emph{Prävalenz}.
+\end{merke}
+
+\subsection{Die Prüfung gegen Menschen}
 
 Bei 200\,000 Calls kann man nicht alles prüfen. Die Autoren zogen 100 Calls zufällig, beantworteten alle Fragen von Hand (rund $100\cdot2\cdot67=13\,400$ Antworten) und ließen eine zweite Person gegenprüfen \zeit{22:10}. Das Modell gab in \textbf{99,7\,\%} aller Fälle dieselbe Antwort \zeit{22:57}.
 
-\textbf{Definitionen.} Das Modell sagt Ja und die Menschen Ja: \emph{richtig positiv} (TP). Modell Ja, Menschen Nein: \emph{falsch positiv} (FP, erfunden). Modell Nein, Menschen Ja: \emph{falsch negativ} (FN, übersehen). Dann gilt
+\textbf{Definitionen.} Das Modell sagt Ja und die Menschen Ja: \emph{richtig positiv} (TP). Modell Ja, Menschen Nein: \emph{falsch positiv} (FP, erfunden). Modell Nein, Menschen Ja: \emph{falsch negativ} (FN, übersehen). Modell Nein, Menschen Nein: \emph{richtig negativ} (TN). Dann gilt
 \[
-  \text{Trefferquote}=\frac{\mathrm{TP}+\mathrm{TN}}{N},\qquad
-  \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\qquad
-  \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}} .
+  \text{Trefferquote}=\frac{\mathrm{TP}+\mathrm{TN}}{N},\quad
+  \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\quad
+  \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\quad
+  F_1=\frac{2\,\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}} .
 \]
-$N$ ist die Zahl aller Antworten, TN die richtig negativen. Gültigkeit: Die Trefferquote sagt nur etwas, wenn Ja und Nein ähnlich häufig sind. Bei seltenen Ja ist sie irreführend. Ein Modell, das immer Nein sagt, hat die Trefferquote $1-p$, mit dem Anteil $p$ der Ja-Antworten, und den Recall 0.
+$N$ ist die Zahl aller Antworten. $F_1$ ist das harmonische Mittel von Precision und Recall. Es kam im Vortrag nicht vor und ist hier eine Ergänzung. \emph{Gültigkeit:} Die Trefferquote sagt nur etwas, wenn Ja und Nein ähnlich häufig sind. Bei seltenen Ja ist sie irreführend: Ein Modell, das immer Nein sagt, hat die Trefferquote $1-p$ (Anteil $p$ der Ja), den Recall 0 und $F_1=0$.
 
 \begin{wichtig}{Referent, \zeit{23:08} bis \zeit{23:36}: \enquote{a little bit intriguing}, \enquote{this overall classification rate is misleading}. Folie 17: \enquote{A model that always says no is right in 96.5\% of cases, so we also check the yes answers}; die 96,5\,\% heißen dort \enquote{useless}.}
 Die Gesamttrefferquote von 99,7\,\% ist \textbf{irreführend}: Nur 3,5\,\% der Antworten sind Ja, ein Modell, das \textbf{immer Nein} sagt, hätte \textbf{96,5\,\%}. Deshalb prüft man die Ja-Antworten getrennt: Sagt das Modell Ja, sagen die Menschen mit \textbf{97\,\%} auch Ja (\emph{Precision}). Sagen die Menschen Ja, sagt das Modell mit \textbf{95\,\%} auch Ja (\emph{Recall}).
@@ -17,24 +26,73 @@ Die Gesamttrefferquote von 99,7\,\% ist \textbf{irreführend}: Nur 3,5\,\% der A
 
 \foto{folie17-trefferquote}{0.7}{Folie 17: Trefferquote eines Immer-Nein-Modells (96,5\,\%), Precision (97\,\%) und Recall (95\,\%).}
 
-\begin{beispiel}{Die Zahlen der Folie passen zusammen}
-Von 13\,400 Antworten sind $0{,}035\cdot13\,400=469$ Ja der Menschen. Recall 95\,\%: $\mathrm{TP}\approx446$, $\mathrm{FN}\approx23$. Precision 97\,\%: $\mathrm{FP}\approx446\cdot0{,}03/0{,}97\approx14$. Fehler $14+23=37$, Trefferquote $1-37/13\,400\approx99{,}7\,\%$. Das stimmt mit der Folie überein.
-\end{beispiel}
-
 \begin{achtung}
-Im Vortrag nannte der Referent nur die 95\,\% (den Recall). Die 97\,\% der Precision stehen nur auf der Folie. Beide Zahlen darf man nicht verwechseln: Precision fragt \enquote{wie viele der Modell-Ja stimmen}, Recall fragt \enquote{wie viele der echten Ja findet das Modell}.
+Im Vortrag nannte der Referent nur die 95\,\% (den Recall). Die 97\,\% der Precision stehen nur auf der Folie. Precision fragt \enquote{wie viele der Modell-Ja stimmen}, Recall fragt \enquote{wie viele der echten Ja findet das Modell}. Beide nicht verwechseln.
 \end{achtung}
 
-\textbf{Kennt das Modell die Zukunft?} Ein Einwand ist, dass das Modell mit Texten bis heute trainiert wurde und spätere Ereignisse kennt \zeit{24:39}. Die Autoren ließen die Texte anonymisieren (Namen, Produkte, Orte werden ersetzt), die Zahlen änderten sich nach dem Referenten nicht. Er räumte ein, dass das Modell die Firma trotzdem erkennen könnte \zeit{1:03:43}. Entscheidend sei das Vorgehen mit Zitaten: Die Antwort beruht nur auf dem vorgelegten Text, es ist eine Einordnung und keine Prognose \zeit{1:04:56}.
+\subsection{Die Konfusionsmatrix}
+
+Aus den Zahlen der Folien folgt die vollständige Matrix (eigene Rechnung): Von 13\,400 Antworten sind $0{,}035\cdot13\,400=469$ Ja der Menschen. Recall 95\,\% gibt $\mathrm{TP}\approx446$ und $\mathrm{FN}\approx23$. Precision 97\,\% gibt $\mathrm{FP}\approx446\cdot0{,}03/0{,}97\approx14$. Dann ist $\mathrm{TN}\approx12\,917$.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \fill[green!25] (0,2) rectangle (3,3.2);
+    \fill[red!20] (3,2) rectangle (6,3.2);
+    \fill[red!20] (0,0.8) rectangle (3,2);
+    \fill[blue!12] (3,0.8) rectangle (6,2);
+    \draw (0,0.8) rectangle (6,3.2) (3,0.8)--(3,3.2) (0,2)--(6,2);
+    \node at (1.5,2.6) {TP $\approx 446$};
+    \node at (4.5,2.6) {FN $\approx 23$};
+    \node at (1.5,1.4) {FP $\approx 14$};
+    \node at (4.5,1.4) {TN $\approx 12\,917$};
+    \node[above] at (1.5,3.2) {Modell: Ja};
+    \node[above] at (4.5,3.2) {Modell: Nein};
+    \node[left] at (0,2.6) {Mensch: Ja};
+    \node[left] at (0,1.4) {Mensch: Nein};
+    \draw[<->, thick] (0,0.4) -- (3,0.4) node[midway, below] {Precision $=\dfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}$};
+    \draw[<->, thick] (6.4,2) -- (6.4,3.2) node[midway, right] {Recall $=\dfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}$};
+  \end{tikzpicture}
+  \caption{Konfusionsmatrix der Validierung, rekonstruiert aus den Folien 16 und 17 (eigene Zeichnung, auf ganze Zahlen gerundet).}
+\end{figure}
+
+Die Trefferquote ist $(446+12\,917)/13\,400=99{,}72\,\%$, das passt zu den 99,7\,\% der Folie. $F_1\approx0{,}96$. Die Folie nennt zusätzlich Cohens $\kappa=0{,}96$, die Übereinstimmung über den Zufall hinaus: $\kappa=(p_o-p_e)/(1-p_e)$ mit dem Anteil $p_o$ übereinstimmender Antworten und dem bei Unabhängigkeit erwarteten Anteil $p_e$. Hier ergibt die Rechnung $\kappa\approx0{,}958$.
+
+\subsection{Precision hängt von der Prävalenz ab}
+
+Mit dem Satz von Bayes gilt für Recall $r$, die Rate falsch positiver Antworten $f=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})\approx0{,}00107$ und den Anteil $p$ der Ja:
+\[
+  \text{Precision}=\frac{r\,p}{r\,p+f\,(1-p)} .
+\]
+\emph{Gültigkeit:} nur wenn $r$ und $f$ gleich bleiben. Für $p=3{,}5\,\%$ ergibt das $0{,}970$. Für eine Frage, die nur in $p=0{,}5\,\%$ der Antworten Ja ergibt, fiele die Precision bei gleichem Detektor auf etwa $0{,}82$. Seltene Fragen sind also anfälliger. Die Folien zeigen keine Werte je Frage.
+
+\subsection{Wie aussagekräftig ist die Prüfung?}
+
+\begin{itemize}
+  \item \textbf{Wenige Ja-Fälle:} Die 13\,400 Antworten enthalten nur 469 Ja der Menschen. Die statistische Unsicherheit des Recalls ist etwa $\sqrt{0{,}95\cdot0{,}05/469}\approx0{,}010$, ein 95-Prozent-Intervall also etwa $\pm2$ Prozentpunkte (für die Precision ähnlich). Das ist eine Untergrenze, weil die Antworten innerhalb eines Calls nicht unabhängig sind.
+  \item \textbf{Keine Auswertung je Frage:} Im Mittel gibt es nur $469/134\approx3{,}5$ Ja je Kombination aus Frage und Call-Teil. Ob einzelne Fragen schlechter abschneiden, wurde nicht gezeigt.
+  \item \textbf{Die Referenz ist menschlich:} Auch Menschen irren, bei Abweichungen ist nicht immer klar, wer recht hat \zeit{24:09}.
+  \item \textbf{Trennung von Abstimmen und Prüfen:} Der Referent sagte, ein Modell müsse \enquote{fine-tuned} werden \zeit{22:03}. Ob die 100 Calls auch zum Abstimmen dienten, blieb offen. In der Physik entspricht das der Trennung von Trainings- und Testdaten.
+\end{itemize}
+
+\subsection{Zufällige und systematische Fehler}
+
+Zufälliges Rauschen $u$ im Index (Varianz $\sigma_u^2$) schwächt Steigungen um den Faktor $\lambda=\sigma_{X^*}^2/(\sigma_{X^*}^2+\sigma_u^2)\le1$ (\emph{Dämpfung}). Mit der Standardabweichung 2,39 des Index (Folie 19) und einer Rauschvarianz von etwa 0,19 (eigene Abschätzung aus den Fehlerraten, unabhängige Fehler vorausgesetzt) wäre $\lambda\approx0{,}97$, also nur etwa 3\,\% Dämpfung. Gefährlicher sind \emph{systematische} Fehler, die mit Länge, Stil oder Branche des Calls zusammenhängen, denn die können Zusammenhänge erzeugen oder verändern. Die Autoren kontrollieren dafür die Länge des Calls und den Fog-Index (Folie 25) und nannten Robustheitstests mit etwa 50 weiteren Variablen \zeit{48:48}. Eine Auswertung der Modellfehler nach Branche oder Zeitraum wurde nicht gezeigt.
+
+\subsection{Look-ahead und Kontamination}
+
+Ein Einwand ist, dass das Modell mit Texten bis heute trainiert wurde und die Zukunft kennt \zeit{24:39}. \emph{Look-ahead} heißt, das Wissen über spätere Ereignisse fließt in die Antwort ein, \emph{Kontamination}, dass der Text selbst im Training war. Beides wäre vor allem bei Prognosen ein Problem. Die Autoren ließen Namen, Produkte und Orte durch Platzhalter ersetzen und verlangen, dass jede Antwort mit Zitaten aus dem vorgelegten Text begründet wird. Nach dem Referenten änderte die Anonymisierung die Zahlen nicht, und es sei eine Einordnung von Text, keine Prognose \zeit{1:04:56}. Er räumte ein, dass das Modell die Firma trotzdem erkennen könnte \zeit{1:03:48}.
 
 \begin{unsicher}
-\emph{Nicht gesichert:} Dass das Problem \enquote{keines} ist, ist die Einschätzung des Referenten, der den Punkt selbst als diskutierbar bezeichnete \zeit{1:05:12}. Den Test mit anonymisierten Texten habe ich nicht gesehen.
+\emph{Nicht gesichert:} Dass das Problem \enquote{keines} ist, ist die Einschätzung des Referenten (\enquote{100\,\% sure}), den Test habe ich nicht gesehen. Weitere Tests wie Modelle mit früherem Trainingsende oder Calls nach dem Trainingsende sind eigene Überlegungen und nicht Teil der Arbeit.
 \end{unsicher}
 
 \begin{selbsttest}
 \begin{enumerate}[leftmargin=1.6em]
   \item Warum hat ein Immer-Nein-Modell hier 96,5\,\% Treffer, und warum ist das nutzlos?
-  \item Definiere Precision und Recall.
+  \item Definiere Precision, Recall und $F_1$. Welche der beiden Zahlen 97\,\% und 95\,\% ist welche?
+  \item Warum fällt die Precision bei selteneren Ja-Fällen, obwohl der Detektor gleich bleibt?
+  \item Nenne drei Gründe, warum die Prüfung mit 13\,400 Antworten weniger aussagt, als die Zahl vermuten lässt.
 \end{enumerate}
-\par\textbf{Muster:} (1)~Nur 3,5\,\% der Antworten sind Ja, es irrt nur bei diesen. Es findet kein einziges Ja, der Recall ist 0. (2)~Precision $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, Recall $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$.
+\par\textbf{Muster:} (1)~Nur 3,5\,\% der Antworten sind Ja, es irrt nur bei diesen, findet aber kein einziges Ja (Recall 0). (2)~Precision $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$ ist 97\,\%, Recall $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$ ist 95\,\%. (3)~Bei gleicher Untergrundrate $f$ wird der Anteil der falsch positiven an allen Modell-Ja größer, wenn es weniger echte Ja gibt. (4)~Nur 469 Ja-Fälle, keine Auswertung je Frage, abhängige Antworten innerhalb eines Calls, unklare Trennung von Abstimmen und Prüfen, menschliche Referenz nicht fehlerfrei.
 \end{selbsttest}
