@@ -13,7 +13,7 @@ Das schließt weitgehend aus, dass manche Unternehmen \emph{immer} besser sind. 
 Das \textbf{Entscheidende}: Treibt die \emph{Strategie} die bessere Leistung, oder die \emph{Kommunikation über die Strategie}? Man bräuchte etwas, das die Kommunikation ändert, ohne die Strategie zu ändern.
 \end{wichtig}
 
-\textbf{Die Idee der Autoren.} Der Wechsel des Chefs ändert oft auch die Strategie. Ein plötzlicher Tod wäre exogen, aber dann folgt meist ein Außenstehender. Geht dagegen ein Chef in den \emph{Ruhestand}, weil das Unternehmen gut dastand, und folgt ein \emph{Insider}, sollte sich die Strategie wenig ändern, die Kommunikation aber schon \zeit{46:36}. In der Stichprobe gibt es etwa 400 solche Rücktritte \zeit{59:19}. Die Autoren versuchen dazu eine \emph{Differenz-in-Differenzen}-Analyse. Der Referent nannte sie selbst weit hergeholt und noch nicht abgeschlossen \zeit{47:43}.
+\textbf{Die Idee der Autoren (geplant, nicht abgeschlossen).} Der Wechsel des Chefs ändert oft auch die Strategie. Ein plötzlicher Tod wäre exogen, aber dann folgt meist ein Außenstehender. Geht dagegen ein Chef in den \emph{Ruhestand}, weil das Unternehmen gut dastand, und folgt ein \emph{Insider}, sollte sich die Strategie wenig ändern, die Kommunikation aber schon \zeit{46:36}. In der Stichprobe gibt es etwa 400 solche Rücktritte \zeit{59:19}. Die Autoren versuchen dazu eine \emph{Differenz-in-Differenzen}-Analyse (\enquote{we tried to run}, \enquote{we are working on it} \zeit{47:09}, \zeit{50:19}). Der Referent nannte sie selbst weit hergeholt \zeit{47:43}. \textbf{Es gibt keine Ergebnisse}, sie darf nicht als Beleg gelesen werden.
 
 \begin{ergaenzung}
 \textbf{Differenz-in-Differenzen.} Man vergleicht eine \emph{Behandlungsgruppe} (hier: Unternehmen mit internem Nachfolger) und eine \emph{Kontrollgruppe} vor und nach dem Ereignis:
@@ -22,6 +22,26 @@ Das \textbf{Entscheidende}: Treibt die \emph{Strategie} die bessere Leistung, od
 \]
 $Y$ ist die untersuchte Größe, zum Beispiel der Prognosefehler. \emph{Gültigkeit:} Der Effekt ist nur dann dem Wechsel zuzuschreiben, wenn beide Gruppen ohne Wechsel dieselbe Entwicklung genommen hätten (parallele Trends) und der Wechsel nur die Kommunikation ändert.
 \end{ergaenzung}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=5cm, y=0.5cm]
+    \draw[->] (-0.1,14) -- (1.35,14) node[right] {Zeit};
+    \draw[->] (-0.1,14) -- (-0.1,21.5) node[above] {Prognosefehler $Y$};
+    \node[left] at (-0.1,20) {0,20};
+    \node[left] at (-0.1,15) {0,15};
+    \node[below] at (0,14) {vor};
+    \node[below] at (1,14) {nach};
+    \draw[thick, blue!70!black] (0,20) -- (1,15);
+    \draw[thick, gray] (0,20) -- (1,19);
+    \fill[blue!70!black] (0,20) circle (2pt) (1,15) circle (2pt);
+    \fill[gray] (1,19) circle (2pt);
+    \draw[<->, red!70!black, thick] (1.06,15) -- (1.06,19) node[midway, right] {$\widehat\delta=-0{,}04$};
+    \node[blue!70!black, anchor=north east] at (0.55,17.2) {Behandlung};
+    \node[gray, anchor=south east] at (0.97,19.3) {Kontrolle};
+  \end{tikzpicture}
+  \caption{Differenz-in-Differenzen mit erfundenen Zahlen (eigene Zeichnung). Die graue Linie zeigt, was ohne das Ereignis passiert wäre. Der Effekt ist der Abstand der Behandlungsgruppe von dieser Linie nach dem Ereignis.}
+\end{figure}
 
 \textbf{Vier Zusatztests} (Folie 33, \zeit{47:49}): (1)~\enquote{Es sind nur die Pläne}: Index ohne die 12 Planfragen, Ergebnisse bleiben. (2)~\enquote{Manche Manager reden mehr}: Vergleich gleich langer und gleich komplizierter Calls, Ergebnisse bleiben. (3)~\enquote{Es hängt davon ab, wer das Unternehmen führt}: Vergleich ähnlicher Chefs und Gremien, Ergebnisse bleiben, Bewertung und ein Krisenergebnis sind schwächer. (4)~\enquote{Es reicht, eine Strategie zu nennen}: Mit dem Index zusammen ist das Strategie-Merkmal nicht mehr signifikant \zeit{50:03}.
 
@@ -38,6 +58,8 @@ $Y$ ist die untersuchte Größe, zum Beispiel der Prognosefehler. \emph{Gültigk
 \begin{unsicher}
 \emph{Nicht gesichert:} Ob eine Regel \emph{festlegt} (Starrheit) oder nur \emph{angekündigt} wird, trennt die Studie nicht. Auf die Frage, ob feste Regeln in der Krise schaden müssten, antwortete der Referent, gemessen werde nur die Ausdrücklichkeit. Auf der \emph{operativen Marge} waren die ausdrücklicheren Unternehmen \emph{nicht} besser, nur in der Bewertung durch den Markt \zeit{57:03}.
 \end{unsicher}
+
+\textbf{Offene Probleme.} (1)~Kausalität: Die Idee mit Ruhestandswechseln ist geplant und hat Schwächen (Wechsel werden lange vorher geplant, die Auswahl ist nicht zufällig, auch ein Insider kann die Strategie ändern). (2)~Es gibt keine anerkannte Zahl für die Strategie \zeit{1:01:09}. (3)~Die Prüfung des Modells ist klein, nicht je Frage ausgewertet, und das Ergebnis des Tests gegen Kontamination wurde nur berichtet (Abschnitt~\ref{sec:guete}). (4)~Die Krise ist ein einzelnes Ereignis. (5)~Die Daten umfassen nur börsennotierte US-Unternehmen mit Calls, 2002 bis 2021. Offenlegung kann Wettbewerbsnachteile haben, Unternehmen im Wettbewerb sagen weniger \zeit{1:07:47}. Das Arbeitspapier ist unveröffentlicht und nicht begutachtet, Ergebnisse sind vorläufig. Der Datensatz soll erst später online gestellt werden.
 
 \begin{selbsttest}
 \begin{enumerate}[leftmargin=1.6em]

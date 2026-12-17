@@ -3,7 +3,7 @@
 
 Die Folien vergleichen ein eher vages Unternehmen (Index 1,75) mit einem eher ausdrücklichen (Index 4,75), also \textbf{drei Indexpunkte}. Die Tabellen der Studie sind \emph{Regressionen}: Sie schätzen, wie sich ein Ergebnis im Mittel ändert, wenn der Index um einen Punkt steigt, bei sonst gleichen \emph{Kontrollvariablen} (Größe, Alter, Verschuldung und weitere).
 
-\textbf{Lesehilfe.} Der \emph{Koeffizient} $\beta$ ist die geschätzte Änderung je Indexpunkt. Die \emph{$t$-Statistik} $t=\beta/\mathrm{SE}$ (SE: Standardfehler) zeigt, wie sicher er vom Zufall abweicht. Als Faustregel gilt $\lvert t\rvert>2$ als deutlich. Sterne: $^{***}$ (1\,\%), $^{**}$ (5\,\%), $^{*}$ (10\,\%). Für $k$ Indexpunkte ist die Änderung etwa $k\cdot\beta$. Gültigkeit: bei einer linearen Regression und nur im Bereich der beobachteten Werte.
+\textbf{Lesehilfe} (Abschnitt~\ref{sec:regression}). Der Koeffizient $\beta$ ist die geschätzte Änderung je Indexpunkt, $t=\beta/\mathrm{SE}$ zeigt, wie sicher er vom Zufall abweicht. Für $k$ Indexpunkte ist die Änderung etwa $k\cdot\beta$, gültig für eine lineare Regression und nur im Bereich der beobachteten Werte.
 
 \begin{center}
 \small
@@ -12,17 +12,13 @@ Die Folien vergleichen ein eher vages Unternehmen (Index 1,75) mit einem eher au
   \toprule
   Frage & Ergebnis (Folien) & Kern \\
   \midrule
-  1 Tun sie, was sie sagen? \zeit{28:16} & Wer mehr Ausgaben für Anlagen ankündigt, gibt im Folgejahr $+1{,}4$ Euro je 100 Euro Vermögen mehr aus (typisch 2,50 Euro). Ein Viertel mehr Übernahmen im Jahr (eine mehr in vier Jahren) & Gilt für alle sechs Verwendungen bei Ankündigung von \enquote{mehr}, bei \enquote{weniger} schwächer (klar für zwei) \\
+  1 Tun sie, was sie sagen? \zeit{28:16} & Wer mehr Ausgaben für Anlagen ankündigt, gibt im Folgejahr $+1{,}4$ Euro je 100 Euro Vermögen mehr aus (Median 2,50 Euro). Im Mittel $+0{,}26$ Übernahmen je Jahr (eine mehr in vier Jahren) & Gilt für alle sechs Verwendungen bei Ankündigung von \enquote{mehr}, bei \enquote{weniger} schwächer (klar für zwei) \\
   2 Besser eingesetztes Geld? \zeit{32:30} & $+0{,}80$ Euro Gewinn je 100 Euro Kapital (7,50 nach etwa 8,30), $-15\,\%$ Abschreibungen bei Übernahmen & Alle sechs Spalten positiv, auch mit Vergleich jedes Unternehmens mit sich selbst \\
   3 Verstehen Außenstehende sie besser? \zeit{34:43} & Analysten $-8\,\%$ Uneinigkeit, $-16\,\%$ Prognosefehler. Kursreaktion auf eine Gewinnüberraschung 9 bis 14\,\% kleiner & Index in den vier Quartalen vor der Prognose gemessen \\
   4 Besser durch die Krise? \zeit{39:59} & Corona-Einbruch: hart getroffene ausdrückliche Unternehmen verloren weniger & Index vor der Krise gemessen (letzte vier Calls 2019). Ein einzelnes Ereignis, mäßige statistische Stärke \\
   \bottomrule
 \end{tabular}
 \end{center}
-
-\begin{achtung}
-\textbf{Prozent und Prozentpunkte.} \enquote{1,4} bedeutet hier 1,36 \emph{Prozentpunkte} des Vermögens, nicht 1,4\,\% mehr Ausgaben. Gegenüber den typischen 2,5\,\% des Vermögens ist das ein Anstieg um $1{,}36/2{,}5\approx54\,\%$. Der Vortrag klang an dieser Stelle mehrdeutig.
-\end{achtung}
 
 \begin{beispiel}{Wie die 0,80 Euro entstehen}
 Der Koeffizient des Index für die Kapitalrendite ist 0,0026 je Punkt, also 0,26 Euro je 100 Euro Kapital. Für drei Punkte sind das $3\cdot0{,}26=0{,}78$ Euro, die Folie rundet auf 0,80. Zum typischen Gewinn von 7,50 Euro kommen $0{,}78$, also etwa 8,28 Euro.
@@ -37,8 +33,18 @@ Die Analysten-Tabelle enthält \textbf{Kontrollen für den Chef und das Aufsicht
 \end{wichtig}
 
 \begin{unsicher}
-\emph{Nicht gesichert:} Der Referent nannte als Datum des Börsenabsturzes \enquote{etwa den 14.~März} und sagte, der Nasdaq habe an diesem Tag etwa 9\,\% verloren \zeit{41:30}. Der 14.~März 2020 war ein Samstag. Nach Presseberichten verlor der Nasdaq Composite am 12.~März 2020 etwa 9,4\,\%. Die Folie 29 nennt als Absturz den Zeitraum 3.~Februar bis 23.~März. Auf der Folie 30 steht außerdem eine um etwa 5\,\% höhere Bewertung, die im Vortrag nicht genannt wurde und in einer Prüfung schwächer ist.
+\emph{Nicht gesichert:} Der Referent nannte als Datum des Börsenabsturzes \enquote{I think the 14th} und sagte \enquote{I think}, der Nasdaq habe an diesem Tag etwa 9\,\% verloren \zeit{41:30}. Der 14.~März 2020 war ein Samstag. Nach Presseberichten verlor der Nasdaq Composite am 12.~März 2020 etwa 9,4\,\%. Die Folie 29 nennt als Absturz den Zeitraum 3.~Februar bis 23.~März. Auf der Folie 30 steht außerdem eine um etwa 5\,\% höhere Bewertung, die im Vortrag nicht genannt wurde und in einer Prüfung schwächer ist.
 \end{unsicher}
+
+\subsection{Krise: Marktbewertung gegen tatsächliche Leistung}
+
+Das Ergebnis zu Frage~4 ist das unsicherste (Folie 29: ein Ereignis, mäßige statistische Stärke, über alle Unternehmen kein klarer Unterschied). Man muss zwei Dinge trennen.
+\begin{itemize}
+  \item \textbf{Gezeigt:} Hart getroffene Unternehmen mit höherem Index vor der Krise hatten seit dem 1.~Januar 2020 eine höhere Rendite, aber nur dort, wo Geschäft oder Barmittel getroffen waren, nicht bei Betroffenheit über Nachfrage, Beschäftigte, Ausgangssperren oder Lieferketten. Die Bewertung war etwa 5\,\% höher (Folie 30, in einer Prüfung schwächer). Die \emph{operative Marge} war \emph{nicht} besser \zeit{57:03}.
+  \item \textbf{Deutung der Autoren:} Der Markt glaubte, diese Unternehmen setzen ihr Geld bei Knappheit besser ein \zeit{57:22}.
+  \item \textbf{Eigene Erläuterung:} Eine Kursrendite misst die Erwartung, die Marge das realisierte Ergebnis. Der Befund betrifft die \emph{Wahrnehmung des Marktes}. Ob die Erwartung eintrat, zeigen die Folien nicht. Bei einem einzigen Schock, der alle trifft, sind die Unternehmen nicht unabhängig, die große Zahl täuscht eine größere Aussagekraft vor.
+  \item \textbf{Offen:} Finanzkrise (wird noch angesehen), Abweichung von angekündigten Prioritäten nach der Krise (nicht untersucht), Einfluss der Starrheit von Regeln.
+\end{itemize}
 
 \begin{selbsttest}
 \begin{enumerate}[leftmargin=1.6em]
