@@ -5,7 +5,7 @@ Auch dieses Kapitel ist eine \textbf{eigene Erläuterung}. Der Vortrag zeigte di
 
 \section{Das Modell hinter den Tabellen}
 
-Alle Tabellen schätzen eine Gleichung der Form
+Die Folien nennen für alle Tabellen Kontrollen, feste Effekte, ein bereinigtes $R^{2}$ und nach Unternehmen gruppierte Standardfehler. Dass es eine lineare Regression nach der Methode der kleinsten Quadrate ist, steht nicht ausdrücklich auf den Folien und ist meine Rekonstruktion. Sie schätzen demnach etwa eine Gleichung der Form
 \begin{equation}
   y_{i,t+1}=\beta\,\mathrm{Index}_{i,t}+\gamma^{\top}\mathbf{x}_{i,t}+\mu_{g(i),t}+\varepsilon_{i,t+1}.
   \label{eq:regression}
@@ -26,7 +26,7 @@ Das ist wie eine \emph{partielle Korrelation}: Die Steigung gilt für Unternehme
 Dabei ist $\sigma_\varepsilon$ die Streuung der Reste, $\sigma_{\tilde X}$ die Streuung der bereinigten Indexwerte und $N$ die Zahl der Beobachtungen. Der $t$-Wert ist wie das Verhältnis \enquote{Signal zu Rauschen} in der Physik. \emph{Gültigkeit:} Die Näherung gilt für unabhängige Beobachtungen und, bei großem $N$, für ungefähr normalverteilte Schätzer. Als Schwellen nennt die Folie $\lvert t\rvert>2$. Bei großen Stichproben entsprechen die Sterne etwa $\lvert t\rvert>1{,}65$ ($^{*}$), $>1{,}96$ ($^{**}$) und $>2{,}58$ ($^{***}$).
 
 \begin{ergaenzung}
-\textbf{Nachgerechnet.} Für die Anlagen ist $\hat\beta=0{,}0136$ und $t=17{,}54$, also $\mathrm{SE}=0{,}0136/17{,}54=0{,}00078$. Mit $N=42\,672$ folgt $\sigma_\varepsilon/\sigma_{\tilde X}=\mathrm{SE}\cdot\sqrt{N}\approx0{,}16$: Die Reste der Ausgaben streuen etwa 16\,\% so stark wie der bereinigte Index (in den Einheiten der Variablen). Für die Tabelle~5 (Analysten) ergibt sich aus den Koeffizienten und $t$-Werten ebenfalls ein konsistentes Bild: $\mathrm{SE}=0{,}0070/4{,}52\approx0{,}0015$.
+\textbf{Nachgerechnet} (unter der Unabhängigkeitsannahme der einfachen Formel, nur zur Veranschaulichung; die Autoren verwenden geclusterte Standardfehler). Für die Anlagen ist $\hat\beta=0{,}0136$ und $t=17{,}54$, also $\mathrm{SE}=0{,}0136/17{,}54=0{,}00078$. Mit $N=42\,672$ folgt $\sigma_\varepsilon/\sigma_{\tilde X}=\mathrm{SE}\cdot\sqrt{N}\approx0{,}16$: Die Reste der Ausgaben streuen etwa 16\,\% so stark wie der bereinigte Index (in den Einheiten der Variablen). Für die Tabelle~5 (Analysten) ergibt sich aus den Koeffizienten und $t$-Werten ebenfalls ein konsistentes Bild: $\mathrm{SE}=0{,}0070/4{,}52\approx0{,}0015$.
 \end{ergaenzung}
 
 \section{Feste Effekte: Mittelwerte abziehen}
@@ -70,7 +70,7 @@ Die Zeilen derselben Firma sind nicht unabhängig: Ein Unternehmen, das heute vi
 \section{Statistische Signifikanz und wirtschaftliche Relevanz}
 \label{sec:relevanz}
 
-Der $t$-Wert sagt, wie sicher ein Effekt von null verschieden ist. Er sagt \emph{nicht}, wie groß der Effekt ist. Weil $\mathrm{SE}\propto1/\sqrt{N}$ gilt, werden bei sehr vielen Beobachtungen auch winzige Effekte \enquote{signifikant}. Ein Beispiel: Bei $N=42\,672$ reicht schon ein Korrelationskoeffizient von $r=0{,}02$ für $t\approx4{,}1$. Bei $N=100$ wäre derselbe Zusammenhang mit $t\approx0{,}2$ nicht erkennbar. Deshalb braucht man zusätzlich die \textbf{Effektgröße}: Wie viel ändert sich, und im Vergleich zu welcher Größe?
+Ein großer Betrag von $t$ liefert unter den Modellannahmen stärkere Evidenz gegen die Nullhypothese, dass der wahre Koeffizient null ist. Er sagt \emph{nicht}, wie groß der Effekt ist, und er beweist weder die Richtigkeit des Modells noch eine Ursache. Bei unabhängigen Beobachtungen gilt $\mathrm{SE}\propto1/\sqrt{N}$, dann werden bei sehr vielen Beobachtungen auch winzige Effekte \enquote{signifikant}. Ein Beispiel unter dieser Unabhängigkeitsannahme: Bei $N=42\,672$ reicht schon ein Korrelationskoeffizient von $r=0{,}02$ für $t\approx4{,}1$, bei $N=100$ wäre derselbe Zusammenhang mit $t\approx0{,}2$ nicht erkennbar. Bei Paneldaten mit geclusterten Standardfehlern sind die Zeilen eines Unternehmens nicht unabhängig, maßgeblich ist dann eher die Zahl der Unternehmen (grob die effektive Stichprobe $N_{\mathrm{eff}}$, siehe oben) als die Zahl der Zeilen. Deshalb braucht man zusätzlich die \textbf{Effektgröße}: Wie viel ändert sich, und im Vergleich zu welcher Größe?
 
 Die Folien geben als Vergleich \emph{drei Indexpunkte} an. Nach der Folie 19 ist der Mittelwert des Index 3,41 und die Standardabweichung 2,39. Drei Punkte sind also etwa $3/2{,}39\approx1{,}26$ Standardabweichungen. Das ist ein deutlicher Unterschied, aber kein extremer. Die Tabelle stellt die Effekte für diesen Schritt dar (eigene Berechnung aus den Koeffizienten der Folien):
 
@@ -92,7 +92,7 @@ Die Folien geben als Vergleich \emph{drei Indexpunkte} an. Nach der Folie 19 ist
 Die Tabelle~2 (Frage~1) steht nicht in dieser Übersicht, weil dort die erklärende Größe nicht der Index ist, sondern die Aussage \enquote{mehr Ausgaben} (0 oder 1), also ein Schritt von \enquote{nein} zu \enquote{ja}. Dieser Schritt erhöht die Ausgaben für Anlagen um 1,36 Prozentpunkte des Vermögens, relativ zum Median von 2,5\,\% sind das $+54\,\%$.
 
 \begin{achtung}
-\textbf{Ein großer $t$-Wert ist keine große Wirkung, und ein kleiner Anteil erklärter Streuung ist kein kleiner Effekt.} Das bereinigte Bestimmtheitsmaß ($R^{2}$) der Tabellen ist hoch (0,36 bis 0,86), weil \enquote{der Wert des Ergebnisses im selben Jahr} als Kontrolle eingeht und Unternehmen sich von Jahr zu Jahr wenig ändern. Die Folien zeigen nicht, wie viel der Index \emph{zusätzlich} erklärt. Dazu braucht man den Zuwachs von $R^{2}$ gegenüber einem Modell ohne den Index. Er wurde im Vortrag nicht gezeigt.
+\textbf{Ein großer Betrag von $t$ ist keine große Wirkung, und ein kleiner Anteil erklärter Streuung ist kein kleiner Effekt.} Das bereinigte Bestimmtheitsmaß ($R^{2}$) der Tabellen ist hoch (0,36 bis 0,86), weil \enquote{der Wert des Ergebnisses im selben Jahr} als Kontrolle eingeht und Unternehmen sich von Jahr zu Jahr wenig ändern. Die Folien zeigen nicht, wie viel der Index \emph{zusätzlich} erklärt. Dazu braucht man den Zuwachs von $R^{2}$ gegenüber einem Modell ohne den Index. Er wurde im Vortrag nicht gezeigt.
 \end{achtung}
 
 \textbf{Wirtschaftliche Relevanz.} Ob 0,78\,Euro mehr Gewinn je 100\,Euro Kapital oder 16,8\,\% kleinere Prognosefehler \enquote{viel} sind, hängt von der Frage ab. Beim Gewinn ist es etwa ein Zehntel mehr, das ist für einen Investor groß, für ein Unternehmen mit wenigen Prozent Rendite aber nicht gewaltig. Beim Prognosefehler ist der Unterschied relativ groß, in absoluten Zahlen aber klein, weil der typische Fehler selbst klein ist. Die Autoren geben diese Einordnung zum Teil selbst: Die Folie nennt zum Beispiel für den Gewinn \enquote{etwa ein Zehntel von dem, was das typische Unternehmen verdient}. Ein Urteil über wirtschaftliche Relevanz ist letztlich eine fachliche Bewertung, kein Rechenergebnis.

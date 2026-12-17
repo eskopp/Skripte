@@ -6,7 +6,7 @@ Nach den Ergebnissen kam der kritische Teil. Das klinge alles ziemlich gut, sagt
 \section{Zusammenhang ist keine Ursache}
 \label{sec:endogen}
 
-Die Studie zeigt \emph{Korrelationen} \zeit{43:13}. Eine Ursache zu belegen ist sehr schwierig. In der Betriebswirtschaft heißt das Problem \emph{Endogenität}: Jede Entscheidung eines Unternehmens wird vom Unternehmen selbst getroffen, auch die, seine Regeln zu nennen \zeit{43:19}. Deshalb lässt sich schwer ausschließen, dass etwas Drittes beides verursacht, die Entscheidung, ausdrücklich zu sein, und die besseren Ergebnisse. Der typische Einwand lautet: Vielleicht ist das Management einfach besser, deshalb nennt es Regeln und erzielt bessere Ergebnisse \zeit{43:38} (Abbildung~\ref{fig:drittfaktor}).
+Die Studie zeigt \emph{Korrelationen} \zeit{43:13}. Eine Ursache zu belegen ist sehr schwierig. Der Referent nannte das Problem \emph{Endogenität}: Jede Entscheidung eines Unternehmens wird vom Unternehmen selbst getroffen, auch die, seine Regeln zu nennen \zeit{43:19}. Das ist eine verkürzte Beschreibung (siehe den grünen Kasten unten). Deshalb lässt sich schwer ausschließen, dass etwas Drittes beides verursacht, die Entscheidung, ausdrücklich zu sein, und die besseren Ergebnisse. Der typische Einwand lautet: Vielleicht ist das Management einfach besser, deshalb nennt es Regeln und erzielt bessere Ergebnisse \zeit{43:38} (Abbildung~\ref{fig:drittfaktor}).
 
 \foto{folie32-drittfaktor}{0.9}{drittfaktor}{Folie 32: Ein dritter Faktor (zum Beispiel gutes Management) könnte beides erklären. Rechts drei Gegenmaßnahmen. Unten: Das schließt weitgehend aus, dass manche Unternehmen immer besser sind, aber nicht, dass ein Unternehmen sich ändert und dann auch anders spricht.}{43:08}
 
@@ -35,6 +35,10 @@ Dagegen gehen die Autoren auf die übliche Weise vor \zeit{44:08} (Folie 32):
 
 Die Folie bewertet das so: Dies schließt \emph{weitgehend} aus, dass manche Unternehmen einfach immer besser sind. Es schließt \emph{nicht} aus, dass sich ein Unternehmen ändert (neue Strategie, neuer Chef) und dann \emph{auch} anders spricht.
 
+\begin{ergaenzung}
+\textbf{Endogenität formal.} In der Regression $y=\beta X+\varepsilon$ heißt $X$ \emph{endogen}, wenn $X$ mit dem Fehlerterm zusammenhängt, $\mathrm{Cov}(X,\varepsilon)\ne0$. Dann ist die geschätzte Steigung verzerrt, im einfachen Fall gilt $\hat\beta\to\beta+\mathrm{Cov}(X,\varepsilon)/\mathrm{Var}(X)$ (die Kontrollvariablen sind hier der Einfachheit halber weggelassen). Typische Ursachen sind ausgelassene Einflüsse (hier: Management oder Strategie, die sowohl $X$ als auch $y$ beeinflussen), Rückwirkung oder Gleichzeitigkeit (Unternehmen nennen Pläne, weil sie ein Ergebnis erwarten) und Messfehler. Dass ein Unternehmen seine Regeln \emph{selbst wählt}, ist allein noch keine Endogenität. Es wird erst dann zum Problem, wenn die Wahl mit unbeobachteten Einflüssen auf das Ergebnis zusammenhängt (\emph{Selbstselektion}). Der Referent beschrieb genau diesen Fall mit dem besseren Management.
+\end{ergaenzung}
+
 \begin{wichtig}{Referent, \zeit{45:08} bis \zeit{45:27}: \enquote{This is the tying thing that would make this a very good paper if we could disentangle these two things}.}
 Das \textbf{Entscheidende}, das die Arbeit zu einer sehr guten Arbeit machen würde, ist die \textbf{Trennung zweier Dinge}: Treibt die \emph{Strategie} des Unternehmens die bessere Leistung, oder treibt sie die \emph{Kommunikation über die Strategie}? Dafür braucht man etwas, das die Kommunikation ändert, ohne die Strategie zu ändern.
 \end{wichtig}
@@ -58,7 +62,7 @@ Die Autoren versuchen deshalb eine \emph{Differenz-in-Differenzen-Analyse} (\emp
 \[
   \widehat{\delta}=\bigl(Y_{\text{Beh.},\text{nach}}-Y_{\text{Beh.},\text{vor}}\bigr)-\bigl(Y_{\text{Kon.},\text{nach}}-Y_{\text{Kon.},\text{vor}}\bigr),
 \]
-mit der Größe $Y$ (hier zum Beispiel dem Prognosefehler der Analysten). Der zweite Klammerausdruck rechnet allgemeine Veränderungen heraus, die beide Gruppen treffen. \emph{Gültigkeit:} Die Rechnung liefert nur dann einen Effekt des Wechsels, wenn beide Gruppen ohne den Wechsel dieselbe Entwicklung genommen hätten (\emph{Annahme paralleler Trends}) und wenn der Wechsel nur die Kommunikation ändert. Genau das Zweite ist hier die Schwierigkeit. Ein Zahlenbeispiel steht in Aufgabe~\ref{aufg:did}.
+mit der Größe $Y$ (hier zum Beispiel dem Prognosefehler der Analysten). Der zweite Klammerausdruck rechnet allgemeine Veränderungen heraus, die beide Gruppen treffen. \emph{Gültigkeit:} Zwei Fragen sind zu trennen. (1)~\emph{Wirkung des Wechsels überhaupt:} Dafür müssen beide Gruppen ohne den Wechsel dieselbe Entwicklung genommen haben (\emph{parallele Trends}), und es darf keine \emph{Antizipation} geben (das Unternehmen ändert schon vor dem Wechsel sein Verhalten). Dann misst $\widehat\delta$ die Wirkung des \emph{gesamten Pakets} eines Chefwechsels. (2)~\emph{Wirkung der veränderten Kommunikation allein:} Parallele Trends reichen dafür \textbf{nicht}. Man müsste zusätzlich annehmen, dass der Wechsel die Ergebnisse \emph{nur über die Kommunikation} beeinflusst, also weder die Strategie noch andere Dinge ändert (neue Mitarbeiter, Reaktion der Investoren auf den Wechsel selbst). Diese Zusatzannahme lässt sich nicht aus den Daten beweisen. Das ist hier die eigentliche Schwierigkeit. Ein Zahlenbeispiel steht in Aufgabe~\ref{aufg:did}.
 \end{ergaenzung}
 
 \begin{figure}[!htbp]
@@ -87,7 +91,7 @@ mit der Größe $Y$ (hier zum Beispiel dem Prognosefehler der Analysten). Der zw
 \end{unsicher}
 
 \begin{ergaenzung}
-\textbf{Schwierigkeiten der Idee} (eigene Überlegungen). (1)~Der Ruhestand wird meist lange vorher geplant, und ein Unternehmen kann schon davor seine Kommunikation ändern. Man müsste die Entwicklung vor dem Wechsel prüfen (die \enquote{parallelen Trends}). (2)~Gewählt sind nur Unternehmen, die gut dastehen und einen Insider als Nachfolger haben. Die Ergebnisse gelten dann vielleicht nur für diese Art von Unternehmen. (3)~Auch ein Insider kann die Strategie ändern. Die Annahme \enquote{Strategie gleich} lässt sich nicht beweisen, weil es keine anerkannte Zahl für die Strategie gibt (Köchling \zeit{1:01:09}).
+\textbf{Schwierigkeiten der Idee} (eigene Überlegungen). (1)~Der Ruhestand wird meist lange vorher geplant, und ein Unternehmen kann schon davor Kommunikation oder Strategie ändern (Antizipation). Man müsste die Entwicklung vor dem Wechsel prüfen (die \enquote{parallelen Trends}). (2)~Gewählt sind nur Unternehmen, die gut dastehen und einen Insider als Nachfolger haben. Die Ergebnisse gelten dann vielleicht nur für diese Art von Unternehmen. (3)~Auch ein Insider kann die Strategie ändern, und ein Chefwechsel hat weitere direkte Wirkungen (Personal, Reaktion der Investoren). Selbst bei erfüllten parallelen Trends wäre damit nur die Wirkung des Wechsels bestimmt, nicht die der Kommunikation allein. Die Annahme \enquote{Strategie gleich} lässt sich nicht beweisen, weil es keine anerkannte Zahl für die Strategie gibt (Köchling \zeit{1:01:09}).
 \end{ergaenzung}
 
 Auf eine Nachfrage aus dem Publikum nannte Köchling die Zahlen \zeit{59:19}: In der Stichprobe gibt es etwa \textbf{400 Rücktritte in den Ruhestand} von Chefs. Plötzliche Todesfälle seien viel weniger, sie wären perfekt, weil so exogen, aber dann folge oft ein Außenstehender. Die Rücktrittsidee glaubt er weiterhin \zeit{59:46}.
