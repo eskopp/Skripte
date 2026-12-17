@@ -25,7 +25,15 @@ gedehnt \zeit{0:21:52}. Aus dem Hookeschen Gesetz folgt die dazu erforderliche Z
 \[
   \sigma=E\,\frac{\Delta\ell}{\ell}=E\,\frac{z}{R_\mathrm{K}}.
 \]
-Unterhalb der neutralen Faser wird der Balken gestaucht. Dort braucht es den Druck $p=-\sigma=-E\,|z|/R_\mathrm{K}$ \zeit{0:23:17}. Die Folie schreibt es mit dem Betrag $|z|$ (Folie~12).
+Unterhalb der neutralen Faser wird der Balken gestaucht. Dort ist $z<0$, also $\sigma=Ez/R_\mathrm{K}=-E|z|/R_\mathrm{K}$ negativ (Stauchung). Als positiv gezählter Druck gilt
+\[
+  p=-\sigma=+E\,\frac{|z|}{R_\mathrm{K}}\ \ (>0)
+\]
+\zeit{0:23:17}.
+
+\begin{achtung}
+\textbf{Vorzeichen auf Folie~12 und an der Tafel.} Folie~12 und die Tafel schreiben $p=-\sigma=-E|z|/r$ mit einem zusätzlichen Minuszeichen vor dem Betrag. Das ist ein Vorzeichenfehler: Wegen $\sigma=-E|z|/R_\mathrm{K}<0$ unterhalb der neutralen Faser ist $p=-\sigma=+E|z|/R_\mathrm{K}>0$. Die Dozentenaussage \enquote{es braucht einen Druck} stimmt, nur das Vorzeichen des Ausdrucks ist verrutscht. Die Folie selbst ist unverändert im Bild gezeigt.
+\end{achtung}
 
 \section{Kraft und Drehmoment einer Schicht}
 
@@ -38,7 +46,7 @@ denn $b\,\mathrm{d}z$ ist das Flächenstück $\mathrm{d}A$ \zeit{0:26:35}. Diese
   \mathrm{d}M_y=z\,\mathrm{d}F=\frac{bE}{R_\mathrm{K}}\,z^{2}\,\mathrm{d}z .
 \]
 
-\foto{tafel_biegung_dehnung.jpg}{0.85}{tafel-biegung}{Tafel zur Biegung: $\Delta\ell(z)=z\varphi=z\ell/r$, erforderliche Zugspannung $\sigma=E\,\Delta\ell/\ell=E\,z/r$, unterhalb der neutralen Faser $p=-\sigma=-E|z|/r$ und die Kraft auf die rechteckige Schicht.}{13:30}
+\foto{tafel_biegung_dehnung.jpg}{0.85}{tafel-biegung}{Tafel zur Biegung: $\Delta\ell(z)=z\varphi=z\ell/r$, erforderliche Zugspannung $\sigma=E\,\Delta\ell/\ell=E\,z/r$, unterhalb der neutralen Faser (so steht es an der Tafel, mit dem Vorzeichenfehler, siehe oben) $p=-\sigma=-E|z|/r$ und die Kraft auf die rechteckige Schicht.}{13:30}
 
 Das gesamte Drehmoment ergibt sich durch Integration über den Querschnitt von $z=-d/2$ bis $z=+d/2$. Wieder bleibt ein einfaches Polynom \zeit{0:29:02}:
 \[
@@ -49,18 +57,18 @@ Das gesamte Drehmoment ergibt sich durch Integration über den Querschnitt von $
 
 \section{Das Gleichgewicht und die größte Krümmung}
 
-Der Körper antwortet mit einem Gegenmoment, bis sich ein Gleichgewicht einstellt, hoffentlich bevor der Balken bricht \zeit{0:29:46}. Das innere Moment $Ebd^{3}/(12R_\mathrm{K})$ muss dem äußeren Moment der Kraft $\vect{F}_0$ am Hebelarm $L-x$ entsprechen \zeit{0:30:29}. Die Tafel schreibt mit der Vorzeichenkonvention der Krümmung
+Der Körper antwortet mit einem Gegenmoment, bis sich ein Gleichgewicht einstellt, hoffentlich bevor der Balken bricht (die Vorhersage der Bruchstelle gilt nur für den idealen homogenen Balken, siehe unten) \zeit{0:29:46}. Das innere Moment $Ebd^{3}/(12R_\mathrm{K})$ muss dem äußeren Moment der Kraft $\vect{F}_0$ am Hebelarm $L-x$ entsprechen \zeit{0:30:29}. Die Tafel schreibt mit einem Minuszeichen. Es gehört zur vorzeichenbehafteten Krümmung: Zählt man die Durchbiegung $y$ nach oben und biegt sich der Balken nach unten, ist $y''=-1/R_\mathrm{K}<0$. Mit dieser Konvention lautet die Tafelgleichung
 \[
   \frac{E\,b\,d^{3}}{12\,R_\mathrm{K}}=-(L-x)\,F_0\quad\Longleftrightarrow\quad\frac{1}{R_\mathrm{K}}=-\frac{12\,F_0}{E\,b\,d^{3}}\,(L-x).
 \]
-Die Krümmung ist am \textbf{Einspannpunkt $x=0$} am größten \zeit{0:31:42}: Dort ist der Hebelarm $L-x=L$ am längsten. Für den Betrag gilt $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$.
+Die Krümmung ist am \textbf{Einspannpunkt $x=0$} am größten \zeit{0:31:42}: Dort ist der Hebelarm $L-x=L$ am längsten. Für den Betrag gilt $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$. Im Skript steht $R_\mathrm{K}>0$ für den Betrag des Krümmungsradius, $\sigma>0$ für Zug und $p>0$ für Druck. Die Vorzeichen des Drehmoments und der Krümmung hängen von der Wahl der Achsen ab, die Beträge nicht.
 
 \begin{wichtig}{Dozent: Die Tafel hält als Ergebnis fest \enquote{maximale Krümmung $1/r$ liegt an $x=0$} (Tafelfoto), der Dozent erklärte es mit dem größten Hebelarm \zeit{0:31:42}. Das Transkript ordnet den ersten Satz einem anderen Sprecher zu, der Sinn ist durch die Tafel gesichert. Auf der Folie~10 ist der Balken mit der Einspannung und der Kraft gezeichnet (roter Rahmen um die Zeichnung). Eigene Mitschrift: keine Markierung zur Biegung außer dem Verweis auf Folie~10 und~11.}
-\textbf{Die Biegung ist am Einspannpunkt am größten.} Dort ist das Moment der äußeren Kraft maximal, deshalb auch die Krümmung $1/R_\mathrm{K}\propto(L-x)$, die Dehnung der Randfaser $\varepsilon=d/(2R_\mathrm{K})$ und damit die Gefahr des Bruchs.
+\textbf{Die Biegung ist am Einspannpunkt am größten.} Dort ist das Moment der äußeren Kraft maximal, deshalb auch die Krümmung $1/R_\mathrm{K}\propto(L-x)$, die Dehnung der Randfaser $\varepsilon=d/(2R_\mathrm{K})$ und damit, \emph{für den idealisierten homogenen Balken ohne lokale Materialfehler, Kerben oder Eigenspannungen}, auch die größte Randspannung. Dort setzt der Bruch zuerst an. Im realen Bauteil kann ein Fehler an anderer Stelle früher versagen.
 \end{wichtig}
 
 \begin{ergaenzung}
-\textbf{Durchbiegung und Bruchstelle} (eigene Rechnung, nicht aus der Vorlesung). Für kleine Durchbiegungen $y(x)$ ist die Krümmung $1/R_\mathrm{K}\approx y''(x)$. Mit $y(0)=0$ und $y'(0)=0$ (eingespannt) folgt aus $y''=12F_0(L-x)/(Ebd^3)$ durch zweimaliges Integrieren
+\textbf{Durchbiegung und Randspannung} (eigene Rechnung, nicht aus der Vorlesung). Zählt man die Durchbiegung $y(x)$ nach unten (in Richtung der Kraft), ist für kleine Durchbiegungen die Krümmung $1/R_\mathrm{K}\approx y''(x)>0$. Mit $y(0)=0$ und $y'(0)=0$ (eingespannt) folgt aus $y''=12F_0(L-x)/(Ebd^3)$ durch zweimaliges Integrieren
 \[
   y(x)=\frac{F_0}{E\,b\,d^{3}}\bigl(6Lx^{2}-2x^{3}\bigr),\qquad y(L)=\frac{4\,F_0\,L^{3}}{E\,b\,d^{3}}.
 \]

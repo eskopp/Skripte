@@ -11,7 +11,7 @@ Nach dem Rückblick ging der Dozent zu einem Beispiel für die Scherung über: d
 
 Man schneidet sich aus dem Draht einen dünnen Hohlzylinder mit dem Radius $r$ und der Dicke $\mathrm{d}r$ heraus. Wird das Drahtende um den Winkel $\varphi$ verdreht, so wandert ein Punkt auf dem Zylinder um den Bogen $b=r\varphi$. Der Scherwinkel $\alpha$ hängt mit der Länge $L$ zusammen \zeit{0:08:48}:
 \[
-  \alpha\approx\frac{b}{L}=\frac{r\varphi}{L}\qquad(\text{kleine Winkel}).
+  \alpha\approx\frac{b}{L}=\frac{r\varphi}{L}\qquad\Bigl(\frac{r\varphi}{L}\ll1\Bigr).
 \]
 Eingesetzt in das Hookesche Gesetz der Scherung $\tau=G\alpha$ mit dem Schermodul $G$ ergibt das \zeit{0:09:33}
 \[
@@ -40,12 +40,12 @@ Alle Kreisringe werden aufsummiert. Die Konstanten kommen vor das Integral, es b
 \[
   M=G\,\frac{\pi\varphi}{2L}\,R^{4},\qquad D_r=\frac{\pi}{2}\,G\,\frac{R^{4}}{L}.
 \]
-Dabei ist $M$ das Drehmoment, das den Draht um den Winkel $\varphi$ verdrillt, $G$ der Schermodul, $R$ der Drahtradius, $L$ die Länge und $D_r$ das Richtmoment. Die Näherung gilt für kleine Verdrehwinkel im elastischen Bereich (Hookesches Gesetz der Scherung) und für einen vollen kreisförmigen Querschnitt.
+Dabei ist $M$ das Drehmoment, das den Draht um den Winkel $\varphi$ verdrillt, $G$ der Schermodul, $R$ der Drahtradius, $L$ die Länge und $D_r$ das Richtmoment. Die Näherung gilt im elastischen Bereich (Hookesches Gesetz der Scherung) für einen vollen kreisförmigen Querschnitt und eine \emph{kleine Scherverformung} $R\varphi/L\ll1$ (am Rand ist sie am größten). Entscheidend ist also nicht ein kleiner Gesamtwinkel $\varphi$, sondern die kleine Verschiebung der Mantelpunkte im Verhältnis zur Länge: Ein langer, dünner Draht darf um viele Grad verdrillt werden, ein kurzer dicker nicht. Einheiten: $[M]=\mathrm{N\,m}$, $[D_r]=\mathrm{N\,m}$ (pro Radiant, $\varphi$ ist dimensionslos), $[G]=\mathrm{N/m^2}$.
 \end{wichtig}
 
 \section{Das Richtmoment}
 
-Verdrillt man den Draht, baut er ein \emph{Gegendrehmoment} auf, bis eine Gleichgewichtslage erreicht ist \zeit{0:13:59}. Die Verformung des Festkörpers erzeugt ein Gegenmoment $\tilde M$, und im Gleichgewicht gilt \zeit{0:15:00}
+Verdrillt man den Draht, baut er ein \emph{Gegendrehmoment} auf, bis eine Gleichgewichtslage erreicht ist \zeit{0:13:59}. Die Verformung des Festkörpers erzeugt ein \emph{rückstellendes} Gegenmoment $\tilde M=-D_r\varphi$ (das Minuszeichen heißt: es wirkt der Verdrehung entgegen). Im Gleichgewicht hebt es das äußere Moment $M$ auf, $\tilde M=-M$ \zeit{0:15:00}
 \[
   \tilde M=-D_r\,\varphi=-M\quad\Longleftrightarrow\quad D_r=\frac{\pi}{2}\,G\,\frac{R^{4}}{L}.
 \]
@@ -56,7 +56,7 @@ Das Material (über $G$) und die Geometrie ($R$ und $L$) legen also das Richtmom
 wobei $I$ das Trägheitsmoment des schwingenden Körpers ist. Mit der Rechnung wird der Zusammenhang zwischen dem Material und der Schwingungsdauer hergestellt.
 
 \begin{beispiel}{Stahldraht}
-Ein Stahldraht ($G=80\,\mathrm{GPa}$, Näherungswert) mit $R=0{,}5\,\mathrm{mm}$ und $L=1\,\mathrm{m}$ hat $D_r=\tfrac{\pi}{2}\cdot80\cdot10^{9}\cdot(0{,}5\cdot10^{-3})^{4}/1\,\mathrm{N\,m/rad}=7{,}85\cdot10^{-3}\,\mathrm{N\,m/rad}$. Ein Drehmoment von $0{,}01\,\mathrm{N\,m}$ verdrillt ihn um $\varphi=M/D_r=1{,}27\,\mathrm{rad}$ (etwa $73^\circ$). Trägt er einen Körper mit $I=10^{-5}\,\mathrm{kg\,m^2}$, schwingt er mit $T=2\pi\sqrt{I/D_r}=0{,}22\,\mathrm{s}$. Weil $D_r\propto R^{4}$ gilt, macht eine Verdopplung des Radius den Draht $16$-mal steifer.
+Ein Stahldraht ($G=80\,\mathrm{GPa}$, Näherungswert) mit $R=0{,}5\,\mathrm{mm}$ und $L=1\,\mathrm{m}$ hat $D_r=\tfrac{\pi}{2}\cdot80\cdot10^{9}\cdot(0{,}5\cdot10^{-3})^{4}/1\,\mathrm{N\,m/rad}=7{,}85\cdot10^{-3}\,\mathrm{N\,m/rad}$. Ein Drehmoment von $0{,}01\,\mathrm{N\,m}$ verdrillt ihn um $\varphi=M/D_r=1{,}27\,\mathrm{rad}$ (etwa $73^\circ$; die Scherverformung am Rand ist dabei $R\varphi/L=6{,}4\cdot10^{-4}\ll1$, die Näherung ist erfüllt). Trägt er einen Körper mit $I=10^{-5}\,\mathrm{kg\,m^2}$, schwingt er mit $T=2\pi\sqrt{I/D_r}=0{,}22\,\mathrm{s}$. Weil $D_r\propto R^{4}$ gilt, macht eine Verdopplung des Radius den Draht $16$-mal steifer.
 \end{beispiel}
 
 \begin{ergaenzung}

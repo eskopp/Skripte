@@ -108,13 +108,13 @@ Das Lernskript soll dir helfen, den Stoff der Vorlesung zu \emph{verstehen}. Es 
   \midrule
   Torsion, Richtmoment & $M=G\frac{\pi\varphi}{2L}R^4$ & D: Unterstreichung Tafel; M: unterstrichen \\
   Biegung & $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$ & D: Tafel \enquote{maximale Krümmung bei $x=0$} \\
-  Arbeit je Volumen & $W/V=\int\sigma\,\mathrm d\varepsilon=\frac12E\varepsilon^2$ & D: \enquote{ganz wichtige} Sache; M: Klammer \\
-  Haftreibung & $F_H=\mu_HF_N$, $\mu_H=\tan\alpha_{\max}$ & D: Rahmen Folie 22 \\
-  Gleitreibung & $F_G=\mu_GF_N$, $\mu_G<\mu_H$ & D: Rahmen Folie 24, ausdrücklich gesagt \\
+  Arbeit je Volumen & $W/V_0=\int\sigma\,\mathrm d\varepsilon=\frac12E\varepsilon^2$ & D: \enquote{ganz wichtige} Sache; M: Klammer \\
+  Haftreibung & $F_H\le\mu_HF_N$, $\mu_H=\tan\alpha_{\max}$ & D: Rahmen Folie 22 \\
+  Gleitreibung & $F_G=\mu_GF_N$, typisch $\mu_G<\mu_H$ & D: Rahmen Folie 24, ausdrücklich gesagt \\
   Rollreibung & $M_R=\mu_RF_N$, $[\mu_R]=\mathrm m$ & D: Rahmen Folie 25 und 27 \\
   Rotationsparaboloid & $z=\frac{\omega^2}{2g}r^2+c$ & M: gelb markiert \\
   Statischer Druck & $p=F/A$ & D: Rahmen Folie 30 \\
-  Kraft auf Flüssigkeitselement & $\vect F=-\nabla p\,\mathrm dV$ & D: gerahmt, \enquote{Druckgradient} \\
+  Druckkraft auf Flüssigkeitselement & $\vect F_p=-\nabla p\,\mathrm dV$ & D: gerahmt, \enquote{Druckgradient} \\
   Hydraulische Presse & $F_1/F_2=A_1/A_2$ & D: Rahmen Folie 33; M: blauer Rahmen \\
   Schweredruck & $p=\rho gH$ & D: Rahmen Folie 34; M: blauer Rahmen \\
   Kompressibilität & $\kappa=-\frac1V\frac{\partial V}{\partial p}$ & D: Rahmen Folie 35 \\
@@ -124,7 +124,7 @@ Das Lernskript soll dir helfen, den Stoff der Vorlesung zu \emph{verstehen}. Es 
 
 \section{Torsion eines Drahtes}
 
-\textbf{Idee.} Die Torsion eines Drahtes ist mechanisch eine Scherung. Man schneidet einen dünnen Hohlzylinder (Radius $r$, Dicke $\mathrm dr$) heraus. Bei Verdrehung um $\varphi$ wandert ein Punkt um den Bogen $b=r\varphi$. Der Scherwinkel ist $\alpha\approx b/L=r\varphi/L$ (kleine Winkel), und $\tau=G\alpha=Gr\varphi/L$.
+\textbf{Idee.} Die Torsion eines Drahtes ist mechanisch eine Scherung. Man schneidet einen dünnen Hohlzylinder (Radius $r$, Dicke $\mathrm dr$) heraus. Bei Verdrehung um $\varphi$ wandert ein Punkt um den Bogen $b=r\varphi$. Der Scherwinkel ist $\alpha\approx b/L=r\varphi/L$ (kleine Scherverformung), und $\tau=G\alpha=Gr\varphi/L$.
 
 \textbf{Herleitung.} Fläche des Rings $\mathrm dA=2\pi r\,\mathrm dr$. Kraft $\mathrm dF=\tau\,\mathrm dA=G\frac{2\pi r^2\varphi}{L}\mathrm dr$. Drehmoment $\mathrm dM=r\,\mathrm dF=G\frac{2\pi r^3\varphi}{L}\mathrm dr$. Integral:
 \[
@@ -138,7 +138,7 @@ Das Lernskript soll dir helfen, den Stoff der Vorlesung zu \emph{verstehen}. Es 
 \[
   M=D_r\varphi,\qquad D_r=\frac\pi2\,G\,\frac{R^4}{L},\qquad T=2\pi\sqrt{I/D_r}.
 \]
-$G$ Schermodul, $R$ Radius, $L$ Länge, $I$ Trägheitsmoment des schwingenden Körpers. Gilt für kleine Verdrehwinkel im elastischen Bereich und für einen vollen kreisförmigen Querschnitt. Das Gegenmoment des Drahtes ist $-D_r\varphi$.
+$G$ Schermodul, $R$ Radius, $L$ Länge, $I$ Trägheitsmoment des schwingenden Körpers. Gilt im elastischen Bereich für einen vollen kreisförmigen Querschnitt und kleine Scherverformung $R\varphi/L\ll1$ (nicht zwingend kleines $\varphi$: ein langer dünner Draht darf stärker verdrillt werden). $[D_r]=\mathrm{N\,m}$. Das rückstellende Gegenmoment des Drahtes ist $-D_r\varphi$.
 \end{wichtig}
 
 \begin{beispiel}{Stahldraht}
@@ -163,7 +163,7 @@ Ein Balken ($b\cdot d$, Länge $L$) ist bei $x=0$ eingespannt, am Ende wirkt $F_
 \[
   \Delta\ell(z)=z\varphi=z\frac{\ell}{R_\mathrm{K}},\qquad\sigma=E\frac{\Delta\ell}{\ell}=E\frac{z}{R_\mathrm{K}} .
 \]
-Unterhalb ist es Druck, $p=-\sigma=-E|z|/R_\mathrm{K}$.
+Unterhalb ($z<0$) ist $\sigma=-E|z|/R_\mathrm{K}<0$ (Stauchung), als positiv gezählter Druck $p=-\sigma=+E|z|/R_\mathrm{K}$. (Folie 12 und Tafel schreiben dafür $-E|z|/r$: Das ist ein Vorzeichenfehler.)
 
 \foto{folie_11_neutrale_faser.jpg}{0.55}{faser}{Folie 11: neutrale Faser.}
 
@@ -182,7 +182,7 @@ Gültig für kleine Durchbiegung, linear-elastisches Material, dünnen Balken ($
 \end{wichtig}
 
 \begin{beispiel}{Durchbiegung und Randspannung}
-Für kleine Durchbiegung ist $1/R_\mathrm{K}\approx y''$. Zweimal integrieren mit $y(0)=y'(0)=0$ gibt $y(L)=4F_0L^3/(Ebd^3)$. Stahllineal ($E=210\,\mathrm{GPa}$, $L=0{,}3\,\mathrm m$, $b=25\,\mathrm{mm}$, $d=1\,\mathrm{mm}$, $F_0=1\,\mathrm N$): $y(L)=2{,}06\,\mathrm{cm}$. Die Randspannung ist $\sigma_{\max}=6F_0L/(bd^2)$.
+Für kleine Durchbiegung ist $1/R_\mathrm{K}\approx y''$. Zweimal integrieren mit $y(0)=y'(0)=0$ gibt $y(L)=4F_0L^3/(Ebd^3)$. Stahllineal ($E=210\,\mathrm{GPa}$, $L=0{,}3\,\mathrm m$, $b=25\,\mathrm{mm}$, $d=1\,\mathrm{mm}$, $F_0=1\,\mathrm N$): $y(L)=2{,}06\,\mathrm{cm}$. Die Randspannung ist $\sigma_{\max}=6F_0L/(bd^2)$. Im idealisierten homogenen Balken ohne lokale Materialfehler setzt der Bruch dort an, im realen Bauteil kann ein Fehler an anderer Stelle früher versagen.
 \end{beispiel}
 
 \begin{achtung}
@@ -199,18 +199,19 @@ Die Steifigkeit wächst mit $d^3$: Doppelte Höhe bedeutet achtfach weniger Durc
 
 \section{Arbeit, elastische Hysterese und Härte}
 
-Die Arbeit zur Dehnung um $\Delta L$ ist mit $F=\sigma A$ und $\mathrm dL=L\,\mathrm d\varepsilon$
+Die Arbeit zur Dehnung um $\Delta L$ ist mit der technischen Spannung $\sigma=F/A_0$ (Ausgangsquerschnitt $A_0$), der Dehnung $\varepsilon=\Delta L/L_0$ und $\mathrm dL=L_0\,\mathrm d\varepsilon$
 \[
-  W=\int F\,\mathrm dL=V\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\quad\Rightarrow\quad\frac WV=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon' ,
+  W=\int F\,\mathrm dL=V_0\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\quad\Rightarrow\quad\frac W{V_0}=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon' ,
 \]
-die \emph{Fläche unter der $\sigma$-Kurve}. Mit $\sigma=E\varepsilon$ wird daraus $W/V=\frac12E\varepsilon^2$. Außerhalb des linearen Bereichs läuft die Entlastung nicht auf der Belastungskurve zurück. Die von der Schleife eingeschlossene Fläche ist die verlorene Arbeit: $V\oint\sigma\,\mathrm d\varepsilon$ (Energie geht in plastische Verformung).
+wobei $V_0=A_0L_0$ das Ausgangsvolumen ist,
+die \emph{Fläche unter der $\sigma$-Kurve}. Mit $\sigma=E\varepsilon$ wird daraus $W/V_0=\frac12E\varepsilon^2$. Außerhalb des linearen Bereichs kann die Entlastung auf einer anderen Kurve laufen als die Belastung. Die von der Schleife eingeschlossene Fläche ist die in einem Zyklus \emph{dissipierte Energiedichte} $w_\mathrm{diss}=\oint\sigma\,\mathrm d\varepsilon$ (Einheit $\mathrm{J/m^3}$, im Uhrzeigersinn durchlaufen), die dissipierte Energie ist $W_\mathrm{diss}=V_0w_\mathrm{diss}$. Der Dozent nannte als Ursache die plastische Verformung. Eigene Einordnung: Hysterese gibt es auch ohne bleibende Verformung, zum Beispiel bei viskoelastischem Verhalten (Gummi). Eine bloß \emph{nichtlineare}, aber reversible Elastizität hat keine Hysterese. Die verlorene Energie wird durch innere Reibung und irreversible Materialprozesse in Wärme umgesetzt.
 
 \begin{wichtig}{D: \enquote{eine ganz wichtige} Sache (Aufnahme). M: Klammer an der Fläche unter der Kurve.}
 \textbf{Arbeit je Volumen und Hystereseverlust}
 \[
-  \frac WV=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12E\varepsilon^2,\qquad\frac{W_\mathrm{Verlust}}{V}=\oint\sigma\,\mathrm d\varepsilon .
+  \frac W{V_0}=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12E\varepsilon^2,\qquad w_\mathrm{diss}=\frac{W_\mathrm{diss}}{V_0}=\oint\sigma\,\mathrm d\varepsilon .
 \]
-Die erste Formel gilt für beliebiges $\sigma(\varepsilon)$, die zweite Umformung nur im linear-elastischen Bereich.
+Die erste Formel gilt für beliebiges $\sigma(\varepsilon)$, die zweite Umformung nur im linear-elastischen Bereich. $V_0$ ist das Ausgangsvolumen (technische Spannung und Dehnung).
 \end{wichtig}
 
 \begin{beispiel}{Federenergie}
@@ -224,7 +225,7 @@ $E=210\,\mathrm{GPa}$, $\varepsilon=10^{-3}$: $\sigma=210\,\mathrm{MPa}$, $W/V=1
   \item Was bedeutet die Fläche der Hystereseschleife?
   \item Wie groß ist $W/V$ für $\sigma=E\varepsilon$?
 \end{enumerate}
-\par\textbf{Muster:} (1)~Die bei einem Durchlauf verlorene Arbeit je Volumen, die in plastische Verformung geht. (2)~$\frac12E\varepsilon^2$.
+\par\textbf{Muster:} (1)~Die bei einem Durchlauf dissipierte Energiedichte (Energie je Ausgangsvolumen). Sie wird in Wärme umgesetzt, bei plastischer Verformung oder bei viskoelastischem Verhalten. (2)~$\frac12E\varepsilon^2$.
 \end{selbsttest}
 
 \section{Reibung zwischen festen Körpern}
@@ -236,8 +237,8 @@ $E=210\,\mathrm{GPa}$, $\varepsilon=10^{-3}$: $\sigma=210\,\mathrm{MPa}$, $W/V=1
   \toprule
   Art & Gleichung & Dimension & hängt ab von \\
   \midrule
-  Haftreibung & $F_H=\mu_HF_N$, $F\ge F_H$ & $\mu_H$ keine & Material, Oberfläche \\
-  Gleitreibung & $F_G=\mu_GF_N$, $\mu_G<\mu_H$ & $\mu_G$ keine & Material, Oberfläche, Relativgeschwindigkeit \\
+  Haftreibung & $F_H\le\mu_HF_N$, bewegt sich für $F>\mu_HF_N$ & $\mu_H$ keine & Material, Oberfläche \\
+  Gleitreibung & $F_G=\mu_GF_N$, typisch $\mu_G<\mu_H$ & $\mu_G$ keine & Material, Oberfläche, Relativgeschwindigkeit \\
   Rollreibung & $M_R=\mu_RF_N$, $F_R=M_R/r$ & $[\mu_R]=\mathrm m$ & Material, Oberfläche, Relativgeschwindigkeit \\
   \bottomrule
 \end{tabular}
@@ -248,12 +249,12 @@ $E=210\,\mathrm{GPa}$, $\varepsilon=10^{-3}$: $\sigma=210\,\mathrm{MPa}$, $W/V=1
 \begin{wichtig}{D: roter Rahmen auf Folie 22 (Haftreibung), Folie 24 (Gleitreibung, $\mu_G<\mu_H$ auch ausdrücklich gesagt) und Folie 25 (Rollreibung); Hinweis, dass $\mu_R$ dimensionsbehaftet ist. M: nur die Skizze eines großen Rades auf einem Feld.}
 \textbf{Reibungsgesetze}
 \[
-  F_H=\mu_HF_N,\qquad F_G=\mu_GF_N\ (\mu_G<\mu_H),\qquad M_R=\mu_RF_N\ ([\mu_R]=\mathrm m).
+  F_H\le\mu_HF_N,\qquad F_G=\mu_GF_N\ (\text{typisch }\mu_G<\mu_H),\qquad M_R=\mu_RF_N\ ([\mu_R]=\mathrm m).
 \]
-$F_N$ ist die Normalkraft. Für Haft- und Gleitreibung ist $\mu$ eine Zahl, für die Rollreibung eine Länge, weil $\mu_RF_N$ ein Drehmoment ist.
+$F_H$ ist die tatsächliche Haftreibungskraft, sie gleicht die äußere Kraft aus. Nur am Grenzpunkt (Losrutschen) gilt $F_H=\mu_HF_N$. $\mu_G<\mu_H$ ist eine typische Beobachtung, kein Gesetz, und die Unabhängigkeit von der scheinbaren Auflagefläche ist eine Näherung des Coulombschen Modells. $F_N$ ist die Normalkraft. Für Haft- und Gleitreibung ist $\mu$ eine Zahl, für die Rollreibung eine Länge, weil $\mu_RF_N$ ein Drehmoment ist.
 \end{wichtig}
 
-\textbf{Rollreibung.} Das Rad verformt die Unterlage und muss die Mulde überwinden (Versuch: Zylinder auf hartem Boden gegen auf Schwamm). Die Normalkraft greift um $\mu_R$ neben dem Auflagepunkt an, daher das Drehmoment $M_R=\mu_RF_N$ und die Kraft $F_R=M_R/r$. Ein großes Rad kommt leichter über Unebenheiten, weil $F_R\propto1/r$ ist. Auf der schiefen Ebene gilt $\mu_R=r\tan\alpha_{\max}$ (Momente um den Auflagepunkt: $mg\sin\alpha\cdot r=\mu_Rmg\cos\alpha$). Technische Anwendung: Kugellager.
+\textbf{Rollreibung.} Das Rad verformt die Unterlage (Versuch: Zylinder auf hartem Boden gegen auf Schwamm). Die Verformung ist nicht vollständig elastisch, deshalb ist der Druck vor dem tiefsten Punkt größer als dahinter (asymmetrische Druckverteilung, Energie geht durch Hysterese verloren). Die Normalkraft greift um $\mu_R$ vor dem Auflagepunkt an, daher das Drehmoment $M_R=\mu_RF_N$ und die Kraft $F_R=M_R/r$. Ein großes Rad kommt leichter über Unebenheiten, weil $F_R\propto1/r$ ist. Auf der schiefen Ebene gilt $\mu_R=r\tan\alpha_{\max}$ (Momente um den Auflagepunkt: $mg\sin\alpha\cdot r=\mu_Rmg\cos\alpha$). Technische Anwendung: Kugellager.
 
 \begin{beispiel}{Zahlen}
 $\mu_H=0{,}5$ gibt $\alpha_{\max}=26{,}6^\circ$, $\mu_H=0{,}8$ gibt $38{,}7^\circ$. Ein Wagenrad mit $\mu_R=2\,\mathrm{mm}$, $F_N=10\,000\,\mathrm N$, $r=0{,}35\,\mathrm m$ braucht $F_R=57\,\mathrm N$.
@@ -291,20 +292,20 @@ Gilt für eine ideale Flüssigkeit, die wie ein starrer Körper mitrotiert.
 \[
   \vect F=-\nabla p\,\mathrm dV .
 \]
-Im Gleichgewicht ist $\vect F=0$, also $\nabla p=0$: Der Druck ist überall gleich (\emph{isotrop}).
+Dabei ist $\nabla=(\partial_x,\partial_y,\partial_z)$ der Nabla-Operator und $\nabla p$ der Gradient: Er zeigt in die Richtung des stärksten Druckanstiegs. Das ist nur die \emph{Druckkraft}. Kommt die Gewichtskraft $\rho\vect g\,\mathrm dV$ dazu, lautet das Gleichgewicht $-\nabla p\,\mathrm dV+\rho\vect g\,\mathrm dV=0$, also $\nabla p=\rho\vect g$ und mit $z$ nach oben $\mathrm dp/\mathrm dz=-\rho g$. Nur ohne Körperkräfte folgt $\nabla p=0$ (konstanter Druck). \emph{Isotrop} heißt etwas anderes: Der Druck in einem Punkt ist unabhängig von der Orientierung der Fläche. Er kann trotzdem vom Ort abhängen. (Folie 31 hat einen Beschriftungsfehler: An der $y$-Fläche muss $p+\partial_yp\,\mathrm dy$ stehen, nicht $\partial_zp$.)
 
 \begin{wichtig}{D: roter Rahmen auf Folie 30 ($p=F/A$) und gerahmte Formel $\vect F=-\nabla p\,\mathrm dV$ auf Folie 31 und an der Tafel, ausdrücklich \enquote{es braucht einen Druckgradienten}. M: ohne Markierung.}
 \textbf{Druck und Druckkraft}
 \[
-  p=\frac FA,\qquad\vect F=-\nabla p\,\mathrm dV,\qquad\vect F=0\Rightarrow\nabla p=0 .
+  p=\frac FA,\qquad\vect F_p=-\nabla p\,\mathrm dV,\qquad\nabla p=\rho\vect g\ \text{(mit Schwerkraft)},\qquad\nabla p=0\ \text{(ohne Körperkräfte)} .
 \]
-Eine Kraft auf das Flüssigkeitselement gibt es nur bei einem Druckgradienten. Ohne Schwerkraft ist der Druck in der ruhenden Flüssigkeit konstant.
+Eine Druckkraft auf das Flüssigkeitselement gibt es nur bei einem Druckgradienten. Ohne Körperkräfte ist der Druck in der ruhenden Flüssigkeit konstant, mit Schwerkraft nimmt er nach oben ab.
 \end{wichtig}
 
-\textbf{Hydraulische Presse.} Wegen der Isotropie ist $p=F_1/A_1=F_2/A_2$, also $F_1/F_2=A_1/A_2$. Was man an Kraft gewinnt, verliert man am Weg: $A_1s_1=A_2s_2$, die Arbeit bleibt erhalten.
+\textbf{Hydraulische Presse.} Wegen der Isotropie ist $p=F_1/A_1=F_2/A_2$, also $F_1/F_2=A_1/A_2$. Was man an Kraft gewinnt, verliert man am Weg: $A_1s_1=A_2s_2$, die Arbeit bleibt im idealen Fall erhalten, mit Reibung ist die abgegebene Arbeit kleiner. Kraftverstärkung ist kein Energiegewinn.
 
 \begin{wichtig}{D: Rahmen auf Folie 33. M: blauer Rahmen mit eingekreistem Kreuz (\enquote{Maschine: Hydraulische Presse}).}
-\textbf{Kraftverhältnis}\quad$\dfrac{F_1}{F_2}=\dfrac{A_1}{A_2}$ (ruhende, inkompressible Flüssigkeit, Höhenunterschied vernachlässigt).
+\textbf{Kraftverhältnis}\quad$\dfrac{F_1}{F_2}=\dfrac{A_1}{A_2}$ (ruhende, inkompressible Flüssigkeit, ideale Druckübertragung ohne Reibungsverluste, Kolben auf gleicher Höhe oder Höhenunterschied berücksichtigt: Liegt Kolben 1 um $h$ höher, ist $F_2/A_2=F_1/A_1+\rho gh$).
 \end{wichtig}
 
 \begin{beispiel}{Presse und Kaffeetasse}
@@ -314,37 +315,37 @@ $A_1=2\,\mathrm{cm^2}$, $A_2=200\,\mathrm{cm^2}$, $F_2=5000\,\mathrm N$: $F_1=50
 \begin{selbsttest}
 \begin{enumerate}[leftmargin=1.6em]
   \item Warum steht die Oberfläche einer idealen Flüssigkeit senkrecht zur Gesamtkraft?
-  \item Warum ist der Druck in einer ruhenden Flüssigkeit ohne Schwerkraft konstant?
+  \item Wann ist der Druck in einer ruhenden Flüssigkeit konstant, und was gilt mit Schwerkraft?
 \end{enumerate}
-\par\textbf{Muster:} (1)~Eine Kraftkomponente parallel zur Oberfläche würde die Teilchen verschieben, bis sie verschwindet. (2)~$\vect F=-\nabla p\,\mathrm dV=0$ im Gleichgewicht, also $\nabla p=0$.
+\par\textbf{Muster:} (1)~Eine Kraftkomponente parallel zur Oberfläche würde die Teilchen verschieben, bis sie verschwindet. (2)~Ohne Körperkräfte ist $-\nabla p\,\mathrm dV=0$, also $\nabla p=0$. Mit Schwerkraft gilt $\nabla p=\rho\vect g$, der Druck nimmt nach oben ab.
 \end{selbsttest}
 
 \section{Schweredruck und Anwendungen}
 
-Für ein Volumenelement $\mathrm dV=\mathrm dA\,\mathrm dz$ ist $\mathrm dp=\rho g\,\mathrm dV/\mathrm dA=\rho g\,\mathrm dz$. Integration über die Höhe $H$ bei konstanter Dichte:
+Mit der Tiefe $h$ (nach unten gemessen) ist für ein Volumenelement $\mathrm dV=\mathrm dA\,\mathrm dh$ der Druckzuwachs $\mathrm dp=\rho g\,\mathrm dV/\mathrm dA=\rho g\,\mathrm dh$. Integration über die Tiefe $H$ bei konstanter Dichte:
 \[
-  p=\int_0^H\rho g\,\mathrm dz=\rho gH,\qquad p(z)=\rho g(H-z) .
+  p-p_0=\int_0^H\rho g\,\mathrm dh=\rho gH,\qquad p(z)=p_0+\rho g(H-z)\ \ (z\text{ nach oben}) .
 \]
 
 \begin{wichtig}{D: roter Rahmen auf Folie 34, \enquote{nur von der Höhe, nicht von der Fläche} ausdrücklich gesagt; roter Rahmen um $\kappa$ auf Folie 35. M: blauer Rahmen um $p=\rho gH$.}
 \textbf{Schweredruck und Kompressibilität}
 \[
-  p=\rho gH,\qquad\kappa=-\frac1V\frac{\partial V}{\partial p},\quad\kappa_\mathrm{Wasser}=5\cdot10^{-10}\,\mathrm{m^2/N}.
+  p=\rho gH\ (\text{Überdruck}),\quad p_\mathrm{abs}=p_0+\rho gH,\qquad\kappa=-\frac1V\frac{\partial V}{\partial p},\quad\kappa_\mathrm{Wasser}\approx5\cdot10^{-10}\,\mathrm{m^2/N}=5\cdot10^{-10}\,\mathrm{Pa^{-1}}.
 \]
-Der Schweredruck gilt für konstante Dichte und ruhende Flüssigkeit und hängt nicht von der Gefäßform ab. Flüssigkeiten sind kaum kompressibel, Gase dagegen sehr.
+$\kappa$ gilt bei fester Temperatur (isotherm) oder fester Entropie (adiabatisch). Folie 34 und die Tafel schreiben $p=\rho gH$ für den Überdruck gegenüber der Oberfläche; die Tafel zählt dabei $z$ nach unten, Folie 34 nach oben. Der Schweredruck gilt für konstante Dichte und ruhende Flüssigkeit und hängt nicht von der Gefäßform ab. Flüssigkeiten sind kaum kompressibel, Gase dagegen sehr.
 \end{wichtig}
 
 \textbf{Staumauer.} Auf ein Flächenelement $L\,\mathrm dz$ wirkt $\mathrm dF=p\,L\,\mathrm dz=\rho g(H-z)L\,\mathrm dz$. Die Gesamtkraft ist
 \[
   F=\rho gL\int_0^H(H-z)\,\mathrm dz=\tfrac12\rho gLH^2 .
 \]
-Oben ist der Druck null, unten am größten, deshalb wird die Mauer nach unten breiter. Der Angriffspunkt liegt bei $H/3$ über dem Boden (eigene Rechnung: $M=\rho gLH^3/6$, $M/F=H/3$).
+Oben ist der Überdruck null, unten am größten, deshalb wird die Mauer nach unten breiter. Der Angriffspunkt liegt bei $H/3$ über dem Boden (eigene Rechnung: $M=\rho gLH^3/6$, $M/F=H/3$). \emph{Voraussetzungen:} senkrechte, ebene Wand der Länge $L$, ruhendes Wasser mit konstanter Dichte, $p$ als Überdruck (der Luftdruck wirkt auch auf der Luftseite und hebt sich auf).
 
 \textbf{Weitere Folgerungen.}
 \begin{itemize}
-  \item \emph{Hydrostatisches Paradoxon:} Bei gleicher Füllhöhe und Bodenfläche ist die Bodenkraft $\rho gHA$ in allen Gefäßen gleich, auch bei verschiedener Wassermenge. Sie ist nicht das Gewicht des Wassers.
+  \item \emph{Hydrostatisches Paradoxon:} Bei gleicher Füllhöhe und Bodenfläche ist die Bodenkraft $\rho gHA$ in allen Gefäßen gleich, auch bei verschiedener Wassermenge. Sie ist nicht notwendigerweise gleich dem Gewicht des Wassers: Die schräge Gefäßwand trägt einen Teil.
   \item \emph{Kommunizierende Röhren:} Der Druck unten muss überall gleich sein, daher steht die Flüssigkeit überall gleich hoch. Anwendung: Schlauchwasserwaage.
-  \item \emph{Weinheber:} Ist der Schlauch einmal gefüllt, läuft er von allein, weil auf der Auslaufseite die längere (schwerere) Säule hängt, also der Druck auf der Vorratsseite größer ist als auf der Auslaufseite. Er funktioniert für Wasser nur bis etwa $10\,\mathrm m$ Steighöhe (eigene Ergänzung).
+  \item \emph{Weinheber:} Ist der Schlauch einmal gefüllt, läuft er von allein. Die Drücke auf Folie 41 ($p_0-\rho gh_1$ und $p_0-\rho gh_2$) sind die hydrostatischen Drücke der beiden getrennt betrachteten Säulen. An einer Stelle gibt es nur \emph{einen} Druck. Mit Bernoulli (stationär, reibungsfrei, inkompressibel): $v=\sqrt{2g\,\Delta h}$ ($\Delta h$ Höhe des Spiegels über dem Auslauf) und der Druck am Scheitel $p_S=p_0-\rho gh_2$ ($h_2$ Scheitelhöhe über dem Auslauf). Bei $p_S<p_\mathrm{Dampf}$ reißt die Säule ab, daher $h_2\le(p_0-p_D)/(\rho g)\approx10\,\mathrm m$ für Wasser (idealisierter Grenzwert, in der Praxis kleiner). Wie man den Schlauch füllt, gehört nicht zur Vorlesung, Ansaugen mit dem Mund wird nicht empfohlen.
 \end{itemize}
 
 \begin{beispiel}{Zahlen}
@@ -352,7 +353,7 @@ $10\,\mathrm m$ Wasser erzeugen $p=9{,}81\cdot10^4\,\mathrm{Pa}$. Eine Staumauer
 \end{beispiel}
 
 \begin{achtung}
-Der Schweredruck hängt von der Höhe der Säule ab, nicht von ihrer Breite oder Form. Die Gesamtkraft auf eine Wand ist $\frac12\rho gLH^2$, nicht $\rho gHLH$: Der Druck ändert sich mit der Tiefe, man muss integrieren.
+Der Schweredruck hängt von der Höhe der Säule ab, nicht von ihrer Breite oder Form. Die Gesamtkraft (Überdruck) auf eine senkrechte Wand ist $\frac12\rho gLH^2$, nicht $\rho gH\cdot LH$: Der Druck ändert sich mit der Tiefe, man muss integrieren.
 \end{achtung}
 
 \begin{unsicher}
@@ -404,14 +405,14 @@ Die Hydraulische Presse im Hörsaal war kaputt, ihre Vorführung und der Auftrie
   Torsion & $D_r=\frac\pi2G\frac{R^4}{L}$, $T=2\pi\sqrt{I/D_r}$ & kleine Winkel, voller Kreisquerschnitt \\
   Biegung & $M_y=\frac{Ebd^3}{12R_\mathrm{K}}$, $\frac{1}{R_\mathrm{K}}\propto(L-x)$ & kleine Durchbiegung, $d\ll L$, elastisch \\
   Arbeit je Volumen & $\frac WV=\int\sigma\,\mathrm d\varepsilon=\frac12E\varepsilon^2$ & zweite Form nur linear \\
-  Hysterese & $V\oint\sigma\,\mathrm d\varepsilon$ & plastische Verformung \\
-  Reibung & $F_H=\mu_HF_N$, $F_G=\mu_GF_N$, $M_R=\mu_RF_N$ & $\mu_G<\mu_H$, $[\mu_R]=\mathrm m$ \\
+  Hysterese & $w_\mathrm{diss}=\oint\sigma\,\mathrm d\varepsilon$, $W_\mathrm{diss}=V_0w_\mathrm{diss}$ & plastisch oder viskoelastisch, technische Größen \\
+  Reibung & $F_H\le\mu_HF_N$, $F_G=\mu_GF_N$, $M_R=\mu_RF_N$ & Coulomb-Näherung, $\mu_G<\mu_H$ typisch, $[\mu_R]=\mathrm m$ \\
   Haft-, Rollreibung bestimmen & $\mu_H=\tan\alpha_{\max}$, $\mu_R=r\tan\alpha_{\max}$ & schiefe Ebene, Winkel am Rutschen \\
   Rotierende Flüssigkeit & $z=\frac{\omega^2}{2g}r^2+c$ & ideale Flüssigkeit, starre Mitrotation \\
-  Druck & $p=F/A$, $\vect F=-\nabla p\,\mathrm dV$ & ruhende Flüssigkeit \\
-  Hydraulische Presse & $F_1/F_2=A_1/A_2$ & inkompressibel \\
-  Schweredruck & $p=\rho gH$, $\kappa=-\frac1V\frac{\partial V}{\partial p}$ & konstante Dichte \\
-  Staumauer & $F=\frac12\rho gLH^2$, Angriffspunkt $H/3$ & senkrechte ebene Wand \\
+  Druck & $p=F/A$, $\vect F_p=-\nabla p\,\mathrm dV$, $\nabla p=\rho\vect g$ & ruhende Flüssigkeit, mit Körperkraft \\
+  Hydraulische Presse & $F_1/F_2=A_1/A_2$ & inkompressibel, ideal, gleiche Höhe \\
+  Schweredruck & $p=p_0+\rho gH$, $\kappa=-\frac1V\frac{\partial V}{\partial p}$ & konstante Dichte, $\kappa$ isotherm oder adiabatisch \\
+  Staumauer & $F=\frac12\rho gLH^2$, Angriffspunkt $H/3$ & senkrechte ebene Wand, Überdruck \\
   \bottomrule
 \end{tabular}
 \end{center}

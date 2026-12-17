@@ -53,32 +53,42 @@ Die Kraft $F$ steht \emph{senkrecht} auf der Fläche $A$. Der Druck ist ein Skal
 
 \section{Die Kraft auf ein Flüssigkeitsteilchen}
 
-Wie groß ist die Kraft auf ein beliebig herausgegriffenes Flüssigkeitsteilchen \zeit{1:02:25}? Man betrachtet einen kleinen Quader mit den Kanten $\mathrm{d}x$, $\mathrm{d}y$, $\mathrm{d}z$ (Folie~31). In $x$-Richtung wirkt links der Druck $p$ auf die Fläche $\mathrm{d}y\,\mathrm{d}z$, rechts der Druck $p+\frac{\partial p}{\partial x}\mathrm{d}x$ (lineare Näherung) \zeit{1:03:05}. Die resultierende Kraftkomponente ist \zeit{1:04:18}
+Wie groß ist die \emph{Druckkraft} auf ein beliebig herausgegriffenes Flüssigkeitsteilchen \zeit{1:02:25}? (Die Druckkraft ist nur der Anteil der Kraft, der vom Druck der Umgebung kommt. Die \emph{Gesamtkraft} enthält zusätzlich Körperkräfte wie das Gewicht, siehe unten.) Man betrachtet einen kleinen Quader mit den Kanten $\mathrm{d}x$, $\mathrm{d}y$, $\mathrm{d}z$ (Folie~31). In $x$-Richtung wirkt links der Druck $p$ auf die Fläche $\mathrm{d}y\,\mathrm{d}z$, rechts der Druck $p+\frac{\partial p}{\partial x}\mathrm{d}x$ (lineare Näherung) \zeit{1:03:05}. Die resultierende Kraftkomponente ist \zeit{1:04:18}
 \[
   F_x=p\,\mathrm{d}y\,\mathrm{d}z-\Bigl(p+\frac{\partial p}{\partial x}\,\mathrm{d}x\Bigr)\mathrm{d}y\,\mathrm{d}z=-\frac{\partial p}{\partial x}\,\underbrace{\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z}_{=\mathrm{d}V}.
 \]
 Der Term $p\,\mathrm{d}y\,\mathrm{d}z$ hebt sich weg, es bleibt nur die Ableitung \zeit{1:05:12}. Analog gilt $F_y=-\frac{\partial p}{\partial y}\mathrm{d}V$ und $F_z=-\frac{\partial p}{\partial z}\mathrm{d}V$ \zeit{1:05:43}. Zusammen als Vektor \zeit{1:06:07}:
 \[
-  \vect{F}=-\nabla p\,\mathrm{d}V .
+  \vect{F}_p=-\nabla p\,\mathrm{d}V .
 \]
+Dabei ist $\nabla=(\partial_x,\partial_y,\partial_z)$ der \emph{Nabla-Operator}. Er fasst die drei partiellen Ableitungen zu einem Vektor zusammen, und $\nabla p=\mathrm{grad}\,p$ ist der \emph{Gradient} des Drucks. Er zeigt in die Richtung, in der der Druck am stärksten ansteigt, und sein Betrag ist die Änderung des Drucks je Meter in dieser Richtung (Einheit $\mathrm{Pa/m}$). Das Minuszeichen sorgt dafür, dass die Druckkraft vom hohen zum niedrigen Druck zeigt.
 
-\foto{tafel_druckkraft_gradient.jpg}{0.85}{tafel-druck}{Tafel: Die Kraft auf das Flüssigkeitsteilchen, $F_y=-\frac{\partial p}{\partial y}\mathrm{d}V$, $F_z=-\frac{\partial p}{\partial z}\mathrm{d}V$, $\vect{F}=0\Rightarrow\nabla p=0$ und das Ergebnis $\vect{F}=-\nabla p\,\mathrm{d}V$ (gerahmt).}{14:10}
+\foto{tafel_druckkraft_gradient.jpg}{0.85}{tafel-druck}{Tafel: Die Kraft auf das Flüssigkeitsteilchen, $F_y=-\frac{\partial p}{\partial y}\mathrm{d}V$, $F_z=-\frac{\partial p}{\partial z}\mathrm{d}V$, $\vect{F}=0\Rightarrow\nabla p=0$ und das Ergebnis $\vect{F}=-\nabla p\,\mathrm{d}V$ (gerahmt). Die Aussage $\nabla p=0$ gilt nur ohne weitere Kräfte auf das Teilchen (siehe Abschnitt~\ref{sec:gleichgewicht}).}{14:10}
 
-\folie{folie_31_kraft_fluessigkeitsteilchen.jpg}{0.65}{folie-teilchen}{Folie~31: Kraft auf ein beliebig herausgegriffenes Flüssigkeitsteilchen, $\vect{F}=-\mathrm{grad}\,p\cdot\mathrm{d}V$ (gerahmt).}
+\folie{folie_31_kraft_fluessigkeitsteilchen.jpg}{0.65}{folie-teilchen}{Folie~31: Kraft auf ein beliebig herausgegriffenes Flüssigkeitsteilchen, $\vect{F}=-\mathrm{grad}\,p\cdot\mathrm{d}V$ (gerahmt). Die Folie ist hier unverändert abgebildet. Sie enthält einen offensichtlichen Beschriftungsfehler: An der Fläche in $y$-Richtung steht $p+\frac{\partial p}{\partial z}\mathrm{d}y$. Richtig ist $p+\frac{\partial p}{\partial y}\mathrm{d}y$, denn der Druck ändert sich auf dem Weg $\mathrm{d}y$ mit der Ableitung \emph{nach $y$}. Die Beschriftungen in $x$- und $z$-Richtung sind richtig.}
 
 \begin{wichtig}{Dozent: gerahmte Formel $\vect{F}=-\mathrm{grad}\,p\cdot\mathrm{d}V$ auf Folie~31 und an der Tafel (Rahmen in der Abbildung); ausdrücklicher Satz \enquote{für eine endliche Kraft braucht es einen Druckgradienten} \zeit{1:06:35}. Eigene Mitschrift: $\vect{F}=-\nabla p\,\mathrm{d}V$ ohne Markierung.}
-\textbf{Kraft auf ein Flüssigkeitselement}
+\textbf{Druckkraft auf ein Flüssigkeitselement}
 \[
-  \vect{F}=-\nabla p\,\mathrm{d}V,\qquad\vect{F}=\vect{0}\ \Longrightarrow\ \nabla p=\vect{0}.
+  \vect{F}_p=-\nabla p\,\mathrm{d}V .
 \]
-Eine Kraft auf das Flüssigkeitsteilchen gibt es nur, wenn der Druck sich im Raum ändert (Druckgradient). Ohne weitere Kräfte (ohne Schwerkraft) ist der Druck in der ruhenden Flüssigkeit konstant.
+Eine Druckkraft auf das Flüssigkeitsteilchen gibt es nur, wenn der Druck sich im Raum ändert (Druckgradient). Verschwindet die \emph{Gesamtkraft} und gibt es keine Körperkräfte (ohne Schwerkraft), folgt $\nabla p=\vect{0}$: Der Druck ist dann räumlich konstant. Mit Schwerkraft gilt statt dessen $\nabla p=\rho\vect{g}$ (Abschnitt~\ref{sec:gleichgewicht}).
 \end{wichtig}
 
 \section{Isotrope Druckverteilung und hydraulische Presse}
 
-Im Gleichgewicht muss die Gesamtkraft null sein, also gibt es in der Flüssigkeit keine Druckgradienten, der Druck ist \emph{konstant} \zeit{1:06:44}. Das spiegelt das Bauchgefühl: Hat man einen Ballon mit Löchern, der mit Flüssigkeit gefüllt ist, und übt einen Druck aus, verteilt sich dieser Druck \textbf{isotrop}, also unabhängig von der Raumrichtung. Das zeigen die Wasserflecken, die überall um den Ballon herum in gleicher Weise entstehen \zeit{1:07:12}.
+\subsection{Hydrostatisches Gleichgewicht}
+\label{sec:gleichgewicht}
 
-\folie{folie_32_isotrope_druckverteilung.jpg}{0.6}{folie-isotrop}{Folie~32: Isotrope Druckverteilung in ruhender Flüssigkeit, $\mathrm{grad}\,p=0$. Ein Stempel drückt auf den Ballon, die Wasserflecken zeigen, dass der Druck in alle Richtungen gleich ist.}
+Der Dozent argumentierte: Im Gleichgewicht muss die Gesamtkraft null sein, also gibt es in der Flüssigkeit keine Druckgradienten, der Druck ist \emph{konstant} \zeit{1:06:44}. Das gilt, wenn außer dem Druck \emph{keine} Kräfte auf das Teilchen wirken, zum Beispiel bei einem kleinen Ballon, dessen Schwerkraft man vernachlässigt. Allgemein kommt die Gewichtskraft $\rho\vect{g}\,\mathrm{d}V$ dazu, und das Gleichgewicht lautet
+\[
+  -\nabla p\,\mathrm{d}V+\rho\vect{g}\,\mathrm{d}V=\vect{0}\quad\Longleftrightarrow\quad\nabla p=\rho\vect{g}.
+\]
+Dabei ist $\vect{g}$ der Vektor der Fallbeschleunigung (er zeigt nach unten). Wählt man die $z$-Achse nach oben, ist $\vect{g}=(0,0,-g)$ und $\mathrm{d}p/\mathrm{d}z=-\rho g$ (Folie~34): Der Druck nimmt nach oben ab. Der Druck ist also in der ruhenden Flüssigkeit mit Schwerkraft nicht konstant, nur in jeder \emph{Horizontalebene}.
+
+\textbf{Isotropie ist etwas anderes.} Isotrop heißt: Der Druck in einem Punkt ist unabhängig von der Orientierung der Fläche, auf die er wirkt (Satz von Pascal). Das ist eine Aussage über die Richtungsabhängigkeit des Drucks an einem Punkt und nicht über die Ortsabhängigkeit. Ein Druck kann isotrop und trotzdem räumlich veränderlich sein, wie beim Schweredruck. Zur Anschauung brachte der Dozent einen Ballon: Hat man einen Ballon mit Löchern, der mit Flüssigkeit gefüllt ist, und übt einen Druck aus, verteilt sich dieser Druck \textbf{isotrop}, also unabhängig von der Raumrichtung. Das zeigen die Wasserflecken, die überall um den Ballon herum in gleicher Weise entstehen \zeit{1:07:12}.
+
+\folie{folie_32_isotrope_druckverteilung.jpg}{0.6}{folie-isotrop}{Folie~32: Isotrope Druckverteilung in ruhender Flüssigkeit, $\mathrm{grad}\,p=0$ (Schwerkraft vernachlässigt). Ein Stempel drückt auf den Ballon, die Wasserflecken zeigen, dass der Druck in alle Richtungen gleich ist.}
 
 Dass sich der Druck in der ganzen Flüssigkeit gleich ausbreitet, nutzt die \textbf{hydraulische Presse}, ein weiteres Beispiel für eine einfache mechanische Maschine (wie der Hebel) \zeit{1:08:05}. Sie besteht aus einem Gefäß mit Öl oder Wasser und zwei Stempeln mit verschiedenen Querschnittsflächen $A_1$ und $A_2$. Der kleine Stempel erzeugt einen Druck, der sich isotrop ausbreitet und auf den großen Stempel wirkt \zeit{1:08:35}. Mit dem Druck $p=F_1/A_1=F_2/A_2$ folgt
 \[
@@ -93,11 +103,11 @@ Man kann damit große Lasten heben oder Bolzen sprengen \zeit{1:08:56}. Der Doze
 \[
   p=\text{const}=\frac{F_1}{A_1}=\frac{F_2}{A_2}\quad\Longrightarrow\quad\frac{F_1}{F_2}=\frac{A_1}{A_2}.
 \]
-Gilt für eine ruhende, inkompressible Flüssigkeit, wenn die Höhenunterschiede zwischen den Kolben vernachlässigt werden. $F_1$ und $F_2$ sind die Kräfte auf die Kolben mit den Flächen $A_1$ und $A_2$.
+$F_1$ und $F_2$ sind die Kräfte auf die Kolben mit den Flächen $A_1$ und $A_2$. Gültigkeitsbedingungen: ruhende (quasistatische) inkompressible Flüssigkeit, ideale Druckübertragung ohne Reibungsverluste in Kolbendichtungen und Rohren, und die Kolben liegen auf gleicher Höhe oder der Höhenunterschied wird berücksichtigt: Liegt Kolben~1 um $h$ höher als Kolben~2, ist $F_2/A_2=F_1/A_1+\rho gh$. Es ist ein \emph{Kraft}verhältnis, keine Energievermehrung.
 \end{wichtig}
 
 \begin{ergaenzung}
-\textbf{Energieerhaltung bei der Presse.} Was man an Kraft gewinnt, verliert man am Weg. Verschiebt sich der kleine Kolben um $s_1$ und der große um $s_2$, so ist das verdrängte Volumen gleich, $A_1s_1=A_2s_2$ (inkompressible Flüssigkeit). Die Arbeit $F_1s_1=pA_1s_1=pA_2s_2=F_2s_2$ bleibt erhalten. Beispiel: Bei $A_1/A_2=1/100$ und $F_1=50\,\mathrm N$ ist $F_2=5000\,\mathrm N$, aber der große Kolben bewegt sich nur $1/100$ so weit.
+\textbf{Kraftverstärkung ist kein Arbeits- oder Energiegewinn.} Was man an Kraft gewinnt, verliert man am Weg. Verschiebt sich der kleine Kolben um $s_1$ und der große um $s_2$, so ist das verdrängte Volumen gleich, $A_1s_1=A_2s_2$ (inkompressible Flüssigkeit). Die Arbeit $F_1s_1=pA_1s_1=pA_2s_2=F_2s_2$ bleibt im idealen Fall erhalten (mit Reibungsverlusten ist $F_2s_2<F_1s_1$). Mehr Arbeit als hineingesteckt kann die Presse nie liefern. Beispiel: Bei $A_1/A_2=1/100$ und $F_1=50\,\mathrm N$ ist $F_2=5000\,\mathrm N$, aber der große Kolben bewegt sich nur $1/100$ so weit.
 \end{ergaenzung}
 
 \begin{unsicher}

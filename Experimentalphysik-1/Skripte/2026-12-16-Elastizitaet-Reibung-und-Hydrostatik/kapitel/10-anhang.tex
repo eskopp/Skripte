@@ -4,30 +4,39 @@
 \section{Fehler und Unklarheiten in Tafel, Folie und Transkript}
 \label{sec:fehlerliste}
 
-\begin{center}
+\begingroup
 \small
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{3.6cm}p{4.6cm}p{5.2cm}@{}}
+\begin{longtable}{@{}p{3.6cm}p{4.6cm}p{5.2cm}@{}}
   \toprule
   Stelle & Aussage & Richtig oder unklar \\
   \midrule
+  \endhead
   Vorlesung vom 15.~Dezember (Präzession) & \enquote{Wegen $\vect M\parallel\vect L$} & Der Dozent stellte am 16.~Dezember klar: $\vect M\perp\vect L$, aber $\mathrm d\vect L\parallel\vect M$ (Abschnitt~\ref{sec:praezession}). \\
   Folie~26 und Folie~27 (Rollreibung) & $F_R=M_R/r$ und $\mu_R=r\tan\alpha_{\max}$ & Beides gilt für kleine $\mu_R/r$. Die Beschriftung mit $F$ und $S$ auf Folie~27 ist klein und nur im Zusammenhang lesbar. \\
   Tafel zur Biegung (Gleichgewicht) & $\frac{Ebd^3}{12r}=-(L-x)F_0$ mit Minuszeichen & Vorzeichenkonvention der Krümmung. Für den Betrag gilt $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$. \\
   Aufnahme \zeit{0:21:15} bis \zeit{0:21:45} & Beschreibung des Winkels $\varphi$ & Transkript verstümmelt. Die Definition $\Delta\ell=z\varphi$ stammt aus Folie~12. \\
   Aufnahme \zeit{0:51:43} (Rollreibung, Zahlen) & \enquote{4 Newton, 5 Newton, 0,6} & Nicht verwertbar. Nur die Größenordnung ist sicher (Abschnitt~\ref{sec:roll}). \\
+  Folie~12 und Tafel (Biegung) & $p=-\sigma=-E|z|/r$ unterhalb der neutralen Faser & Vorzeichenfehler: Wegen $\sigma<0$ ist $p=-\sigma=+E|z|/R_\mathrm{K}$ (Abschnitt~3.3). \\
+  Folie~31 (Druckkraft) & Beschriftung $p+\frac{\partial p}{\partial z}\mathrm dy$ an der $y$-Fläche & Indexfehler: richtig $p+\frac{\partial p}{\partial y}\mathrm dy$ (Abschnitt~6.4). Die Folie bleibt unverändert. \\
+  Aufnahme \zeit{1:06:44} (Druck konstant) & \enquote{Im Gleichgewicht ist der Druck konstant} & Gilt nur ohne Körperkräfte. Mit Schwerkraft ist $\nabla p=\rho\vect g$ (Abschnitt~\ref{sec:gleichgewicht}). \\
+  Aufnahme, Folie~34 und Tafel (Schweredruck) & $p=\rho gH$ & Überdruck. Der Absolutdruck ist $p_0+\rho gH$. Die Tafel zählt $z$ nach unten, Folie~34 nach oben (Abschnitt~7.1). \\
+  Folie~41 (Weinheber) & zwei Drücke am höchsten Punkt & Zwei gleichzeitige Drücke an einer Stelle gibt es nicht. Es sind die hydrostatischen Drücke der getrennt betrachteten Schenkel (Abschnitt~7.5). \\
+  Exkurs \zeit{0:06:26} (Paul-Falle) & \enquote{zwei Ringe} & Ringelektrode und zwei Endkappen (Abschnitt~1.3). \\
+  Exkurs \zeit{0:02:47} bis \zeit{0:03:07} (Magnetkreisel) & Der rotierende Kreisel sei wie ein zeitlich gewechseltes Sattelpotenzial & Levitron: gyroskopische Stabilisierung durch den Eigendrehimpuls, nicht parametrisch (Abschnitt~1.3). \\
   Aufnahme \zeit{1:09:25} (Presse) & \enquote{Auch physische Maschine} & Nicht zu verstehen. \\
   Aufnahme \zeit{1:17:09} (Staumauer) & \enquote{Integral des Lebensrades} & Gemeint ist die Integration über die Höhe $z$. \\
   \bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+\endgroup
 
 \section{Offene Punkte}
 
 \begin{itemize}
   \item Die Vorführung der hydraulischen Presse fiel aus und soll im nächsten Jahr folgen. Der Auftrieb (Kapitel~6.2.1.3) kommt ebenfalls erst nach den Ferien.
   \item Die genauen Kraftwerte beim Rollreibungsversuch sind nicht belegt.
-  \item Welches Gerät der Magnetkreisel im Exkurs war, weiß ich nicht.
+  \item Welches Gerät der Magnetkreisel im Exkurs war und ob es ein Levitron-Typ ist, weiß ich nicht.
+  \item Die Einordnungen zum Levitron, zum rotierenden Sattel, zur Paul-Falle und zur Laserpinzette stützen sich auf die genannten Veröffentlichungen und allgemein bekanntes Wissen. Ich habe die Originalarbeiten nicht vollständig gelesen.
   \item Die Folien~13 und~14 der Vorlesung (zwischen Hysterese und Härte, Spannungs-Dehnungs-Diagramm des Stabes) habe ich nicht gesondert behandelt, sie sind im Folienstapel enthalten. Folie~17 (Titel Reibung) ist ein Bild und enthält keine Aussage.
   \item Die Probeklausur und ihre Lösung (Serie~11), die im selben Ordner liegen, sind nicht Teil dieses Skripts.
 \end{itemize}
@@ -39,6 +48,7 @@ Folgende Aussagen habe ich selbst nachgerechnet (symbolisch mit sympy und numeri
   \item $\int_0^R2\pi G\varphi r^3/L\,\mathrm dr=\pi G\varphi R^4/(2L)$ und damit $D_r=\pi GR^4/(2L)$.
   \item $\int_{-d/2}^{d/2}bEz^2/R_\mathrm{K}\,\mathrm dz=Ebd^3/(12R_\mathrm{K})$, die zweimalige Integration zu $y(L)=4F_0L^3/(Ebd^3)$ und $\sigma_{\max}=6F_0L/(bd^2)$.
   \item $\int_0^\varepsilon E\varepsilon'\,\mathrm d\varepsilon'=\tfrac12E\varepsilon^2$.
+  \item Die Bernoulli-Rechnung zum Weinheber ($v=\sqrt{2g\Delta h}$, $p_S=p_0-\rho gh_2$, $h_2\le10{,}1\,\mathrm m$).
   \item $\int\omega^2r/g\,\mathrm dr=\omega^2r^2/(2g)$, $\int_0^H\rho g(H-z)L\,\mathrm dz=\tfrac12\rho gLH^2$, das Moment $\rho gLH^3/6$ und der Angriffspunkt $H/3$.
   \item Alle Zahlenbeispiele und die Lösungen der Aufgaben.
 \end{itemize}
@@ -49,6 +59,7 @@ Folgende Aussagen habe ich selbst nachgerechnet (symbolisch mit sympy und numeri
   \item Folien des Dozenten zur Vorlesung Experimentalphysik~1, Wintersemester 2026/27, Kapitel~6 (Datei \texttt{6\_exphys1\_ws2026\_fest\_fl\_gasf}, Folien 9 bis 41), gerendert und für das Skript zugeschnitten. Die Folien nennen als Quellen W.~Demtröder, Experimentalphysik~1 (Springer, 2013) und L.~Bergmann, C.~Schaefer, Lehrbuch der Experimentalphysik~1 (de Gruyter, 2008) sowie A.~Recknagel, Physik, Mechanik (VEB, 1980).
   \item Tafelbilder und Fotos der Versuche (eigene Fotos, am 16.~Dezember 2026 aufgenommen).
   \item Eigene handschriftliche Mitschrift (GoodNotes, fünf Seiten).
+  \item Zu den Einordnungen im Exkurs: M.~V.~Berry, The Levitron: an adiabatic trap for spins, Proc. R. Soc. A 452, 1207 (1996); W.~Rueckner, J.~Georgi, D.~Goodale, D.~Rosenberg, Rotating saddle Paul trap, Am. J. Phys. 63, 186 (1995); A.~Ashkin, J.~M.~Dziedzic, J.~E.~Bjorkholm, S.~Chu, Observation of a single-beam gradient force optical trap for dielectric particles, Opt. Lett. 11, 288 (1986); Nobelpreis für Physik 1989 (Ramsey, Dehmelt, Paul) und 2018 (Ashkin, Mourou, Strickland), nobelprize.org.
   \item Tonaufnahme der Vorlesung und des Exkurses mit automatischem Transkript (nicht im Repository). Die automatisch erzeugte Zusammenfassung wurde nicht als Quelle für Aussagen benutzt.
   \item Zahlenwerte aus der Literatur: Schermodul von Stahl $80\,\mathrm{GPa}$, Elastizitätsmodul $210\,\mathrm{GPa}$ (gängige Näherungswerte, nur in Beispielen und Aufgaben benutzt), Dichte von Wasser $1000\,\mathrm{kg/m^3}$ und von Quecksilber $13\,600\,\mathrm{kg/m^3}$.
 \end{itemize}
