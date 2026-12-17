@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Einheiten
+\newcommand{\eur}{\,\mbox{\texteuro}}
+\newcommand{\proz}{\,\%}
+
+% Zeitstempel der Aufnahme (Minuten:Sekunden seit Beginn, Beginn 16:59 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Folie mit Bildunterschrift: Datei, Breite, Marke, Beschriftung, Zeit der Aufnahme
+\newcommand{\foto}[5]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Standbild aus dem Video des Vortrags, Aufn.~#5.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen: Merksatz, Warnung, Ergänzung, Unsicheres, Hervorhebung
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus dem Vortrag), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\footnotesize\textcolor{violet!60!black}{\textbf{Herkunft:}} #1}}
+
+\title{Wissenschaftsforum\\[0.4em]\Large Skript zum Vortrag vom 16.~Dezember 2026\\[0.2em]Corporate Capital Allocation Playbooks}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Veranstaltung: & Wissenschaftsforum der TU Ilmenau\\
+    Vortrag vom: & 16.~Dezember 2026\\
+    Gehalten von: & Gerrit Köchling\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet einen Vortrag im Wissenschaftsforum vom 16.~Dezember 2026 nach. Der Vortrag gehört zu keinem Modul. Er stellte eine Forschungsarbeit aus der Finanzwirtschaft vor und wurde auf Englisch gehalten. Die Frage lautet: Was sagen Unternehmen öffentlich über ihre Regeln, wie sie Geld einsetzen, und was verrät das über ihr späteres Verhalten und ihren Erfolg? Gemessen wurde das mit einem Sprachmodell, das rund 200\,000 Telefonkonferenzen von Unternehmen auswertete. Das Skript folgt dem Gang des Vortrags, erklärt die Begriffe aus der Finanzwirtschaft und der Statistik in einfachen Worten und schließt mit Übungsaufgaben und Lösungen ab. Grundlage sind die Folien, die im Video des Vortrags zu sehen sind, und die Tonaufnahme mit automatischem Transkript. Wo die Aufnahme unklar ist oder eine Aussage nicht geprüft werden konnte, steht das im Text.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von drei Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt des Vortrags wieder. Wo möglich, steht dahinter ein Zeitstempel \zeit{12:41} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind eigene Ergänzungen aus der Literatur oder eigene Rechnungen. Sie standen nicht im Vortrag und sind zum Verstehen und zum Prüfen gedacht.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Unsicheres. Hier war die Aufnahme nicht zu verstehen, oder ich konnte eine Aussage nicht prüfen.
+\end{itemize}
+
+Blaue Kästen enthalten Merksätze, rote Kästen Warnungen vor typischen Fehlern. \textbf{Violette Kästen} (\enquote{Besonders wichtig}) enthalten, was der Referent selbst ausdrücklich hervorhob. Darunter steht, woher die Hervorhebung stammt. Es gibt keine Prüfung zu diesem Vortrag, deshalb steht nirgends ein Prüfungshinweis. Eine eigene Mitschrift lag mir nicht vor, daher stammen alle Hervorhebungen vom Referenten.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 16:59 Uhr, der Referent sprach ab etwa Minute~2:43. Ein Stempel \zeit{12:41} bedeutet 12~Minuten und 41~Sekunden nach Beginn. Ab einer Stunde steht \zeit{1:05:12}.
+
+\textbf{Sprache.} Der Vortrag war englisch, die Fragen aus dem Publikum teils deutsch. Zitate sind sinngemäß ins Deutsche übertragen. Englische Fachbegriffe stehen in Klammern, wenn man sie in der Literatur braucht.
+
+\textbf{Abbildungen.} Die Abbildungen sind Standbilder von Folien aus dem Video des Vortrags, zugeschnitten und ohne Personen. Die Folien gehören dem Referenten und den Autoren der Arbeit. Der Folienbereich im Video ist klein, deshalb sind die Bilder nicht sehr scharf. Die Beschriftungen und Zahlen auf den Bildern stammen von den Folien.
+
+\textbf{Personen.} Der Vortrag stammt von Gerrit Köchling (TU Ilmenau). Im Text steht er als Köchling oder als der Referent. Die Arbeit entstand mit vier weiteren Autorinnen und Autoren, die auf der ersten Folie genannt sind. Sie heißen im Text \enquote{die Autoren}. Fragen aus dem Publikum und Äußerungen des Moderators sind ohne Namen wiedergegeben.
+
+\textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Aufnahme und die auf den Folien zitierten Arbeiten. Zwei Quellen sind fehleranfällig: das automatische Transkript und die automatisch erzeugte Zusammenfassung. Das Transkript verwechselt Zahlen und Namen und enthält Lücken. Zahlen daraus habe ich nur übernommen, wenn sie mit den Folien übereinstimmen. Die Arbeit selbst war bei der Erstellung noch nicht öffentlich, ihr Inhalt ist hier nur aus den Folien und dem Vortrag bekannt.
+
+\input{kapitel/01-frage}
+\input{kapitel/02-messung}
+\input{kapitel/03-antworten}
+\input{kapitel/04-sicherheit}
+\input{kapitel/05-diskussion}
+\input{kapitel/06-uebungen}
+\input{kapitel/07-anhang}
+\input{kapitel/08-uebersicht}
+
+\end{document}
