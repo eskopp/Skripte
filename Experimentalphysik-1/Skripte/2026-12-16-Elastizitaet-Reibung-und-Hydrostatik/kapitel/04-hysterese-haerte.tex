@@ -5,33 +5,33 @@
 
 Der Dozent erinnerte an die Auftragung von $\sigma$ gegen $\varepsilon$ \zeit{0:32:42}. Im \emph{linearen}, proportionalen Bereich gibt es nur elastische Verformung: Man bleibt beim Be- und Entlasten auf derselben Kurve \zeit{0:32:55}. Verlässt man diesen Bereich und verformt \emph{plastisch}, knickt die Kurve ab. Nimmt man dann die äußere Zugspannung wieder zurück, läuft man nicht auf der ursprünglichen Kurve zurück, sondern auf einer dazu versetzten \zeit{0:33:20}. Man muss eine bestimmte Zugspannung oder Längenänderung aufbringen, damit die Spannung aus dem Festkörper wieder herauskommt \zeit{0:33:32}. Dasselbe gilt für Druck, von D über C zu B \zeit{0:33:44}. Das ist die \textbf{elastische Hysterese} \zeit{0:34:09}.
 
-\folie{folie_15_hysterese.jpg}{0.55}{folie-hysterese}{Folie~15: Mechanische Hysteresekurve, $\sigma$ gegen $\varepsilon$. Der Weg A nach B (Belastung) und der Rückweg über C und D schließen eine Fläche ein.}
+\folie{folie_15_hysterese.jpg}{0.55}{folie-hysterese}{Folie~15: Mechanische Hysteresekurve, $\sigma$ gegen $\varepsilon$. A und C sind die Umkehrpunkte. Nach meiner Lesart der Pfeile läuft die Belastung von C nach A auf dem oberen Ast (über D, wo $\sigma=0$ bei negativem $\varepsilon$) und die Entlastung von A nach C auf dem unteren Ast (über B, wo $\sigma=0$ bei bleibender positiver Dehnung). Die Schleife wird im Uhrzeigersinn durchlaufen und schließt eine Fläche ein. Die zweite Achse zeigt $p=-\sigma$.}
 
 \section{Arbeit zur Dehnung und die Fläche unter der Kurve}
 
-Die Arbeit zur Dehnung eines Körpers um $\Delta L$ ist Kraft mal Weg \zeit{0:34:59}. Mit der Zugkraft $F=\sigma A$ und $\mathrm{d}L=L\,\mathrm{d}\varepsilon$ (Definition der Dehnung) wird daraus \zeit{0:35:16}
+Die Arbeit zur Dehnung eines Körpers um $\Delta L$ ist Kraft mal Weg \zeit{0:34:59}. Mit der Zugkraft $F=\sigma A_0$ und $\mathrm{d}L=L_0\,\mathrm{d}\varepsilon$ (Definition der Dehnung) wird daraus \zeit{0:35:16}. Hier sind $\sigma=F/A_0$ die \emph{technische} Spannung (Kraft durch den Ausgangsquerschnitt $A_0$) und $\varepsilon=\Delta L/L_0$ die technische Dehnung (bezogen auf die Ausgangslänge $L_0$). Dann ist das \emph{Ausgangsvolumen} $V_0=A_0L_0$ die richtige Bezugsgröße. Bei großen Dehnungen unterscheiden sich wahre und technische Größen, das Skript bleibt bei den technischen. Die Tafel schreibt $A$, $L$ und $V$ ohne Index:
 \[
-  W=\int_{0}^{\Delta L}F\,\mathrm{d}L=\int_{0}^{\Delta L}\sigma A\,\mathrm{d}L=\int_{0}^{\varepsilon}\sigma\,\underbrace{A\,L}_{=V}\,\mathrm{d}\varepsilon=V\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon
-  \quad\Rightarrow\quad\frac{W}{V}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon .
+  W=\int_{0}^{\Delta L}F\,\mathrm{d}L=\int_{0}^{\Delta L}\sigma A_0\,\mathrm{d}L=\int_{0}^{\varepsilon}\sigma\,\underbrace{A_0L_0}_{=V_0}\,\mathrm{d}\varepsilon=V_0\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon
+  \quad\Rightarrow\quad\frac{W}{V_0}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon .
 \]
-$AL=V$ ist das Volumen des gedehnten Körpers \zeit{0:35:42}. Das Integral ist die \emph{Fläche unter der $\sigma$-Kurve} entlang der $\varepsilon$-Achse \zeit{0:36:03}. Gilt das Hookesche Gesetz $\sigma=E\varepsilon$, so ist \zeit{0:36:45}
+$A_0L_0=V_0$ ist das Ausgangsvolumen des Körpers (die Tafel schreibt $V$) \zeit{0:35:42}. Das Integral ist die \emph{Fläche unter der $\sigma$-Kurve} entlang der $\varepsilon$-Achse \zeit{0:36:03}. Gilt das Hookesche Gesetz $\sigma=E\varepsilon$, so ist \zeit{0:36:45}
 \[
-  \frac{W}{V}=\int_{0}^{\varepsilon}E\varepsilon'\,\mathrm{d}\varepsilon'=\frac12\,E\,\varepsilon^{2}.
+  \frac{W}{V_0}=\int_{0}^{\varepsilon}E\varepsilon'\,\mathrm{d}\varepsilon'=\frac12\,E\,\varepsilon^{2}.
 \]
 
 \foto{tafel_hysterese.jpg}{0.85}{tafel-hysterese}{Tafel zur elastischen Hysterese: Arbeit zur Dehnung eines Körpers um $\Delta L$, $W/V=\int\sigma\,\mathrm{d}\varepsilon$ und für das Hookesche Gesetz $W/V=\frac12E\varepsilon^2$.}{13:39}
 
-Außerhalb des linearen Bereichs ist $\int_{0}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ die Arbeit je Volumen, um den Körper auszudehnen. Bei Wegnahme der Spannung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück (Folie~16). Die Differenz ist die \textbf{Fläche der Hystereseschleife}: Die Arbeit, die bei einem vollen Durchlauf an elastischer Energie verloren geht, ist $V\oint\sigma\,\mathrm{d}\varepsilon$ \zeit{0:33:50}. Die Energie ist nicht weg, sie geht in die plastische Verformung des Körpers \zeit{0:34:02}.
+Außerhalb des linearen Bereichs ist $\int_{0}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ die Arbeit je Volumen, um den Körper auszudehnen. Bei Wegnahme der Spannung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück (Folie~16). Die Differenz ist die \textbf{Fläche der Hystereseschleife}: Die Arbeit, die bei einem vollen Durchlauf an elastischer Energie verloren geht, ist $V_0\oint\sigma\,\mathrm{d}\varepsilon$ \zeit{0:33:50}. Dabei ist $\oint\sigma\,\mathrm{d}\varepsilon$ die \emph{dissipierte Energiedichte} (Energie je Ausgangsvolumen, Einheit $\mathrm{J/m^3}$) und $V_0\oint\sigma\,\mathrm{d}\varepsilon$ die dissipierte \emph{Energie} des Körpers. Die Energie ist nicht weg, sagte der Dozent, sie gehe in die plastischen Verformungen des Körpers \zeit{0:34:02} (zur genaueren Einordnung siehe den grünen Kasten unten).
 
-\folie{folie_16_hysterese_arbeit.jpg}{0.6}{folie-arbeit}{Folie~16: Außerhalb des linearen Bereichs gilt $\int_0^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ als Arbeit je Volumen. Bei Entlastung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück, der Verlust ist $V\oint\sigma\,\mathrm{d}\varepsilon$.}
+\folie{folie_16_hysterese_arbeit.jpg}{0.6}{folie-arbeit}{Folie~16: Außerhalb des linearen Bereichs gilt $\int_0^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ als Arbeit je Volumen. Bei Entlastung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück, der Verlust ist $V_0\oint\sigma\,\mathrm{d}\varepsilon$ (Ausgangsvolumen $V_0$).}
 
 \begin{wichtig}{Dozent: Die Hysterese nannte der Dozent ausdrücklich \enquote{eine ganz wichtige} Sache (Transkript: \enquote{eine ganz wichtige Verteilung}, vermutlich verhört) \zeit{0:34:15}. Eigene Mitschrift: Die Fläche unter der Kurve ist mit einer geschweiften Klammer markiert, $W/V=\int\sigma\,\mathrm{d}\varepsilon$.}
 \textbf{Arbeit je Volumen und Hystereseverlust}
 \[
-  \frac{W}{V}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12\,E\,\varepsilon^{2},\qquad
-  \frac{W_\mathrm{Verlust}}{V}=\oint\sigma\,\mathrm{d}\varepsilon .
+  \frac{W}{V_0}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12\,E\,\varepsilon^{2},\qquad
+  w_\mathrm{diss}=\frac{W_\mathrm{diss}}{V_0}=\oint\sigma\,\mathrm{d}\varepsilon .
 \]
-Das erste gilt für beliebige $\sigma(\varepsilon)$, das zweite nur im linear-elastischen Bereich. $W_\mathrm{Verlust}$ ist die Fläche der Schleife in der $\sigma$-$\varepsilon$-Ebene.
+Das erste gilt für beliebige $\sigma(\varepsilon)$, die zweite Umformung nur im linear-elastischen Bereich. $w_\mathrm{diss}$ (Einheit $\mathrm{J/m^3}$) ist die Fläche der Schleife in der $\sigma$-$\varepsilon$-Ebene, im Uhrzeigersinn durchlaufen, bezogen auf das Ausgangsvolumen $V_0$. Die dissipierte Energie des ganzen Körpers ist $W_\mathrm{diss}=V_0\,w_\mathrm{diss}$.
 \end{wichtig}
 
 \begin{beispiel}{Federenergie im Stahlstab}
@@ -39,7 +39,13 @@ Stahl ($E=210\,\mathrm{GPa}$, Näherungswert) wird um $\varepsilon=10^{-3}$ gede
 \end{beispiel}
 
 \begin{ergaenzung}
-Dass der verlorene Anteil bei Wärme ankommt, ist die übliche Deutung (innere Reibung, Versetzungsbewegung). Der Dozent sagte nur, die Energie gehe \enquote{in die plastischen Verformungen} \zeit{0:34:02}. Einen Zahlenwert nannte er nicht.
+\textbf{Was Hysterese bedeutet und was nicht} (eigene Einordnung, nicht aus der Vorlesung). Eine Hysterese entsteht, wenn der Zustand nicht allein von der augenblicklichen Dehnung abhängt, sondern vom Weg dorthin. Die Fläche der Schleife ist die in einem Zyklus \emph{dissipierte} Energiedichte. Sie wird in Wärme umgesetzt. Man muss mehrere Ursachen unterscheiden:
+\begin{itemize}
+  \item \textbf{Plastische Verformung:} Versetzungen bewegen sich irreversibel, es bleibt eine Restdehnung (Punkt~B der Folie). Das ist der Fall, den der Dozent beschrieb.
+  \item \textbf{Viskoelastisches Verhalten} (zum Beispiel Gummi, Kunststoffe): Es gibt \emph{keine} bleibende Verformung, aber die Spannung hinkt der Dehnung hinterher. Die Schleife entsteht durch innere Reibung und hängt von der Geschwindigkeit des Zyklus ab.
+  \item \textbf{Andere irreversible Prozesse} im Material (Mikrorisse, Phasenumwandlungen, Domänenwände).
+\end{itemize}
+Eine bloß \emph{nichtlineare} Elastizität, bei der $\sigma(\varepsilon)$ gekrümmt ist, aber Be- und Entlastung auf derselben Kurve laufen, hat \emph{keine} Hysterese und gibt die gesamte Arbeit zurück. Nichtlinearität allein und plastische Verformung sind also nicht dasselbe. Einen Zahlenwert nannte der Dozent nicht.
 \end{ergaenzung}
 
 \section{Die Härte eines Festkörpers}

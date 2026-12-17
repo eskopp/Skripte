@@ -17,7 +17,7 @@ Der experimentelle Befund: Man hat einen Körper und lässt eine endliche Kraft 
 \[
   F_H=\mu_H\,F_N,\qquad[\mu_H]=1 .
 \]
-$F_N$ ist die Normalkraft, die der Körper auf die Unterlage ausübt. Der Körper bewegt sich, sobald die äußere Kraft $F\ge F_H$ ist. $\mu_H$ hängt vom Material der sich berührenden Körper und von der Oberflächenbeschaffenheit ab, \emph{nicht} von der Größe der Auflagefläche (Folie~21 zeigt beide Lagen mit gleicher Normalkraft).
+$F_H$ ist die \emph{maximale} Haftreibungskraft. Die tatsächlich wirkende Haftreibungskraft ist genau so groß wie die äußere Kraft und hält den Körper in Ruhe: $F_{H,\mathrm{tats}}\le\mu_HF_N$. Nur am Grenzpunkt, kurz vor dem Losrutschen, gilt die Gleichheit. $F_N$ ist die Normalkraft, die der Körper auf die Unterlage ausübt. Der Körper bewegt sich, sobald die äußere Kraft $F\ge F_H=\mu_HF_N$ ist. $\mu_H$ hängt vom Material der sich berührenden Körper und von der Oberflächenbeschaffenheit ab, in guter Näherung \emph{nicht} von der scheinbaren Größe der Auflagefläche (Folie~21 zeigt beide Lagen mit gleicher Normalkraft). Das ist eine Näherung des einfachen Coulombschen Reibungsmodells (Amontons-Coulomb) und kein Naturgesetz: Bei sehr weichen Materialien, sehr glatten Flächen oder hohen Drücken weicht die Reibung davon ab, weil die \emph{wahre} Kontaktfläche zählt.
 \end{wichtig}
 
 Dass $\mu_H$ vom Material abhängt, macht einen Unterschied, ob man Gummi auf Asphalt oder Stahl auf Stahl hat. Mikroskopisch haben die Oberflächen lauter kleine Zacken, in der Größenordnung von etwa zehn Mikrometern, die ineinandergreifen \zeit{0:41:12} (Folie~22 zeigt das als Zahnung der Flächen $A$ und $B$).
@@ -44,13 +44,17 @@ Für $\mu_H=0{,}5$ ist $\alpha_{\max}=\arctan0{,}5=26{,}6^\circ$, für $\mu_H=0{
 
 Die Gleitreibung ist völlig analog, nur muss sich der Körper relativ zur Unterlage bewegen. Deshalb spielt für $\mu_G$ auch die Relativgeschwindigkeit eine Rolle \zeit{0:48:11}. Ansonsten ist sie materialabhängig, $\mu_G$ ist eine dimensionslose Zahl, und über $F_G=\mu_G F_N$ definiert \zeit{0:48:28}.
 
-\begin{wichtig}{Dozent: roter Rahmen um die Formel $F_G=\mu_G F_N$ auf Folie~24 und der Satz \enquote{Es gilt $\mu_G<\mu_H$}, den der Dozent auch ausdrücklich sagte \zeit{0:48:41}. Eigene Mitschrift: keine Markierung.}
+\begin{wichtig}{Dozent: roter Rahmen um die Formel $F_G=\mu_G F_N$ auf Folie~24 und der Satz \enquote{Es gilt $\mu_G<\mu_H$}, den der Dozent auch ausdrücklich sagte \zeit{0:48:41}. Hinweis: $\mu_G<\mu_H$ ist eine typische experimentelle Beobachtung, kein universelles Gesetz. Eigene Mitschrift: keine Markierung.}
 \textbf{Gleitreibungskraft}
 \[
-  F_G=\mu_G\,F_N,\qquad\mu_G<\mu_H .
+  F_G=\mu_G\,F_N,\qquad\mu_G<\mu_H\ \text{(typisch)} .
 \]
-Es ist schwieriger, einen ruhenden Körper in Bewegung zu setzen, als einen bereits gleitenden in Bewegung zu halten \zeit{0:48:44}. $\mu_G$ hängt zusätzlich von der Relativgeschwindigkeit ab.
+Es ist typischerweise schwieriger, einen ruhenden Körper in Bewegung zu setzen, als einen bereits gleitenden in Bewegung zu halten \zeit{0:48:44}. $\mu_G$ hängt zusätzlich von der Relativgeschwindigkeit ab.
 \end{wichtig}
+
+\begin{ergaenzung}
+\textbf{Einordnung des Coulombschen Modells} (eigene Ergänzung). Die Gesetze $F_H\le\mu_HF_N$ und $F_G=\mu_GF_N$ sind empirische Näherungen. Sie beschreiben viele trockene Reibpaare gut, aber nicht alle: Es gibt Paare mit $\mu_G\approx\mu_H$, Reibungszahlen hängen von Gleitgeschwindigkeit, Temperatur, Feuchte und Verschleiß ab, und bei Gummi ist die Reibung zeit- und druckabhängig. Deshalb ist $\mu_G<\mu_H$ eine häufige Erfahrung (der Schlitten, der erst losrutschen muss) und kein Satz, den man aus anderen Gesetzen ableiten kann.
+\end{ergaenzung}
 
 Der Dozent nannte als Alltagsbeispiel den Schlitten, den man mit Last hinter sich herzieht: Am Anfang ist es schwer, ihn überhaupt in Bewegung zu setzen, doch wenn er gleitet, lässt er sich einfach ziehen \zeit{0:49:03}.
 
@@ -59,7 +63,9 @@ Der Dozent nannte als Alltagsbeispiel den Schlitten, den man mit Last hinter sic
 
 Bei der Rollreibung muss man aufpassen. Es sieht so aus, als wäre es die gleiche analytische Beziehung, aber das ist es nicht: Der Rollreibungskoeffizient $\mu_R$ ist eine \emph{dimensionsbehaftete} Größe, denn $\mu_R F_N$ ist ein \textbf{Drehmoment} \zeit{0:49:24}.
 
-\folie{folie_25_rollreibung.jpg}{0.6}{folie-roll}{Folie~25: Rollreibung. $M_R=\mu_R F_N$ (Drehmoment um die Berührungslinie), $[\mu_R]=\mathrm{m}$. Das Rad drückt eine kleine Mulde in die Unterlage und muss sie überwinden. Die Normalkraft $F_N=mg$ und die elastische Rückstellkraft $F_e$ greifen nicht in einem Punkt an.}
+\folie{folie_25_rollreibung.jpg}{0.6}{folie-roll}{Folie~25: Rollreibung. $M_R=\mu_R F_N$ (Drehmoment um die Berührungslinie), $[\mu_R]=\mathrm{m}$. Das Rad drückt eine kleine Mulde in die Unterlage. Die Normalkraft $F_N=mg$ und die elastische Rückstellkraft $F_e$ greifen nicht in einem Punkt an.}
+
+\textbf{Physikalische Erklärung} (eigene Ergänzung zur Vorlesung). Das Rad und die Unterlage verformen sich im Kontaktbereich. Vor dem Rad wird das Material zusammengedrückt, hinter ihm entspannt es sich. Weil die Verformung nicht vollständig elastisch ist (innere Reibung, Hysterese des Materials, Kapitel~\ref{chap:hysterese}), ist der Druck vor dem tiefsten Punkt größer als dahinter: Die Druckverteilung ist \emph{asymmetrisch}. Die resultierende Normalkraft greift deshalb nicht im Auflagepunkt, sondern um die Länge $\mu_R$ \emph{vor} ihm an. Zusammen mit der Gewichtskraft entsteht ein bremsendes Drehmoment $M_R=\mu_RF_N$. Die dabei dissipierte Energie ist die Hystereseenergie der wiederholten Verformung. Bei einem perfekt elastischen, symmetrisch verformten Kontakt wäre $\mu_R=0$.
 
 Woher kommt das? Der Dozent hatte dazu ein kleines Experiment mitgebracht \zeit{0:49:54}. Ein Zylinder wird mit einem Kraftmesser auf zwei Unterlagen gezogen. Auf einer harten Fläche ist die nötige Kraft sehr klein (der Dozent sagte \enquote{zwei Zehntel} Newton) \zeit{0:50:58}. Legt man die Rolle auf eine weiche Unterlage, einen Schwamm, sinkt sie ein und muss ständig diese Delle überwinden \zeit{0:51:11}. Der Kraftmesser mit $1\,\mathrm{N}$ Bereich reichte nicht, ein stärkerer mit bis zu $3\,\mathrm{N}$ wurde nötig, und der Zylinder setzte sich erst bei etwa $1{,}5$ bis $2\,\mathrm{N}$ in Bewegung \zeit{0:51:57}. Die Rollreibung hängt also wesentlich von der Unterlage ab \zeit{0:52:19}.
 

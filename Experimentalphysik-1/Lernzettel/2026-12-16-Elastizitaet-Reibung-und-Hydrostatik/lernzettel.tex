@@ -53,14 +53,14 @@
 
 \begin{itemize}
   \item \textbf{Torsion:} Scherung eines Drahtes. $\tau=G\alpha$, $\alpha=r\varphi/L$. Ring: $\mathrm dF=\tau\,2\pi r\,\mathrm dr$, $\mathrm dM=r\,\mathrm dF$. Ergebnis $M=G\frac{\pi\varphi}{2L}R^4$.
-  \item \textbf{Biegung:} Oben Dehnung, unten Stauchung, dazwischen die \emph{neutrale Faser} (Länge bleibt). Im Abstand $z$: $\Delta\ell=z\ell/R_\mathrm{K}$, $\sigma=Ez/R_\mathrm{K}$, unten $p=-\sigma$. Schicht: $\mathrm dF=\sigma b\,\mathrm dz$, $\mathrm dM_y=z\,\mathrm dF$, Integral von $-d/2$ bis $d/2$.
-  \item \textbf{Hysterese:} Entlastung läuft nicht auf der Belastungskurve zurück, wenn man plastisch verformt hat. Die Fläche der Schleife ist die verlorene Arbeit.
+  \item \textbf{Biegung:} Oben Dehnung, unten Stauchung, dazwischen die \emph{neutrale Faser} (Länge bleibt). Im Abstand $z$: $\Delta\ell=z\ell/R_\mathrm{K}$, $\sigma=Ez/R_\mathrm{K}$, unten ($z<0$) $p=-\sigma=+E|z|/R_\mathrm{K}$ (Folie 12 und Tafel haben hier einen Vorzeichenfehler). Schicht: $\mathrm dF=\sigma b\,\mathrm dz$, $\mathrm dM_y=z\,\mathrm dF$, Integral von $-d/2$ bis $d/2$.
+  \item \textbf{Hysterese:} Entlastung läuft nicht auf der Belastungskurve zurück (plastische Verformung, aber auch viskoelastisches Verhalten ohne bleibende Verformung; bloß nichtlineare reversible Elastizität hat keine Hysterese). Die Fläche der Schleife (im Uhrzeigersinn) ist die dissipierte Energiedichte, sie wird in Wärme umgesetzt.
   \item \textbf{Härte:} Widerstand gegen Eindringen. Ritzen nach Mohs (Skala 1 bis 10), Eindrücken einer Kugel nach Brinell.
 \end{itemize}
 
 \begin{wichtig}{D: Unterstreichung des Ergebnisses an der Tafel, \enquote{Richtmoment} ausdrücklich genannt. M: Ergebnis unterstrichen.}
 \textbf{Torsion:}\quad$M=D_r\varphi,\quad D_r=\dfrac\pi2G\dfrac{R^4}{L},\quad T=2\pi\sqrt{I/D_r}$.\\
-$G$ Schermodul, $R$ Radius, $L$ Länge, $I$ Trägheitsmoment des Schwingers. Gültig für kleine Winkel und vollen Kreisquerschnitt.
+$G$ Schermodul, $R$ Radius, $L$ Länge, $I$ Trägheitsmoment des Schwingers. Gültig im elastischen Bereich, voller Kreisquerschnitt, kleine Scherverformung $R\varphi/L\ll1$ (nicht nur kleines $\varphi$). Rückstellmoment $-D_r\varphi$.
 \end{wichtig}
 
 \begin{wichtig}{D: Tafel \enquote{maximale Krümmung $1/r$ liegt an $x=0$}, vom Dozenten mit dem größten Hebelarm erklärt. M: Verweis auf Folien 10 und 11.}
@@ -69,11 +69,11 @@ $R_\mathrm{K}$ Krümmungsradius (auf der Folie $r$). Gültig für kleine Durchbi
 \end{wichtig}
 
 \begin{wichtig}{D: \enquote{eine ganz wichtige} Sache (Aufnahme). M: Klammer an der Fläche unter der Kurve.}
-\textbf{Arbeit je Volumen:}\quad$\dfrac WV=\displaystyle\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'$, für $\sigma=E\varepsilon$ gilt $\dfrac WV=\dfrac12E\varepsilon^2$. Hystereseverlust $V\oint\sigma\,\mathrm d\varepsilon$.
+\textbf{Arbeit je Volumen:}\quad$\dfrac W{V_0}=\displaystyle\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'$, für $\sigma=E\varepsilon$ gilt $\dfrac W{V_0}=\dfrac12E\varepsilon^2$ (technische Größen, Ausgangsvolumen $V_0$). Dissipierte Energiedichte $w_\mathrm{diss}=\oint\sigma\,\mathrm d\varepsilon$ (J/m$^3$), dissipierte Energie $V_0w_\mathrm{diss}$.
 \end{wichtig}
 
 \begin{achtung}
-$D_r\propto R^4$ (nicht $R^2$), Steifigkeit des Balkens $\propto d^3$. Das Biegemoment ist am Einspannpunkt am größten, dort bricht der Balken zuerst.
+$D_r\propto R^4$ (nicht $R^2$), Steifigkeit des Balkens $\propto d^3$. Das Biegemoment ist am Einspannpunkt am größten, im idealen homogenen Balken ohne lokale Materialfehler setzt dort der Bruch an.
 \end{achtung}
 
 \section*{2. Reibung zwischen festen Körpern}
@@ -85,19 +85,19 @@ $D_r\propto R^4$ (nicht $R^2$), Steifigkeit des Balkens $\propto d^3$. Das Biege
   \toprule
   Art & Gleichung & Dimension & Bestimmung \\
   \midrule
-  Haftreibung & $F_H=\mu_HF_N$ (bewegt sich für $F\ge F_H$) & $\mu_H$ keine & $\mu_H=\tan\alpha_{\max}$ \\
-  Gleitreibung & $F_G=\mu_GF_N$, $\mu_G<\mu_H$ & $\mu_G$ keine & hängt von der Relativgeschwindigkeit ab \\
+  Haftreibung & $F_H\le\mu_HF_N$ (bewegt sich für $F>\mu_HF_N$) & $\mu_H$ keine & $\mu_H=\tan\alpha_{\max}$ \\
+  Gleitreibung & $F_G=\mu_GF_N$, typisch $\mu_G<\mu_H$ & $\mu_G$ keine & hängt von der Relativgeschwindigkeit ab \\
   Rollreibung & $M_R=\mu_RF_N$, $F_R=M_R/r$ & $[\mu_R]=\mathrm m$ & $\mu_R=r\tan\alpha_{\max}$ \\
   \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{wichtig}{D: roter Rahmen Folie 22 (Haftreibung), Folie 24 ($\mu_G<\mu_H$, auch ausdrücklich gesagt) und Folie 25 sowie 27 (Rollreibung); Hinweis zur Dimension von $\mu_R$. M: nur eine Skizze (großes Rad auf dem Feld).}
-$F_H=\mu_HF_N$, $\quad F_G=\mu_GF_N$ mit $\mu_G<\mu_H$, $\quad M_R=\mu_RF_N$ mit $[\mu_R]=\mathrm m$.\\
-$\mu$ hängt vom Material und von der Oberfläche ab, nicht von der Auflagefläche. Schiefe Ebene: $mg\sin\alpha_{\max}=\mu_Hmg\cos\alpha_{\max}$, die Masse kürzt sich.
+$F_H\le\mu_HF_N$ (Gleichheit nur am Grenzpunkt), $\quad F_G=\mu_GF_N$ mit typisch $\mu_G<\mu_H$, $\quad M_R=\mu_RF_N$ mit $[\mu_R]=\mathrm m$.\\
+$\mu$ hängt vom Material und von der Oberfläche ab, in der Coulomb-Näherung nicht von der scheinbaren Auflagefläche. $\mu_G<\mu_H$ ist eine typische Beobachtung, kein Gesetz. Schiefe Ebene: $mg\sin\alpha_{\max}=\mu_Hmg\cos\alpha_{\max}$, die Masse kürzt sich.
 \end{wichtig}
 
-\textbf{Rollreibung:} Das Rad verformt die Unterlage und muss die Mulde überwinden (Versuch: Zylinder auf Schwamm). Die Normalkraft greift um $\mu_R$ neben dem Auflagepunkt an. Großes Rad: $F_R\propto1/r$, leichter über Unebenheiten. Technische Anwendung: Kugellager.
+\textbf{Rollreibung:} Das Rad verformt die Unterlage (Versuch: Zylinder auf Schwamm). Die Verformung ist nicht ganz elastisch, die Druckverteilung asymmetrisch (vorn größer), und die Normalkraft greift um $\mu_R$ vor dem Auflagepunkt an. Großes Rad: $F_R\propto1/r$, leichter über Unebenheiten. Technische Anwendung: Kugellager.
 
 \begin{achtung}
 $\mu_R$ ist eine \emph{Länge}, $\mu_H$ und $\mu_G$ sind Zahlen. $F_R=\mu_RF_N/r$, nicht $\mu_RF_N$.
@@ -111,10 +111,10 @@ Kraftwerte beim Schwammversuch (grob $0{,}2\,\mathrm N$ auf hartem Papier, bis e
 
 \begin{itemize}
   \item \textbf{Ideale Flüssigkeit:} keine Reibung, keine Oberflächeneffekte. Oberfläche senkrecht zur Gesamtkraft. Rotierend: $\tan\alpha=\mathrm dz/\mathrm dr=\omega^2r/g$, also eine Parabel.
-  \item \textbf{Druck:} $p=F/A$, $F\perp A$, Einheit Pa. Kraft auf ein Teilchen aus der Druckdifferenz: $F_x=-\partial_xp\,\mathrm dV$.
-  \item \textbf{Isotrop:} Im Gleichgewicht $\vect F=0\Rightarrow\nabla p=0$, der Druck ist überall gleich. Anwendung: hydraulische Presse.
-  \item \textbf{Schweredruck:} $\mathrm dp=\rho g\,\mathrm dz$, $p=\rho gH$, nur von der Höhe abhängig.
-  \item \textbf{Staumauer:} $\mathrm dF=p\,L\,\mathrm dz$ mit $p=\rho g(H-z)$.
+  \item \textbf{Druck:} $p=F/A$, $F\perp A$, Einheit Pa. Druckkraft auf ein Teilchen: $F_x=-\partial_xp\,\mathrm dV$, also $\vect F_p=-\nabla p\,\mathrm dV$ ($\nabla$ Nabla-Operator, $\nabla p$ zeigt zum stärksten Druckanstieg).
+  \item \textbf{Gleichgewicht:} Mit Gewichtskraft $\nabla p=\rho\vect g$, also $\mathrm dp/\mathrm dz=-\rho g$ ($z$ nach oben). Nur ohne Körperkräfte $\nabla p=0$. \emph{Isotrop} heißt: Druck in einem Punkt unabhängig von der Flächenorientierung, nicht räumlich konstant. Anwendung: hydraulische Presse.
+  \item \textbf{Schweredruck:} $\mathrm dp=\rho g\,\mathrm dh$ ($h$ Tiefe), $p=\rho gH$ (Überdruck), $p_\mathrm{abs}=p_0+\rho gH$, nur von der Tiefe abhängig.
+  \item \textbf{Staumauer:} $\mathrm dF=p\,L\,\mathrm dz$ mit $p=\rho g(H-z)$ (Überdruck, $z$ nach oben).
   \item \textbf{Folgerungen:} hydrostatisches Paradoxon, kommunizierende Röhren, Schlauchwasserwaage, Weinheber.
 \end{itemize}
 
@@ -123,25 +123,25 @@ Kraftwerte beim Schwammversuch (grob $0{,}2\,\mathrm N$ auf hartem Papier, bis e
 \end{wichtig}
 
 \begin{wichtig}{D: roter Rahmen Folie 30 ($p=F/A$), gerahmt $\vect F=-\nabla p\,\mathrm dV$ (Folie 31 und Tafel), ausdrücklich \enquote{es braucht einen Druckgradienten}; Rahmen Folie 33 (Presse). M: blauer Rahmen und eingekreistes Kreuz bei der Presse.}
-$p=\dfrac FA,\qquad\vect F=-\nabla p\,\mathrm dV,\qquad\dfrac{F_1}{F_2}=\dfrac{A_1}{A_2}$\\
-Gültig für ruhende, inkompressible Flüssigkeit. Presse: Was man an Kraft gewinnt, verliert man am Weg ($A_1s_1=A_2s_2$, Arbeit erhalten).
+$p=\dfrac FA,\qquad\vect F_p=-\nabla p\,\mathrm dV,\qquad\dfrac{F_1}{F_2}=\dfrac{A_1}{A_2}$\\
+Gültig für ruhende, inkompressible Flüssigkeit; Presse: ideale Übertragung ohne Reibung, Kolben auf gleicher Höhe. Was man an Kraft gewinnt, verliert man am Weg ($A_1s_1=A_2s_2$): Kraftverstärkung ist kein Arbeitsgewinn.
 \end{wichtig}
 
 \begin{wichtig}{D: roter Rahmen Folie 34 ($p=\rho gH$), \enquote{nur von der Höhe, nicht von der Fläche} ausdrücklich gesagt; Rahmen Folie 35 ($\kappa$). M: blauer Rahmen um $p=\rho gH$.}
-$p=\rho gH,\qquad\kappa=-\dfrac1V\dfrac{\partial V}{\partial p},\quad\kappa_\mathrm{Wasser}=5\cdot10^{-10}\,\mathrm{m^2/N}$\\
-Konstante Dichte, ruhende Flüssigkeit, unabhängig von der Gefäßform. Flüssigkeiten sind kaum kompressibel, Gase sehr.
+$p=\rho gH\ (p_\mathrm{abs}=p_0+\rho gH),\qquad\kappa=-\dfrac1V\dfrac{\partial V}{\partial p},\quad\kappa_\mathrm{Wasser}\approx5\cdot10^{-10}\,\mathrm{Pa^{-1}}$\\
+Konstante Dichte, ruhende Flüssigkeit, unabhängig von der Gefäßform. $\kappa$ isotherm oder adiabatisch. Flüssigkeiten sind kaum kompressibel, Gase sehr.
 \end{wichtig}
 
 \begin{merke}
-\textbf{Staumauer} (eigene Zusammenfassung der Tafelrechnung): $F=\rho gL\int_0^H(H-z)\,\mathrm dz=\frac12\rho gLH^2$. Oben ist der Druck null, unten am größten, die Mauer wird nach unten breiter. Angriffspunkt bei $H/3$ (eigene Rechnung). Bodenkraft eines Gefäßes: $\rho gHA$, unabhängig von der Form (Paradoxon).
+\textbf{Staumauer} (eigene Zusammenfassung der Tafelrechnung): $F=\rho gL\int_0^H(H-z)\,\mathrm dz=\frac12\rho gLH^2$. Oben ist der Überdruck null, unten am größten, die Mauer wird nach unten breiter. Voraussetzung: senkrechte, ebene Wand, konstante Dichte. Angriffspunkt bei $H/3$ (eigene Rechnung). Bodenkraft eines Gefäßes: $\rho gHA$, unabhängig von der Form (Paradoxon).
 \end{merke}
 
 \begin{achtung}
-Die Kraft auf eine Wand ist $\frac12\rho gLH^2$, nicht $\rho gH\cdot LH$: Der Druck wächst mit der Tiefe, man muss integrieren. Die Bodenkraft ist nicht das Gewicht des Wassers.
+Die Kraft auf eine Wand ist $\frac12\rho gLH^2$, nicht $\rho gH\cdot LH$: Der Druck wächst mit der Tiefe, man muss integrieren. Die Bodenkraft ist nicht notwendigerweise das Gewicht des Wassers.
 \end{achtung}
 
 \begin{unsicher}
-Die Vorführung der hydraulischen Presse fiel aus. Der Auftrieb folgt erst im neuen Jahr. Warum Staumauern gewölbt sind (Folie 37), erklärte der Dozent nicht. Der Weinheber läuft für Wasser nur bis etwa $10\,\mathrm m$ Steighöhe (eigene Ergänzung).
+Die Vorführung der hydraulischen Presse fiel aus. Der Auftrieb folgt erst im neuen Jahr. Warum Staumauern gewölbt sind (Folie 37), erklärte der Dozent nicht. Weinheber (eigene Ausarbeitung): Bernoulli $v=\sqrt{2g\Delta h}$, Scheiteldruck $p_S=p_0-\rho gh_2$ ($h_2$ Scheitel über dem Auslauf). Die zwei Drücke der Folie 41 sind hypothetische hydrostatische Drücke der getrennten Säulen. Grenze $h_2\lesssim10\,\mathrm m$ für Wasser (idealisiert). Folie 31 hat einen Indexfehler ($\partial_z$ statt $\partial_y$ an der $y$-Fläche). Kein Ansaugen mit dem Mund.
 \end{unsicher}
 
 \section*{4. Wissensfragen}
