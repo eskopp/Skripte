@@ -68,7 +68,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Das Skript arbeitet einen Vortrag im Wissenschaftsforum vom 16.~Dezember 2026 nach. Der Vortrag gehört zu keinem Modul. Er stellte eine Forschungsarbeit aus der Finanzwirtschaft vor und wurde auf Englisch gehalten. Die Frage lautet: Was sagen Unternehmen öffentlich über ihre Regeln, wie sie Geld einsetzen, und was verrät das über ihr späteres Verhalten und ihren Erfolg? Gemessen wurde das mit einem Sprachmodell, das rund 200\,000 Telefonkonferenzen von Unternehmen auswertete. Das Skript folgt dem Gang des Vortrags, erklärt die Begriffe aus der Finanzwirtschaft und der Statistik in einfachen Worten und schließt mit Übungsaufgaben und Lösungen ab. Grundlage sind die Folien, die im Video des Vortrags zu sehen sind, und die Tonaufnahme mit automatischem Transkript. Wo die Aufnahme unklar ist oder eine Aussage nicht geprüft werden konnte, steht das im Text.
+\noindent Das Skript arbeitet einen Vortrag im Wissenschaftsforum vom 16.~Dezember 2026 nach. Der Vortrag gehört zu keinem Modul. Er stellte eine Forschungsarbeit aus der Finanzwirtschaft vor und wurde auf Englisch gehalten. Die Frage lautet: Was sagen Unternehmen öffentlich über ihre Regeln, wie sie Geld einsetzen, und was verrät das über ihr späteres Verhalten und ihren Erfolg? Gemessen wurde das mit einem Sprachmodell, das rund 200\,000 Telefonkonferenzen von Unternehmen auswertete. Das Skript folgt dem Gang des Vortrags, erklärt die Begriffe aus der Finanzwirtschaft und der Statistik in einfachen Worten, prüft die Messung und die Regressionen mit den Methoden, die man aus der Physik kennt (Messunsicherheit, Fehlerfortpflanzung, Untergrund, Kontrollmessung), und schließt mit Übungsaufgaben und Lösungen ab. Grundlage sind die Folien, die im Video des Vortrags zu sehen sind, und die Tonaufnahme mit automatischem Transkript. Das Forschungsprojekt ist noch unveröffentlicht und nicht begutachtet. Ergebnisse sind deshalb als vorläufig zu lesen, geplante Analysen sind als geplant gekennzeichnet. Wo die Aufnahme unklar ist oder eine Aussage nicht geprüft werden konnte, steht das im Text.
 \end{abstract}
 
 \tableofcontents
@@ -94,15 +94,21 @@ Blaue Kästen enthalten Merksätze, rote Kästen Warnungen vor typischen Fehlern
 
 \textbf{Personen.} Der Vortrag stammt von Gerrit Köchling (TU Ilmenau). Im Text steht er als Köchling oder als der Referent. Die Arbeit entstand mit vier weiteren Autorinnen und Autoren, die auf der ersten Folie genannt sind. Sie heißen im Text \enquote{die Autoren}. Fragen aus dem Publikum und Äußerungen des Moderators sind ohne Namen wiedergegeben.
 
+\textbf{Eigene Kapitel.} Die Kapitel~\ref{chap:fehleranalyse} und~\ref{chap:statistik} sind eigene Erläuterungen für Leserinnen und Leser ohne wirtschaftswissenschaftliche Vorkenntnisse. Sie enthalten Herleitungen, Rechenbeispiele und Abbildungen, die nicht im Vortrag vorkamen, und sind darum \emph{insgesamt} als grüne Ergänzung zu lesen. Was die Autoren selbst getan haben und was nur denkbar ist, steht jeweils dabei.
+
+\textbf{Reihenfolge der Quellen.} Zahlen, Tabellen und Ergebnisse stammen aus den Folien. Bei unklaren Aussagen habe ich die Tonaufnahme gegengehört. Das Transkript dient für Erläuterungen und die Diskussion, die automatische Zusammenfassung nur zur Orientierung. Die \emph{Originalfolien} lagen mir nicht vor, die Folien sind Standbilder aus dem Video.
+
 \textbf{Quellen.} Das Quellenverzeichnis am Ende nennt Folien, Aufnahme und die auf den Folien zitierten Arbeiten. Zwei Quellen sind fehleranfällig: das automatische Transkript und die automatisch erzeugte Zusammenfassung. Das Transkript verwechselt Zahlen und Namen und enthält Lücken. Zahlen daraus habe ich nur übernommen, wenn sie mit den Folien übereinstimmen. Die Arbeit selbst war bei der Erstellung noch nicht öffentlich, ihr Inhalt ist hier nur aus den Folien und dem Vortrag bekannt.
 
 \input{kapitel/01-frage}
 \input{kapitel/02-messung}
 \input{kapitel/03-antworten}
-\input{kapitel/04-sicherheit}
-\input{kapitel/05-diskussion}
-\input{kapitel/06-uebungen}
-\input{kapitel/07-anhang}
-\input{kapitel/08-uebersicht}
+\input{kapitel/04-fehleranalyse}
+\input{kapitel/05-statistik}
+\input{kapitel/06-sicherheit}
+\input{kapitel/07-diskussion}
+\input{kapitel/08-uebungen}
+\input{kapitel/09-anhang}
+\input{kapitel/10-uebersicht}
 
 \end{document}

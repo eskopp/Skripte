@@ -5,7 +5,7 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \section*{Begriffe}
 
-\begin{enumerate}[label=\arabic*., start=1]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=1]
   \item Ordne die sechs Verwendungen den Gruppen der Folie 3 zu: \enquote{in das Unternehmen investieren}, \enquote{den Eigentümern zurückgeben}, \enquote{die Kreditgeber bezahlen}. Erkläre mit einem Satz, warum ein Aktienrückkauf den Eigentümern Geld zurückgibt.
   \item Erkläre den Unterschied zwischen einer Entscheidung und einer Regel. Nenne für jede der drei Teile eines Regelwerks (Prinzipien, Prioritäten, Pläne) ein eigenes Beispiel.
   \item Warum reicht es nicht, im Text die Wörter \enquote{Übernahmen} und \enquote{Dividenden} zu zählen? Nenne drei Gründe aus dem Vortrag.
@@ -13,7 +13,7 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \section*{Messung}
 
-\begin{enumerate}[label=\arabic*., start=4]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=4]
   \item Entscheide für jeden Satz, ob die Frage \enquote{Stellt das Management Übernahmen vor Dividenden?} mit Ja oder Nein zu beantworten ist, und begründe nach den Regeln des Modells:
   \begin{enumerate}[label=(\alph*)]
     \item Ein Chef sagt: \enquote{Zuerst bauen wir unser Geschäft aus, dann kaufen wir zu, und zum Schluss erhöhen wir die Dividende.}
@@ -27,7 +27,7 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \section*{Treffergüte}
 
-\begin{enumerate}[label=\arabic*., start=7]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=7]
   \item Von 13\,400 Antworten sind 3,5\,\% Ja. Wie viele Ja sind das, und welche Trefferquote hat ein Modell, das immer Nein sagt?
   \item Das Modell hat Recall 95\,\% und Precision 97\,\%. Berechne bei 469 Ja-Antworten der Menschen die Zahl der richtig positiven, falsch negativen und falsch positiven Antworten und die Gesamttrefferquote.
   \item Bei einer Krankheit sind 1\,\% von einer Million Menschen krank. Ein Test erkennt 80\,\% der Kranken und meldet bei 5\,\% der Gesunden fälschlich \enquote{krank}. Wie hoch sind Recall, Precision und Trefferquote? Was zeigt das Beispiel?
@@ -35,7 +35,7 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \section*{Ergebnisse lesen}
 
-\begin{enumerate}[label=\arabic*., start=10]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=10]
   \item In Tabelle 2 steht für die Anlagen der Koeffizient 0,0136 mit $t=17{,}54$. (a)~Was bedeutet 0,0136, wenn das Ergebnis die Ausgaben für Anlagen in Anteilen des Vermögens ist? (b)~Berechne den Standardfehler. (c)~Das typische Unternehmen gibt 2,5\,\% seines Vermögens aus. Um wie viel Prozent ist der Anstieg größer?
   \item Der Koeffizient des Index für die Gesamtkapitalrendite ist 0,0026 je Indexpunkt. Berechne den Unterschied zwischen einem Unternehmen mit Index 1,75 und einem mit Index 4,75 je 100 Euro Kapital und den Gewinn des ausdrücklicheren Unternehmens, wenn das vage 7,50 Euro verdient.
   \item In Tabelle 5 ist der Koeffizient für den Prognosefehler $-0{,}0070$ je Indexpunkt. Drei Punkte entsprechen $-16{,}8\,\%$ des typischen Fehlers. Wie groß ist der typische Fehler?
@@ -45,15 +45,28 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
 
 \section*{Wie sicher ist das?}
 
-\begin{enumerate}[label=\arabic*., start=15]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=15]
   \item\label{aufg:did} Eine Differenz-in-Differenzen-Rechnung: Der Prognosefehler der Analysten (in Euro je Aktie) war bei Unternehmen mit internem Nachfolger vor dem Wechsel 0,20 und danach 0,15. Bei vergleichbaren Unternehmen ohne Wechsel war er vor dem Zeitpunkt 0,20 und danach 0,19. Berechne den Effekt. Welche Annahme brauchst du?
   \item Nenne ein Beispiel für einen dritten Faktor, der sowohl die Ausdrücklichkeit als auch die Leistung erklären könnte. Welche der drei Gegenmaßnahmen der Folie 32 hilft dagegen am besten?
   \item Beurteile, ob die Aussagen vom Vortrag gedeckt sind: (a)~\enquote{Wer Regeln nennt, wird dadurch besser.} (b)~\enquote{Unternehmen mit niedrigem Index haben keine Regeln.} (c)~\enquote{Die genannten Regeln enthalten Information, die Entscheidungen und Zahlen allein nicht erklären.} (d)~\enquote{Der Index misst, wie gut die Regeln sind.}
 \end{enumerate}
 
+\section*{Messung und Statistik (Vertiefung zu den Kapiteln~\ref{chap:fehleranalyse} und~\ref{chap:statistik})}
+
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=18]
+  \item Ein Modell hat Precision 80\,\% und Recall 90\,\%. Berechne den $F_1$-Wert. Warum ist $F_1$ für das Immer-Nein-Modell null, die Trefferquote aber hoch?
+  \item Der Recall 95\,\% wurde an 469 Ja-Fällen gemessen. Berechne die Standardabweichung $\sqrt{x(1-x)/n}$ und ein ungefähres 95-Prozent-Intervall ($\pm1{,}96$ Standardabweichungen). Was ändert sich bei nur 50 Ja-Fällen?
+  \item Für Recall $r=0{,}95$ und die Rate falsch positiver Antworten $f=0{,}00107$ gilt $\text{Precision}=rp/(rp+f(1-p))$. Berechne die Precision für Prävalenzen $p=3{,}5\,\%$, $0{,}5\,\%$ und $0{,}1\,\%$. Was folgt für seltene Fragen?
+  \item Der wahre Index hat die Varianz $5{,}7$, das Messrauschen die Varianz $0{,}19$. Wie groß ist die Dämpfung $\lambda$? Welche Steigung misst man, wenn die wahre $0{,}0026$ ist? Wie ändert sich das bei Rauschvarianz $5{,}7$?
+  \item\label{aufg:fe} Unternehmen A hat die Indexwerte $1,2,3$ und das Ergebnis $4,4,4$, Unternehmen B die Indexwerte $5,6,7$ und das Ergebnis $8,8,8$. Berechne die Steigung (a)~aller sechs Punkte zusammen und (b)~mit Unternehmens-Effekt. Was sagt der Unterschied?
+  \item Ein Unternehmen hat $m=8$ Jahre mit einer mittleren Korrelation $\rho=0{,}4$. Berechne den Designeffekt, den Faktor für den Standardfehler und den $t$-Wert, wenn ohne Berücksichtigung $t=5$ herauskäme.
+  \item Der Index hat die Standardabweichung 2,39, der Koeffizient für die Kapitalrendite ist 0,0026 je Punkt. Wie groß ist der Effekt je Standardabweichung (Euro je 100 Euro Kapital)? Für eine Korrelation $r=0{,}05$ gilt $t=r\sqrt{N-2}/\sqrt{1-r^{2}}$. Berechne $t$ für $N=400$ und $N=10\,000$. Was zeigt das?
+  \item Erkläre mit der Tabelle in Abschnitt~\ref{sec:covid-bewertung}, warum \enquote{höhere Bewertung in der Krise} nicht dasselbe ist wie \enquote{bessere operative Leistung}. Welche Daten würden die Frage klären?
+\end{enumerate}
+
 \section*{Lösungen}
 
-\begin{enumerate}[label=\arabic*., start=1]
+\begin{enumerate}[label=\arabic*., ref=\arabic*, start=1]
   \item In das Unternehmen investieren: Anlagen und Maschinen, Forschung, Übernahmen. Den Eigentümern zurückgeben: Dividenden und Aktienrückkäufe. Die Kreditgeber bezahlen: Schulden tilgen. Beim Rückkauf gibt es weniger Aktien, jede verbleibende Aktie steht für einen größeren Anteil am Unternehmen, und das Geld ging an die Aktionäre, die verkauft haben.
   \item Eine Entscheidung berichtet, was getan wurde. Eine Regel sagt, was künftig unter welchen Umständen getan wird. Beispiele: Prinzip \enquote{wir halten die Schulden niedrig}, Priorität \enquote{zuerst das eigene Geschäft, dann Zukäufe}, Plan \enquote{wir erhöhen die Ausgaben für Anlagen}.
   \item Die Wortzahl ist für entgegengesetzte Aussagen gleich. Es werden Sätze über die Vergangenheit mitgezählt, obwohl die Pläne gemeint sind. Fragen von Analysten werden mitgezählt, obwohl nur das Management zählt. Außerdem sind die Formulierungen so vielfältig, dass man viele verpasst.
@@ -71,4 +84,12 @@ Versuche zuerst alle Aufgaben selbst. Die Lösungen stehen am Ende des Kapitels.
   \item $\widehat{\delta}=(0{,}15-0{,}20)-(0{,}19-0{,}20)=-0{,}05+0{,}01=-0{,}04$. Der Fehler sank durch den Wechsel um 0,04. Annahme: Ohne Wechsel hätten beide Gruppen dieselbe Entwicklung genommen (parallele Trends), und der Wechsel hat nur die Kommunikation, nicht die Strategie geändert.
   \item Zum Beispiel ein besonders gutes Management, das sowohl klar spricht als auch gut wirtschaftet. Am besten hilft der Vergleich desselben Unternehmens über die Zeit (Unternehmens-Effekt), weil er feste Eigenschaften herausrechnet. Er hilft nicht, wenn sich das Unternehmen ändert und dann auch anders spricht.
   \item (a)~Nein. Die Studie zeigt Zusammenhang, nicht Ursache. (b)~Nein. Man sieht nur, was gesagt wird. (c)~Ja, das ist die Aussage des Vortrags. (d)~Nein. Der Index zählt nur, wie ausdrücklich Regeln genannt werden.
+  \item $F_1=2\cdot0{,}8\cdot0{,}9/(0{,}8+0{,}9)\approx0{,}847$. Für das Immer-Nein-Modell ist $\mathrm{TP}=0$, also Recall 0 und damit $F_1=0$. Die Trefferquote $1-p$ zählt die vielen richtigen Nein mit, der $F_1$-Wert nur die Ja-Fälle.
+  \item $\sqrt{0{,}95\cdot0{,}05/469}\approx0{,}0101$, das Intervall ist $95\,\%\pm2{,}0$ Prozentpunkte. Bei 50 Ja-Fällen ist die Standardabweichung $0{,}031$ und das Intervall $\pm6{,}0$ Prozentpunkte. Wenige Ja-Fälle bedeuten große Unsicherheit.
+  \item $p=3{,}5\,\%$: $0{,}03325/(0{,}03325+0{,}00103)\approx0{,}970$. $p=0{,}5\,\%$: $0{,}00475/(0{,}00475+0{,}00106)\approx0{,}82$. $p=0{,}1\,\%$: $0{,}00095/(0{,}00095+0{,}00107)\approx0{,}47$. Bei seltenen Ja-Fällen sinkt die Precision stark, auch wenn Recall und Untergrundrate gleich bleiben.
+  \item $\lambda=5{,}7/(5{,}7+0{,}19)\approx0{,}968$, gemessen $0{,}0026\cdot0{,}968\approx0{,}0025$. Bei Rauschvarianz $5{,}7$ ist $\lambda=0{,}5$ und man misst nur die Hälfte, $0{,}0013$.
+  \item (a)~$\sum(x-\bar x)(y-\bar y)=24$ und $\sum(x-\bar x)^{2}=28$, Steigung $6/7\approx0{,}86$. (b)~Mit Unternehmens-Effekt ist $\tilde x=-1,0,1$ und $\tilde y=0,0,0$, die Steigung ist $0$. Der Zusammenhang kam nur vom Unterschied zwischen den Unternehmen. Eine Steigung, die mit Unternehmens-Effekt bestehen bleibt, ist nicht durch feste Eigenschaften erklärbar.
+  \item $D=1+(8-1)\cdot0{,}4=3{,}8$, der Standardfehler wächst um $\sqrt{3{,}8}\approx1{,}95$, der $t$-Wert ist $5/1{,}95\approx2{,}6$.
+  \item $0{,}0026\cdot2{,}39\approx0{,}0062$, also etwa 0,62 Euro je 100 Euro Kapital je Standardabweichung. $N=400$: $t\approx0{,}05\cdot\sqrt{398}/\sqrt{0{,}9975}\approx1{,}0$, nicht signifikant. $N=10\,000$: $t\approx5{,}0$. Derselbe Zusammenhang wird mit mehr Daten \enquote{hochsignifikant}, seine Größe ändert sich nicht. Der $t$-Wert misst die Sicherheit, nicht die Größe.
+  \item Eine Kursrendite misst die Erwartung der Anleger, eine operative Marge das realisierte Ergebnis. Die Folien zeigen höhere Bewertung ohne bessere Marge. Man bräuchte die Ergebnisse der Unternehmen in den Folgejahren (Gewinne, Investitionen, Ausfälle), um zu prüfen, ob die Erwartung eingetreten ist, und mehr Ereignisse als nur Corona.
 \end{enumerate}
