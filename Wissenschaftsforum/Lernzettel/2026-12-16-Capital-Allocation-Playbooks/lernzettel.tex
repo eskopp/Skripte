@@ -1,0 +1,148 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\title{Wissenschaftsforum\\[0.2em]\large Lernzettel zum Vortrag vom 16.~Dezember 2026\\[0.1em]Corporate Capital Allocation Playbooks}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Veranstaltung: & Wissenschaftsforum der TU Ilmenau\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vortrag vom: & 16.~Dezember 2026\\
+    Gehalten von: & Gerrit Köchling\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Referenten ausdrücklich zum Merken hervorgehoben. Blau: Merksätze. Rot: typische Fehler. Orange: nicht gesichert. Der Vortrag war englisch und stammt aus der Finanzwirtschaft. \textbf{Es gibt keine Prüfung dazu und keinen Prüfungshinweis}, der Lernzettel dient dem Verstehen und Einordnen. Es gab Folien und keine Tafel, eine eigene Mitschrift lag nicht vor. Zahlen stammen von den Folien, das Transkript ist fehlerhaft. Herleitungen und Aufgaben stehen im Lernskript, Folien und Diskussion in der Langfassung zum Vortrag vom 16.~Dezember 2026.
+
+\section*{1. Begriffe}
+
+\begin{itemize}
+  \item \textbf{Kapitalallokation:} Wahl zwischen sechs Verwendungen von Geld: Anlagen und Maschinen (CapEx), Forschung (R\&D), Übernahmen (M\&A), Dividenden, Aktienrückkäufe, Schulden tilgen.
+  \item \textbf{Playbook (Regelwerk):} Regeln, die vorher gesagt werden. Drei Teile: \emph{Prinzipien} (\enquote{wir bleiben flexibel}), \emph{Prioritäten} (\enquote{A vor B}), \emph{Pläne} (\enquote{wir erhöhen X}). Eine \emph{Entscheidung} berichtet, was getan wurde, eine \emph{Regel} sagt, was künftig getan wird.
+  \item \textbf{Earnings Call:} öffentliche Telefonkonferenz zum Quartalsergebnis, etwa 7\,700 Wörter, Vortrag (etwa 3\,100) und Fragerunde (etwa 4\,600). Daten: 202\,589 Calls, 5\,729 US-Unternehmen, 2002 bis 2021, etwa 1,5 Milliarden Wörter.
+  \item \textbf{Index:} Zahl der Ja-Antworten auf 67 Ja-Nein-Fragen ($19+36+12$: Prinzipien, Prioritäten, Pläne). 36 Prioritätsfragen $=6\cdot5+6$, 12 Planfragen $=6\cdot2$. Durchschnitt 3,4, mittlere Hälfte 1,75 bis 4,75, von etwa 2,5 (2002) auf 4,1 (2021).
+  \item \textbf{Endogenität:} Die erklärende Größe wird vom Beteiligten selbst gewählt, ein dritter Faktor kann beides erklären. \textbf{Exogen:} von außen, vom Unternehmen nicht beeinflusst.
+\end{itemize}
+
+\begin{wichtig}{Referent, \zeit{25:23}: \enquote{What is more important in our case is that we have this three-step reasoning process}. Folie 15: \enquote{Every yes in our data comes with such a quote, so we can check it in the transcript}.}
+Das Modell geht in \textbf{drei Schritten} vor: (1)~passende Textstellen \emph{zitieren}, (2)~nur daraus begründen, (3)~mit Ja oder Nein antworten. Jedes Ja lässt sich im Text nachprüfen. Regeln: nur das Management zählt, nur die Zukunft zählt, ohne Zitat kein Ja, im Zweifel Nein (jede Frage dreimal gestellt, ein Ja braucht zwei von drei).
+\end{wichtig}
+
+\section*{2. Treffergüte (Formeln und Gültigkeit)}
+
+\[
+  \text{Trefferquote}=\frac{\mathrm{TP}+\mathrm{TN}}{N},\qquad
+  \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\qquad
+  \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}} .
+\]
+TP richtig positiv, FP falsch positiv (erfunden), FN falsch negativ (übersehen), TN richtig negativ, $N$ alle Antworten. \emph{Gültigkeit:} Bei seltenen Ja (Anteil $p$) ist die Trefferquote irreführend, ein Immer-Nein-Modell hat $1-p$ und den Recall 0.
+
+\begin{wichtig}{Referent, \zeit{23:08} bis \zeit{23:36}: \enquote{this overall classification rate is misleading}. Folie 17: 96,5\,\% heißen \enquote{useless}.}
+Die Trefferquote von \textbf{99,7\,\%} (Modell gegen Menschen, 100 Calls, 13\,400 Antworten) ist \textbf{irreführend}: Ein Modell, das \textbf{immer Nein} sagt, hat \textbf{96,5\,\%} (nur 3,5\,\% sind Ja). Deshalb zählen \textbf{Precision 97\,\%} (Modell Ja, Menschen Ja) und \textbf{Recall 95\,\%} (Menschen Ja, Modell Ja).
+\end{wichtig}
+
+\begin{achtung}
+Der Referent nannte nur die 95\,\% (Recall), die 97\,\% stehen nur auf der Folie. Precision und Recall nicht verwechseln. Die Anonymisierung der Texte (Namen ersetzt) soll das Wissen des Modells über die Zukunft einschränken. Dass das \enquote{kein Problem} sei, ist die Einschätzung des Referenten \zeit{1:04:56}, nicht gesichert.
+\end{achtung}
+
+\section*{3. Die vier Ergebnisse}
+
+Vergleich von Index 1,75 (eher vage) mit 4,75 (eher ausdrücklich), \textbf{drei Punkte}. Regression: Koeffizient $\beta$ je Indexpunkt, $t=\beta/\mathrm{SE}$, Faustregel $\lvert t\rvert>2$ deutlich. Effekt für $k$ Punkte $\approx k\cdot\beta$ (linear, im beobachteten Bereich). Kontrollvariablen halten Größen wie Größe und Verschuldung fest, \enquote{Branche mal Jahr} vergleicht gleiche Branche und gleiches Jahr, der Unternehmens-Effekt vergleicht ein Unternehmen mit sich selbst.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4.0cm}p{9.0cm}p{3.6cm}@{}}
+  \toprule
+  Frage & Ergebnis (Folien) & Sicherheit \\
+  \midrule
+  1 Tun sie, was sie sagen? & Mehr Ausgaben für Anlagen angekündigt: $+1{,}4$ Euro je 100 Euro Vermögen (typisch 2,50 Euro), ein Viertel mehr Übernahmen im Jahr & für alle sechs Verwendungen bei \enquote{mehr}, bei \enquote{weniger} schwächer \\
+  2 Besser eingesetztes Geld? & $+0{,}80$ Euro Gewinn je 100 Euro Kapital ($3\cdot0{,}26$), $-15\,\%$ Abschreibungen bei Übernahmen & auch mit Unternehmens-Effekt \\
+  3 Verstehen Außenstehende sie besser? & Analysten: $-8\,\%$ Uneinigkeit, $-16\,\%$ Prognosefehler. Kursreaktion auf Gewinnüberraschung 9 bis 14\,\% kleiner & Deutung \enquote{unsere Interpretation} \\
+  4 Besser durch die Krise? & Corona-Einbruch: hart getroffene ausdrückliche Unternehmen verloren weniger. Index vor der Krise gemessen & ein Ereignis, mäßige statistische Stärke, operative Marge nicht besser \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{wichtig}{Referent, \zeit{37:41}: \enquote{What is really important here is also this line where we say we control for CEO and board controls}. Folie 27: \enquote{8 CEO and board controls}.}
+Die Analysten-Tabelle enthält \textbf{Kontrollen für Chef und Aufsichtsgremium} (Spalten 2 und 4), der Chef ist die Schlüsselperson, die in den Calls spricht. Die Ergebnisse bleiben ähnlich.
+\end{wichtig}
+
+\begin{achtung}
+\textbf{Prozentpunkte gegen Prozent:} 1,4 bedeutet 1,36 Prozentpunkte des Vermögens, gegenüber den typischen 2,5\,\% etwa $+54\,\%$. Eine Verwechslung ist im Vortrag möglich. Analysten: Prognosefehler ist der Abstand der mittleren Prognose vom wahren Gewinn, Uneinigkeit die Streuung der Prognosen.
+\end{achtung}
+
+\begin{unsicher}
+\emph{Nicht gesichert:} Der Referent nannte \enquote{den 14.~März} (Samstag) für den Kurssturz mit Nasdaq $-9\,\%$. Nach Presseberichten war es der 12.~März 2020 ($-9{,}4\,\%$). Die Folie nennt 3.~Februar bis 23.~März. Eine um etwa 5\,\% höhere Bewertung steht nur auf Folie 30 und ist in einer Prüfung schwächer.
+\end{unsicher}
+
+\section*{4. Wie sicher? Grenzen und Mitnahmen}
+
+\textbf{Gegenmaßnahmen} (Folie 32): Aussagen vor der Leistung messen, Unternehmen mit gleichem Ausgangspunkt vergleichen, dasselbe Unternehmen über die Zeit. Vier Zusatztests halten: nicht nur Pläne, nicht nur gesprächige Manager, ähnliche Chefs (Bewertung und ein Krisenergebnis schwächer), Strategie-Merkmal allein erklärt nichts mehr, wenn der Index dabei ist. \textbf{Differenz-in-Differenzen:} $\widehat\delta=(Y_{\mathrm{B,nach}}-Y_{\mathrm{B,vor}})-(Y_{\mathrm{K,nach}}-Y_{\mathrm{K,vor}})$, gültig bei parallelen Trends und wenn der Wechsel nur die Kommunikation ändert. Idee der Autoren: Chefs im Ruhestand mit internem Nachfolger (etwa 400 Fälle), noch nicht abgeschlossen.
+
+\begin{wichtig}{Referent, \zeit{45:08} bis \zeit{45:27}: \enquote{This is the tying thing that would make this a very good paper if we could disentangle these two things}.}
+Das \textbf{Entscheidende:} Treibt die \emph{Strategie} die bessere Leistung oder die \emph{Kommunikation über die Strategie}? Man bräuchte etwas, das die Kommunikation ändert, ohne die Strategie zu ändern.
+\end{wichtig}
+
+\begin{wichtig}{Referent, \zeit{50:25} bis \zeit{51:21}, Folie 34 \enquote{What our results do not say, and what they do say} (drei rote Kreuze, ein grüner Kasten).}
+\textbf{Nicht:} (1)~Dass das Nennen von Regeln ein Unternehmen besser macht (nur Zusammenhang). (2)~Dass die genannten Regeln gute Regeln sind (der Index zählt nur die Ausdrücklichkeit). (3)~Dass andere Unternehmen keine Regeln haben (man sieht nur, was in den Calls börsennotierter US-Unternehmen 2002 bis 2021 gesagt wird). \textbf{Sie sagen:} Die genannten Regeln enthalten Information, die Entscheidungen und Zahlen allein nicht erklären.
+\end{wichtig}
+
+\begin{wichtig}{Referent, \zeit{51:25} bis \zeit{52:54}, Folie 35 \enquote{Three things to take away from this talk}.}
+(1)~Genannte Regeln sind \textbf{nützliche Information}. (2)~Sprachmodelle können \textbf{messen, was Texte sagen} (zitieren, von Hand prüfen). (3)~\textbf{Andere stehen vor derselben Wahl:} Universitäten, Städte, Haushalte.
+\end{wichtig}
+
+\section*{5. Wissensfragen}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{7.0cm}p{9.8cm}@{}}
+  \toprule
+  Frage & Antwort \\
+  \midrule
+  Nenne die sechs Verwendungen. & Anlagen, Forschung, Übernahmen, Dividenden, Aktienrückkäufe, Schulden tilgen. \\
+  Entscheidung gegen Regel? & Entscheidung: was getan wurde. Regel: was künftig unter welchen Umständen getan wird (Prinzip, Priorität, Plan). \\
+  Wie setzen sich die 67 Fragen zusammen? & $19+36+12$. $36=6\cdot5+6$, $12=6\cdot2$. \\
+  Warum ist 99,7\,\% Trefferquote nicht aussagekräftig? & Ein Immer-Nein-Modell hat 96,5\,\%, weil nur 3,5\,\% Ja sind. Precision (97\,\%) und Recall (95\,\%) zählen. \\
+  Was misst der Index nicht? & Nicht, ob die Regeln gut sind, nur wie ausdrücklich sie genannt werden. \\
+  Wie viele Euro Gewinn bringen drei Indexpunkte je 100 Euro? & $3\cdot0{,}26=0{,}78$, etwa $+0{,}80$ Euro (7,50 nach etwa 8,30). \\
+  Warum Zusammenhang, nicht Ursache? & Endogenität: ein dritter Faktor (gutes Management) kann beides erklären. Ruhestandswechsel zu Insidern sind eine Idee dagegen, noch offen. \\
+  Was sagen die Ergebnisse und was nicht? & Sagen: Regeln enthalten zusätzliche Information. Nicht: Regeln wirken, sind gut, fehlen bei anderen. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
