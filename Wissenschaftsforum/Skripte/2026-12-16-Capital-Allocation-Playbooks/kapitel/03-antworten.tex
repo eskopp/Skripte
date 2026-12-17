@@ -1,0 +1,168 @@
+\chapter{Vier Antworten}
+\label{chap:antworten}
+
+Mit dem Index lassen sich die vier Fragen aus Kapitel~\ref{chap:frage} beantworten. Dieses Kapitel folgt dem Vortrag. Die Folien nennen die Ergebnisse für einen Vergleich, den sie \enquote{drei Indexpunkte} nennen: von einem eher vagen Unternehmen (Index 1,75) zu einem eher ausdrücklichen (Index 4,75).
+
+\begin{ergaenzung}
+\textbf{So liest man die Tabellen.} Alle Tabellen des Vortrags sind \emph{Regressionen}. Eine Regression schätzt, wie stark sich eine Größe (das \emph{Ergebnis}, zum Beispiel die Ausgaben im nächsten Jahr) im Durchschnitt ändert, wenn sich eine andere (die \emph{erklärende Größe}, zum Beispiel der Index) um eins erhöht, und zwar bei sonst gleichen \emph{Kontrollvariablen}. Wichtige Begriffe:
+\begin{itemize}
+  \item \textbf{Koeffizient:} die geschätzte Änderung des Ergebnisses je Einheit der erklärenden Größe, die obere Zahl in einem Feld.
+  \item \textbf{$t$-Statistik} (in Klammern): Koeffizient geteilt durch seinen Standardfehler. Je größer ihr Betrag, desto unwahrscheinlicher ist es, dass der Koeffizient nur Zufall ist. Als Faustregel gilt $\lvert t\rvert>2$ als deutlich. Die Sterne zeigen die Stufe: $^{***}$ für 1\,\%, $^{**}$ für 5\,\%, $^{*}$ für 10\,\% (Irrtumswahrscheinlichkeit, wenn es in Wirklichkeit keinen Zusammenhang gäbe).
+  \item \textbf{Kontrollvariablen} (\enquote{15 controls}): Größen wie Größe, Alter und Verschuldung der Unternehmen. Sie werden festgehalten, damit man Gleiches mit Gleichem vergleicht (\emph{apples with apples}) \zeit{28:48}.
+  \item \textbf{Fixe Effekte:} \enquote{Branche mal Jahr} vergleicht nur Unternehmen derselben Branche im selben Jahr, ein \enquote{Unternehmens-Effekt} (\emph{firm fixed effect}) vergleicht jedes Unternehmen nur mit sich selbst in anderen Jahren.
+  \item \textbf{Standardfehler gruppiert nach Unternehmen} (\emph{clustered}): berücksichtigt, dass dasselbe Unternehmen über die Jahre mehrfach vorkommt.
+  \item \textbf{Bestimmtheitsmaß} $R^2$ (\emph{adjusted}): welcher Anteil der Schwankung des Ergebnisses durch alle Größen im Modell erklärt wird.
+\end{itemize}
+Das ist eine allgemeine Einführung und stand nicht im Vortrag. Köchling erklärte nur, dass die Tabelle viele Kontrollen enthält und dass die $t$-Statistik hier sehr groß ist \zeit{30:35}.
+\end{ergaenzung}
+
+\section{Frage 1: Tun sie, was sie sagen?}
+
+\textbf{Antwort: Ja, im Durchschnitt.} Wer sagt, mehr in Anlagen und Maschinen zu investieren, tut das im Folgejahr \zeit{28:19} (Abbildung~\ref{fig:ergebnis-1}):
+
+\begin{itemize}
+  \item Aussage \enquote{Wir investieren mehr in Anlagen und Maschinen}: im nächsten Jahr \textbf{1,4 Euro mehr je 100 Euro Vermögen} für Anlagen. Das typische Unternehmen gibt 2,50 Euro im Jahr aus.
+  \item Aussage \enquote{Wir kaufen mehr Unternehmen}: ein Viertel mehr Übernahmen im Jahr, also \textbf{eine mehr in vier Jahren} \zeit{28:39}. Das durchschnittliche Unternehmen kauft seltener als einmal in zwei Jahren.
+\end{itemize}
+
+\foto{folie22-ergebnis-1}{0.85}{ergebnis-1}{Folie 22: Frage 1. Angekündigte Erhöhungen sind für alle sechs Verwendungen bestätigt, genannte Prioritäten für fünf von sechs, angekündigte Kürzungen sind schwächer bestätigt (klar für zwei von sechs).}{28:16}
+
+\begin{achtung}
+\textbf{\enquote{1,4\,\%} ist nicht dasselbe wie 1,4 Prozentpunkte.} Im Vortrag klang es wie \enquote{1,4\,\% mehr Ausgaben} \zeit{28:19}, und die automatische Zusammenfassung übernahm das. Die Folie und die Tabelle zeigen etwas anderes: Der Koeffizient 0,0136 bedeutet 1,36 Euro mehr \emph{je 100 Euro Vermögen}, also 1,36 Prozentpunkte des Vermögens. Verglichen mit den typischen 2,50 Euro ($2{,}5\,\%$ des Vermögens) ist das ein Anstieg um etwa $1{,}36/2{,}5\approx54\,\%$. Die Prozentangabe ist also je nach Bezugsgröße sehr verschieden.
+\end{achtung}
+
+Köchling stellte klar, dass es keine Rohzahlen sind \zeit{28:48}. Die Zahlen vergleichen Unternehmen derselben Branche, derselben Größe, mit gleicher Verschuldung und mit demselben Stand heute. Ein Unternehmen, das sagt, es werde mehr übernehmen, macht ein Viertel mehr Übernahmen als vergleichbare, die das nicht sagen \zeit{29:11}.
+
+\subsection{Die Tabelle in der Arbeit}
+
+Eine Folie zeigt die Tabelle 2 der Arbeit (Abbildung~\ref{fig:tabelle-2}) \zeit{29:22}. Die erste Zeile gilt für Unternehmen, die sagen \enquote{wir geben mehr aus}, die zweite für die, die sagen \enquote{wir geben weniger aus}. Die Spalten sind die sechs Verwendungen. Darunter stehen 15 Kontrollvariablen, \enquote{Branche mal Jahr} und die Zahl der Beobachtungen \zeit{29:43}. Der Referent nannte als Kontrollen Größe, Alter, Verschuldung, Rendite (\emph{return on assets}), Branche mal Jahr und \enquote{Governance}-Größen wie Alter und Geschlecht des Chefs sowie ob er zugleich Vorsitzender des Aufsichtsgremiums ist \zeit{29:51}. Gemeint ist: alles, was sowohl die Neigung beeinflussen könnte, \enquote{wir geben mehr aus} zu sagen, als auch die Ausgaben selbst \zeit{30:10}.
+
+\foto{folie23-tabelle-2}{0.9}{tabelle-2}{Folie 23: Tabelle 2 der Arbeit. Zeile 1: Wer \enquote{mehr Ausgaben} ankündigt, gibt im Folgejahr mehr aus, für alle sechs Verwendungen (alle drei Sterne). Bei der Verschuldung ist das Vorzeichen negativ, weil weniger Schulden die erwartete Richtung sind.}{29:20}
+
+Die Lesart nach Köchling \zeit{30:21}:
+
+\begin{itemize}
+  \item Das Feld \enquote{0,0136} in der ersten Spalte ist die 1,4 aus der Folie~22: 1,36 Euro mehr je 100 Euro Vermögen. Die $t$-Statistik ist mit 17,54 sehr groß. Der Referent verwies darauf, dass mit nach Unternehmen gruppierten Standardfehlern gerechnet wird und dass es sehr unwahrscheinlich sei, dass das Zufall ist \zeit{30:35}.
+  \item Wer sagt, mehr in Anlagen zu investieren, gibt auch mehr für Forschung, Übernahmen, Dividenden und Rückkäufe aus. Bei der Verschuldung bedeutet die Aussage, mehr Schulden zu tilgen. Erwartet wird deshalb eine \emph{sinkende} Verschuldung, das Vorzeichen ist negativ, \enquote{wie erwartet} \zeit{31:07}.
+  \item Bei \enquote{wir geben weniger aus} ist es umgekehrt. Es funktioniert klar für zwei Verwendungen (Anlagen und Forschung) \zeit{31:14}. Bei den Dividenden steht nur ein Stern, bei den anderen ist der Effekt schwächer. Bei den Übernahmen zeigt der Koeffizient in die falsche Richtung (0,0131 bei $t=0{,}15$, also nicht von null zu unterscheiden). Das ist nach Köchling \enquote{in the wrong direction}, aber trotzdem überzeugend genug, dass man misst, was man messen will \zeit{31:19}.
+\end{itemize}
+
+Die Autoren machen mehr als diese Tabelle \zeit{31:44}. Wer zum Beispiel Dividenden an die erste Stelle setzt, muss nicht nur mit dem Vermögen verglichen werden, sondern auch mit den Aktienrückkäufen, der zweiten Möglichkeit, Geld an die Eigentümer zu geben. Das Modell, in das alle Verwendungen zugleich eingehen, zeigt, dass nur die jeweils passende Priorität wirkt \zeit{31:52}. Daraus folgt: Der Index misst nach Köchling wirklich, was in den Daten zu sehen ist.
+
+\begin{unsicher}
+Der Referent erwähnte im Anschluss eine ganz andere Frage \zeit{32:01}: Werden Unternehmen, die etwas sagen und nicht tun, später vom Markt bestraft? Das ist nach seinen Worten ein anderes Papier und nicht Teil dieser Studie. Dazu liegt keine Aussage vor. Die Zeile des Transkripts dazu ist unklar.
+\end{unsicher}
+
+\section{Frage 2: Setzen sie ihr Geld besser ein?}
+
+\textbf{Antwort: Ja.} Ausdrücklichere Unternehmen verdienen mehr je investiertem Euro und verlieren weniger bei Übernahmen (Abbildung~\ref{fig:ergebnis-2}).
+
+Die Autoren führen dieselben Regressionen mit anderen Ergebnisgrößen durch \zeit{32:34}: Das \emph{operative Ergebnis} (Gewinn aus dem Geschäft) und die Rendite auf das eingesetzte Kapital, zum Beispiel die \emph{Gesamtkapitalrendite} (\emph{return on assets}): wie viel Ertrag man mit einem investierten Euro erzielt \zeit{32:43}. Als Vergleich nannte Köchling die Eigenkapitalrendite (\emph{return on equity}) eines breit gestreuten Aktienindex von etwa 10\,\% im Jahr \zeit{32:52}. Beim Unternehmen kommt der Gewinn aus den verkauften Produkten \zeit{33:09}.
+
+Die Folie vergleicht zwei Unternehmen, die heute gleich profitabel sind, eines eher vage (Index 1,75), eines eher ausdrücklich (4,75):
+
+\begin{itemize}
+  \item \textbf{Gewinn je 100 Euro Kapital im Folgejahr:} 7,50 Euro beim eher vagen, etwa 8,30 Euro beim ausdrücklichen Unternehmen. Der Unterschied ist \textbf{+0,80 Euro} und damit etwa ein Zehntel von dem, was das typische Unternehmen verdient \zeit{33:14}.
+  \item \textbf{Geld, das bei Übernahmen verloren geht:} \textbf{$-15\,\%$}, gemessen an Abschreibungen auf gekaufte Unternehmen \zeit{33:28}. Eine Abschreibung bedeutet meist, dass das Unternehmen zu viel gezahlt hat.
+\end{itemize}
+
+\foto{folie24-ergebnis-2}{0.85}{ergebnis-2}{Folie 24: Frage 2. Gewinn je 100 Euro Kapital: etwa 7,50 Euro beim eher vagen und etwa 8,30 Euro beim eher ausdrücklichen Unternehmen. Abschreibungen auf Übernahmen sind um 15\,\% niedriger. Der Balken ist nach der Fußnote eine Veranschaulichung.}{31:58}
+
+Der Effekt bei den Übernahmen kommt von den Unternehmen, die sagen, \emph{wo Übernahmen in ihrer Rangfolge stehen} \zeit{33:51}. Auch das lässt sich zeigen, wenn man den Index in seine sechs Prioritäten aufteilt. Köchling sagte dazu, zugespitzt entspreche das, was hier gemessen wird, \enquote{internen Leitlinien, die besser funktionieren} \zeit{34:05}.
+
+Die zugehörige Tabelle (Tabelle~4 der Arbeit, Folie~25) zeigt die Gesamtkapitalrendite (ROIC), die Rendite auf das Gesamtvermögen (ROA) und die Eigenkapitalrendite (ROE) \zeit{34:19}. Die Koeffizienten des Index sind in allen sechs Spalten positiv und haben drei Sterne. Spalten~1, 3 und~5 vergleichen Unternehmen derselben Branche und desselben Jahres. In den Spalten~2, 4 und~6 enthält die Regression zusätzlich einen Unternehmens-Effekt, jedes Unternehmen wird also mit sich selbst verglichen. Nach Köchling ist das ein deutlich strengerer Test und das Ergebnis ist stärker \zeit{34:30}.
+
+\begin{ergaenzung}
+\textbf{Wie die 0,80~Euro entstehen.} Der Koeffizient für den ROIC (Spalte~1) ist 0,0026 \emph{je Indexpunkt}, also 0,26 Euro je 100 Euro Kapital. Für drei Punkte (1,75 nach 4,75) ist das $3\cdot0{,}26=0{,}78$ Euro. Die Folie rundet auf 0,80 Euro. Zum typischen Gewinn von 7,50 Euro je 100 Euro kommen also etwa 0,78 Euro, das sind 8,28 Euro. Die Folie zeigt ``etwa 8,30''.
+\end{ergaenzung}
+
+\section{Frage 3: Verstehen Außenstehende sie besser?}
+
+\textbf{Antwort: Ja, auf zwei Arten.} Es geht um Kommunikation \zeit{34:43}. Als Außenstehende betrachtet die Studie Analysten und den Aktienmarkt.
+
+\subsection{Analysten}
+\label{sec:analysten}
+
+Ein Analyst sagt den Gewinn des nächsten Quartals voraus. Wenn der Gewinn gemeldet wird, kennt man den wahren Wert und kann ansehen, was zuvor vorhergesagt wurde \zeit{35:01}. Die Studie vergleicht Unternehmen nach dem, wie ausdrücklich sie in den vier Quartalen \emph{vor} der Prognose über ihre Verwendung des Geldes gesprochen haben \zeit{35:20}. Für ausdrücklichere Unternehmen waren die Analysten präziser \zeit{35:31}.
+
+Die Grafik der Folie (Abbildung~\ref{fig:analysten}) zeigt zwei Größen, die oft verwendet werden, um die Informationslage eines Unternehmens zu beschreiben \zeit{36:12}. Der schwarze Punkt in der Mitte ist der gemeldete Gewinn, die gelben Punkte sind die Prognosen der Analysten \zeit{35:39}:
+
+\begin{itemize}
+  \item Der \textbf{Prognosefehler} (rote Linie) ist der Abstand der Mitte der Prognosen vom wahren Gewinn \zeit{35:54}.
+  \item Die \textbf{Uneinigkeit} (gestrichelter Kreis) zeigt, wie weit die Prognosen auseinanderliegen. Sind sich die Analysten einig oder haben sie ganz verschiedene Schätzungen \zeit{36:01}?
+\end{itemize}
+
+Ergebnis für drei Indexpunkte \zeit{36:19}: Die Analysten sind sich bis zu \textbf{8\,\%} weniger uneins, und die Prognosen sind \textbf{16\,\%} genauer.
+
+\foto{folie26-analysten}{0.85}{analysten}{Folie 26: Frage 3. Links die Prognosen von Analysten (gelb), der gemeldete Gewinn (schwarz), Prognosefehler (rot) und Uneinigkeit (gestrichelt). Rechts die Ergebnisse: 8\,\% weniger Uneinigkeit, 16\,\% weniger Prognosefehler.}{34:40}
+
+Die zugehörige Tabelle (Tabelle~5, Folie~27) misst den Index in den vier Quartalen $[t-4,t-1]$ vor der Prognose \zeit{36:42}. Der Index endet vor der Prognose, und der Gewinn wird erst danach gemeldet. Betrachtet wird die jeweils letzte Prognose in den 90 Tagen vor der Gewinnmeldung \zeit{36:57}. Als Kontrollen dienen 19 Größen zu Unternehmen und Quartal, dazu Größen zum Chef und zum Aufsichtsgremium sowie Unternehmens- und Zeit-Effekte \zeit{37:09}. Die Koeffizienten sind in allen vier Spalten negativ: weniger Uneinigkeit in den Spalten 1 und 2, kleinerer Fehler in den Spalten 3 und 4.
+
+\begin{wichtig}{Referent, \zeit{37:41}: \enquote{What is really important here is also this line where we say we control for CEO and board controls}. Der Referent begründete es mit der Rolle des Chefs: Er sei die Schlüsselperson, die darüber spricht \zeit{37:54}. Die Folie 27 enthält die Zeile \enquote{8 CEO and board controls}.}
+Die Analysten-Tabelle enthält \textbf{Kontrollen für den Chef und das Aufsichtsgremium} (Spalten 2 und 4). Der Chef ist die Schlüsselperson, die in den Calls spricht. Mit diesen Kontrollen bleiben die Ergebnisse ähnlich wie ohne sie.
+\end{wichtig}
+
+\begin{unsicher}
+Welche Größen genau zu den \enquote{8 CEO and board controls} gehören, ist aus dem Vortrag nur teilweise zu entnehmen. Die Folie zur Robustheit (Folie~33) nennt als Beispiele Alter, Amtszeit, Vergütung und Struktur des Gremiums (\emph{board structure}) des Chefs. Eine vollständige Liste liegt mir nicht vor.
+\end{unsicher}
+
+\subsection{Der Aktienmarkt}
+
+Zwischen \emph{Gewinnüberraschungen} (\emph{earnings surprises}) und der Reaktion des Aktienkurses am selben Tag besteht meist ein starker Zusammenhang \zeit{38:17}. Wenn alle Analysten einen bestimmten Gewinn je Aktie erwarten, das Unternehmen sie aber übertrifft, springt der Kurs an diesem Tag, weil der Kurs immer das einpreist, was man im Moment weiß. Das ist neue Information \zeit{38:25}. Der Sprung ist meist umso größer, je weiter die Erwartung übertroffen wurde. Das ist die Gewinnüberraschung \zeit{39:00}.
+
+Die Studie prüft, ob die Reaktion kleiner ist, wenn das Unternehmen vorher mehr über seine Pläne gesagt hat \zeit{39:04}. Die Reaktion beginnt, so Köchling, meist mit einer Übertreibung und geht dann zurück \zeit{39:21}. Ergebnis: Sie ist \textbf{9 bis 14\,\% kleiner} (Abbildung~\ref{fig:kursreaktion}) \zeit{39:30}.
+
+\foto{folie28-kursreaktion}{0.85}{kursreaktion}{Folie 28: Beide Unternehmen übertreffen die Erwartung der Analysten um denselben Betrag. Der Aktienkurs des ausdrücklicheren Unternehmens springt 9 bis 14\,\% weniger. Die Folie nennt als Deutung eine Theorie von Kim und Verrecchia (1991). Das Schaubild ist laut Fußnote nur ein Schema.}{38:00}
+
+Die Deutung des Referenten \zeit{39:39}: Wer die Regeln eines Unternehmens kennt, lernt aus der Gewinnüberraschung weniger, denn die Überraschung zeigt, dass das Unternehmen sein Geld gut eingesetzt hat, und wer schon vorher viel über die Regeln wusste, hatte das teilweise erwartet. Auf Nachfrage aus dem Publikum sagte Köchling, die Überraschung wirke in beide Richtungen, auch bei verfehlten Erwartungen \zeit{53:41}.
+
+\begin{unsicher}
+Der Satz des Transkripts zu den Investoren, die \enquote{schon aus dem Markt ausgestiegen} seien \zeit{39:50}, ist unverständlich und wurde nicht übernommen. Die Folie nennt die Deutung ausdrücklich als \enquote{unsere Interpretation}.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Gewinnüberraschung.} Sie ist der Unterschied zwischen dem gemeldeten Gewinn je Aktie und der mittleren Erwartung der Analysten. Positive Überraschung: Das Unternehmen übertrifft die Erwartung. Negative Überraschung: Es verfehlt sie. Die Kursreaktion ist die Rendite am Tag der Meldung und am Tag danach, nachdem man die Bewegung des Gesamtmarkts abgezogen hat (Fußnote der Folie). Die Theorie, auf die die Folie verweist, besagt: Je besser informiert Investoren vorher sind, desto weniger bewegt eine Meldung den Kurs.
+\end{ergaenzung}
+
+\section{Frage 4: Kommen sie besser durch eine Krise?}
+
+Die vierte Frage betrachtet einen äußeren Schock: Corona traf praktisch alle Unternehmen \zeit{39:59}. Es war ein von außen kommender (\emph{exogener}) Schock für das Kapital: Geld von der Bank wurde schwerer zu bekommen, alles hatte mehr Risiko, die Zinsen stiegen, und auch die Einnahmen brachen ein \zeit{40:17}. Dann ist der Wert von Bargeld hoch. Ein Unternehmen, das sein Geld gut zwischen konkurrierenden Verwendungen einsetzt, hat in einer solchen Zeit einen Vorteil, den der Markt bewertet \zeit{40:28}.
+
+Die Studie vergleicht ausdrücklichere mit weniger ausdrücklichen Unternehmen. Gemessen wird der Index \emph{vor} der Krise, in den letzten vier Calls des Jahres 2019 \zeit{40:54}. Corona war \emph{exogen}: Niemand konnte es vorhersehen, die ersten Fälle gab es 2020 \zeit{41:07}. Der große Kurseinbruch war Anfang März 2020 \zeit{41:23}.
+
+\begin{unsicher}
+Köchling nannte \enquote{etwa den vierzehnten} und sagte, an diesem Tag habe der Nasdaq rund 9\,\% verloren \zeit{41:30}. Der 14.~März 2020 war ein Samstag. Der Nasdaq Composite verlor nach Presseberichten am \textbf{12.~März 2020} etwa 9,4\,\% (Dow Jones etwa 10\,\%) und am 16.~März etwa 12,3\,\%. Es ist wahrscheinlich der 12.~März gemeint. Die Folie 29 nennt als \enquote{Börsenabsturz} den Zeitraum \textbf{3.~Februar bis 23.~März 2020} und verweist auf eine Arbeit von Fahlenbrach, Rageth und Stulz (2021). Die Aussage \enquote{9\,\% sind 10\,\% der Marktkapitalisierung der amerikanischen Technikunternehmen} ist mir nicht verständlich.
+\end{unsicher}
+
+Das Ergebnis (Abbildung~\ref{fig:covid}) \zeit{41:43}: Unternehmen, die sehr hart getroffen wurden und trotzdem ausdrücklich über ihre Verwendung des Geldes gesprochen hatten, erzielten höhere Renditen als die, bei denen das nicht der Fall war \zeit{42:00}.
+
+\foto{folie29-covid}{0.9}{covid}{Folie 29: Zusätzliche Rendite ausdrücklicherer Unternehmen je nach Betroffenheit, seit dem 1.~Januar 2020. Der gelbe Bereich ist der Börsenabsturz (3.~Februar bis 23.~März). Rechts: Der Effekt zeigt sich bei Unternehmen, deren Geschäft oder Barmittel getroffen wurden, nicht bei solchen, die über Nachfrage, Beschäftigte, Ausgangssperren oder Lieferketten getroffen wurden. Gestrichelt: 90\,\%-Unsicherheitsbereich.}{39:56}
+
+Die Folie schränkt selbst ein: Es ist ein einzelnes Ereignis, die statistische Stärke ist mäßig, und über alle Unternehmen hinweg gibt es keinen klaren Unterschied. Der Effekt zeigt sich dort, wo \emph{Geschäft oder Barmittel} getroffen waren, und nicht dort, wo Nachfrage, Beschäftigte, Ausgangssperren oder Lieferketten getroffen waren. Die Messung der Betroffenheit stammt nach der Folie aus anderen Arbeiten (Li, Liu, Mai und Zhang, 2021). Köchling sagte, es gebe Arbeiten dazu, wie stark ein Unternehmen vom Corona-Schock betroffen war, und das nutze die Studie \zeit{42:28}. Man schaut zusätzlich auf die Finanzkrise, die eher ein Schock für die Finanzierung als für das Geld insgesamt war. Deshalb wurde zunächst Corona gewählt \zeit{42:28}.
+
+\section{Zusammenfassung der vier Antworten}
+
+\foto{folie30-zusammenfassung}{0.9}{zusammenfassung}{Folie 30: Die Antwort auf alle vier Fragen ist Ja, das Ergebnis zur Krise ist weniger sicher. Rechts steht, was die Studie jeweils findet.}{42:08}
+
+Köchling fasste zusammen \zeit{42:13}:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.15\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Frage & Antwort & Was die Folie dazu nennt\\
+\midrule
+1 Tun sie, was sie sagen? & Ja, im Durchschnitt & angekündigte Erhöhungen werden gefolgt von höheren Ausgaben, für alle sechs Verwendungen\\
+2 Setzen sie ihr Geld besser ein? & Ja & $+0{,}80$\,Euro Gewinn je 100\,Euro Kapital, $-15\,\%$ Abschreibungen bei Übernahmen\\
+3 Verstehen Außenstehende sie besser? & Ja & $-8\,\%$ Uneinigkeit, $-16\,\%$ Prognosefehler, $9$ bis $14\,\%$ kleinere Kursreaktion\\
+4 Kommen sie besser durch eine Krise? & Ja, beim Corona-Einbruch & kleinere Verluste, wo Geschäft oder Barmittel getroffen waren\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Die Folie 30 nennt außerdem eine \emph{Bewertung}: Solche Unternehmen werden auch etwa 5\,\% höher bewertet, \enquote{aber dieses Ergebnis ist in einer unserer Prüfungen schwächer}. Das wurde im Vortrag nicht ausgesprochen.
+
+\begin{merke}
+Die vier Fragen haben vier Ja als Antwort, aber nicht gleich sicher. Fragen~1 bis~3 stützen sich auf viele Beobachtungen (rund 39\,000 bis 43\,000 Unternehmensjahre oder 46\,000 bis 64\,000 Unternehmensquartale in den Tabellen). Frage~4 beruht auf einem einzigen Ereignis und hat nach der Folie nur \enquote{mäßige statistische Stärke}.
+\end{merke}

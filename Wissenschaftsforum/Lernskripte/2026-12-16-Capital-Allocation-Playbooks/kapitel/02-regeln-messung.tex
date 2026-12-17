@@ -1,0 +1,62 @@
+\section{Regeln und Messung}
+\label{sec:messung}
+
+\subsection{Kapitalallokation und Playbook}
+
+\textbf{Definition.} Ein Unternehmen setzt jedes Jahr Geld ein, das es verdient, geliehen oder von Geldgebern bekommen hat. Es gibt sechs Verwendungen \zeit{4:59}:
+\begin{itemize}
+  \item in das Unternehmen investieren: \emph{Anlagen und Maschinen} (CapEx), \emph{Forschung} (R\&D), \emph{Übernahmen} (M\&A),
+  \item den Eigentümern zurückgeben: \emph{Dividenden} und \emph{Aktienrückkäufe},
+  \item die Kreditgeber bezahlen: \emph{Schulden tilgen}.
+\end{itemize}
+Die Wahl zwischen diesen sechs heißt \emph{Kapitalallokation} \zeit{6:15}. Ein \emph{Aktienrückkauf} verringert die Zahl der Aktien, jede verbleibende steht dann für einen größeren Anteil am Unternehmen.
+
+\foto{folie03-sechs-verwendungen}{0.7}{Die sechs Verwendungen eines Euros (Folie 3).}
+
+\textbf{Entscheidung und Regel.} Eine \emph{Entscheidung} berichtet, was getan wurde (\enquote{wir haben ein Werk gebaut}). Eine \emph{Regel} sagt, was künftig unter welchen Umständen getan wird. Ein \emph{Regelwerk} (Playbook) hat nach der Arbeit drei Teile \zeit{8:26}:
+\begin{itemize}
+  \item \textbf{Prinzipien:} allgemeine Leitlinien (\enquote{wir bleiben flexibel}),
+  \item \textbf{Prioritäten:} \enquote{A kommt vor B},
+  \item \textbf{Pläne:} \enquote{wir erhöhen X}.
+\end{itemize}
+
+\textbf{Die Idee der Studie.} Zwei Unternehmen treffen dieselben Entscheidungen, nur eines nennt auch die Regeln. Bei welchem lässt sich das Verhalten besser vorhersagen \zeit{9:00}? Die Studie stellt vier Fragen: Tun sie, was sie sagen? Setzen sie ihr Geld besser ein? Verstehen Außenstehende sie besser? Kommen sie besser durch eine Krise \zeit{9:50}?
+
+\begin{achtung}
+Gemessen wird, wie \emph{ausdrücklich} ein Unternehmen seine Regeln nennt, nicht, ob die Regeln \emph{gut} sind.
+\end{achtung}
+
+\subsection{Die Daten und der Earnings Call}
+
+Ein \emph{Earnings Call} ist eine öffentliche Telefonkonferenz, in der der Chef und der Finanzvorstand jedes Quartal über das Ergebnis berichten \zeit{12:41}. Er dauert etwa eine Stunde, umfasst rund 7\,700 Wörter und hat zwei Teile: den \emph{Vortrag} (etwa 3\,100 Wörter, eher vorbereitet) und die \emph{Fragerunde} mit Analysten (etwa 4\,600 Wörter, weniger vorbereitet) \zeit{13:19}. Jedes Wort steht in einer Mitschrift. Die Daten \zeit{13:57}: 202\,589 Calls von 5\,729 börsennotierten US-Unternehmen, 2002 bis 2021, rund 1,5 Milliarden Wörter. Das Lesen aller Calls von Hand würde etwa 50 Jahre dauern \zeit{14:23}.
+
+\subsection{Warum nicht Wörter zählen?}
+
+Zählt man Wörter, sind \enquote{wir stellen Übernahmen vor Dividenden} und \enquote{wir stellen Dividenden vor Übernahmen} gleich, obwohl die Bedeutung entgegengesetzt ist. Außerdem werden Aussagen über die \emph{Vergangenheit} mitgezählt, obwohl die Pläne gemeint sind, und Fragen von \emph{Analysten}, obwohl nur das Management zählt \zeit{15:39}. Ein Sprachmodell nimmt den ganzen Satz in den Blick.
+
+\subsection{Die 67 Fragen}
+
+Aus mehr als 300 von Hand gelesenen Calls entwickelten die Autoren \textbf{67 Ja-Nein-Fragen} \zeit{16:40}:
+\[
+  19\ (\text{Prinzipien})\;+\;36\ (\text{Prioritäten})\;+\;12\ (\text{Pläne})=67 .
+\]
+Die 36 Prioritätsfragen sind $6\cdot5=30$ geordnete Paare \enquote{A vor B} und 6 Fragen \enquote{A ist Nummer eins}. Die 12 Planfragen sind \enquote{erhöhen} und \enquote{senken} je Verwendung, $6\cdot2$ \zeit{18:11}. Jede Frage wird getrennt für Vortrag und Fragerunde beantwortet \zeit{18:55}.
+
+\begin{wichtig}{Referent, \zeit{25:23}: \enquote{What is more important in our case is that we have this three-step reasoning process}. Folie 15: \enquote{Every yes in our data comes with such a quote, so we can check it in the transcript}.}
+Das Modell geht in \textbf{drei Schritten} vor: (1)~die passenden Textstellen \emph{zitieren}, (2)~\emph{nur auf Grundlage dieser Stellen} begründen, (3)~mit \textbf{Ja oder Nein} antworten. Jedes Ja kommt mit einem Zitat und lässt sich im Text nachprüfen.
+\end{wichtig}
+
+Dazu gelten Regeln für das Modell (Folie 13): nur das Management zählt, nur die Zukunft zählt, erst der Beleg und dann die Antwort (ohne Zitat kein Ja), im Zweifel Nein (jede Frage wird dreimal gestellt, ein Ja braucht zwei von drei).
+
+\begin{merke}
+\textbf{Capital Allocation Index} eines Unternehmens: die Zahl der Ja-Antworten auf die 67 Fragen in einem typischen Call. Mehr Ja heißt ausdrücklichere Regeln, nicht bessere. Durchschnitt 3,4, mittlere Hälfte der Unternehmen zwischen 1,75 und 4,75 \zeit{26:02}. Der Index stieg von etwa 2,5 (2002) auf etwa 4,1 (2021).
+\end{merke}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Nenne die sechs Verwendungen und unterscheide Entscheidung und Regel.
+  \item Warum reicht Wörterzählen nicht? Nenne drei Gründe.
+  \item Wie setzen sich die 67 Fragen zusammen, und wie läuft die Antwort des Modells ab?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Anlagen, Forschung, Übernahmen, Dividenden, Aktienrückkäufe, Schulden tilgen. Entscheidung: was getan wurde. Regel: was künftig unter welchen Umständen getan wird. (2)~Gleiche Wörter bei entgegengesetzter Bedeutung, Vergangenheit statt Plan, Analysten statt Management. (3)~$19+36+12$. Zitieren, begründen nur aus den Zitaten, Ja oder Nein, im Zweifel Nein.
+\end{selbsttest}

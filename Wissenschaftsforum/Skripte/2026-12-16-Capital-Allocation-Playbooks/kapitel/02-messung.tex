@@ -1,0 +1,189 @@
+\chapter{Die Messung: Regeln aus Telefonkonferenzen lesen}
+\label{chap:messung}
+
+Die Studie ist eine \emph{Archivstudie} \zeit{12:25}: Sie wertet vorhandene Texte aus und führt kein Experiment durch. Die Texte sind Mitschriften von Telefonkonferenzen, und ausgewertet werden sie mit einem großen Sprachmodell (\emph{large language model}, LLM). Genutzt wurden nach Köchling viele verschiedene Modelle \zeit{12:34}, die Folie zum Vorgehen nennt GPT-5-nano.
+
+\section{Der Earnings Call}
+
+Vier Mal im Jahr, in jedem Quartal, berichten der Vorstandsvorsitzende (CEO) und der Finanzvorstand (CFO) eines börsennotierten Unternehmens in einer öffentlichen Telefonkonferenz über das vergangene Quartal \zeit{12:41}. Das ist der \emph{Earnings Call}. Sie sagen, wie das Unternehmen abgeschnitten hat, was es getan hat und möglicherweise, was es plant \zeit{12:52}. Der Call dauert etwa eine Stunde und umfasst rund 7\,700 Wörter \zeit{13:00}. Jedes Wort wird in einer Mitschrift (\emph{transcript}) festgehalten \zeit{13:10}. Ein Call hat zwei Teile (Abbildung~\ref{fig:earnings-call}):
+
+\begin{enumerate}
+  \item Der \textbf{Vortrag} des Managements, etwa 3\,100 Wörter \zeit{13:19}. Er ist eher vorbereitet, denn Unternehmen wollen sich gut darstellen \zeit{13:30}.
+  \item Die \textbf{Fragerunde} (\emph{questions and answers}), etwa 4\,600 Wörter. Analysten fragen, das Management antwortet. Dieser Teil ist weniger vorbereitet, auch wenn sich die Unternehmen auf mögliche Fragen einstellen \zeit{13:38}.
+\end{enumerate}
+
+\foto{folie09-earnings-call}{0.85}{earnings-call}{Folie 9: der Earnings Call. Rechts die beiden Teile mit den ungefähren Wortzahlen (3\,100 und 4\,600).}{12:38}
+
+Die Studie nutzt Earnings Calls, weil das Management dort jedes Quartal seine Pläne erklärt und Analysten Fragen dazu stellen können.
+
+\begin{ergaenzung}
+Zusammen ergeben die beiden Teile die 7\,700 Wörter: $3\,100+4\,600=7\,700$. Ein \emph{Analyst} ist ein Fachmann bei einer Bank oder einem Beratungshaus, der Unternehmen beobachtet und ihren künftigen Gewinn schätzt. Die Folie nennt die Zahlen \enquote{etwa}, im Vortrag nannte Köchling nur den ersten Teil mit rund 3\,100 Wörtern.
+\end{ergaenzung}
+
+\section{Die Daten}
+
+Die Autoren haben rund 200\,000 solcher Calls aus 20 Jahren, von 2002 bis 2021 \zeit{13:57}. Die Folie 10 nennt genaue Zahlen:
+
+\begin{itemize}
+  \item 202\,589 Earnings Calls,
+  \item 5\,729 börsennotierte US-Unternehmen,
+  \item 20 Jahre (2002 bis 2021),
+  \item etwa 1,5 Milliarden gesprochene Wörter.
+\end{itemize}
+
+Die Unternehmen decken mehr als 95\,\%, nach der Aufnahme fast 99\,\% der Börsenwerte (Marktkapitalisierung) der US-Unternehmen ab \zeit{14:05}. Dazu die Rechenschätzung der Folie: 1,5 Milliarden Wörter entsprächen etwa 50 Jahren Vollzeit-Lesen für eine Person.
+
+\begin{ergaenzung}
+\textbf{Nachrechnung der 50 Jahre.} Die Fußnote der Folie nennt als Annahmen 7\,700 Wörter je Call, 250 gelesene Wörter pro Minute und 40 Stunden pro Woche. Die Zahl der Wörter ist $7\,700\cdot202\,589\approx1{,}56\cdot10^{9}$. Bei 250 Wörtern pro Minute sind das $1{,}56\cdot10^{9}/250\approx6{,}2\cdot10^{6}$ Minuten, also etwa $104\,000$ Stunden. Bei 40 Stunden je Woche und 52 Wochen im Jahr sind das $104\,000/(40\cdot52)\approx50$ Jahre. Die Folie stimmt damit.
+\end{ergaenzung}
+
+Das ist nach Köchling der Grund, warum die Studie erst jetzt möglich ist \zeit{14:23}. Auch einfache Fragen konnte man vorher nicht beantworten. Man hätte Hilfskräfte alle Texte lesen und einordnen lassen müssen, ob ein Unternehmen Dividenden vor Übernahmen stellt. Das hätte etwa 50 Jahre gedauert. Die Alternative ist die Textanalyse mit Wörterlisten.
+
+\section{Warum Wörter zählen nicht reicht}
+
+Mit \emph{Wörterbüchern} kann man zum Beispiel messen, wie positiv ein Text ist: Man zählt positive Wörter, und je mehr es sind, desto positiver ist der Text im Durchschnitt \zeit{15:09}. Für \emph{Prioritäten} ist das schwer \zeit{15:18}. Aus dem Satz \enquote{wir stellen Übernahmen vor Dividenden} kann man die Wörter \enquote{Übernahmen} und \enquote{Dividenden} zählen und erfährt, wie viel darüber gesprochen wird. Man erfährt nicht, ob das Unternehmen Übernahmen \emph{vor} Dividenden stellt \zeit{15:27}.
+
+Dazu kommen drei Probleme \zeit{15:39}:
+
+\begin{itemize}
+  \item Man würde viel verpassen, weil es viele Formulierungen gibt. Meist sagt ein Manager es nicht so ausdrücklich wie in diesem Satz \zeit{15:45}.
+  \item Meist wird über die \emph{Vergangenheit} gesprochen, über das letzte Quartal und das letzte Jahr. Die Studie will die \emph{Zukunftspläne} wissen \zeit{15:54}.
+  \item Eine Frage kann vom Analysten stammen. Mit Wörterbüchern würde man sie mitzählen, ein Sprachmodell kann unterscheiden, ob das Management oder der Analyst spricht \zeit{16:25}.
+\end{itemize}
+
+Die Folie (Abbildung~\ref{fig:stichwoerter}) zeigt es an zwei Sätzen mit denselben Wörtern und entgegengesetzter Bedeutung: \enquote{Wir stellen Übernahmen vor Dividenden} und \enquote{Wir stellen Dividenden vor Übernahmen}. Die Wortzählung ist für beide gleich. Dazu kommen \enquote{Wir haben im letzten Quartal Schulden getilgt} (Vergangenheit) und \enquote{Werden Sie die Dividende erhöhen?} (Frage eines Analysten).
+
+\foto{folie11-stichwoerter}{0.85}{stichwoerter}{Folie 11: Stichwörter zählen reicht nicht. Dieselben Wörter können das Gegenteil bedeuten, und ein Satz kann die Vergangenheit oder eine Analystenfrage sein.}{15:00}
+
+\section{Die 67 Fragen}
+
+Wie kamen die Autoren zu den Fragen? Eine Mitautorin, die inzwischen promoviert, las selbst mehr als 300 Calls \zeit{16:40}. Die Calls stammen aus einer geschichteten Stichprobe. Das Lesen diente nicht dazu, Calls einzuordnen, sondern um herauszufinden, worüber gesprochen wird, und daraus die Fragen zu entwickeln \zeit{16:56}.
+
+Es entstanden Ja-Nein-Fragen in drei Gruppen (Abbildung~\ref{fig:fragen}):
+
+\begin{itemize}
+  \item \textbf{19 allgemeine Fragen} (Prinzipien), zum Beispiel: Verpflichtet sich das Management, finanziell flexibel zu bleiben? Nennt es ein Ziel für seine Schulden, etwa 50\,\% Schulden und 50\,\% Eigenkapital \zeit{17:05}?
+  \item \textbf{36 Fragen zu Prioritäten} (nach Köchling die interessanteste Gruppe \zeit{17:37}): Stellt das Management Übernahmen vor Dividenden? Ist eine Verwendung die Nummer eins \zeit{17:43}?
+  \item \textbf{12 Fragen zu Plänen:} Wird die Firma ihre Ausgaben für Forschung erhöhen? Wird sie ihre Dividende senken \zeit{18:11}?
+\end{itemize}
+
+Das sind $19+36+12=67$ Fragen. Im Vortrag nannte Köchling zeitweise 69 \zeit{19:05} und verbesserte sich später auf 67 \zeit{22:20}. Die Folien nennen durchgehend 67.
+
+\foto{folie12-fragen}{0.85}{fragen}{Folie 12: 67 Ja-Nein-Fragen, aufgeteilt in 19 zu allgemeinen Prinzipien, 36 zu Prioritäten und 12 zu Plänen. Jede Frage wird getrennt für den Vortrag und für die Fragerunde beantwortet.}{16:36}
+
+\begin{ergaenzung}
+\textbf{Warum 36 Prioritätsfragen?} Bei sechs Verwendungen gibt es $6\cdot5=30$ geordnete Paare \enquote{A vor B}, denn A kann mit jeder der fünf anderen Verwendungen verglichen werden. Dazu kommen die sechs Fragen \enquote{ist A die Nummer eins}: $30+6=36$. Das passt zur Folie (\enquote{Is one use its number-one priority?}) und zur Erklärung im Vortrag \zeit{17:52}. Die 12 Planfragen sind \enquote{erhöhen} und \enquote{senken} für jede der sechs Verwendungen: $6\cdot2=12$.
+\end{ergaenzung}
+
+Alle Fragen führen am Ende zu einer Antwort mit Ja oder Nein. Sie sagen nicht, \emph{wie gut} die Regel ist \zeit{18:27}. Das hängt vom Unternehmen ab, einen \enquote{optimalen Maßstab} zum Vergleichen gibt es nicht. Gemessen wird nur, wie viel das Unternehmen ausdrücklich über seine künftigen Pläne sagt \zeit{18:46}.
+
+\section{So arbeitet das Sprachmodell}
+\label{sec:modell}
+
+Jeder Call hat zwei Teile, Vortrag und Fragerunde, und jeder Teil geht einzeln durch das Modell \zeit{18:55}. Das sind $2\cdot202\,589=405\,178$ Call-Teile, die Köchling \enquote{400\,000} nennt, und für jeden Teil werden die Fragen gestellt. Man kann nicht alle Fragen auf einmal stellen, sondern muss sie nacheinander fragen \zeit{19:05}. Fasst man sie zusammen, etwa alle zu Übernahmen, neigen Sprachmodelle dazu, mindestens ein \enquote{Ja} zu geben, als dürfe nicht alles \enquote{Nein} sein \zeit{19:20}. Das haben die Autoren viel getestet.
+
+Das Modell geht in drei Schritten vor \zeit{19:52} (Abbildung~\ref{fig:regeln}):
+
+\begin{enumerate}
+  \item Es sucht aus dem Call alle Absätze heraus, die irgendwie zu dieser Frage gehören \zeit{19:52}, und \emph{zitiert} sie.
+  \item Es begründet \emph{nur auf Grundlage dieser Absätze}, ob die Antwort Ja oder Nein ist \zeit{20:02}.
+  \item Es gibt die Antwort Ja oder Nein \zeit{20:07}.
+\end{enumerate}
+
+Dazu kommen Regeln im Auftrag an das Modell \zeit{20:16}. Die Folie nennt vier (Abbildung~\ref{fig:regeln}):
+
+\begin{enumerate}
+  \item \textbf{Nur das Management:} Was Analysten sagen oder fragen, zählt nicht.
+  \item \textbf{Nur die Zukunft:} \enquote{Wir haben Schulden getilgt} betrifft die Vergangenheit und zählt nicht.
+  \item \textbf{Erst der Beleg:} Zitat, Erklärung, dann Antwort. Ohne Zitat gibt es kein Ja.
+  \item \textbf{Im Zweifel Nein:} Widersprüche zählen als Nein. Jede Frage wird dreimal gestellt, ein Ja braucht zwei von drei.
+\end{enumerate}
+
+Der Vorteil: Für jedes Ja gibt es die Textstellen, die man nachlesen kann \zeit{20:22}.
+
+\foto{folie13-regeln}{0.85}{regeln}{Folie 13: Ein Sprachmodell beantwortet jede Frage zu einem Teil eines Calls und muss strenge Regeln einhalten: nur das Management, nur die Zukunft, erst der Beleg, im Zweifel Nein.}{18:52}
+
+\begin{wichtig}{Referent, \zeit{25:23}: \enquote{What is more important in our case is that we have this three-step reasoning process}. Danach \zeit{25:30}: Das Modell nennt die Zitate, und die Entscheidung beruht allein auf ihnen. Die Folie 15 (\zeit{21:12}) zeigt dazu den Satz \enquote{Every yes in our data comes with such a quote, so we can check it in the transcript}.}
+Die Antwort des Sprachmodells beruht auf einem \textbf{dreistufigen Vorgehen}: (1)~die passenden Textstellen zitieren, (2)~nur auf Grundlage dieser Stellen begründen, (3)~mit Ja oder Nein antworten. Jedes Ja der Daten kommt mit einem Zitat und lässt sich im Text nachprüfen. Das ist nach dem Referenten wichtiger als der Test mit anonymisierten Texten (Abschnitt~\ref{sec:lookahead}), denn die Antwort beruht nur auf dem Text, der dem Modell gegeben wird.
+\end{wichtig}
+
+\subsection*{Ein Beispiel}
+
+Der Vortrag zeigt ein Beispiel \zeit{20:36}, das das Publikum selbst beantworten sollte: Stellt dieser Vorstandsvorsitzende Übernahmen vor Dividenden? Er leitet einen Luftfahrtzulieferer und sagt, sinngemäß \zeit{20:47}:
+
+\begin{quote}
+\emph{Erstens gehen wir weiter dem Neugeschäft bei A320neo und MAX nach, das hat Vorrang. Zweitens ist unsere Priorität, Übernahmen zu prüfen und kleine Zukäufe zu finden, die unsere Technik verbessern. Und dann schauen wir auf ein Gleichgewicht, Geld über Aktienrückkäufe und Dividenden an die Aktionäre zurückzugeben, wie wir es dieses Jahr begonnen haben.}
+\end{quote}
+
+Das Modell hat das Ergebnis so abgelegt (Abbildung~\ref{fig:beispiel}): Rangfolge (1)~Neugeschäft, (2)~Übernahmen, (3)~Aktienrückkäufe und Dividenden. Antwort: \textbf{Ja} \zeit{21:44}. Die Antwort kommt mit einer Begründung, und man kann sie von Hand prüfen \zeit{21:54}.
+
+\foto{folie15-beispiel}{0.85}{beispiel}{Folie 15: Das Modell zitiert die Sätze, aus denen es die Rangfolge Neugeschäft, Übernahmen, Rückkäufe und Dividenden herleitet. Endantwort: Ja.}{21:12}
+
+\section{Wie gut ist das Modell?}
+\label{sec:validierung}
+
+Bei 200\,000 Calls kann man nicht jede Antwort kontrollieren, deshalb wird das Modell an einer Stichprobe geprüft \zeit{21:59}. Die Autoren zogen 100 Calls zufällig, aus kleinen und großen Unternehmen, aus verschiedenen Branchen und Quartalen \zeit{22:10}. Die Mitautorin beantwortete alle Fragen von Hand: $67\cdot2$ Fragen je Call (für beide Teile) bei 100 Calls ergeben rund 13\,400 Antworten \zeit{22:20}. Das war viel Arbeit. Dann kam eine zweite Person hinzu, denn eine reicht nach dem Stand der Technik nicht \zeit{22:47}.
+
+\textbf{Ergebnis:} Das Modell gibt in 99,7\,\% aller Fälle dieselbe Antwort wie die Menschen \zeit{22:57}.
+
+\begin{wichtig}{Referent, \zeit{23:08} bis \zeit{23:36}: \enquote{a little bit intriguing}, \enquote{this overall classification rate is misleading}. Die Folie 17 (\zeit{23:06}) trägt die Überschrift \enquote{A model that always says no is right in 96.5\% of cases, so we also check the yes answers} und bezeichnet die 96,5\,\% als \enquote{useless}.}
+Die Gesamttrefferquote von 99,7\,\% ist \textbf{irreführend}. Ein Modell, das \textbf{immer Nein} sagt, hätte \textbf{96,5\,\%} Treffer, weil nur 3,5\,\% aller Antworten Ja sind. Deshalb prüft man die Ja-Antworten getrennt: Wenn das Modell Ja sagt, sagen die Menschen mit \textbf{97\,\%} auch Ja (\emph{Precision}). Wenn die Menschen Ja sagen, sagt das Modell mit \textbf{95\,\%} auch Ja (\emph{Recall}).
+\end{wichtig}
+
+\begin{achtung}
+\textbf{Im Vortrag fehlt eine der beiden Zahlen.} Der Referent sprach nur von 95\,\% (\enquote{when we say yes, the model also said yes}) \zeit{24:09}. Das ist der Recall. Die 97\,\% der Precision stehen nur auf der Folie: 97\,\% \enquote{When the model says yes, we say yes too}, 95\,\% \enquote{When we say yes, the model says yes too}. Das Transkript ist an dieser Stelle verworren, die Zuordnung folgt der Folie. Man darf die beiden Zahlen nicht verwechseln.
+\end{achtung}
+
+\foto{folie17-trefferquote}{0.85}{trefferquote}{Folie 17: Ein Modell, das immer Nein sagt, hat 96,5\,\% Treffer und ist nutzlos. Deshalb zählt man zusätzlich: Precision 97\,\% und Recall 95\,\%. Ein Beispiel aus der Medizin und aus der Betrugserkennung folgt auf der Folie.}{23:06}
+
+\begin{ergaenzung}
+\textbf{Die Zahlen passen zusammen.} Von 13\,400 Antworten sind 3,5\,\%, also etwa 469, Ja-Antworten der Menschen. Mit Recall 95\,\% erkennt das Modell $0{,}95\cdot469\approx446$ davon (richtig positiv, TP) und übersieht etwa 23 (falsch negativ, FN). Mit Precision 97\,\% gilt $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})=0{,}97$, also $\mathrm{FP}\approx446\cdot0{,}03/0{,}97\approx14$ erfundene Ja. Zusammen sind das $14+23=37$ Fehler bei 13\,400 Antworten: $1-37/13\,400\approx99{,}72\,\%$. Das passt zu den 99,7\,\% der Folie. Die Fußnote der Folie nennt zusätzlich eine Übereinstimmung \enquote{über den Zufall hinaus} (Cohens $\kappa$) von 0,96. Mit den hier berechneten Zahlen erhält man $\kappa\approx0{,}958$, das passt ebenfalls.
+
+\medskip
+\textbf{Definitionen.} Das Modell sagt \enquote{Ja}, die Menschen \enquote{Ja}: \emph{richtig positiv}. Das Modell \enquote{Ja}, die Menschen \enquote{Nein}: \emph{falsch positiv} (erfunden). Das Modell \enquote{Nein}, die Menschen \enquote{Ja}: \emph{falsch negativ} (übersehen). $\text{Precision}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$ und $\text{Recall}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$. Ein Modell, das immer \enquote{Nein} sagt, hat Recall 0 und die Trefferquote $1-\text{Anteil der Ja-Antworten}$.
+\end{ergaenzung}
+
+Die Autoren sahen sich auch an, wo Modell und Mensch unterschiedlich antworteten. Es ist nicht immer eindeutig, deshalb bleibt ein Fehler \zeit{24:09}. Außerdem ließen sie die Auswertung mit anderen Sprachmodellen wiederholen und verglichen die Ergebnisse \zeit{24:27}. Mit der Stichprobe führten sie viele Robustheitstests durch \zeit{24:31}.
+
+\subsection{Kennt das Modell die Zukunft?}
+\label{sec:lookahead}
+
+Ein Einwand ist, dass Sprachmodelle die Zukunft kennen, weil sie mit Texten bis heute trainiert wurden \zeit{24:39}. Das wäre bei Prognosen ein Problem, etwa wenn ein Modell den Aktienkurs des nächsten Jahres vorhersagen soll, denn das Modell hat ihn schon gelesen \zeit{24:51}. Köchling sieht das bei dieser Arbeit nicht als Problem. Die Autoren haben zwei Dinge getan \zeit{25:07}:
+
+\begin{itemize}
+  \item Sie ließen die Texte \emph{anonymisieren}: Jeder Name wird durch \enquote{Person~1}, \enquote{Person~2}, \enquote{Produkt~1}, \enquote{Ort~1} und so weiter ersetzt, alles, was etwas identifizieren könnte \zeit{1:03:28}. Die Zahlen änderten sich dadurch nicht. Köchling räumt ein, dass ein Sprachmodell die Firma trotzdem erkennen könnte, weil es die Calls aus dem Netz kennt \zeit{25:07}.
+  \item Wichtiger ist das dreistufige Vorgehen mit Zitaten: Die Antwort beruht nur auf den Zitaten aus dem vorgelegten Text \zeit{25:35}.
+\end{itemize}
+
+Die Aufgabe ist eine \emph{Einordnung} von vorhandenem Text und keine Vorhersage \zeit{1:04:56}.
+
+\begin{unsicher}
+Dass die Zahlen sich bei der Anonymisierung \enquote{überhaupt nicht} ändern, ist die Aussage des Referenten. Ich habe den zugehörigen Test nicht gesehen. Auf den Vorschlag eines Zuhörers, dem Modell den Zugriff auf Online-Informationen zu verbieten, antwortete er, genau das erreiche die Zitatregel \zeit{1:04:01}. Ob das Modell wirklich nur den vorgelegten Text benutzt, lässt sich von außen nicht beweisen. Es lässt sich nur an den Zitaten nachprüfen.
+\end{unsicher}
+
+\section{Das Ergebnis: ein Index je Unternehmen}
+\label{sec:index}
+
+Für jedes Unternehmen zählen die Autoren die Ja-Antworten zusammen. Das Ergebnis heißt \emph{Capital Allocation Index} (Abbildung~\ref{fig:index}) \zeit{25:48}: wie viele der 67 Fragen in einem typischen Call des Unternehmens in diesem Jahr mit Ja beantwortet werden. Die Zahl wird je Unternehmen und Quartal berechnet und lässt sich zu Jahren zusammenfassen \zeit{26:29}.
+
+\begin{itemize}
+  \item Das durchschnittliche Unternehmen hat \textbf{3,4} Ja-Antworten \zeit{25:57}.
+  \item Die mittlere Hälfte der Unternehmen liegt zwischen \textbf{1,75} und \textbf{4,75} \zeit{26:02}. Wer rechts davon liegt (oberes Viertel), ist verhältnismäßig ausdrücklich, wer links liegt, eher vage. Es gibt auch Unternehmen, die gar nichts dazu sagen \zeit{26:08}.
+  \item Die Differenz der Vergleiche in der Arbeit ist \textbf{drei Punkte}: von \enquote{eher vage} (1,75) zu \enquote{eher ausdrücklich} (4,75).
+\end{itemize}
+
+\foto{folie18-index}{0.85}{index}{Folie 18: der Index zählt, wie viele der 67 Fragen mit Ja beantwortet werden. Durchschnitt 3,4, mittlere Hälfte zwischen 1,75 und 4,75. Rechts zwei gelbe Hinweise, was der Index nicht aussagt.}{25:44}
+
+Die Folie nennt zwei Hinweise: Der Index sagt nicht, ob die Regeln \emph{gut} sind, er zählt nur, was ausgesprochen wird. Und es ist egal, welche Verwendung zuerst kommt: \enquote{Rückkäufe zuerst} und \enquote{Anlagen zuerst} zählen gleich.
+
+\textbf{Entwicklung über die Zeit.} Fasst man die Unternehmen pro Jahr zusammen, wurde das durchschnittliche Unternehmen über die Zeit ausdrücklicher \zeit{26:45} (Abbildung~\ref{fig:verlauf}). Der Index stieg von etwa 2,5 im Jahr 2002 auf etwa 4,1 im Jahr 2021. Der größte Teil des Anstiegs lag vor 2015, seitdem ist der Wert ungefähr stabil. Die Kurve ist nach den Angaben der Folie aus Abbildung~2 der Arbeit nachgezeichnet und in Indexpunkte umgerechnet.
+
+\foto{folie19-verlauf}{0.8}{verlauf}{Folie 19: Der Index im Durchschnitt aller Unternehmen stieg von etwa 2,5 (2002) auf etwa 4,1 (2021). Der Durchschnitt über alle Jahre ist 3,4.}{26:24}
+
+\textbf{Unterschiede zwischen Branchen.} Der Index hat Teilindizes, zum Beispiel einen für Forschungsprioritäten aus den 12 Fragen zur Forschung \zeit{27:06}. Man erwartet ihn dort am höchsten, wo Forschung wichtig ist. Das Ergebnis bestätigt es (Abbildung~\ref{fig:branchen}): \enquote{Forschung zuerst} sagen am häufigsten Gesundheit und Pharma ($2{,}1\times$ des Durchschnitts), \enquote{Anlagen und Maschinen zuerst} Chemie ($2{,}7\times$) und Energie ($2{,}3\times$), also Branchen mit großen Anlagen \zeit{27:37}. Versorger und Finanzunternehmen setzen Forschung selten an die erste Stelle. Das ergibt Sinn und spricht dafür, dass der Index misst, was er messen soll \zeit{27:53}.
+
+\foto{folie20-branchen}{0.85}{branchen}{Folie 20: \enquote{Forschung zuerst} ist in der Pharmaindustrie am häufigsten, \enquote{Anlagen zuerst} in Chemie und Energie. Die Balken zeigen das Vielfache des Durchschnitts aller Unternehmen (=1).}{26:54}
+
+\begin{merke}
+\textbf{Der Index in einem Satz:} Er zählt für ein Unternehmen, wie viele von 67 Ja-Nein-Fragen zu Prinzipien, Prioritäten und Plänen sich aus seinen Telefonkonferenzen mit einem Zitat belegen lassen. Mehr Ja heißt: ausdrücklichere Regeln, nicht bessere.
+\end{merke}
