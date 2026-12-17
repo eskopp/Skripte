@@ -1,0 +1,60 @@
+\chapter{Elastische Hysterese und Härte}
+\label{chap:hysterese}
+
+\section{Die Spannungs-Dehnungs-Kurve}
+
+Der Dozent erinnerte an die Auftragung von $\sigma$ gegen $\varepsilon$ \zeit{0:32:42}. Im \emph{linearen}, proportionalen Bereich gibt es nur elastische Verformung: Man bleibt beim Be- und Entlasten auf derselben Kurve \zeit{0:32:55}. Verlässt man diesen Bereich und verformt \emph{plastisch}, knickt die Kurve ab. Nimmt man dann die äußere Zugspannung wieder zurück, läuft man nicht auf der ursprünglichen Kurve zurück, sondern auf einer dazu versetzten \zeit{0:33:20}. Man muss eine bestimmte Zugspannung oder Längenänderung aufbringen, damit die Spannung aus dem Festkörper wieder herauskommt \zeit{0:33:32}. Dasselbe gilt für Druck, von D über C zu B \zeit{0:33:44}. Das ist die \textbf{elastische Hysterese} \zeit{0:34:09}.
+
+\folie{folie_15_hysterese.jpg}{0.55}{folie-hysterese}{Folie~15: Mechanische Hysteresekurve, $\sigma$ gegen $\varepsilon$. Der Weg A nach B (Belastung) und der Rückweg über C und D schließen eine Fläche ein.}
+
+\section{Arbeit zur Dehnung und die Fläche unter der Kurve}
+
+Die Arbeit zur Dehnung eines Körpers um $\Delta L$ ist Kraft mal Weg \zeit{0:34:59}. Mit der Zugkraft $F=\sigma A$ und $\mathrm{d}L=L\,\mathrm{d}\varepsilon$ (Definition der Dehnung) wird daraus \zeit{0:35:16}
+\[
+  W=\int_{0}^{\Delta L}F\,\mathrm{d}L=\int_{0}^{\Delta L}\sigma A\,\mathrm{d}L=\int_{0}^{\varepsilon}\sigma\,\underbrace{A\,L}_{=V}\,\mathrm{d}\varepsilon=V\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon
+  \quad\Rightarrow\quad\frac{W}{V}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon .
+\]
+$AL=V$ ist das Volumen des gedehnten Körpers \zeit{0:35:42}. Das Integral ist die \emph{Fläche unter der $\sigma$-Kurve} entlang der $\varepsilon$-Achse \zeit{0:36:03}. Gilt das Hookesche Gesetz $\sigma=E\varepsilon$, so ist \zeit{0:36:45}
+\[
+  \frac{W}{V}=\int_{0}^{\varepsilon}E\varepsilon'\,\mathrm{d}\varepsilon'=\frac12\,E\,\varepsilon^{2}.
+\]
+
+\foto{tafel_hysterese.jpg}{0.85}{tafel-hysterese}{Tafel zur elastischen Hysterese: Arbeit zur Dehnung eines Körpers um $\Delta L$, $W/V=\int\sigma\,\mathrm{d}\varepsilon$ und für das Hookesche Gesetz $W/V=\frac12E\varepsilon^2$.}{13:39}
+
+Außerhalb des linearen Bereichs ist $\int_{0}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ die Arbeit je Volumen, um den Körper auszudehnen. Bei Wegnahme der Spannung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück (Folie~16). Die Differenz ist die \textbf{Fläche der Hystereseschleife}: Die Arbeit, die bei einem vollen Durchlauf an elastischer Energie verloren geht, ist $V\oint\sigma\,\mathrm{d}\varepsilon$ \zeit{0:33:50}. Die Energie ist nicht weg, sie geht in die plastische Verformung des Körpers \zeit{0:34:02}.
+
+\folie{folie_16_hysterese_arbeit.jpg}{0.6}{folie-arbeit}{Folie~16: Außerhalb des linearen Bereichs gilt $\int_0^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ als Arbeit je Volumen. Bei Entlastung gewinnt man nur $\int_{\varepsilon_B}^{\varepsilon_A}\sigma\,\mathrm{d}\varepsilon$ zurück, der Verlust ist $V\oint\sigma\,\mathrm{d}\varepsilon$.}
+
+\begin{wichtig}{Dozent: Die Hysterese nannte der Dozent ausdrücklich \enquote{eine ganz wichtige} Sache (Transkript: \enquote{eine ganz wichtige Verteilung}, vermutlich verhört) \zeit{0:34:15}. Eigene Mitschrift: Die Fläche unter der Kurve ist mit einer geschweiften Klammer markiert, $W/V=\int\sigma\,\mathrm{d}\varepsilon$.}
+\textbf{Arbeit je Volumen und Hystereseverlust}
+\[
+  \frac{W}{V}=\int_{0}^{\varepsilon}\sigma\,\mathrm{d}\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12\,E\,\varepsilon^{2},\qquad
+  \frac{W_\mathrm{Verlust}}{V}=\oint\sigma\,\mathrm{d}\varepsilon .
+\]
+Das erste gilt für beliebige $\sigma(\varepsilon)$, das zweite nur im linear-elastischen Bereich. $W_\mathrm{Verlust}$ ist die Fläche der Schleife in der $\sigma$-$\varepsilon$-Ebene.
+\end{wichtig}
+
+\begin{beispiel}{Federenergie im Stahlstab}
+Stahl ($E=210\,\mathrm{GPa}$, Näherungswert) wird um $\varepsilon=10^{-3}$ gedehnt. Dann ist $W/V=\tfrac12E\varepsilon^{2}=\tfrac12\cdot210\cdot10^{9}\cdot10^{-6}\,\mathrm{J/m^3}=1{,}05\cdot10^{5}\,\mathrm{J/m^3}$. Das sind $0{,}105\,\mathrm{J}$ je Kubikzentimeter. Die zugehörige Spannung ist $\sigma=E\varepsilon=210\,\mathrm{MPa}$.
+\end{beispiel}
+
+\begin{ergaenzung}
+Dass der verlorene Anteil bei Wärme ankommt, ist die übliche Deutung (innere Reibung, Versetzungsbewegung). Der Dozent sagte nur, die Energie gehe \enquote{in die plastischen Verformungen} \zeit{0:34:02}. Einen Zahlenwert nannte er nicht.
+\end{ergaenzung}
+
+\section{Die Härte eines Festkörpers}
+
+Die Härte schloss den Teil über Festkörper ab, als \enquote{Ingenieursthema}, das von der Physik weit entfernt ist \zeit{0:37:40}. Die Folie definiert: Die Härte ist ein Maß für den Widerstand, den ein Festkörper dem Eindringen eines anderen Körpers entgegensetzt (festlegbar zum Beispiel durch Ritzverfahren).
+
+\textbf{Ritzverfahren nach Mohs.} Man ritzt mit einer bestimmten Klinge und Kraft in den Festkörper und sieht, wie weit sie eindringt. Je weniger sie eindringt, desto größer ist die Mohshärte \zeit{0:37:49}. Blei hat $1{,}5$ und ist sehr weich, Chrom hat $8$ und ist sehr hart \zeit{0:38:28}. Die Folie gibt die Skala von Talk ($1$) bis Diamant ($10$) an und nennt als weitere Beispiele Aluminium ($2{,}3$ bis $2{,}9$), Eisen ($3{,}5$ bis $4{,}5$), Graphit ($1$) und Wolfram ($7$) (Folie~18).
+
+\textbf{Härteprüfung nach Brinell.} Man drückt eine Kugel mit vorgegebener Kraft in den Festkörper und sieht, wie tief sie einsinkt \zeit{0:38:39}. Die Folie zeigt die Kugel (Durchmesser $D$), den Eindruck (Durchmesser $d$, Tiefe $h$) und die Kraft $\vect{F}$ (Folie~19).
+
+
+\folie{folie_18_haerte_mohs.jpg}{0.55}{folie-mohs}{Folie~18: Härte eines Festkörpers, Mohssche Härteskala und Beispiele.}
+
+\folie{folie_19_brinell.jpg}{0.45}{folie-brinell}{Folie~19: Härteprüfung nach Brinell. Eine Kugel (Durchmesser $D$) wird mit der Kraft $\vect{F}$ eingedrückt, es entsteht ein Eindruck mit Durchmesser $d$ und Tiefe $h$.}
+
+\begin{ergaenzung}
+Die Mohsskala ist eine \emph{Rangskala}: Der Abstand zwischen zwei Stufen ist nicht gleich groß. Das stand nicht in der Vorlesung. Der Dozent sagte nur, dass die Härte \enquote{uns nicht vom Hocker haut} und dass man sich eigentlich nur für die Reibung interessiert \zeit{0:39:04}.
+\end{ergaenzung}

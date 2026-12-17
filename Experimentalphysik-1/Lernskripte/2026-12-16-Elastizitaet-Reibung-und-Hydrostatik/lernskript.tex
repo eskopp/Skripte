@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{../../Skripte/2026-12-16-Elastizitaet-Reibung-und-Hydrostatik/bilder/}}
+
+% Anführungszeichen
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+
+% Schreibweisen
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\tens}[1]{\mathbf{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\kgm}{\,\mathrm{kg\,m^2}}
+
+% Zeitstempel der Aufnahme (Stunden:Minuten:Sekunden seit Beginn, Beginn 13:02 Uhr)
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+% Foto der Langfassung: Datei, Breite, Marke, Beschriftung
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#4 \emph{Folie des Dozenten.}}
+    \label{fig:#3}
+  \end{figure}}
+
+% Kästen
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{empfehlung}{colback=blue!5, colframe=blue!50!black, title=Merke (eigene Empfehlung), fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{musterantwort}{colback=green!5, colframe=green!40!black, boxrule=1.2pt, title={Musterantwort (eigene Ergänzung)}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{vertiefung}[1]{colback=gray!8, colframe=gray!60!black, title={Freiwillige Vertiefung: #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{selbsttest}{colback=cyan!5, colframe=cyan!50!black, title=Selbsttest (zuerst ohne Blick in den Text beantworten), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Experimentalphysik 1\\[0.4em]\Large Lernskript zur Vorlesung vom 16.~Dezember 2026\\[0.2em]Elastizität, Reibung und Hydrostatik}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Experimentalphysik 1\\
+    Dokument: & Lernskript (Lernfassung)\\
+    Vorlesung vom: & 16.~Dezember 2026\\
+    Gehalten von: & Prof. Dr. Jörg Kröger\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Lernen und für die Klausurvorbereitung, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\tableofcontents
+
+\section*{Wie du mit diesem Skript arbeitest}
+\addcontentsline{toc}{section}{Wie du mit diesem Skript arbeitest}
+
+Das Lernskript soll dir helfen, den Stoff der Vorlesung zu \emph{verstehen}. Es ist die Lernfassung zur Langfassung (\enquote{Skript zur Vorlesung vom 16.~Dezember 2026}) und ohne sie lesbar. Die Folien stammen aus der Langfassung. Ausführliche Zeitstempel-Verweise, der Exkurs vor der Vorlesung, Tafelfotos und alle Fehler im Transkript stehen nur dort.
+
+\textbf{Lernziele.} Nach dem Durcharbeiten kannst du
+\begin{itemize}
+  \item die Torsion eines Drahtes herleiten und das Richtmoment $D_r=\frac\pi2G\frac{R^4}{L}$ angeben,
+  \item erklären, was die neutrale Faser ist, und das Biegemoment $M_y=Ebd^3/(12R_\mathrm{K})$ herleiten,
+  \item Arbeit je Volumen und die Fläche der Hystereseschleife deuten,
+  \item Haft-, Gleit- und Rollreibung unterscheiden, ihre Dimensionen nennen und $\mu_H$, $\mu_R$ mit der schiefen Ebene bestimmen,
+  \item die Form einer rotierenden Flüssigkeit (Parabel), den statischen Druck, $\vect F=-\nabla p\,\mathrm dV$, die hydraulische Presse und den Schweredruck herleiten und anwenden.
+\end{itemize}
+
+\textbf{Die Kästen.} \textbf{Violett} (\enquote{Besonders wichtig}): vom Dozenten (\textbf{D}: roter Rahmen auf der Folie, Unterstreichung oder Rahmen an der Tafel, ausdrückliche Aussage) oder von meiner Mitschrift (\textbf{M}: Rahmen, Markierung) hervorgehoben, mit Herkunft unter dem Kasten. \textbf{Blau}: Merksätze und eigene Empfehlungen. \textbf{Grün}: eigene Ergänzungen, Rechenbeispiele und Musterantworten. \textbf{Cyan}: Selbsttests, zuerst ohne Blick in den Text beantworten. \textbf{Rot}: typische Fehler. \textbf{Orange}: nicht gesichert. Ein Prüfungshinweis wurde in dieser Stunde nicht gegeben.
+
+\textbf{Korrektur zum Vortag.} Zum Kreisel stellte der Dozent klar: $\vect M\perp\vect L$, aber $\mathrm d\vect L\parallel\vect M$ (Langfassung, Abschnitt~1.2).
+
+\section*{Übersicht: alle hervorgehobenen Inhalte}
+\addcontentsline{toc}{section}{Übersicht: alle hervorgehobenen Inhalte}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.1cm}p{4.2cm}p{6.6cm}@{}}
+  \toprule
+  Inhalt & Gleichung & Herkunft \\
+  \midrule
+  Torsion, Richtmoment & $M=G\frac{\pi\varphi}{2L}R^4$ & D: Unterstreichung Tafel; M: unterstrichen \\
+  Biegung & $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$ & D: Tafel \enquote{maximale Krümmung bei $x=0$} \\
+  Arbeit je Volumen & $W/V=\int\sigma\,\mathrm d\varepsilon=\frac12E\varepsilon^2$ & D: \enquote{ganz wichtige} Sache; M: Klammer \\
+  Haftreibung & $F_H=\mu_HF_N$, $\mu_H=\tan\alpha_{\max}$ & D: Rahmen Folie 22 \\
+  Gleitreibung & $F_G=\mu_GF_N$, $\mu_G<\mu_H$ & D: Rahmen Folie 24, ausdrücklich gesagt \\
+  Rollreibung & $M_R=\mu_RF_N$, $[\mu_R]=\mathrm m$ & D: Rahmen Folie 25 und 27 \\
+  Rotationsparaboloid & $z=\frac{\omega^2}{2g}r^2+c$ & M: gelb markiert \\
+  Statischer Druck & $p=F/A$ & D: Rahmen Folie 30 \\
+  Kraft auf Flüssigkeitselement & $\vect F=-\nabla p\,\mathrm dV$ & D: gerahmt, \enquote{Druckgradient} \\
+  Hydraulische Presse & $F_1/F_2=A_1/A_2$ & D: Rahmen Folie 33; M: blauer Rahmen \\
+  Schweredruck & $p=\rho gH$ & D: Rahmen Folie 34; M: blauer Rahmen \\
+  Kompressibilität & $\kappa=-\frac1V\frac{\partial V}{\partial p}$ & D: Rahmen Folie 35 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Torsion eines Drahtes}
+
+\textbf{Idee.} Die Torsion eines Drahtes ist mechanisch eine Scherung. Man schneidet einen dünnen Hohlzylinder (Radius $r$, Dicke $\mathrm dr$) heraus. Bei Verdrehung um $\varphi$ wandert ein Punkt um den Bogen $b=r\varphi$. Der Scherwinkel ist $\alpha\approx b/L=r\varphi/L$ (kleine Winkel), und $\tau=G\alpha=Gr\varphi/L$.
+
+\textbf{Herleitung.} Fläche des Rings $\mathrm dA=2\pi r\,\mathrm dr$. Kraft $\mathrm dF=\tau\,\mathrm dA=G\frac{2\pi r^2\varphi}{L}\mathrm dr$. Drehmoment $\mathrm dM=r\,\mathrm dF=G\frac{2\pi r^3\varphi}{L}\mathrm dr$. Integral:
+\[
+  M=G\frac{2\pi\varphi}{L}\int_0^Rr^3\,\mathrm dr=G\frac{\pi\varphi}{2L}R^4 .
+\]
+
+\foto{folie_09_torsion_draht.jpg}{0.5}{torsion}{Folie 9: Torsion eines Drahtes.}
+
+\begin{wichtig}{D: Unterstreichung an der Tafel, \enquote{Richtmoment} ausdrücklich genannt. M: Ergebnis unterstrichen.}
+\textbf{Richtmoment des Torsionsdrahtes}
+\[
+  M=D_r\varphi,\qquad D_r=\frac\pi2\,G\,\frac{R^4}{L},\qquad T=2\pi\sqrt{I/D_r}.
+\]
+$G$ Schermodul, $R$ Radius, $L$ Länge, $I$ Trägheitsmoment des schwingenden Körpers. Gilt für kleine Verdrehwinkel im elastischen Bereich und für einen vollen kreisförmigen Querschnitt. Das Gegenmoment des Drahtes ist $-D_r\varphi$.
+\end{wichtig}
+
+\begin{beispiel}{Stahldraht}
+$G=80\,\mathrm{GPa}$, $R=0{,}5\,\mathrm{mm}$, $L=1\,\mathrm m$: $D_r=7{,}85\cdot10^{-3}\,\mathrm{N\,m/rad}$. Für $0{,}01\,\mathrm{N\,m}$ ergibt sich $\varphi=1{,}27\,\mathrm{rad}$. Mit $I=10^{-5}\,\mathrm{kg\,m^2}$ ist $T=0{,}22\,\mathrm s$. Wegen $R^4$ macht der doppelte Radius den Draht $16$-mal steifer.
+\end{beispiel}
+
+\begin{achtung}
+$D_r\propto R^4$, nicht $R^2$: Das Integral hat $r^3\,\mathrm dr$ (ein $r$ vom Umfang, eins von der Spannung, eins vom Hebelarm). Der Hohlzylinder hat $R_a^4-R_i^4$.
+\end{achtung}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Woher kommen die drei Potenzen von $r$ im Integral?
+  \item Was ändert sich am Richtmoment, wenn man den Draht doppelt so lang macht?
+\end{enumerate}
+\par\textbf{Muster:} (1)~$\mathrm dA\propto r$ (Umfang), $\tau\propto r$ (Scherwinkel $\propto r\varphi$), Hebelarm $r$. (2)~$D_r\propto1/L$, es halbiert sich.
+\end{selbsttest}
+
+\section{Biegung eines Balkens}
+
+Ein Balken ($b\cdot d$, Länge $L$) ist bei $x=0$ eingespannt, am Ende wirkt $F_0$. Oben wird er gedehnt, unten gestaucht. Die \textbf{neutrale Faser} behält ihre Länge. Im Abstand $z$ über ihr gilt mit dem Krümmungsradius $R_\mathrm{K}$ (auf der Folie $r$)
+\[
+  \Delta\ell(z)=z\varphi=z\frac{\ell}{R_\mathrm{K}},\qquad\sigma=E\frac{\Delta\ell}{\ell}=E\frac{z}{R_\mathrm{K}} .
+\]
+Unterhalb ist es Druck, $p=-\sigma=-E|z|/R_\mathrm{K}$.
+
+\foto{folie_11_neutrale_faser.jpg}{0.55}{faser}{Folie 11: neutrale Faser.}
+
+\textbf{Herleitung.} Eine Schicht der Breite $b$ und Höhe $\mathrm dz$ trägt $\mathrm dF=\sigma b\,\mathrm dz=\frac{bE}{R_\mathrm{K}}z\,\mathrm dz$. Das Drehmoment um die $y$-Achse ist
+\[
+  \mathrm dM_y=z\,\mathrm dF=\frac{bE}{R_\mathrm{K}}z^2\mathrm dz,\qquad M_y=\frac{bE}{R_\mathrm{K}}\int_{-d/2}^{d/2}z^2\mathrm dz=\frac{Ebd^3}{12R_\mathrm{K}} .
+\]
+Im Gleichgewicht ist $M_y=(L-x)F_0$, also $1/R_\mathrm{K}=12F_0(L-x)/(Ebd^3)$.
+
+\begin{wichtig}{D: Tafel \enquote{maximale Krümmung $1/r$ liegt an $x=0$}, vom Dozenten mit dem größten Hebelarm erklärt. M: nur Verweis auf Folien 10 und 11.}
+\textbf{Biegemoment und Krümmung}
+\[
+  M_y=\frac{Ebd^3}{12R_\mathrm{K}},\qquad\frac1{R_\mathrm{K}}=\frac{12F_0(L-x)}{Ebd^3},\qquad\text{maximal bei }x=0.
+\]
+Gültig für kleine Durchbiegung, linear-elastisches Material, dünnen Balken ($d\ll L$) und $F_0$ senkrecht zur Balkenachse. Die Tafel schreibt mit einem Vorzeichen der Krümmung, der Betrag zählt.
+\end{wichtig}
+
+\begin{beispiel}{Durchbiegung und Randspannung}
+Für kleine Durchbiegung ist $1/R_\mathrm{K}\approx y''$. Zweimal integrieren mit $y(0)=y'(0)=0$ gibt $y(L)=4F_0L^3/(Ebd^3)$. Stahllineal ($E=210\,\mathrm{GPa}$, $L=0{,}3\,\mathrm m$, $b=25\,\mathrm{mm}$, $d=1\,\mathrm{mm}$, $F_0=1\,\mathrm N$): $y(L)=2{,}06\,\mathrm{cm}$. Die Randspannung ist $\sigma_{\max}=6F_0L/(bd^2)$.
+\end{beispiel}
+
+\begin{achtung}
+Die Steifigkeit wächst mit $d^3$: Doppelte Höhe bedeutet achtfach weniger Durchbiegung. Ein hochkant gestelltes Brett trägt viel mehr als ein flach liegendes.
+\end{achtung}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum ist die Krümmung bei $x=0$ am größten?
+  \item Welche Schicht wird bei der Biegung weder gedehnt noch gestaucht?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Das Moment der Kraft $F_0$ ist $(L-x)F_0$, am Einspannpunkt ist der Hebelarm am längsten. (2)~Die neutrale Faser bei $z=0$.
+\end{selbsttest}
+
+\section{Arbeit, elastische Hysterese und Härte}
+
+Die Arbeit zur Dehnung um $\Delta L$ ist mit $F=\sigma A$ und $\mathrm dL=L\,\mathrm d\varepsilon$
+\[
+  W=\int F\,\mathrm dL=V\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\quad\Rightarrow\quad\frac WV=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon' ,
+\]
+die \emph{Fläche unter der $\sigma$-Kurve}. Mit $\sigma=E\varepsilon$ wird daraus $W/V=\frac12E\varepsilon^2$. Außerhalb des linearen Bereichs läuft die Entlastung nicht auf der Belastungskurve zurück. Die von der Schleife eingeschlossene Fläche ist die verlorene Arbeit: $V\oint\sigma\,\mathrm d\varepsilon$ (Energie geht in plastische Verformung).
+
+\begin{wichtig}{D: \enquote{eine ganz wichtige} Sache (Aufnahme). M: Klammer an der Fläche unter der Kurve.}
+\textbf{Arbeit je Volumen und Hystereseverlust}
+\[
+  \frac WV=\int_0^\varepsilon\sigma\,\mathrm d\varepsilon'\ \xrightarrow{\ \sigma=E\varepsilon\ }\ \frac12E\varepsilon^2,\qquad\frac{W_\mathrm{Verlust}}{V}=\oint\sigma\,\mathrm d\varepsilon .
+\]
+Die erste Formel gilt für beliebiges $\sigma(\varepsilon)$, die zweite Umformung nur im linear-elastischen Bereich.
+\end{wichtig}
+
+\begin{beispiel}{Federenergie}
+$E=210\,\mathrm{GPa}$, $\varepsilon=10^{-3}$: $\sigma=210\,\mathrm{MPa}$, $W/V=1{,}05\cdot10^5\,\mathrm{J/m^3}$.
+\end{beispiel}
+
+\textbf{Härte.} Die Härte ist der Widerstand gegen Eindringen. Ritzverfahren nach Mohs (Skala 1 Talk bis 10 Diamant, Blei $1{,}5$, Chrom $8$), Prüfung nach Brinell mit einer eingedrückten Kugel (Eindruck $d$, Tiefe $h$). Mehr sagte der Dozent nicht.
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was bedeutet die Fläche der Hystereseschleife?
+  \item Wie groß ist $W/V$ für $\sigma=E\varepsilon$?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Die bei einem Durchlauf verlorene Arbeit je Volumen, die in plastische Verformung geht. (2)~$\frac12E\varepsilon^2$.
+\end{selbsttest}
+
+\section{Reibung zwischen festen Körpern}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.4cm}p{3.6cm}p{2.6cm}p{5.2cm}@{}}
+  \toprule
+  Art & Gleichung & Dimension & hängt ab von \\
+  \midrule
+  Haftreibung & $F_H=\mu_HF_N$, $F\ge F_H$ & $\mu_H$ keine & Material, Oberfläche \\
+  Gleitreibung & $F_G=\mu_GF_N$, $\mu_G<\mu_H$ & $\mu_G$ keine & Material, Oberfläche, Relativgeschwindigkeit \\
+  Rollreibung & $M_R=\mu_RF_N$, $F_R=M_R/r$ & $[\mu_R]=\mathrm m$ & Material, Oberfläche, Relativgeschwindigkeit \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Bestimmung von $\mu_H$.} Auf der schiefen Ebene gleitet der Körper, wenn $mg\sin\alpha_{\max}=\mu_Hmg\cos\alpha_{\max}$, also $\mu_H=\tan\alpha_{\max}$. Die Masse fällt heraus. Der Dozent zeigte den Versuch mit einem Klotz aus glattem Holz und mit Schmirgelpapier: Das Schmirgelpapier braucht einen größeren Winkel.
+
+\begin{wichtig}{D: roter Rahmen auf Folie 22 (Haftreibung), Folie 24 (Gleitreibung, $\mu_G<\mu_H$ auch ausdrücklich gesagt) und Folie 25 (Rollreibung); Hinweis, dass $\mu_R$ dimensionsbehaftet ist. M: nur die Skizze eines großen Rades auf einem Feld.}
+\textbf{Reibungsgesetze}
+\[
+  F_H=\mu_HF_N,\qquad F_G=\mu_GF_N\ (\mu_G<\mu_H),\qquad M_R=\mu_RF_N\ ([\mu_R]=\mathrm m).
+\]
+$F_N$ ist die Normalkraft. Für Haft- und Gleitreibung ist $\mu$ eine Zahl, für die Rollreibung eine Länge, weil $\mu_RF_N$ ein Drehmoment ist.
+\end{wichtig}
+
+\textbf{Rollreibung.} Das Rad verformt die Unterlage und muss die Mulde überwinden (Versuch: Zylinder auf hartem Boden gegen auf Schwamm). Die Normalkraft greift um $\mu_R$ neben dem Auflagepunkt an, daher das Drehmoment $M_R=\mu_RF_N$ und die Kraft $F_R=M_R/r$. Ein großes Rad kommt leichter über Unebenheiten, weil $F_R\propto1/r$ ist. Auf der schiefen Ebene gilt $\mu_R=r\tan\alpha_{\max}$ (Momente um den Auflagepunkt: $mg\sin\alpha\cdot r=\mu_Rmg\cos\alpha$). Technische Anwendung: Kugellager.
+
+\begin{beispiel}{Zahlen}
+$\mu_H=0{,}5$ gibt $\alpha_{\max}=26{,}6^\circ$, $\mu_H=0{,}8$ gibt $38{,}7^\circ$. Ein Wagenrad mit $\mu_R=2\,\mathrm{mm}$, $F_N=10\,000\,\mathrm N$, $r=0{,}35\,\mathrm m$ braucht $F_R=57\,\mathrm N$.
+\end{beispiel}
+
+\begin{achtung}
+Verwechsle nicht die Dimensionen: $\mu_H$, $\mu_G$ sind Zahlen, $\mu_R$ ist eine Länge. Die Rollreibungskraft ist $\mu_RF_N/r$, nicht $\mu_RF_N$.
+\end{achtung}
+
+\begin{unsicher}
+Die Kraftwerte beim Rollreibungsversuch (hartes Papier etwa $0{,}2\,\mathrm N$, Schwamm bis etwa $2\,\mathrm N$) sind aus einem verstümmelten Transkript abgeleitet und nicht gesichert.
+\end{unsicher}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum rutschen ein leichter und ein schwerer Klotz aus demselben Material beim gleichen Winkel?
+  \item Welche Einheit hat $\mu_R$, und warum?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Die Masse kürzt sich in $mg\sin\alpha=\mu_Hmg\cos\alpha$, $\mu_H=\tan\alpha_{\max}$. (2)~Meter, weil $\mu_RF_N$ ein Drehmoment ist.
+\end{selbsttest}
+
+\section{Ruhende Flüssigkeiten: Paraboloid und statischer Druck}
+
+In einer \emph{idealen Flüssigkeit} (keine Reibung, keine Oberflächeneffekte) steht die Oberfläche senkrecht zur Gesamtkraft. Bei Rotation mit $\omega$ wirken auf ein Teilchen $mg$ nach unten und $m\omega^2r$ nach außen:
+\[
+  \frac{\mathrm dz}{\mathrm dr}=\tan\alpha=\frac{\omega^2r}{g}\quad\Rightarrow\quad z(r)=\frac{\omega^2}{2g}r^2+c .
+\]
+
+\begin{wichtig}{M: gelb markiert, \enquote{Ast einer Parabel}. Vom Dozenten nicht ausdrücklich hervorgehoben.}
+\textbf{Rotationsparaboloid}\quad $z(r)=\dfrac{\omega^2}{2g}\,r^2+c$.\\
+Gilt für eine ideale Flüssigkeit, die wie ein starrer Körper mitrotiert.
+\end{wichtig}
+
+\textbf{Statischer Druck und Kraft auf ein Teilchen.} $p=F/A$ mit $F\perp A$, $[p]=\mathrm{N/m^2}=\mathrm{Pa}$. Für einen Quader $\mathrm dx\,\mathrm dy\,\mathrm dz$ ist $F_x=p\,\mathrm dy\,\mathrm dz-(p+\partial_xp\,\mathrm dx)\,\mathrm dy\,\mathrm dz=-\partial_xp\,\mathrm dV$, also
+\[
+  \vect F=-\nabla p\,\mathrm dV .
+\]
+Im Gleichgewicht ist $\vect F=0$, also $\nabla p=0$: Der Druck ist überall gleich (\emph{isotrop}).
+
+\begin{wichtig}{D: roter Rahmen auf Folie 30 ($p=F/A$) und gerahmte Formel $\vect F=-\nabla p\,\mathrm dV$ auf Folie 31 und an der Tafel, ausdrücklich \enquote{es braucht einen Druckgradienten}. M: ohne Markierung.}
+\textbf{Druck und Druckkraft}
+\[
+  p=\frac FA,\qquad\vect F=-\nabla p\,\mathrm dV,\qquad\vect F=0\Rightarrow\nabla p=0 .
+\]
+Eine Kraft auf das Flüssigkeitselement gibt es nur bei einem Druckgradienten. Ohne Schwerkraft ist der Druck in der ruhenden Flüssigkeit konstant.
+\end{wichtig}
+
+\textbf{Hydraulische Presse.} Wegen der Isotropie ist $p=F_1/A_1=F_2/A_2$, also $F_1/F_2=A_1/A_2$. Was man an Kraft gewinnt, verliert man am Weg: $A_1s_1=A_2s_2$, die Arbeit bleibt erhalten.
+
+\begin{wichtig}{D: Rahmen auf Folie 33. M: blauer Rahmen mit eingekreistem Kreuz (\enquote{Maschine: Hydraulische Presse}).}
+\textbf{Kraftverhältnis}\quad$\dfrac{F_1}{F_2}=\dfrac{A_1}{A_2}$ (ruhende, inkompressible Flüssigkeit, Höhenunterschied vernachlässigt).
+\end{wichtig}
+
+\begin{beispiel}{Presse und Kaffeetasse}
+$A_1=2\,\mathrm{cm^2}$, $A_2=200\,\mathrm{cm^2}$, $F_2=5000\,\mathrm N$: $F_1=50\,\mathrm N$, der kleine Kolben bewegt sich $100\,\mathrm{cm}$, wenn sich der große um $1\,\mathrm{cm}$ hebt. Eine Tasse (Radius $4\,\mathrm{cm}$) mit $2$ Umdrehungen pro Sekunde hat einen $\Delta z=\omega^2R^2/(2g)=1{,}3\,\mathrm{cm}$ höheren Rand.
+\end{beispiel}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum steht die Oberfläche einer idealen Flüssigkeit senkrecht zur Gesamtkraft?
+  \item Warum ist der Druck in einer ruhenden Flüssigkeit ohne Schwerkraft konstant?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Eine Kraftkomponente parallel zur Oberfläche würde die Teilchen verschieben, bis sie verschwindet. (2)~$\vect F=-\nabla p\,\mathrm dV=0$ im Gleichgewicht, also $\nabla p=0$.
+\end{selbsttest}
+
+\section{Schweredruck und Anwendungen}
+
+Für ein Volumenelement $\mathrm dV=\mathrm dA\,\mathrm dz$ ist $\mathrm dp=\rho g\,\mathrm dV/\mathrm dA=\rho g\,\mathrm dz$. Integration über die Höhe $H$ bei konstanter Dichte:
+\[
+  p=\int_0^H\rho g\,\mathrm dz=\rho gH,\qquad p(z)=\rho g(H-z) .
+\]
+
+\begin{wichtig}{D: roter Rahmen auf Folie 34, \enquote{nur von der Höhe, nicht von der Fläche} ausdrücklich gesagt; roter Rahmen um $\kappa$ auf Folie 35. M: blauer Rahmen um $p=\rho gH$.}
+\textbf{Schweredruck und Kompressibilität}
+\[
+  p=\rho gH,\qquad\kappa=-\frac1V\frac{\partial V}{\partial p},\quad\kappa_\mathrm{Wasser}=5\cdot10^{-10}\,\mathrm{m^2/N}.
+\]
+Der Schweredruck gilt für konstante Dichte und ruhende Flüssigkeit und hängt nicht von der Gefäßform ab. Flüssigkeiten sind kaum kompressibel, Gase dagegen sehr.
+\end{wichtig}
+
+\textbf{Staumauer.} Auf ein Flächenelement $L\,\mathrm dz$ wirkt $\mathrm dF=p\,L\,\mathrm dz=\rho g(H-z)L\,\mathrm dz$. Die Gesamtkraft ist
+\[
+  F=\rho gL\int_0^H(H-z)\,\mathrm dz=\tfrac12\rho gLH^2 .
+\]
+Oben ist der Druck null, unten am größten, deshalb wird die Mauer nach unten breiter. Der Angriffspunkt liegt bei $H/3$ über dem Boden (eigene Rechnung: $M=\rho gLH^3/6$, $M/F=H/3$).
+
+\textbf{Weitere Folgerungen.}
+\begin{itemize}
+  \item \emph{Hydrostatisches Paradoxon:} Bei gleicher Füllhöhe und Bodenfläche ist die Bodenkraft $\rho gHA$ in allen Gefäßen gleich, auch bei verschiedener Wassermenge. Sie ist nicht das Gewicht des Wassers.
+  \item \emph{Kommunizierende Röhren:} Der Druck unten muss überall gleich sein, daher steht die Flüssigkeit überall gleich hoch. Anwendung: Schlauchwasserwaage.
+  \item \emph{Weinheber:} Ist der Schlauch einmal gefüllt, läuft er von allein, weil auf der Auslaufseite die längere (schwerere) Säule hängt, also der Druck auf der Vorratsseite größer ist als auf der Auslaufseite. Er funktioniert für Wasser nur bis etwa $10\,\mathrm m$ Steighöhe (eigene Ergänzung).
+\end{itemize}
+
+\begin{beispiel}{Zahlen}
+$10\,\mathrm m$ Wasser erzeugen $p=9{,}81\cdot10^4\,\mathrm{Pa}$. Eine Staumauer mit $H=50\,\mathrm m$, $L=200\,\mathrm m$ erfährt $F=2{,}45\cdot10^9\,\mathrm N$ bei $16{,}7\,\mathrm m$ Höhe. Bei $\Delta p=10^7\,\mathrm{Pa}$ schrumpft Wasser um nur $0{,}5\,\%$.
+\end{beispiel}
+
+\begin{achtung}
+Der Schweredruck hängt von der Höhe der Säule ab, nicht von ihrer Breite oder Form. Die Gesamtkraft auf eine Wand ist $\frac12\rho gLH^2$, nicht $\rho gHLH$: Der Druck ändert sich mit der Tiefe, man muss integrieren.
+\end{achtung}
+
+\begin{unsicher}
+Die Hydraulische Presse im Hörsaal war kaputt, ihre Vorführung und der Auftrieb sollen erst im neuen Jahr folgen. Warum Staumauern gewölbt sind (Folie 37), erklärte der Dozent nicht.
+\end{unsicher}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum ist die Kraft auf die Staumauer nicht $\rho gH\cdot LH$?
+  \item Wie groß ist die Kraft auf den Boden eines Gefäßes mit $A=0{,}01\,\mathrm{m^2}$ bei $H=0{,}5\,\mathrm m$ Wasser?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Der Druck ist oben null und wächst linear, nur der Mittelwert $\frac12\rho gH$ zählt. (2)~$\rho gHA=1000\cdot9{,}81\cdot0{,}5\cdot0{,}01=49\,\mathrm N$.
+\end{selbsttest}
+
+\section{Aufgaben}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Ein Draht ($G=80\,\mathrm{GPa}$) mit $R=0{,}2\,\mathrm{mm}$ und $L=0{,}5\,\mathrm m$ wird mit $2\cdot10^{-4}\,\mathrm{N\,m}$ verdrillt. Berechne $D_r$ und $\varphi$.
+  \item Ein Balken ($E=70\,\mathrm{GPa}$, $b=2\,\mathrm{cm}$, $d=1\,\mathrm{cm}$, $L=0{,}5\,\mathrm m$) wird am Ende mit $F_0=20\,\mathrm N$ belastet. Berechne $y(L)$ und $\sigma_{\max}$.
+  \item Aluminium wird um $\varepsilon=2\cdot10^{-3}$ gedehnt ($E=70\,\mathrm{GPa}$). Berechne $\sigma$ und $W/V$.
+  \item Ein Klotz rutscht bei $\alpha_{\max}=22^\circ$. Berechne $\mu_H$. Welcher Winkel gilt bei $\mu_H=0{,}9$?
+  \item Ein Rad ($r=0{,}25\,\mathrm m$) rollt auf einer schiefen Ebene bei $1{,}5^\circ$ gerade an. Berechne $\mu_R$ und für $F_N=800\,\mathrm N$ die Kraft $F_R$ auf waagerechter Bahn.
+  \item Eine Flüssigkeit rotiert mit $\omega=10\,\mathrm{s^{-1}}$. Wie groß ist der Höhenunterschied zwischen $r=0$ und $r=5\,\mathrm{cm}$?
+  \item Eine Presse hat $A_1=5\,\mathrm{cm^2}$ und $A_2=250\,\mathrm{cm^2}$. Wie groß ist $F_2$ bei $F_1=80\,\mathrm N$, und welchen Weg macht der große Kolben bei $10\,\mathrm{cm}$ Weg des kleinen?
+  \item Berechne die Kraft auf einen Damm mit $L=30\,\mathrm m$ und $H=8\,\mathrm m$ sowie die Höhe des Angriffspunkts.
+\end{enumerate}
+
+\textbf{Lösungen.}
+\begin{enumerate}[label=\arabic*.]
+  \item $D_r=\frac\pi2\cdot80\cdot10^9\cdot(0{,}2\cdot10^{-3})^4/0{,}5=4{,}02\cdot10^{-4}\,\mathrm{N\,m/rad}$, $\varphi=2\cdot10^{-4}/4{,}02\cdot10^{-4}=0{,}50\,\mathrm{rad}$ (etwa $28{,}5^\circ$).
+  \item $y(L)=4\cdot20\cdot0{,}5^3/(70\cdot10^9\cdot0{,}02\cdot10^{-6})=7{,}14\,\mathrm{mm}$. $\sigma_{\max}=6\cdot20\cdot0{,}5/(0{,}02\cdot10^{-4})=30\,\mathrm{MPa}$.
+  \item $\sigma=140\,\mathrm{MPa}$, $W/V=\frac12\cdot70\cdot10^9\cdot4\cdot10^{-6}=1{,}4\cdot10^5\,\mathrm{J/m^3}$.
+  \item $\mu_H=\tan22^\circ=0{,}404$. Für $0{,}9$ ist $\alpha_{\max}=42{,}0^\circ$.
+  \item $\mu_R=0{,}25\cdot\tan1{,}5^\circ=6{,}5\,\mathrm{mm}$, $F_R=\mu_RF_N/r=6{,}5\cdot10^{-3}\cdot800/0{,}25=21\,\mathrm N$.
+  \item $\Delta z=\omega^2R^2/(2g)=100\cdot0{,}0025/19{,}62=1{,}27\,\mathrm{cm}$.
+  \item $F_2=80\cdot250/5=4000\,\mathrm N$, Weg $s_2=10\,\mathrm{cm}\cdot5/250=0{,}2\,\mathrm{cm}$.
+  \item $F=\frac12\cdot1000\cdot9{,}81\cdot30\cdot64=9{,}42\cdot10^6\,\mathrm N$, Angriffspunkt $8/3=2{,}67\,\mathrm m$.
+\end{enumerate}
+
+\section{Zusammenfassung}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.3cm}p{4.6cm}p{5.9cm}@{}}
+  \toprule
+  Begriff & Formel und Größen & Gültigkeit \\
+  \midrule
+  Torsion & $D_r=\frac\pi2G\frac{R^4}{L}$, $T=2\pi\sqrt{I/D_r}$ & kleine Winkel, voller Kreisquerschnitt \\
+  Biegung & $M_y=\frac{Ebd^3}{12R_\mathrm{K}}$, $\frac{1}{R_\mathrm{K}}\propto(L-x)$ & kleine Durchbiegung, $d\ll L$, elastisch \\
+  Arbeit je Volumen & $\frac WV=\int\sigma\,\mathrm d\varepsilon=\frac12E\varepsilon^2$ & zweite Form nur linear \\
+  Hysterese & $V\oint\sigma\,\mathrm d\varepsilon$ & plastische Verformung \\
+  Reibung & $F_H=\mu_HF_N$, $F_G=\mu_GF_N$, $M_R=\mu_RF_N$ & $\mu_G<\mu_H$, $[\mu_R]=\mathrm m$ \\
+  Haft-, Rollreibung bestimmen & $\mu_H=\tan\alpha_{\max}$, $\mu_R=r\tan\alpha_{\max}$ & schiefe Ebene, Winkel am Rutschen \\
+  Rotierende Flüssigkeit & $z=\frac{\omega^2}{2g}r^2+c$ & ideale Flüssigkeit, starre Mitrotation \\
+  Druck & $p=F/A$, $\vect F=-\nabla p\,\mathrm dV$ & ruhende Flüssigkeit \\
+  Hydraulische Presse & $F_1/F_2=A_1/A_2$ & inkompressibel \\
+  Schweredruck & $p=\rho gH$, $\kappa=-\frac1V\frac{\partial V}{\partial p}$ & konstante Dichte \\
+  Staumauer & $F=\frac12\rho gLH^2$, Angriffspunkt $H/3$ & senkrechte ebene Wand \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -1,0 +1,109 @@
+\chapter{Schweredruck und seine Anwendungen}
+\label{chap:schweredruck}
+
+\section{Der Schweredruck}
+
+Der \textbf{Schweredruck} (Kapitel 6.2.1.2) ist der Druck, den die Gewichtskraft einer Flüssigkeitssäule erzeugt \zeit{1:10:41}. Bisher ging es um den Druck, den eine äußere Kraft über einen Stempel auf die Flüssigkeit ausübt. Jetzt bewirkt die Gravitationskraft eines Flüssigkeitselements einen Druck auf den Boden des Gefäßes \zeit{1:11:04}. Man fragt, wie groß der Druck am Boden einer Säule der Höhe $H$ ist. Erstaunlicherweise hängt er nicht von der Breite der Säule ab, sondern nur von der Höhe \zeit{1:11:12}.
+
+\textbf{Herleitung.} Für ein Flächenelement $\mathrm{d}A$ in der Säule betrachtet man ein Volumenelement $\mathrm{d}V=\mathrm{d}A\,\mathrm{d}z$ der Dichte $\rho$. Seine Masse ist $\rho\,\mathrm{d}V$, seine Gewichtskraft $\rho g\,\mathrm{d}V$ \zeit{1:12:08}. Der Druckanteil ist die Gewichtskraft durch die Fläche \zeit{1:12:22}:
+\[
+  \mathrm{d}p=\frac{\rho g\,\mathrm{d}V}{\mathrm{d}A}=\frac{\rho g\,\mathrm{d}A\,\mathrm{d}z}{\mathrm{d}A}=\rho g\,\mathrm{d}z .
+\]
+Die Fläche $\mathrm{d}A$ kürzt sich \zeit{1:12:36}. Summiert man über alle Schichten bis zur Höhe $H$ und nimmt konstante Dichte an (für Flüssigkeiten sinnvoll) \zeit{1:13:17}, so folgt
+\[
+  p=\int_{0}^{H}\rho g\,\mathrm{d}z=\rho g H .
+\]
+Der Schweredruck hängt nur von der Höhe der Säule ab, nicht von ihrer Fläche \zeit{1:13:37}. Nimmt man von oben gemessen die Tiefe $H-z$, so ist der Druck in der Höhe $z$ gleich $p(z)=\rho g(H-z)$ (Folie~34).
+
+\folie{folie_34_schweredruck.jpg}{0.65}{folie-schwere}{Folie~34: Schweredruck. Die Gewichtskraft eines Flüssigkeitselements bewirkt den Druck auf den Gefäßboden. $p=\rho gH$ (gerahmt), $\mathrm{d}p/\mathrm{d}z=-\rho g$ und $p=\rho g(H-z)$.}
+
+\foto{tafel_schweredruck.jpg}{0.85}{tafel-schwere}{Tafel zum Schweredruck: links die Herleitung des statischen Drucks und die hydraulische Presse, rechts $\mathrm{d}p=\rho g\,\mathrm{d}V/\mathrm{d}A=\rho g\,\mathrm{d}A\,\mathrm{d}z/\mathrm{d}A=\rho g\,\mathrm{d}z$ und das gerahmte Ergebnis $p=\int_0^H\rho g\,\mathrm{d}z=\rho gH$.}{14:16}
+
+\begin{wichtig}{Dozent: roter Rahmen um $p=\varrho gH$ auf Folie~34; die Aussage, dass der Schweredruck \enquote{nur von der Höhe, nicht von der Fläche} abhängt, sagte der Dozent ausdrücklich \zeit{1:13:37}. Eigene Mitschrift: blauer Rahmen um $p=\int_0^H\rho g\,\mathrm{d}z=\rho gH$ (die Überschrift \enquote{Schweredruck} ist ebenfalls blau).}
+\textbf{Schweredruck}
+\[
+  p=\rho\,g\,H,\qquad\frac{\mathrm{d}p}{\mathrm{d}z}=-\rho g .
+\]
+$\rho$ ist die Dichte, $g$ der Ortsfaktor, $H$ die Höhe der Flüssigkeitssäule über der betrachteten Stelle (Tiefe unter der Oberfläche). Gilt für konstante Dichte und eine ruhende Flüssigkeit. Der Druck hängt nicht von der Form des Gefäßes ab.
+\end{wichtig}
+
+\begin{beispiel}{Zehn Meter Wasser}
+Der Schweredruck in $10\,\mathrm m$ Wassertiefe ist $p=1000\cdot9{,}81\cdot10\,\mathrm{Pa}=9{,}81\cdot10^{4}\,\mathrm{Pa}\approx0{,}98\,\mathrm{bar}$, also etwa ein zusätzlicher Atmosphärendruck. Der Luftdruck an der Oberfläche kommt dazu (nicht Teil der Vorlesung).
+\end{beispiel}
+
+\section{Die Kompressibilität}
+
+Der Dozent wies darauf hin, dass bei Flüssigkeiten die \emph{Kompressibilität}
+\[
+  \kappa=-\frac1V\,\frac{\partial V}{\partial p}
+\]
+sehr klein ist: Für Wasser gilt $\kappa=5\cdot10^{-10}\,\mathrm{m^2/N}$ \zeit{1:13:50}. Das Volumen und damit die Dichte ändern sich mit dem Druck kaum. Das ist bei Gasen ganz anders \zeit{1:14:34}. Das Vorgehen mit konstanter Dichte ist deshalb für Flüssigkeiten gerechtfertigt.
+
+\begin{wichtig}{Dozent: roter Rahmen um die Definition $\kappa=-\frac1V\frac{\partial V}{\partial p}$ auf Folie~35. Der Dozent sagte außerdem ausdrücklich, dass Flüssigkeiten kaum kompressibel sind, Gase dagegen sehr \zeit{1:14:26}. Eigene Mitschrift: keine Markierung.}
+\textbf{Kompressibilität}
+\[
+  \kappa=-\frac1V\frac{\partial V}{\partial p},\qquad\kappa_\mathrm{Wasser}=5\cdot10^{-10}\,\mathrm{m^2/N}.
+\]
+Je kleiner $\kappa$, desto weniger ändert sich das Volumen bei einer Druckänderung.
+\end{wichtig}
+
+\begin{beispiel}{Wie stark wird Wasser zusammengedrückt?}
+Ein Druckanstieg um $\Delta p=10^{7}\,\mathrm{Pa}$ (rund $100$ Atmosphären) verkleinert das Volumen um $\Delta V/V=-\kappa\,\Delta p=-5\cdot10^{-10}\cdot10^{7}=-0{,}5\,\%$. Auch bei $100$ Atmosphären sind es also nur etwa $0{,}5\,\%$.
+\end{beispiel}
+
+\section{Beispiel: die Staumauer}
+\label{sec:staumauer}
+
+Der Dozent wollte klären, warum die meisten Staumauern das bekannte Profil haben, unten breit und oben schmal \zeit{1:14:52}. Dazu braucht man den Schweredruck. Man betrachtet ein Flächenelement der Staumauer der Länge $L$ in der Höhe $z$. Mit $\mathrm{d}A=L\,\mathrm{d}z$ ist die Kraft \zeit{1:15:54}
+\[
+  \mathrm{d}F=p\,\mathrm{d}A=p(z)\,L\,\mathrm{d}z,\qquad p(z)=\rho g\,(H-z).
+\]
+Dabei ist $H$ die Höhe des gesamten Wassers, gezählt von unten, und $z$ die Höhe über dem Boden \zeit{1:16:34}. Ganz oben ($z=H$) gibt es keinen Schweredruck, dort kann die Mauer dünn sein. Je kleiner $z$ ist, desto größer ist der Schweredruck, deshalb wird die Mauer nach unten breiter \zeit{1:16:48}. Die Gesamtkraft ist das Integral \zeit{1:17:09}:
+\[
+  F=\int_{0}^{H}\mathrm{d}F=\rho g L\int_{0}^{H}(H-z)\,\mathrm{d}z=\frac12\,\rho\,g\,L\,H^{2}.
+\]
+
+\folie{folie_36_staumauer.jpg}{0.55}{folie-stau}{Folie~36: Beispiel Staumauer der Länge $L$. $p(z)$ wirkt in $x$-Richtung auf die Mauer, die Mauer wird nach unten breiter.}
+
+\folie{folie_37_staumauer_aufsicht.jpg}{0.5}{folie-stau2}{Folie~37: Staumauer, Ableiten der Kräfte auf die Bergwände (Aufsicht). Die gewölbte Mauer gibt die Kräfte an die Bergwände weiter.}
+
+\begin{ergaenzung}
+\textbf{Angriffspunkt und Kippmoment} (eigene Rechnung, nicht aus der Vorlesung). Das Drehmoment der Wasserkraft um den Fuß der Mauer ist $M=\int_0^H z\,\mathrm{d}F=\rho gL\int_0^H z(H-z)\,\mathrm{d}z=\tfrac16\rho gLH^{3}$. Der Angriffspunkt der Gesamtkraft liegt damit bei $M/F=H/3$ über dem Boden, nicht in der Mitte. Beispiel: Für $H=50\,\mathrm m$ und $L=200\,\mathrm m$ ist $F=\tfrac12\cdot1000\cdot9{,}81\cdot200\cdot50^{2}\,\mathrm N=2{,}45\cdot10^{9}\,\mathrm N$ (etwa $250\,000$ Tonnen Gewichtskraft), der Angriffspunkt liegt bei $16{,}7\,\mathrm m$ und das Kippmoment beträgt $4{,}1\cdot10^{10}\,\mathrm{N\,m}$. \emph{Gültigkeit:} eine senkrechte, ebene Mauer, ruhendes Wasser mit konstanter Dichte, Luftdruck auf beiden Seiten gleich (er hebt sich auf).
+\end{ergaenzung}
+
+\begin{unsicher}
+Das Transkript bricht bei der Staumauer an mehreren Stellen ab (\zeit{1:15:33} bis \zeit{1:17:38}). Die Rechnung $\mathrm{d}F=p\,L\,\mathrm{d}z$ und das Ergebnis $F=\frac12\rho gLH^2$ stehen in meiner Mitschrift, der Dozent sagte \enquote{das Integral des Lebensrades} (verstümmelt, gemeint: Integral über $z$). Warum die Mauer \emph{gewölbt} ist (Folie~37), erklärte der Dozent in der Vorlesung nicht. Die Folie sagt nur \enquote{Ableiten der Kräfte auf Bergwände}.
+\end{unsicher}
+
+\section{Hydrostatisches Paradoxon, kommunizierende Röhren und Schlauchwaage}
+
+Aus $p=\rho gH$ folgt, dass der Druck auf die Bodenfläche eines Gefäßes bei gleicher Füllhöhe $H$ für alle Gefäßformen gleich ist: Die Füllhöhe ist überall gleich, die Füllmenge nicht \zeit{1:17:52}. Das ist das \textbf{hydrostatische Paradoxon}, \enquote{was natürlich keines ist, weil wir ja wissen, was der Schweredruck ist} \zeit{1:18:58}. Das Wasser, das in einem sich nach außen erweiternden Gefäß seitlich liegt, trägt nicht zum Druck auf die Bodenfläche bei \zeit{1:18:37}.
+
+\folie{folie_38_paradoxon.jpg}{0.6}{folie-paradox}{Folie~38: Hydrostatisches Paradoxon. Vier Gefäße mit gleicher Bodenfläche $A$ und gleicher Füllhöhe $H$: Der Druck auf den Boden ist in allen gleich.}
+
+\begin{beispiel}{Bodenkraft}
+Ein Gefäß mit der Bodenfläche $A=0{,}01\,\mathrm{m^2}$ und der Füllhöhe $H=0{,}5\,\mathrm m$ erfährt am Boden die Kraft $F=\rho gHA=1000\cdot9{,}81\cdot0{,}5\cdot0{,}01\,\mathrm N=49\,\mathrm N$. Das gilt für ein zylindrisches Gefäß ebenso wie für ein sich nach oben erweiterndes oder verengendes, auch wenn die Wassermenge verschieden ist. Die Kraft auf den \emph{Boden} ist dann nicht gleich dem Gewicht des Wassers.
+\end{beispiel}
+
+\textbf{Kommunizierende Röhren.} Verbindet man Gefäße unten miteinander und lässt die Flüssigkeit zur Ruhe kommen, ist die Flüssigkeitshöhe überall gleich, egal wie die Gefäße geformt oder geneigt sind \zeit{1:19:10}. Wäre die Säule links viel höher, wäre der Schweredruck unten größer als bei der Nachbarsäule. Das müsste einen Ausgleich geben, weil es eine Kraft gibt, und der dauert, bis die Höhen überall gleich sind und überall der gleiche Druck herrscht \zeit{1:19:34}.
+
+\folie{folie_39_kommunizierende_roehren.jpg}{0.6}{folie-komm}{Folie~39: Kommunizierende Röhren.}
+
+\textbf{Schlauchwasserwaage.} Mit ihr überprüft man, ob zwei Punkte auf gleicher Höhe liegen \zeit{1:20:26}. Ein Schlauch verbindet zwei senkrechte Messröhren, beide Wasserstände $h_1$ und $h_2$ werden abgelesen. Sind beide Punkte auf gleicher Höhe, sind die Wasserhöhen gleich. Sonst ergibt die Differenz $h_1-h_2$ den Höhenunterschied \zeit{1:20:44}. Heute verwendet man andere Wasserwaagen, die Schlauchwaage ist manchmal noch aktuell, zum Beispiel für größere Entfernungen \zeit{1:20:56}.
+
+\folie{folie_40_schlauchwasserwaage.jpg}{0.55}{folie-schlauch}{Folie~40: Schlauchwasserwaage. Die Höhendifferenz der Standpunkte ist $h_2-h_1$.}
+
+\section{Der Weinheber}
+
+Zum Schluss fragte der Dozent, ob jemand den \textbf{Weinheber} kennt \zeit{1:21:16}. Ein Zuhörer erklärte, man brauche einen Schlauch, nehme das Wasser auf (ansaugen), stecke den Schlauch wieder hinein und senke das Ende nach unten. Der Dozent ergänzte, dass man einmal bis zu dieser Stelle ansaugen müsse, dann laufe es von allein \zeit{1:21:53}, \enquote{weil nämlich dann der Druck links größer ist als der Druck rechts}. Oben baut man die Druckdifferenz auf, die die Flüssigkeit aus dem Fass herauszieht \zeit{1:21:53}.
+
+\folie{folie_41_weinheber.jpg}{0.55}{folie-wein}{Folie~41: Weinheber. Im höchsten Punkt des Schlauchs ist der Druck auf beiden Seiten $p_0-h_1\rho g$ beziehungsweise $p_0-h_2\rho g$, wobei $h_2>h_1$ gilt.}
+
+\begin{ergaenzung}
+\textbf{Warum der Weinheber läuft.} Die Folie~41 gibt die Drücke $p_0-h_1\rho g$ und $p_0-h_2\rho g$ an den beiden Schenkeln des Schlauchs an. Meine Lesart: $p_0$ ist der Außendruck, $h_1$ der Abstand des höchsten Punktes zum Flüssigkeitsspiegel im Vorratsgefäß und $h_2$ sein Abstand zum tiefer liegenden Auslauf, mit $h_2>h_1$. Beide Schenkel sind mit Flüssigkeit gefüllt. Auf der Auslaufseite hängt die längere und damit schwerere Säule, sie zieht die Flüssigkeit über den höchsten Punkt, solange der Schlauch gefüllt bleibt. Die Druckdifferenz zwischen den beiden Seiten ist $\rho g(h_2-h_1)$. Der Weinheber funktioniert, solange der Druck im höchsten Punkt über dem Dampfdruck der Flüssigkeit bleibt, das heißt für Wasser bis zu einer Steighöhe $h_1$ von etwa $10\,\mathrm m$ (eigene Ergänzung, nicht aus der Vorlesung). \end{ergaenzung}
+
+Der Auftrieb, der als Nächstes kommen sollte, wurde auf nach den Weihnachtsferien verschoben \zeit{1:22:24}. Der Dozent schloss mit Weihnachtswünschen \zeit{1:22:32}.
+
+\begin{unsicher}
+Das Transkript zum Weinheber (\zeit{1:21:23} bis \zeit{1:21:53}) enthält ein Gespräch mit mehreren Sprechern und ist teilweise verstümmelt. Die Beschreibung der Handhabung (ansaugen, Schlauch absenken) habe ich nur sinngemäß übernommen. Der Hinweis auf \enquote{Kochfass} im Transkript ist vermutlich verhört. Der Auftrieb ist noch nicht behandelt, der Dozent nannte ihn für das nächste Mal.
+\end{unsicher}
