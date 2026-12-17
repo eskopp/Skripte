@@ -1,0 +1,70 @@
+\chapter{Struktur des elementaren Schwefels}
+\label{chap:struktur}
+
+\section{Schwefel ist fest, Sauerstoff ist ein Gas}
+
+Der Dozent beginnt mit einem Vergleich: Sauerstoff ist unter Normalbedingungen ein Gas aus \chem{O_2}-Molekülen, Schwefel dagegen ein Feststoff. Die Erklärung steht in meiner Mitschrift: Der \enquote{Überlappungsgrad} der Orbitale sei \enquote{nicht mehr groß genug}. Gemeint ist die Überlappung der $p$-Orbitale, die für eine Doppelbindung nötig ist.
+
+An der Tafel steht deshalb ein durchgestrichenes Molekül \chem{S_2} mit der Doppelbindung \chem{S{=}S}, darunter in Rot die Regel:
+
+\begin{wichtig}{Dozent: Tafelanschrift mit Ausrufezeichen und einem Kreis mit Kreuz neben dem Wort \enquote{Mehrfachbindungsregel} (Foto 9:50). Eigene Mitschrift: rote Schrift, Satz unterstrichen, Kreuz im Kreis davor, \chem{S_2} mit Doppelbindung durchgestrichen. Eine zugehörige gesprochene Aussage habe ich in der Aufnahme nicht sicher gefunden.}
+\textbf{Mehrfachbindungsregel der ersten Achterperiode:} Schwefel bildet \emph{kein} \chem{S_2}-Molekül mit einer Doppelbindung \chem{S{=}S} wie der Sauerstoff mit \chem{O{=}O}. Stattdessen bindet jedes Schwefelatom mit zwei Einfachbindungen an Nachbaratome. Es entsteht der Ring \chem{S_8}.
+\end{wichtig}
+
+\foto{tafel_schwefel.jpg}{0.95}{Tafelbild: durchgestrichenes \chem{S_2}, Mehrfachbindungsregel, \chem{S_8}-Ring \enquote{gewellt wegen $sp^3$-Hybridisierung}, Kräfte im Kristall, Oxidationsstufen \oz{-II} bis \oz{+VI}.}{9:50}
+
+\begin{unsicher}
+Der Name \enquote{Mehrfachbindungsregel der 1.~Achterperiode} steht so an der Tafel. Mit \enquote{erster Achterperiode} ist nach meinem Verständnis die zweite Periode (Li bis Ne) gemeint, deren Elemente stabile $p_\pi$-$p_\pi$-Mehrfachbindungen bilden (C, N, O). Das ist meine Deutung der Tafel. Der Dozent hat sie in der Aufnahme nicht verständlich erklärt.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Warum ist die Doppelbindung bei Schwefel schwach?} Die $\pi$-Bindung entsteht aus der Überlappung seitlich nebeneinander liegender $p$-Orbitale. Beim Sauerstoff ($2p$) liegen die Atomkerne nah beieinander, die Überlappung ist gut. Beim Schwefel ($3p$) sind die Orbitale größer und die Bindungsabstände länger, die seitliche Überlappung wird schlechter. Zwei Einfachbindungen sind dann energetisch günstiger als eine Doppelbindung. Das ist eine Regel mit Ausnahmen: In der Gasphase bei hoher Temperatur gibt es \chem{S_2}-Moleküle, aber nicht als stabile Form bei Raumtemperatur.
+\end{ergaenzung}
+
+\section{Der \texorpdfstring{\chem{S_8}}{S8}-Ring}
+
+Elementarer Schwefel liegt bei Raumtemperatur als \chem{S_8}-Ring vor. An der Tafel steht daneben: \enquote{gewellt, wegen $sp^3$-Hybridisierung}. Jedes Schwefelatom hat zwei Bindungspartner und zwei freie Elektronenpaare. Die vier Elektronenpaare ordnen sich ungefähr tetraedrisch an. Deshalb ist der Ring nicht eben, sondern gewellt.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \foreach \i in {0,...,7} {
+    \pgfmathsetmacro{\a}{45*\i+22.5}
+    \pgfmathsetmacro{\h}{0.18*(mod(\i,2)*2-1)}
+    \node[circle,draw,fill=yellow!40,inner sep=1.5pt,font=\scriptsize] (s\i) at ({1.6*cos(\a)},{1.6*sin(\a)+\h}) {S};
+  }
+  \foreach \i in {0,...,7} {
+    \pgfmathtruncatemacro{\j}{mod(\i+1,8)}
+    \draw (s\i) -- (s\j);
+  }
+\end{tikzpicture}
+
+\small Schema des \chem{S_8}-Rings (Aufsicht, gewellt dargestellt durch abwechselnd höher und tiefer liegende Atome).
+\end{center}
+
+\begin{ergaenzung}
+\textbf{Zahlen aus der Literatur} (gerundet, nicht aus der Vorlesung): Die Bindungslänge $\chem{S{-}S}$ beträgt etwa $205\,\mathrm{pm}$, der Bindungswinkel etwa $108^\circ$. Der Ring hat die Form einer Krone (Kronenkonformation, Symmetrie $D_{4d}$).
+\end{ergaenzung}
+
+\section{Kräfte im Kristall}
+
+\begin{wichtig}{Dozent: Tafelanschrift mit geschweifter Klammer und Beschriftung \enquote{Van-der-Waals-Kristall} (Foto 9:50). Eigene Mitschrift: abgeschrieben, ohne Markierung, mit Klammer \enquote{Van-der-Waals-Kristall}.}
+\textbf{Zwischen den Schwefelatomen im Ring:} Atombindung (kovalente Einfachbindung). \textbf{Zwischen den \chem{S_8}-Ringen:} Londonsche Dispersionskräfte (\enquote{DK}). Ein Kristall, der aus Molekülen besteht und nur durch solche schwachen Kräfte zusammengehalten wird, heißt \emph{Van-der-Waals-Kristall}.
+\end{wichtig}
+
+Die Dispersionskräfte entstehen durch kurzzeitige Schwankungen der Elektronenverteilung. Dabei entsteht ein winziger Dipol, der in einem Nachbarmolekül einen Dipol induziert. Die Anziehung ist schwach, deshalb schmilzt Schwefel bei niedriger Temperatur (etwa $119\,^\circ\mathrm{C}$) und nicht erst bei sehr hoher, wie ein Kristall mit Atombindungen im ganzen Gitter.
+
+\begin{merke}
+Zwei verschiedene Bindungsarten im selben Stoff: stark (Atombindung) \emph{innerhalb} des Rings, schwach (Dispersionskräfte) \emph{zwischen} den Ringen. Beim Schmelzen und Verdampfen werden zuerst nur die schwachen Kräfte überwunden, die Ringe bleiben ganz.
+\end{merke}
+
+\section{Elementarzelle und Einkristall}
+
+In meiner Mitschrift stehen zwei Stichpunkte, die der Dozent offenbar erwähnt hat: die \emph{Elementarzelle} (daneben \enquote{irgendwas aufbrechen}) und die Frage \enquote{Was ist ein Einkristall?}. Dazu eine Skizze eines Quaders, bei dem auf den Eckpunkten \enquote{ein \chem{S_8}} sitzt.
+
+\begin{unsicher}
+Ich weiß nicht, was der Dozent zu \enquote{irgendwas aufbrechen} und zur Elementarzelle sagte. Der Quader auf den Eckpunkten ist meine Skizze und gibt nicht die tatsächliche Zelle des Schwefels wieder (siehe Ergänzung). Die Zusammenfassung erwähnt nur, dass man für Strukturanalysen Einkristalle züchtet.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Definitionen.} Die \emph{Elementarzelle} ist der kleinste Baustein eines Kristallgitters, aus dem man den ganzen Kristall durch Verschieben (Translation) aufbauen kann. Ein \emph{Einkristall} ist ein Kristall, in dem das Gitter im ganzen Stück ungestört in einer Richtung durchläuft. Er ist die Voraussetzung für die Strukturaufklärung mit \emph{Röntgenbeugung}: Aus den Beugungsreflexen berechnet man die Lage der Atome in der Elementarzelle. Die Elementarzelle des $\alpha$-Schwefels enthält mehrere \chem{S_8}-Ringe (nicht nur einen auf den Ecken); die rhombische Zelle hat $16$ Ringe, also $128$ Atome. Dieser Wert stammt aus der Literatur und ist hier nicht aus der Vorlesung.
+\end{ergaenzung}

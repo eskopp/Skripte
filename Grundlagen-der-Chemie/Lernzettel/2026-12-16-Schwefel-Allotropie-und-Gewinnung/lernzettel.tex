@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.1em, topsep=0.2em, leftmargin=1.2em}
+\pagestyle{empty}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\oz}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Merke, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Typische Fehler, fonttitle=\bfseries\small, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  borderline={0.5pt}{1.8pt}{violet!70!black}, title={$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries\small,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\scriptsize\textbf{Herkunft:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, boxrule=0.6pt, left=3pt, right=3pt, top=2pt, bottom=2pt, title=Noch nicht sicher, fonttitle=\bfseries\small, breakable}
+
+\title{Grundlagen der Chemie\\[0.2em]\large Lernzettel zur Vorlesung vom 16.~Dezember 2026\\[0.1em]Schwefel: Struktur, Allotropie und industrielle Gewinnung}
+\author{%
+  \begin{tabular}{r@{\hspace{0.8em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernzettel (Kurzfassung zum Wiederholen)\\
+    Vorlesung vom: & 16.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+
+\textbf{Legende.} Violett: vom Dozenten (\textbf{D}) oder in meiner Mitschrift (\textbf{M}) hervorgehoben. Blau: Merksätze. Rot: Fehler. Orange: nicht gesichert. Der Dozent hat nichts ausdrücklich als Prüfungsfrage bezeichnet. Ausführlich: Lernskript und Skript vom 16.12.2026.
+
+\section*{1. Struktur und Kräfte}
+
+\begin{wichtig}{D: Tafel mit Ausrufezeichen und Kreis mit Kreuz (Foto 9:50), keine gesicherte Aussage in der Aufnahme. M: rot, unterstrichen, Kreuz im Kreis.}
+\textbf{Mehrfachbindungsregel der ersten Achterperiode:} Schwefel bildet kein \chem{S_2} mit Doppelbindung \chem{S{=}S}, sondern den gewellten \chem{S_8}-Ring aus Einfachbindungen ($sp^3$). Grund: Die $3p$-Orbitale überlappen seitlich schlecht.
+\end{wichtig}
+
+\begin{wichtig}{D: Klammer \enquote{Van-der-Waals-Kristall} an der Tafel. M: abgeschrieben, nicht markiert.}
+Im Ring: Atombindung. Zwischen den Ringen: Londonsche Dispersionskräfte (schwach). Folge: niedriger Schmelzpunkt, Van-der-Waals-Kristall.
+\end{wichtig}
+
+\begin{unsicher}
+\enquote{Erste Achterperiode} = zweite Periode ist meine Deutung. Zu Elementarzelle und Einkristall (kurz erwähnt) ist die Aussage des Dozenten nicht rekonstruierbar.
+\end{unsicher}
+
+\section*{2. Allotropie (Folie)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  $\alpha$ rhombisch & $\xrightarrow{95{,}6\,^\circ\mathrm{C}}$ $\beta$ monoklin & $\xrightarrow{119\,^\circ\mathrm{C}}$ $\lambda$ dünnflüssig & $\rightarrow$ $\mu$ hochviskos & $\xrightarrow{444\,^\circ\mathrm{C}}$ Dampf \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Dampf: $\chem{S_8}\rightleftharpoons\chem{S_6}\rightleftharpoons\chem{S_4}\rightleftharpoons\chem{S_2}$. Beim Erhitzen öffnen sich Ringe zu Ketten (dunkel, zäh). $\lambda\to\mu$: keine Temperatur auf der Folie.
+
+\section*{3. Gewinnung}
+
+\textbf{Frasch:} drei konzentrische Rohre, heißes Wasser schmilzt den Schwefel, Druckluft fördert ihn nach oben (Zuordnung der Rohre nicht gesichert). \textbf{H\textsubscript{2}S} (Sulfan): giftig, sehr schwache zweibasige Säure, in Vulkangasen, Erdöl, Erdgas. $\chem{FeS+2\,HCl\rightarrow H_2S+FeCl_2}$.
+
+\begin{wichtig}{D: \zeit{0:40}, \zeit{0:48} \enquote{ganz wichtige Geschichte}, \enquote{Kreuzchen}. M: unterstrichen, rotes Kreuz im Kreis.}
+\textbf{Claus-Prozess} (alle Reaktionen exotherm):\\
+1.~Stufe: $\chem{H_2S+\frac32\,O_2\rightarrow SO_2+H_2O}$\\
+2.~Stufe: $\chem{SO_2+2\,H_2S\rightarrow\frac38\,S_8+2\,H_2O}$ (mit Katalysator)\\
+Gesamt: $\chem{3\,H_2S+\frac32\,O_2\rightarrow\frac38\,S_8+3\,H_2O}$
+\end{wichtig}
+
+\begin{wichtig}{M: Definition ohne Markierung; D: \zeit{0:46} \enquote{sehr wichtig}, Bezug nicht gesichert.}
+\textbf{Komproportionierung:} zwei entfernte Stufen $\to$ mittlere Stufe, z.\,B. \chem{H_2S} ($\oz{-II}$) + \chem{SO_2} ($\oz{+IV}$) $\to$ \chem{S} ($\oz{0}$).
+\end{wichtig}
+
+\begin{wichtig}{M: rotes Kreuz im Kreis. D: \zeit{0:46} wie oben, nicht gesichert.}
+\textbf{Disproportionierung:} mittlere Stufe $\to$ höhere und niedrigere, Beispiel Chlor in Laugen: $\chem{Cl_2+2\,OH^-\rightarrow Cl^-+ClO^-+H_2O}$ (Gleichung eigene Ergänzung).
+\end{wichtig}
+
+\begin{unsicher}
+Katalysator in der Aufnahme nicht zu verstehen (Literatur: \chem{Al_2O_3}, nicht aus der Vorlesung).
+\end{unsicher}
+
+\section*{4. Oxidationszahlen}
+
+Schwefel: $\oz{-II}$ bis $\oz{+VI}$. Paar zum elektronegativeren Atom, bei gleichen Atomen geteilt, formal, Summe = Ladung.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Säure & Name & Salze & S \\
+  \midrule
+  \chem{H_2SO_4} & Schwefelsäure & Sulfate & $\oz{+VI}$ \\
+  \chem{H_2SO_3} & Schweflige Säure & Sulfite & $\oz{+IV}$ \\
+  \chem{H_2S_2O_3} & Thioschwefelsäure & Thiosulfate & Mittel $\oz{+II}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{achtung}
+Mitschrift: \chem{H_2SO_3} mit $\oz{+VI}$ ist \textbf{falsch}, richtig $\oz{+IV}$. Beim Claus-Prozess nicht \chem{SO_2} ($\oz{+IV}$) und \chem{SO_3} ($\oz{+VI}$) verwechseln.
+\end{achtung}
+
+\begin{merke}
+\textbf{Eigene Empfehlung:} \emph{-id} Anion des Elements, \emph{-it} niedrigere Stufe, \emph{-at} höhere Stufe, \emph{Thio} = O durch S ersetzt.
+\end{merke}
+
+\section*{5. Kontrollfragen}
+
+\begin{enumerate}
+  \item Warum gibt es kein stabiles \chem{S_2} bei Raumtemperatur? \emph{Schlechte $3p$-Überlappung, Ring aus Einfachbindungen.}
+  \item Kräfte im Kristall? \emph{Atombindung im Ring, Dispersionskräfte zwischen den Ringen.}
+  \item Warum funktioniert Frasch? \emph{Niedriger Schmelzpunkt, Wasser unter Druck heißer als $119\,^\circ\mathrm{C}$.}
+  \item Elektronenbilanz Claus, Stufe 2? \emph{Zwei \chem{S} $\oz{-II}\to\oz{0}$ geben $4\,e^-$ ab, ein \chem{S} $\oz{+IV}\to\oz{0}$ nimmt $4\,e^-$ auf.}
+  \item Oxidationszahl von \chem{S} in \chem{Na_2SO_3}? \emph{$\oz{+IV}$.}
+\end{enumerate}
+
+\end{document}

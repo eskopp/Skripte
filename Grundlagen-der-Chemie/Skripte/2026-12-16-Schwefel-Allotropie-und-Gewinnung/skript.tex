@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlist{itemsep=0.2em, topsep=0.3em}
+\setcounter{tocdepth}{2}
+\graphicspath{{bilder/}}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\oz}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newcommand{\foto}[4]{%
+  \begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3 \emph{Eigene Aufnahme in der Vorlesung, #4 Uhr.}}
+  \end{figure}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{musterantwort}{colback=green!5, colframe=green!40!black, boxrule=1.4pt, title={Musterantwort (eigene Ergänzung, nicht aus der Vorlesung)}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\noindent\rule{\linewidth}{0.3pt}\par\footnotesize\textbf{Herkunft der Hervorhebung:} #1}}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.4em]\Large Skript zur Vorlesung vom 16.~Dezember 2026\\[0.2em]Schwefel: Struktur, Allotropie und industrielle Gewinnung}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Vorlesung vom: & 16.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Nacharbeiten, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Das Skript arbeitet die Vorlesung vom 16.~Dezember 2026 nach. Es behandelt die Struktur des elementaren Schwefels (\chem{S_8}-Ring, Allotropie, Kräfte im Kristall), die industrielle Gewinnung (Frasch-Verfahren, Claus-Prozess), Schwefelwasserstoff und die Oxidationsstufen des Schwefels mit seinen Sauerstoffsäuren. Grundlage sind Folien, Tafelbilder, Versuchsfotos, meine handschriftliche Mitschrift und die Tonaufnahme. Die Aufnahme ist an vielen Stellen kaum verständlich. Wo die Quellen nicht reichen, steht das ausdrücklich in einem orangen Kasten.
+\end{abstract}
+
+\tableofcontents
+
+\chapter*{Hinweise zur Benutzung}
+\addcontentsline{toc}{chapter}{Hinweise zur Benutzung}
+
+Die Vorlesung \enquote{Grundlagen der Chemie} hält Prof. Scharff. Wo im Skript \enquote{der Dozent} steht, ist er gemeint.
+
+\textbf{Woher stammen die Aussagen?} Jede Aussage gehört zu einer von mehreren Sorten, die man am Aussehen erkennt:
+
+\begin{itemize}
+  \item \textbf{Normaler Text} gibt den Inhalt der Vorlesung wieder (Folien, Tafel, Aufnahme). Wo möglich, steht dahinter ein Zeitstempel \zeit{0:19} auf der Tonaufnahme.
+  \item \textbf{Grüne Kästen} sind fachliche Ergänzungen aus der Literatur oder eigene Herleitungen. Sie standen nicht in der Vorlesung.
+  \item \textbf{Orange Kästen} (\enquote{Noch nicht sicher}) enthalten Aussagen, die ich nicht belegen kann, oder Stellen, an denen die Aufnahme nicht zu verstehen war.
+  \item \textbf{Blaue Kästen} enthalten Merksätze. Rote Kästen warnen vor typischen Fehlern.
+\end{itemize}
+
+\textbf{Violette Kästen} mit dem Titel \enquote{Besonders wichtig} enthalten Inhalte, die der Dozent oder meine Mitschrift hervorgehoben haben. Unter jedem Kasten steht, \emph{von wem} die Hervorhebung stammt:
+\begin{itemize}
+  \item \textbf{Dozent:} ein Zeichen an der Tafel oder auf der Folie oder eine ausdrückliche Aussage in der Aufnahme.
+  \item \textbf{Eigene Mitschrift:} rotes Kreuz, Markierung oder Randnotiz in meiner handschriftlichen Mitschrift. Das ist meine eigene Gewichtung und keine Aussage des Dozenten.
+\end{itemize}
+Eigene Lernempfehlungen stehen \emph{nicht} in einem violetten Kasten.
+
+\textbf{Prüfungshinweise.} Der Dozent hat in dieser Vorlesung nach Aufnahme und Mitschrift nichts ausdrücklich als Prüfungsfrage bezeichnet. Das Wort \enquote{prüfungsrelevant} kommt deshalb im Skript nicht vor.
+
+\textbf{Fehler.} Meine Mitschrift enthält eine falsche Oxidationszahl (Abschnitt~\ref{sec:fehlerliste}). Das Skript korrigiert nichts stillschweigend: Es zeigt, was in der Mitschrift stand, und danach die richtige Aussage.
+
+\textbf{Zeitangaben.} Die Aufnahme begann um 9:10 Uhr. Ein Stempel \zeit{1:12} bedeutet 1~Stunde 12~Minuten nach Beginn, also 10:22 Uhr. Die Fotos tragen die Uhrzeit ihrer Aufnahme.
+
+\textbf{Quellen.} Zwei Quellen sind fehleranfällig: das automatische Transkript der Aufnahme (Mikrofon weit weg, viele Wörter falsch erkannt) und die automatisch erzeugte Zusammenfassung. Zahlen habe ich nur übernommen, wenn sie auf einer Folie oder an der Tafel standen. Die Zusammenfassung zählt nicht als Hervorhebung.
+
+\input{kapitel/01-einstieg}
+\input{kapitel/02-struktur}
+\input{kapitel/03-allotropie}
+\input{kapitel/04-frasch}
+\input{kapitel/05-schwefelwasserstoff-claus}
+\input{kapitel/06-oxidationsstufen}
+\input{kapitel/07-versuche}
+\input{kapitel/08-uebungen}
+\input{kapitel/09-anhang}
+\input{kapitel/10-uebersicht}
+
+\end{document}

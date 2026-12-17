@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\setcounter{tocdepth}{1}
+\graphicspath{{../../Skripte/2026-12-16-Schwefel-Allotropie-und-Gewinnung/bilder/}}
+
+\newcommand{\enquote}[1]{\glqq #1\grqq{}}
+\newcommand{\chem}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\oz}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\zeit}[1]{\textcolor{gray}{\scriptsize[Aufn.~#1]}}
+
+\newtcolorbox{merke}{colback=blue!5, colframe=blue!50!black, title=Merke, fonttitle=\bfseries, breakable}
+\newtcolorbox{achtung}{colback=red!5, colframe=red!60!black, title=Vorsicht, fonttitle=\bfseries, breakable}
+\newtcolorbox{ergaenzung}{colback=green!5, colframe=green!40!black, title=Ergänzung (nicht aus der Vorlesung), fonttitle=\bfseries, breakable}
+\newtcolorbox{beispiel}[1]{colback=green!5, colframe=green!40!black, title={Rechenbeispiel (eigene Ergänzung): #1}, fonttitle=\bfseries, breakable}
+\newtcolorbox{wichtig}[1]{enhanced, breakable, colback=violet!6, colframe=violet!70!black, boxrule=1.6pt,
+  borderline={0.6pt}{2.2pt}{violet!70!black}, title={\large$\bigstar$\ Besonders wichtig}, fonttitle=\bfseries,
+  after upper={\par\smallskip\footnotesize\textcolor{violet!60!black}{\textbf{Herkunft:}} #1}}
+\newtcolorbox{selbsttest}{colback=cyan!5, colframe=cyan!50!black, title=Selbsttest (zuerst ohne Blick in den Text beantworten), fonttitle=\bfseries, breakable}
+\newtcolorbox{unsicher}{colback=orange!8, colframe=orange!70!black, title=Noch nicht sicher, fonttitle=\bfseries, breakable}
+
+\title{Grundlagen der Chemie\\[0.4em]\Large Lernskript zur Vorlesung vom 16.~Dezember 2026\\[0.2em]Schwefel: Struktur, Allotropie und industrielle Gewinnung}
+\author{%
+  \begin{tabular}{r@{\hspace{1em}}l}
+    Fach: & Grundlagen der Chemie\\
+    Dokument: & Lernskript (kompakte Lernfassung)\\
+    Vorlesung vom: & 16.~Dezember 2026\\
+    Gehalten von: & Prof. Scharff\\
+    Semester: & Wintersemester 2026/27
+  \end{tabular}\\
+  \rule{0pt}{3em}Zum Lernen und für die Klausurvorbereitung, für Studierende der Technischen Physik}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+\tableofcontents
+
+\section{Lernziele und Hervorhebungen}
+
+Nach dem Durcharbeiten kannst du:
+\begin{itemize}
+  \item erklären, warum Schwefel als \chem{S_8}-Ring vorliegt und nicht als \chem{S_2}-Molekül,
+  \item die Kräfte im Schwefelkristall benennen und daraus den niedrigen Schmelzpunkt begründen,
+  \item die Modifikationen und Umwandlungstemperaturen angeben,
+  \item das Frasch-Verfahren und den Claus-Prozess beschreiben und die Gleichungen nachrechnen,
+  \item Oxidationszahlen von Schwefel in seinen Verbindungen bestimmen,
+  \item Komproportionierung und Disproportionierung unterscheiden.
+\end{itemize}
+
+\textbf{Alle Hervorhebungen im Überblick} (\textbf{D}: Dozent, \textbf{M}: eigene Mitschrift; \enquote{nicht gesichert} heißt: Zuordnung unsicher):
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.0cm}p{8.5cm}p{3.6cm}@{}}
+  \toprule
+  Inhalt & Herkunft & Abschnitt \\
+  \midrule
+  Mehrfachbindungsregel & \textbf{D:} Ausrufezeichen, Kreis mit Kreuz an der Tafel (keine gesicherte Aussage in der Aufnahme). \textbf{M:} rot, Kreuz im Kreis. & \ref{sec:ring} \\
+  Kräfte im Kristall & \textbf{D:} Klammer \enquote{Van-der-Waals-Kristall} an der Tafel. \textbf{M:} abgeschrieben. & \ref{sec:kraefte} \\
+  Claus-Prozess & \textbf{D:} \zeit{0:40}, \zeit{0:48} \enquote{ganz wichtige Geschichte}, \enquote{Kreuzchen}. \textbf{M:} rotes Kreuz im Kreis. & \ref{sec:claus} \\
+  Komproportionierung & \textbf{D:} \zeit{0:46} \enquote{sehr wichtig} (nicht gesichert, ob genau hierauf bezogen). \textbf{M:} ausgeschrieben, ohne Markierung. & \ref{sec:claus} \\
+  Disproportionierung & \textbf{M:} rotes Kreuz im Kreis. \textbf{D:} \zeit{0:46} wie oben, nicht gesichert. & \ref{sec:claus} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Der Dozent hat nichts ausdrücklich als Prüfungsfrage bezeichnet.
+
+\section{Der Schwefelring}
+\label{sec:ring}
+
+Sauerstoff ist ein Gas aus \chem{O_2}, Schwefel ein Feststoff. Der Grund liegt in der Bindung: Die $3p$-Orbitale des Schwefels überlappen seitlich schlechter als die $2p$-Orbitale des Sauerstoffs, deshalb ist eine Doppelbindung \chem{S{=}S} wenig günstig.
+
+\begin{wichtig}{D: Tafelanschrift mit Ausrufezeichen und Kreis mit Kreuz, Foto 9:50. M: rote Schrift, unterstrichen, Kreuz im Kreis, \chem{S_2} mit Doppelbindung durchgestrichen. Eine gesprochene Aussage dazu ist nicht gesichert.}
+\textbf{Mehrfachbindungsregel der ersten Achterperiode:} Schwefel bildet kein \chem{S_2}-Molekül mit Doppelbindung wie \chem{O{=}O}. Jedes Atom bindet mit zwei Einfachbindungen, es entsteht der gewellte \chem{S_8}-Ring ($sp^3$-Hybridisierung, vier Elektronenpaare je Atom, zwei bindend, zwei frei).
+\end{wichtig}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{tafel_schwefel.jpg}
+  \caption{Tafelbild (Foto 9:50). Aus dem Skript übernommen.}
+\end{figure}
+
+\begin{unsicher}
+\enquote{Erste Achterperiode} meint nach meiner Deutung die zweite Periode (Li bis Ne). Der Dozent hat das in der Aufnahme nicht verständlich erklärt.
+\end{unsicher}
+
+\begin{selbsttest}
+Warum bildet Schwefel keine stabile Doppelbindung wie Sauerstoff? Wie sieht der Ring aus?\\
+\textbf{Antwort:} Die $3p$-Orbitale überlappen seitlich schlecht. Es entsteht ein gewellter Achterring aus Einfachbindungen.
+\end{selbsttest}
+
+\section{Kräfte im Kristall}
+\label{sec:kraefte}
+
+\begin{wichtig}{D: Klammer an der Tafel mit \enquote{Van-der-Waals-Kristall}, Foto 9:50. M: abgeschrieben, ohne Markierung.}
+Zwischen den Atomen im Ring: Atombindung. Zwischen den \chem{S_8}-Ringen: Londonsche Dispersionskräfte. Ein Kristall aus Molekülen mit nur solchen Kräften ist ein Van-der-Waals-Kristall.
+\end{wichtig}
+
+Die Dispersionskräfte beruhen auf kurzzeitigen Schwankungen der Elektronenverteilung (temporärer Dipol induziert Dipol im Nachbarn). Sie sind schwach. Deshalb schmilzt Schwefel bei etwa $119\,^\circ\mathrm{C}$. Beim Schmelzen bleiben die Ringe ganz.
+
+\begin{ergaenzung}
+\textbf{Elementarzelle und Einkristall:} Die Elementarzelle ist der kleinste Baustein, aus dem man das Gitter durch Verschieben aufbauen kann. Ein Einkristall hat ein ungestörtes Gitter und ist die Voraussetzung für die Strukturanalyse mit Röntgenbeugung. In der Vorlesung wurden beide Begriffe nur kurz genannt, was der Dozent dazu sagte, ist nicht rekonstruierbar (siehe Skript, Kapitel~2).
+\end{ergaenzung}
+
+\begin{selbsttest}
+Welche Kräfte halten (a) den Ring, (b) den Kristall zusammen?\\
+\textbf{Antwort:} (a) Atombindung, (b) Dispersionskräfte.
+\end{selbsttest}
+
+\section{Allotropie und Erhitzen}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  Modifikation & Eigenschaft & Übergang (Folie) \\
+  \midrule
+  $\alpha$-Schwefel & rhombisch & \\
+  $\downarrow\uparrow$ & & $95{,}6\,^\circ\mathrm{C}$ \\
+  $\beta$-Schwefel & monoklin & \\
+  $\downarrow\uparrow$ & & $119\,^\circ\mathrm{C}$ \\
+  $\lambda$-Schwefel & dünnflüssig & \\
+  $\downarrow\uparrow$ & & keine Temperatur auf der Folie \\
+  $\mu$-Schwefel & hochviskos & \\
+  $\downarrow\uparrow$ & & $444\,^\circ\mathrm{C}$ (Siedepunkt) \\
+  Dampf & $\chem{S_8}\rightleftharpoons\chem{S_6}\rightleftharpoons\chem{S_4}\rightleftharpoons\chem{S_2}$ & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+$\alpha$ und $\beta$ bestehen beide aus \chem{S_8}-Ringen, nur die Packung ist verschieden. In der heißen Schmelze öffnen sich Ringe zu langen Ketten, die Schmelze wird dunkel und zähflüssig (Erklärung aus der Zusammenfassung und der Literatur, die Folie nennt nur die Namen).
+
+\begin{ergaenzung}
+Literaturwerte (gerundet): $95{,}3$, $119{,}6$ und $444{,}6\,^\circ\mathrm{C}$. Ringöffnung ab etwa $160\,^\circ\mathrm{C}$, Viskositätsmaximum bei etwa $190\,^\circ\mathrm{C}$. In Prüfungsantworten gelten die Werte der Folie.
+\end{ergaenzung}
+
+\begin{selbsttest}
+Nenne die Reihenfolge beim Erhitzen mit Temperaturen.\\
+\textbf{Antwort:} $\alpha$ (rhombisch) $\xrightarrow{95{,}6}$ $\beta$ (monoklin) $\xrightarrow{119}$ $\lambda$ (dünnflüssig) $\rightarrow$ $\mu$ (hochviskos) $\xrightarrow{444}$ Dampf, Temperaturen in $^\circ\mathrm{C}$.
+\end{selbsttest}
+
+\section{Gewinnung nach Frasch}
+
+Bohrloch mit drei konzentrischen Rohren: Heißes Wasser schmilzt den Schwefel in der Lagerstätte, Druckluft fördert den flüssigen Schwefel nach oben \zeit{0:33}. Das Verfahren nutzt den niedrigen Schmelzpunkt, es läuft ohne chemische Reaktion.
+
+\begin{ergaenzung}
+Nach der Literatur: heißes Wasser im äußeren Rohr (etwa $160\,^\circ\mathrm{C}$, unter Druck), Druckluft im innersten, Schwefel im mittleren Rohr nach oben.
+\end{ergaenzung}
+
+\begin{unsicher}
+Die Rohrzuordnung des Dozenten ist in der Aufnahme nicht zu verstehen. Die Ergänzung ist die gängige Darstellung der Literatur.
+\end{unsicher}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{folie_lagerstaette.jpg}
+  \caption{Folie: Lagerstätte (Foto 9:42). Aus dem Skript übernommen.}
+\end{figure}
+
+\begin{selbsttest}
+Warum funktioniert das Frasch-Verfahren mit Wasser?\\
+\textbf{Antwort:} Schwefel schmilzt bei etwa $119\,^\circ\mathrm{C}$, und Wasser unter Druck kann heißer als das flüssig bleiben.
+\end{selbsttest}
+
+\section{Schwefelwasserstoff und Claus-Prozess}
+\label{sec:claus}
+
+\textbf{Schwefelwasserstoff} (Sulfan, \chem{H_2S}): kommt in vulkanischen Gasen, Erdöl und Erdgas vor, entsteht aus den Elementen ($\chem{8\,H_2+S_8\rightleftharpoons8\,H_2S}$, exotherm) und aus Sulfid plus Säure ($\chem{FeS+2\,HCl\rightarrow H_2S+FeCl_2}$). Sehr starkes Atemgift. Sehr schwache, zweibasige Säure. Aus Erdgas muss es vor der Nutzung als Brenngas entfernt werden.
+
+\begin{wichtig}{D: \zeit{0:40} \enquote{ganz wichtige Geschichte}, \zeit{0:48} \enquote{Kreuzchen}, \enquote{wichtige [Reaktion] heute in der chemischen Industrie}; Kreise auf der Folie bei Stufe~1 und beim Katalysatorsatz. M: unterstrichen, rotes Kreuz im Kreis.}
+\textbf{Claus-Prozess} (alle Reaktionen exotherm):
+\begin{align*}
+  \text{1.~Stufe:}\quad & \chem{H_2S + \tfrac{3}{2}\,O_2 \rightarrow SO_2 + H_2O}\\
+  \text{2.~Stufe:}\quad & \chem{SO_2 + 2\,H_2S \rightarrow \tfrac{3}{8}\,S_8 + 2\,H_2O}\\
+  \text{Gesamt:}\quad & \chem{3\,H_2S + \tfrac{3}{2}\,O_2 \rightarrow \tfrac{3}{8}\,S_8 + 3\,H_2O}
+\end{align*}
+Stufe 2 benötigt einen Katalysator.
+\end{wichtig}
+
+\begin{beispiel}{Gesamtgleichung prüfen}
+Stufe~1 plus Stufe~2 ergibt links $3\,\chem{H_2S}$ und $\frac32\,\chem{O_2}$, rechts $\frac38\,\chem{S_8}$ und $3\,\chem{H_2O}$; das \chem{SO_2} kürzt sich. Schwefel: $3=\frac38\cdot8$. Sauerstoff: $\frac32\cdot2=3$. Elektronen in Stufe~2: zwei \chem{S} von $\oz{-II}$ nach $\oz{0}$ geben $4\,e^-$ ab, ein \chem{S} von $\oz{+IV}$ nach $\oz{0}$ nimmt $4\,e^-$ auf.
+\end{beispiel}
+
+\begin{unsicher}
+Der Katalysator ist in der Aufnahme nicht zu verstehen. Die Literatur nennt aktives Aluminiumoxid (\chem{Al_2O_3}), das ist keine Aussage der Vorlesung.
+\end{unsicher}
+
+\begin{wichtig}{M: Definition unter \enquote{Claus-Process} ausgeschrieben, ohne eigene Markierung. D: \zeit{0:46} \enquote{sehr wichtig}, Bezug nach Transkript nicht gesichert.}
+\textbf{Komproportionierung:} Ein Element in zwei weit entfernten Oxidationsstufen reagiert zu einer mittleren Stufe. Beispiel: \chem{H_2S} ($\oz{-II}$) und \chem{SO_2} ($\oz{+IV}$) ergeben \chem{S} ($\oz{0}$).
+\end{wichtig}
+
+\begin{wichtig}{M: großes rotes Kreuz im Kreis. D: \zeit{0:46} wie oben, nicht gesichert.}
+\textbf{Disproportionierung} (umgekehrt): Eine mittlere Stufe geht in eine höhere und eine niedrigere über. Beispiel der Mitschrift: Chlor in Laugen, $\chem{Cl_2+2\,OH^-\rightarrow Cl^-+ClO^-+H_2O}$ (Ergänzung der Gleichung: eigene).
+\end{wichtig}
+
+\begin{selbsttest}
+Warum ist die Claus-Reaktion eine Komproportionierung?\\
+\textbf{Antwort:} Schwefel in $\oz{-II}$ und $\oz{+IV}$ wird zu $\oz{0}$ in der Mitte.
+\end{selbsttest}
+
+\section{Oxidationsstufen und Sauerstoffsäuren}
+
+Schwefel hat Oxidationsstufen von $\oz{-II}$ bis $\oz{+VI}$. Regel: Das Bindungselektronenpaar gehört dem elektronegativeren Atom, bei gleichen Atomen wird es geteilt. Das ist eine formale Buchführung und keine echte Ladung. Die Summe ist die Ladung des Teilchens.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Säure & Name & Salze & S \\
+  \midrule
+  \chem{H_2SO_4} & Schwefelsäure & Sulfate & $\oz{+VI}$ \\
+  \chem{H_2SO_3} & Schweflige Säure & Sulfite & $\oz{+IV}$ \\
+  \chem{H_2S_2O_3} & Thioschwefelsäure & Thiosulfate & Mittel $\oz{+II}$ ($\oz{+V}$ und $\oz{-I}$) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{achtung}
+In meiner Mitschrift steht bei \chem{H_2SO_3} fälschlich $\oz{+VI}$. Richtig ist $\oz{+IV}$ ($2-6+x=0$).
+\end{achtung}
+
+\begin{unsicher}
+Die Gegenüberstellung der Endungen in der Aufnahme, \enquote{\chem{A_2X_3}} und \enquote{5 plus 5} sind nicht zu rekonstruieren. Die Randnotiz neben dem Thiosulfat lese ich als \enquote{Wäschentfärber}, ohne Sicherheit.
+\end{unsicher}
+
+\begin{merke}
+\textbf{Eigene Empfehlung:} \emph{-id}: Anion des Elements (Sulfid). \emph{-it}: niedrigere Stufe (Sulfit, $\oz{+IV}$). \emph{-at}: höhere Stufe (Sulfat, $\oz{+VI}$). Vorsilbe \emph{Thio}: ein Sauerstoff durch Schwefel ersetzt.
+\end{merke}
+
+\begin{selbsttest}
+Bestimme die Oxidationszahl von \chem{S} in \chem{H_2SO_3} und \chem{SO_3^{2-}}.\\
+\textbf{Antwort:} Beide $\oz{+IV}$.
+\end{selbsttest}
+
+\section{Eigene Übungsaufgaben}
+
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item Bestimme die Oxidationszahl von \chem{S} in \chem{SO_3}, \chem{Na_2S}, \chem{Na_2SO_4}, \chem{S_8}.
+  \item Berechne die Elektronenbilanz der Reaktion $\chem{2\,H_2S+SO_2\rightarrow3\,S+2\,H_2O}$.
+  \item Erkläre, warum Schwefel beim Erhitzen bei $119\,^\circ\mathrm{C}$ schmilzt und dabei die Ringe nicht zerstört werden.
+  \item Welche Oxidationszahlen haben die beiden Schwefelatome im Thiosulfat, und wie groß ist ihr Mittel?
+\end{enumerate}
+
+\textbf{Lösungen.}
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item $\oz{+VI}$, $\oz{-II}$, $\oz{+VI}$, $\oz{0}$.
+  \item Zwei \chem{S} von $\oz{-II}$ nach $\oz{0}$: $4\,e^-$ abgegeben. Ein \chem{S} von $\oz{+IV}$ nach $\oz{0}$: $4\,e^-$ aufgenommen.
+  \item Beim Schmelzen werden nur die schwachen Dispersionskräfte zwischen den Ringen überwunden, die Atombindungen im Ring sind viel stärker.
+  \item $\oz{+V}$ (zentral) und $\oz{-I}$ (endständig), Mittel $\oz{+II}$.
+\end{enumerate}
+
+\section{Zusammenfassung}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.3cm}p{6.2cm}p{3.2cm}p{3.5cm}@{}}
+  \toprule
+  Thema & Aussage oder Gleichung & Größen & Gültigkeit \\
+  \midrule
+  Ring & \chem{S_8}, Einfachbindungen, gewellt & & bei Raumtemperatur \\
+  Kräfte & Atombindung im Ring, Dispersionskräfte zwischen Ringen & & Van-der-Waals-Kristall \\
+  Umwandlungen & $95{,}6$, $119$, $444\,^\circ\mathrm{C}$ & Temperatur in $^\circ\mathrm{C}$ & Werte der Folie, Normaldruck \\
+  Claus gesamt & $\chem{3\,H_2S+\frac32O_2\rightarrow\frac38S_8+3\,H_2O}$ & Stoffmengen & Stufe 2 mit Katalysator \\
+  Oxidationszahl & Paar zum elektronegativeren Atom & Summe = Ladung & formal \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
