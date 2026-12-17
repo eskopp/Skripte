@@ -67,19 +67,19 @@ Das Modell geht in \textbf{drei Schritten} vor: (1)~passende Textstellen \emph{z
   \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\qquad
   \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}} .
 \]
-TP richtig positiv, FP falsch positiv (erfunden), FN falsch negativ (übersehen), TN richtig negativ, $N$ alle Antworten. \emph{Gültigkeit:} Bei seltenen Ja (Anteil $p$) ist die Trefferquote irreführend, ein Immer-Nein-Modell hat $1-p$ und den Recall 0.
+TP richtig positiv, FP falsch positiv (erfunden), FN falsch negativ (übersehen), TN richtig negativ, $N$ alle Antworten. Das Modell ist ein \emph{Detektor}: Recall ist die Effizienz, Precision die Reinheit, FP der Untergrund. \emph{Gültigkeit:} Bei seltenen Ja (Anteil $p$) ist die Trefferquote irreführend, ein Immer-Nein-Modell hat $1-p$ und den Recall 0. Weitere Ergänzungen (nicht aus dem Vortrag): $F_1=2PR/(P+R)\approx0{,}96$, Cohens $\kappa\approx0{,}96$ (Folie, nachgerechnet). Mit Recall $r$ und Rate falsch positiver $f$ ist $\text{Precision}=rp/(rp+f(1-p))$, sie sinkt bei seltenen Ja (bei $p=0{,}5\,\%$ etwa $0{,}82$).
 
 \begin{wichtig}{Referent, \zeit{23:08} bis \zeit{23:36}: \enquote{this overall classification rate is misleading}. Folie 17: 96,5\,\% heißen \enquote{useless}.}
 Die Trefferquote von \textbf{99,7\,\%} (Modell gegen Menschen, 100 Calls, 13\,400 Antworten) ist \textbf{irreführend}: Ein Modell, das \textbf{immer Nein} sagt, hat \textbf{96,5\,\%} (nur 3,5\,\% sind Ja). Deshalb zählen \textbf{Precision 97\,\%} (Modell Ja, Menschen Ja) und \textbf{Recall 95\,\%} (Menschen Ja, Modell Ja).
 \end{wichtig}
 
 \begin{achtung}
-Der Referent nannte nur die 95\,\% (Recall), die 97\,\% stehen nur auf der Folie. Precision und Recall nicht verwechseln. Die Anonymisierung der Texte (Namen ersetzt) soll das Wissen des Modells über die Zukunft einschränken. Dass das \enquote{kein Problem} sei, ist die Einschätzung des Referenten \zeit{1:04:56}, nicht gesichert.
+Der Referent nannte nur die 95\,\% (Recall), die 97\,\% stehen nur auf der Folie. Precision und Recall nicht verwechseln. Die Prüfung ist klein (469 Ja-Fälle, etwa $\pm2$ Prozentpunkte), nicht je Frage ausgewertet, und ob die 100 Calls auch zum Abstimmen dienten, ist offen. Zufälliges Rauschen dämpft Steigungen nur um $\lambda=\sigma_{X^*}^2/(\sigma_{X^*}^2+\sigma_u^2)\approx0{,}97$ (eigene Abschätzung), systematische Fehler sind gefährlicher. Die Anonymisierung der Texte soll Look-ahead und Kontamination einschränken. Dass das \enquote{kein Problem} sei, ist die Einschätzung des Referenten \zeit{1:04:56}, nicht gesichert.
 \end{achtung}
 
 \section*{3. Die vier Ergebnisse}
 
-Vergleich von Index 1,75 (eher vage) mit 4,75 (eher ausdrücklich), \textbf{drei Punkte}. Regression: Koeffizient $\beta$ je Indexpunkt, $t=\beta/\mathrm{SE}$, Faustregel $\lvert t\rvert>2$ deutlich. Effekt für $k$ Punkte $\approx k\cdot\beta$ (linear, im beobachteten Bereich). Kontrollvariablen halten Größen wie Größe und Verschuldung fest, \enquote{Branche mal Jahr} vergleicht gleiche Branche und gleiches Jahr, der Unternehmens-Effekt vergleicht ein Unternehmen mit sich selbst.
+Vergleich von Index 1,75 (eher vage) mit 4,75 (eher ausdrücklich), \textbf{drei Punkte}. Regression: Koeffizient $\beta$ je Indexpunkt, $t=\beta/\mathrm{SE}$ mit $\mathrm{SE}\propto1/\sqrt{N}$, Faustregel $\lvert t\rvert>2$ deutlich. Effekt für $k$ Punkte $\approx k\cdot\beta$ (linear, im beobachteten Bereich). Kontrollvariablen halten Größen wie Größe und Verschuldung fest, feste Effekte ziehen Mittelwerte ab: \enquote{Branche mal Jahr} vergleicht gleiche Branche und gleiches Jahr, der Unternehmens-Effekt vergleicht ein Unternehmen mit sich selbst (strenger). Geclusterte Standardfehler berücksichtigen, dass dasselbe Unternehmen mehrfach vorkommt. \textbf{Signifikanz ist nicht Relevanz:} großes $t$ heißt sicher, nicht groß. Drei Punkte sind etwa 1,3 Standardabweichungen des Index (SD 2,39).
 
 \begin{center}
 \small
@@ -88,10 +88,10 @@ Vergleich von Index 1,75 (eher vage) mit 4,75 (eher ausdrücklich), \textbf{drei
   \toprule
   Frage & Ergebnis (Folien) & Sicherheit \\
   \midrule
-  1 Tun sie, was sie sagen? & Mehr Ausgaben für Anlagen angekündigt: $+1{,}4$ Euro je 100 Euro Vermögen (typisch 2,50 Euro), ein Viertel mehr Übernahmen im Jahr & für alle sechs Verwendungen bei \enquote{mehr}, bei \enquote{weniger} schwächer \\
+  1 Tun sie, was sie sagen? & Mehr Ausgaben für Anlagen angekündigt: $+1{,}4$ Euro je 100 Euro Vermögen (Median 2,50 Euro), im Mittel $+0{,}26$ Übernahmen je Jahr (eine mehr in vier Jahren) & für alle sechs Verwendungen bei \enquote{mehr}, bei \enquote{weniger} schwächer \\
   2 Besser eingesetztes Geld? & $+0{,}80$ Euro Gewinn je 100 Euro Kapital ($3\cdot0{,}26$), $-15\,\%$ Abschreibungen bei Übernahmen & auch mit Unternehmens-Effekt \\
   3 Verstehen Außenstehende sie besser? & Analysten: $-8\,\%$ Uneinigkeit, $-16\,\%$ Prognosefehler. Kursreaktion auf Gewinnüberraschung 9 bis 14\,\% kleiner & Deutung \enquote{unsere Interpretation} \\
-  4 Besser durch die Krise? & Corona-Einbruch: hart getroffene ausdrückliche Unternehmen verloren weniger. Index vor der Krise gemessen & ein Ereignis, mäßige statistische Stärke, operative Marge nicht besser \\
+  4 Besser durch die Krise? & Corona-Einbruch: hart getroffene ausdrückliche Unternehmen verloren weniger. Index vor der Krise gemessen & ein Ereignis, mäßige Stärke. Marktbewertung, nicht operative Marge (diese nicht besser) \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -101,16 +101,16 @@ Die Analysten-Tabelle enthält \textbf{Kontrollen für Chef und Aufsichtsgremium
 \end{wichtig}
 
 \begin{achtung}
-\textbf{Prozentpunkte gegen Prozent:} 1,4 bedeutet 1,36 Prozentpunkte des Vermögens, gegenüber den typischen 2,5\,\% etwa $+54\,\%$. Eine Verwechslung ist im Vortrag möglich. Analysten: Prognosefehler ist der Abstand der mittleren Prognose vom wahren Gewinn, Uneinigkeit die Streuung der Prognosen.
+\textbf{Prozentpunkte gegen Prozent:} 1,4 bedeutet 1,36 Prozentpunkte des Vermögens, gegenüber dem Median 2,5\,\% etwa $+54\,\%$. \enquote{Ein Viertel mehr Übernahmen} heißt $+0{,}26$ Abschlüsse je Jahr, keine $+25\,\%$ (der Vortrag widerspricht sich dazu, nicht auflösbar). Analysten: Prognosefehler ist der Abstand der mittleren Prognose vom wahren Gewinn, Uneinigkeit die Streuung der Prognosen.
 \end{achtung}
 
 \begin{unsicher}
-\emph{Nicht gesichert:} Der Referent nannte \enquote{den 14.~März} (Samstag) für den Kurssturz mit Nasdaq $-9\,\%$. Nach Presseberichten war es der 12.~März 2020 ($-9{,}4\,\%$). Die Folie nennt 3.~Februar bis 23.~März. Eine um etwa 5\,\% höhere Bewertung steht nur auf Folie 30 und ist in einer Prüfung schwächer.
+\emph{Nicht gesichert:} Der Referent nannte \enquote{I think the 14th} (Samstag) für den Kurssturz mit Nasdaq \enquote{I think} $-9\,\%$. Nach Presseberichten war es der 12.~März 2020 ($-9{,}4\,\%$). Die Folie nennt 3.~Februar bis 23.~März. Eine um etwa 5\,\% höhere Bewertung steht nur auf Folie 30 und ist in einer Prüfung schwächer.
 \end{unsicher}
 
 \section*{4. Wie sicher? Grenzen und Mitnahmen}
 
-\textbf{Gegenmaßnahmen} (Folie 32): Aussagen vor der Leistung messen, Unternehmen mit gleichem Ausgangspunkt vergleichen, dasselbe Unternehmen über die Zeit. Vier Zusatztests halten: nicht nur Pläne, nicht nur gesprächige Manager, ähnliche Chefs (Bewertung und ein Krisenergebnis schwächer), Strategie-Merkmal allein erklärt nichts mehr, wenn der Index dabei ist. \textbf{Differenz-in-Differenzen:} $\widehat\delta=(Y_{\mathrm{B,nach}}-Y_{\mathrm{B,vor}})-(Y_{\mathrm{K,nach}}-Y_{\mathrm{K,vor}})$, gültig bei parallelen Trends und wenn der Wechsel nur die Kommunikation ändert. Idee der Autoren: Chefs im Ruhestand mit internem Nachfolger (etwa 400 Fälle), noch nicht abgeschlossen.
+\textbf{Gegenmaßnahmen} (Folie 32): Aussagen vor der Leistung messen, Unternehmen mit gleichem Ausgangspunkt vergleichen, dasselbe Unternehmen über die Zeit. Vier Zusatztests halten: nicht nur Pläne, nicht nur gesprächige Manager, ähnliche Chefs (Bewertung und ein Krisenergebnis schwächer), Strategie-Merkmal allein erklärt nichts mehr, wenn der Index dabei ist. \textbf{Differenz-in-Differenzen:} $\widehat\delta=(Y_{\mathrm{B,nach}}-Y_{\mathrm{B,vor}})-(Y_{\mathrm{K,nach}}-Y_{\mathrm{K,vor}})$, gültig bei parallelen Trends und wenn der Wechsel nur die Kommunikation ändert. Idee der Autoren: Chefs im Ruhestand mit internem Nachfolger (etwa 400 Fälle). \textbf{Geplant und in Arbeit, keine Ergebnisse}, die Annahme \enquote{gleiche Strategie} lässt sich nicht beweisen.
 
 \begin{wichtig}{Referent, \zeit{45:08} bis \zeit{45:27}: \enquote{This is the tying thing that would make this a very good paper if we could disentangle these two things}.}
 Das \textbf{Entscheidende:} Treibt die \emph{Strategie} die bessere Leistung oder die \emph{Kommunikation über die Strategie}? Man bräuchte etwas, das die Kommunikation ändert, ohne die Strategie zu ändern.
@@ -123,6 +123,8 @@ Das \textbf{Entscheidende:} Treibt die \emph{Strategie} die bessere Leistung ode
 \begin{wichtig}{Referent, \zeit{51:25} bis \zeit{52:54}, Folie 35 \enquote{Three things to take away from this talk}.}
 (1)~Genannte Regeln sind \textbf{nützliche Information}. (2)~Sprachmodelle können \textbf{messen, was Texte sagen} (zitieren, von Hand prüfen). (3)~\textbf{Andere stehen vor derselben Wahl:} Universitäten, Städte, Haushalte.
 \end{wichtig}
+
+\textbf{Offene Probleme:} Kausalität, Zahl für die Strategie fehlt, Prüfung klein und nicht je Frage, Kontaminationstest nur berichtet, Krise ein Ereignis, nur börsennotierte US-Unternehmen. Das Arbeitspapier ist unveröffentlicht und nicht begutachtet, die Ergebnisse sind vorläufig. Die Originalfolien lagen nicht vor.
 
 \section*{5. Wissensfragen}
 
@@ -138,6 +140,8 @@ Das \textbf{Entscheidende:} Treibt die \emph{Strategie} die bessere Leistung ode
   Wie setzen sich die 67 Fragen zusammen? & $19+36+12$. $36=6\cdot5+6$, $12=6\cdot2$. \\
   Warum ist 99,7\,\% Trefferquote nicht aussagekräftig? & Ein Immer-Nein-Modell hat 96,5\,\%, weil nur 3,5\,\% Ja sind. Precision (97\,\%) und Recall (95\,\%) zählen. \\
   Was misst der Index nicht? & Nicht, ob die Regeln gut sind, nur wie ausdrücklich sie genannt werden. \\
+  Warum täuscht ein großes $t$? & Es misst Sicherheit, nicht Größe ($\mathrm{SE}\propto1/\sqrt{N}$). Die Effektgröße steht im Koeffizienten. \\
+  Marktbewertung gegen Leistung in der Krise? & Höhere Bewertung, aber nicht bessere operative Marge: Erwartung, nicht bewiesene Leistung. \\
   Wie viele Euro Gewinn bringen drei Indexpunkte je 100 Euro? & $3\cdot0{,}26=0{,}78$, etwa $+0{,}80$ Euro (7,50 nach etwa 8,30). \\
   Warum Zusammenhang, nicht Ursache? & Endogenität: ein dritter Faktor (gutes Management) kann beides erklären. Ruhestandswechsel zu Insidern sind eine Idee dagegen, noch offen. \\
   Was sagen die Ergebnisse und was nicht? & Sagen: Regeln enthalten zusätzliche Information. Nicht: Regeln wirken, sind gut, fehlen bei anderen. \\
