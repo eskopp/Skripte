@@ -76,7 +76,7 @@ Die Tabelle ordnet die Aussagen in vier Klassen: \textbf{Nachgewiesen} heißt, d
 \endhead
 Der Index zählt Ja-Antworten auf 67 Fragen & Nachgewiesen (Verfahren) & Folien 12 und 18; Arbeit nicht öffentlich\\[0.3em]
 Das Modell stimmt in 99,7\,\% der Fälle mit Menschen überein, Precision 97\,\%, Recall 95\,\%, $\kappa=0{,}96$ & Nachgewiesen, kleine Stichprobe (469 Ja-Fälle) & Folien 16 und 17. In sich stimmig (Kap.~\ref{chap:fehleranalyse}), Unsicherheit etwa $\pm2$ Prozentpunkte, ohne Auswertung je Frage\\[0.3em]
-$F_1\approx0{,}96$, Konfusionsmatrix, Dämpfung durch Rauschen & Eigene Erläuterung & Kap.~\ref{chap:fehleranalyse}; nicht im Vortrag\\[0.3em]
+$F_1\approx0{,}96$, Konfusionsmatrix (aus gerundeten Angaben rekonstruiert), hypothetische Dämpfung durch Rauschen & Eigene Erläuterung & Kap.~\ref{chap:fehleranalyse}; nicht im Vortrag\\[0.3em]
 Die Anonymisierung ändert die Ergebnisse nicht & Berichtet, Test nicht gesehen & Aussage des Referenten\\[0.3em]
 Look-ahead und Kontamination sind \enquote{kein Problem} & Einschätzung des Referenten, offen & vom Referenten als diskutierbar bezeichnet\\[0.3em]
 Unternehmen tun im Durchschnitt, was sie ankündigen & Nachgewiesen (Zusammenhang) & Folien 22 und 23, Tabelle~2\\[0.3em]
@@ -119,14 +119,14 @@ Der Nasdaq verlor \enquote{am 14.~März} etwa 9\,\% & Angabe des Referenten (\en
   \item[Recall] Anteil der Ja-Antworten der Menschen, die das Modell findet. $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$.
   \item[Cohens $\kappa$] Übereinstimmung zweier Bewerter über den Zufall hinaus; 1 ist vollständig, 0 entspricht Zufall.
   \item[Regression, Koeffizient] Schätzt, wie sich ein Ergebnis bei einer Änderung einer erklärenden Größe im Mittel ändert, bei sonst gleichen Kontrollen.
-  \item[$t$-Statistik] Koeffizient geteilt durch den Standardfehler. Je größer der Betrag, desto weniger wahrscheinlich ist der Zufall.
+  \item[$t$-Statistik] Koeffizient geteilt durch den Standardfehler. Ein großer Betrag ist unter den Modellannahmen stärkere Evidenz gegen die Nullhypothese \enquote{wahrer Koeffizient null}. Er beweist weder die Richtigkeit des Modells noch eine Ursache.
   \item[Kontrollvariable] Eine Größe, die konstant gehalten wird, damit man Gleiches mit Gleichem vergleicht.
   \item[Fixer Effekt] Hält eine feste Eigenschaft heraus. \enquote{Branche mal Jahr} vergleicht Unternehmen derselben Branche im selben Jahr, der Unternehmens-Effekt vergleicht ein Unternehmen mit sich selbst.
   \item[ROIC, ROA, ROE] Renditen: Gewinn bezogen auf das investierte Kapital, das Gesamtvermögen beziehungsweise das Eigenkapital (übliche Definitionen, in den Folien nicht ausformuliert).
   \item[Gewinnüberraschung] Unterschied zwischen dem gemeldeten Gewinn je Aktie und der Erwartung der Analysten.
   \item[Prognosefehler, Uneinigkeit] Abstand der mittleren Prognose vom wahren Gewinn, beziehungsweise Streuung der Prognosen untereinander.
   \item[Operative Marge] Anteil des Betriebsgewinns am Umsatz.
-  \item[Endogenität] Eine erklärende Größe wird vom Beteiligten selbst gewählt und hängt mit dem Ergebnis aus anderem Grund zusammen, sodass Ursache und Wirkung nicht trennbar sind.
+  \item[Endogenität] Eine erklärende Größe $X$ hängt mit dem Fehlerterm der Regression zusammen, $\mathrm{Cov}(X,\varepsilon)\ne0$, zum Beispiel durch einen ausgelassenen gemeinsamen Einfluss, Rückwirkung oder Messfehler. Die Schätzung ist dann verzerrt, Ursache und Wirkung sind nicht trennbar. Dass jemand $X$ selbst wählt, reicht allein nicht.
   \item[Exogen] Von außen kommend, vom Unternehmen nicht beeinflusst (zum Beispiel der Corona-Einbruch).
   \item[Differenz-in-Differenzen] Vergleich zweier Gruppen vor und nach einem Ereignis.
   \item[Archivstudie] Studie, die vorhandene Daten und Texte auswertet, ohne selbst ein Experiment zu machen.
@@ -137,7 +137,7 @@ Der Nasdaq verlor \enquote{am 14.~März} etwa 9\,\% & Angabe des Referenten (\en
 \begin{itemize}
   \item Folien des Vortrags: Gerrit Köchling, Peter Limbach, Roni Michaely, Daniel Neukirchen und Corinna Hesse, \emph{Corporate Capital Allocation Playbooks}. Wissenschaftsforum der TU Ilmenau, 16.~Dezember 2026. Als Arbeitspapier (\emph{working paper}, 2026) angegeben und bei der Erstellung nicht öffentlich. Alle Zahlen und Tabellen stammen aus den Folien.
   \item Tonaufnahme und automatisches Transkript des Vortrags (16.~Dezember 2026) sowie die automatisch erzeugte Zusammenfassung und Mindmap. Fehleranfällig, nur zum Nachvollziehen des Ablaufs und der Zeitstempel genutzt, nicht als wissenschaftliche Quelle. Unklare Stellen (Zahl der Fragen, Datum des Kurssturzes, Übernahmen, Validierung, Fragerunde) habe ich mit einer eigenen, lokal erzeugten automatischen Spracherkennung der Tonaufnahme gegengehört. Aufnahme und Transkripte gehören nicht ins Repository und liegen nur lokal.
-  \item Die Originalfolien lagen mir nicht vor. Alle Zahlen und Tabellen stammen aus Standbildern der Folien im Video (Auflösung etwa $620\times350$ Pixel je Folie). Tabellen habe ich vergrößert gelesen und die Zahlen durch Gegenrechnen auf Stimmigkeit geprüft (Abschnitt~\ref{sec:validierung}, Kapitel~\ref{chap:statistik}). Sollte der Referent die Originalfolien zur Verfügung stellen, haben sie Vorrang.
+  \item Die ursprünglichen Präsentationsdateien des Referenten lagen mir nicht vor. Alle 36 Folien lagen vollständig als aus dem Video extrahierte Standbilder vor (zusammengefasst als PDF, Auflösung etwa $620\times350$ Pixel je Folie), und alle Zahlen und Tabellen stammen aus diesen Standbildern. Tabellen habe ich vergrößert gelesen und die Zahlen durch Gegenrechnen auf Stimmigkeit geprüft (Abschnitt~\ref{sec:validierung}, Kapitel~\ref{chap:statistik}). Sollte der Referent die ursprünglichen Präsentationsdateien zur Verfügung stellen, haben sie Vorrang.
   \item Auf den Folien zitiert und von mir \emph{nur als Quellenangabe der Folie} übernommen: Buffett (1994) für das Zitat zur Kapitalallokation; Jha, Qian, Weber und Yang (2026) zu Plänen als Prädiktor; Li, Liu, Mai und Zhang (2021) zur Betroffenheit durch Corona.
   \item Oliver Kim und Robert E.~Verrecchia (1991): \emph{Trading volume and price reactions to public announcements}. Journal of Accounting Research 29(2), Seiten 302 bis 321. Die Folie 28 beruft sich auf diese Theorie. Bibliografische Angaben geprüft, die Arbeit selbst nicht gelesen.
   \item Fahlenbrach, Rageth und Stulz (2021): \emph{How valuable is financial flexibility when revenue stops? Evidence from the COVID-19 crisis}. Review of Financial Studies 34(11), Seiten 5474 bis 5521, DOI 10.1093/rfs/hhaa134. Die Folie 29 nennt diese Arbeit für den Zeitraum des Börsenabsturzes. Bibliografische Angaben geprüft, die Arbeit selbst nicht gelesen.
