@@ -1,0 +1,51 @@
+\section{Die vier Ergebnisse}
+\label{sec:ergebnisse}
+
+Die Folien vergleichen ein eher vages Unternehmen (Index 1,75) mit einem eher ausdrücklichen (Index 4,75), also \textbf{drei Indexpunkte}. Die Tabellen der Studie sind \emph{Regressionen}: Sie schätzen, wie sich ein Ergebnis im Mittel ändert, wenn der Index um einen Punkt steigt, bei sonst gleichen \emph{Kontrollvariablen} (Größe, Alter, Verschuldung und weitere).
+
+\textbf{Lesehilfe.} Der \emph{Koeffizient} $\beta$ ist die geschätzte Änderung je Indexpunkt. Die \emph{$t$-Statistik} $t=\beta/\mathrm{SE}$ (SE: Standardfehler) zeigt, wie sicher er vom Zufall abweicht. Als Faustregel gilt $\lvert t\rvert>2$ als deutlich. Sterne: $^{***}$ (1\,\%), $^{**}$ (5\,\%), $^{*}$ (10\,\%). Für $k$ Indexpunkte ist die Änderung etwa $k\cdot\beta$. Gültigkeit: bei einer linearen Regression und nur im Bereich der beobachteten Werte.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.6cm}p{5.4cm}p{6.6cm}@{}}
+  \toprule
+  Frage & Ergebnis (Folien) & Kern \\
+  \midrule
+  1 Tun sie, was sie sagen? \zeit{28:16} & Wer mehr Ausgaben für Anlagen ankündigt, gibt im Folgejahr $+1{,}4$ Euro je 100 Euro Vermögen mehr aus (typisch 2,50 Euro). Ein Viertel mehr Übernahmen im Jahr (eine mehr in vier Jahren) & Gilt für alle sechs Verwendungen bei Ankündigung von \enquote{mehr}, bei \enquote{weniger} schwächer (klar für zwei) \\
+  2 Besser eingesetztes Geld? \zeit{32:30} & $+0{,}80$ Euro Gewinn je 100 Euro Kapital (7,50 nach etwa 8,30), $-15\,\%$ Abschreibungen bei Übernahmen & Alle sechs Spalten positiv, auch mit Vergleich jedes Unternehmens mit sich selbst \\
+  3 Verstehen Außenstehende sie besser? \zeit{34:43} & Analysten $-8\,\%$ Uneinigkeit, $-16\,\%$ Prognosefehler. Kursreaktion auf eine Gewinnüberraschung 9 bis 14\,\% kleiner & Index in den vier Quartalen vor der Prognose gemessen \\
+  4 Besser durch die Krise? \zeit{39:59} & Corona-Einbruch: hart getroffene ausdrückliche Unternehmen verloren weniger & Index vor der Krise gemessen (letzte vier Calls 2019). Ein einzelnes Ereignis, mäßige statistische Stärke \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{achtung}
+\textbf{Prozent und Prozentpunkte.} \enquote{1,4} bedeutet hier 1,36 \emph{Prozentpunkte} des Vermögens, nicht 1,4\,\% mehr Ausgaben. Gegenüber den typischen 2,5\,\% des Vermögens ist das ein Anstieg um $1{,}36/2{,}5\approx54\,\%$. Der Vortrag klang an dieser Stelle mehrdeutig.
+\end{achtung}
+
+\begin{beispiel}{Wie die 0,80 Euro entstehen}
+Der Koeffizient des Index für die Kapitalrendite ist 0,0026 je Punkt, also 0,26 Euro je 100 Euro Kapital. Für drei Punkte sind das $3\cdot0{,}26=0{,}78$ Euro, die Folie rundet auf 0,80. Zum typischen Gewinn von 7,50 Euro kommen $0{,}78$, also etwa 8,28 Euro.
+\end{beispiel}
+
+\textbf{Fixe Effekte.} \enquote{Branche mal Jahr} vergleicht nur Unternehmen derselben Branche im selben Jahr. Ein \emph{Unternehmens-Effekt} vergleicht jedes Unternehmen nur mit sich selbst über die Zeit. Das ist strenger, weil feste Eigenschaften des Unternehmens den Zusammenhang nicht erklären können. Bei Frage~2 bleiben die Ergebnisse auch mit Unternehmens-Effekt bestehen \zeit{34:30}.
+
+\textbf{Analysten.} Der \emph{Prognosefehler} ist der Abstand der mittleren Prognose vom wahren Gewinn, die \emph{Uneinigkeit} die Streuung der Prognosen \zeit{35:54}. Die \emph{Gewinnüberraschung} ist der Unterschied zwischen gemeldetem Gewinn und Erwartung. Wer die Regeln eines Unternehmens kennt, lernt aus der Überraschung weniger, deshalb ist die Kursreaktion kleiner. Das ist die \emph{Deutung der Autoren}, nicht bewiesen \zeit{39:39}.
+
+\begin{wichtig}{Referent, \zeit{37:41}: \enquote{What is really important here is also this line where we say we control for CEO and board controls}. Der Chef sei die Schlüsselperson, die darüber spricht \zeit{37:54}. Folie 27: Zeile \enquote{8 CEO and board controls}.}
+Die Analysten-Tabelle enthält \textbf{Kontrollen für den Chef und das Aufsichtsgremium} (Spalten 2 und 4). Mit diesen Kontrollen bleiben die Ergebnisse ähnlich wie ohne sie.
+\end{wichtig}
+
+\begin{unsicher}
+\emph{Nicht gesichert:} Der Referent nannte als Datum des Börsenabsturzes \enquote{etwa den 14.~März} und sagte, der Nasdaq habe an diesem Tag etwa 9\,\% verloren \zeit{41:30}. Der 14.~März 2020 war ein Samstag. Nach Presseberichten verlor der Nasdaq Composite am 12.~März 2020 etwa 9,4\,\%. Die Folie 29 nennt als Absturz den Zeitraum 3.~Februar bis 23.~März. Auf der Folie 30 steht außerdem eine um etwa 5\,\% höhere Bewertung, die im Vortrag nicht genannt wurde und in einer Prüfung schwächer ist.
+\end{unsicher}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Was bedeuten Koeffizient und $t$-Statistik?
+  \item Warum ist die Aussage \enquote{1,4\,\% mehr Ausgaben} problematisch?
+  \item Warum ist der Vergleich desselben Unternehmens über die Zeit strenger?
+  \item Welches Ergebnis ist am unsichersten, und warum?
+\end{enumerate}
+\par\textbf{Muster:} (1)~Änderung des Ergebnisses je Indexpunkt, und wie deutlich sie vom Zufall abweicht ($t=\beta/\mathrm{SE}$). (2)~Es sind 1,36 Prozentpunkte des Vermögens, etwa $+54\,\%$ gegenüber dem Typischen. (3)~Feste Eigenschaften des Unternehmens (zum Beispiel gutes Management) erklären dann nichts. (4)~Die Krise (Frage~4), weil es nur ein Ereignis mit mäßiger statistischer Stärke ist.
+\end{selbsttest}

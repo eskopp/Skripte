@@ -1,0 +1,27 @@
+\section{Aufgaben}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Entscheide, ob es eine Entscheidung oder eine Regel ist, und bei Regeln, ob Prinzip, Priorität oder Plan: (a)~\enquote{Letztes Jahr haben wir drei Firmen gekauft.} (b)~\enquote{Wir halten unsere Schulden niedrig genug, um flexibel zu bleiben.} (c)~\enquote{Zuerst das eigene Geschäft, dann Zukäufe.} (d)~\enquote{Wir werden die Forschungsausgaben erhöhen.}
+  \item Ein Unternehmen hätte nur fünf Verwendungen. Wie viele Fragen zu Prioritäten und zu Plänen entstünden?
+  \item Beantworte nach den Regeln des Modells mit Ja oder Nein: \enquote{Stellt das Management Forschung vor Dividenden?} (a)~Chef: \enquote{Forschung hat Vorrang, danach kommt die Dividende.} (b)~Chef: \enquote{Wir haben im letzten Jahr mehr in Dividenden als in Forschung gesteckt.} (c)~Ein Analyst fragt, ob Forschung vor Dividenden steht, der Chef weicht aus.
+  \item Von 20\,000 Antworten sind 2\,\% Ja der Menschen. Ein Modell hat Recall 90\,\% und Precision 80\,\%. Berechne TP, FN, FP, die Trefferquote und die Trefferquote eines Immer-Nein-Modells.
+  \item Der Koeffizient des Index für die Forschungsausgaben ist 0,0090 (Anteil am Vermögen), das typische Unternehmen gibt 4\,\% des Vermögens aus. Um wie viele Prozentpunkte und um wie viel Prozent steigen die Ausgaben je Indexpunkt?
+  \item Ein Koeffizient ist $-0{,}0064$ mit $t=-4{,}24$. Berechne den Standardfehler. Ist das Ergebnis auf dem 1-Prozent-Niveau deutlich (Schwelle $\lvert t\rvert\approx2{,}58$, bei großen Stichproben)?
+  \item Der Koeffizient für die Kapitalrendite ist 0,0030 je Indexpunkt. Welche Änderung ergibt sich bei einem Sprung des Index von 2,0 auf 5,0, und warum ist das nur eine Schätzung im beobachteten Bereich?
+  \item Prognosefehler bei Unternehmen mit internem Nachfolger vor/nach dem Wechsel: 0,30/0,22. Bei Vergleichsunternehmen ohne Wechsel: 0,30/0,28. Berechne den Differenz-in-Differenzen-Effekt und nenne die nötige Annahme.
+  \item Welche Aussagen sind durch den Vortrag gedeckt? (a)~Wer Regeln nennt, wird dadurch besser. (b)~Genannte Regeln enthalten Information über künftiges Verhalten, die Entscheidungen und Zahlen nicht erklären. (c)~Unternehmen mit niedrigem Index haben keine Regeln. (d)~Der Index misst nicht, ob eine Regel gut ist.
+\end{enumerate}
+
+\subsection*{Lösungen}
+
+\begin{enumerate}[label=\arabic*.]
+  \item (a)~Entscheidung. (b)~Regel, Prinzip. (c)~Regel, Priorität. (d)~Regel, Plan.
+  \item Prioritäten: $5\cdot4+5=25$. Pläne: $5\cdot2=10$.
+  \item (a)~Ja: Rangfolge, auf die Zukunft gerichtet. (b)~Nein: Vergangenheit, sagt zudem das Gegenteil. (c)~Nein: Es gibt keine Aussage des Managements, nur eine Frage.
+  \item Ja: $0{,}02\cdot20\,000=400$. TP $=0{,}9\cdot400=360$, FN $=40$. Precision 80\,\%: $\mathrm{FP}=360\cdot0{,}2/0{,}8=90$. Fehler $130$, Trefferquote $1-130/20\,000=99{,}35\,\%$. Immer-Nein-Modell: $1-0{,}02=98\,\%$. Der Abstand zwischen 99,35 und 98\,\% ist klein, obwohl das Modell viele Ja findet.
+  \item 0,0090 sind 0,9 Prozentpunkte des Vermögens. Relativ: $0{,}9/4=22{,}5\,\%$.
+  \item $\mathrm{SE}=0{,}0064/4{,}24\approx0{,}0015$. $\lvert t\rvert=4{,}24>2{,}58$: auf dem 1-Prozent-Niveau deutlich.
+  \item $3{,}0\cdot0{,}0030=0{,}009$, also 0,9 Euro je 100 Euro Kapital. Die Regression wurde nur im Bereich der beobachteten Indexwerte geschätzt und ist linear. Darüber hinaus gibt es keine Aussage.
+  \item $\widehat{\delta}=(0{,}22-0{,}30)-(0{,}28-0{,}30)=-0{,}08+0{,}02=-0{,}06$. Annahme: Ohne Wechsel hätten beide Gruppen dieselbe Entwicklung genommen (parallele Trends), und der Wechsel ändert nur die Kommunikation.
+  \item Gedeckt sind (b) und (d). (a)~ist eine Ursachenaussage, (c)~eine Aussage über Unternehmen ohne genannte Regeln, beide sagt die Studie ausdrücklich nicht.
+\end{enumerate}

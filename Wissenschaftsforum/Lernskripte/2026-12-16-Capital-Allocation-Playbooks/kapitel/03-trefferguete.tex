@@ -1,0 +1,40 @@
+\section{Wie gut ist das Modell?}
+\label{sec:guete}
+
+Bei 200\,000 Calls kann man nicht alles prüfen. Die Autoren zogen 100 Calls zufällig, beantworteten alle Fragen von Hand (rund $100\cdot2\cdot67=13\,400$ Antworten) und ließen eine zweite Person gegenprüfen \zeit{22:10}. Das Modell gab in \textbf{99,7\,\%} aller Fälle dieselbe Antwort \zeit{22:57}.
+
+\textbf{Definitionen.} Das Modell sagt Ja und die Menschen Ja: \emph{richtig positiv} (TP). Modell Ja, Menschen Nein: \emph{falsch positiv} (FP, erfunden). Modell Nein, Menschen Ja: \emph{falsch negativ} (FN, übersehen). Dann gilt
+\[
+  \text{Trefferquote}=\frac{\mathrm{TP}+\mathrm{TN}}{N},\qquad
+  \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}},\qquad
+  \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}} .
+\]
+$N$ ist die Zahl aller Antworten, TN die richtig negativen. Gültigkeit: Die Trefferquote sagt nur etwas, wenn Ja und Nein ähnlich häufig sind. Bei seltenen Ja ist sie irreführend. Ein Modell, das immer Nein sagt, hat die Trefferquote $1-p$, mit dem Anteil $p$ der Ja-Antworten, und den Recall 0.
+
+\begin{wichtig}{Referent, \zeit{23:08} bis \zeit{23:36}: \enquote{a little bit intriguing}, \enquote{this overall classification rate is misleading}. Folie 17: \enquote{A model that always says no is right in 96.5\% of cases, so we also check the yes answers}; die 96,5\,\% heißen dort \enquote{useless}.}
+Die Gesamttrefferquote von 99,7\,\% ist \textbf{irreführend}: Nur 3,5\,\% der Antworten sind Ja, ein Modell, das \textbf{immer Nein} sagt, hätte \textbf{96,5\,\%}. Deshalb prüft man die Ja-Antworten getrennt: Sagt das Modell Ja, sagen die Menschen mit \textbf{97\,\%} auch Ja (\emph{Precision}). Sagen die Menschen Ja, sagt das Modell mit \textbf{95\,\%} auch Ja (\emph{Recall}).
+\end{wichtig}
+
+\foto{folie17-trefferquote}{0.7}{Folie 17: Trefferquote eines Immer-Nein-Modells (96,5\,\%), Precision (97\,\%) und Recall (95\,\%).}
+
+\begin{beispiel}{Die Zahlen der Folie passen zusammen}
+Von 13\,400 Antworten sind $0{,}035\cdot13\,400=469$ Ja der Menschen. Recall 95\,\%: $\mathrm{TP}\approx446$, $\mathrm{FN}\approx23$. Precision 97\,\%: $\mathrm{FP}\approx446\cdot0{,}03/0{,}97\approx14$. Fehler $14+23=37$, Trefferquote $1-37/13\,400\approx99{,}7\,\%$. Das stimmt mit der Folie überein.
+\end{beispiel}
+
+\begin{achtung}
+Im Vortrag nannte der Referent nur die 95\,\% (den Recall). Die 97\,\% der Precision stehen nur auf der Folie. Beide Zahlen darf man nicht verwechseln: Precision fragt \enquote{wie viele der Modell-Ja stimmen}, Recall fragt \enquote{wie viele der echten Ja findet das Modell}.
+\end{achtung}
+
+\textbf{Kennt das Modell die Zukunft?} Ein Einwand ist, dass das Modell mit Texten bis heute trainiert wurde und spätere Ereignisse kennt \zeit{24:39}. Die Autoren ließen die Texte anonymisieren (Namen, Produkte, Orte werden ersetzt), die Zahlen änderten sich nach dem Referenten nicht. Er räumte ein, dass das Modell die Firma trotzdem erkennen könnte \zeit{1:03:43}. Entscheidend sei das Vorgehen mit Zitaten: Die Antwort beruht nur auf dem vorgelegten Text, es ist eine Einordnung und keine Prognose \zeit{1:04:56}.
+
+\begin{unsicher}
+\emph{Nicht gesichert:} Dass das Problem \enquote{keines} ist, ist die Einschätzung des Referenten, der den Punkt selbst als diskutierbar bezeichnete \zeit{1:05:12}. Den Test mit anonymisierten Texten habe ich nicht gesehen.
+\end{unsicher}
+
+\begin{selbsttest}
+\begin{enumerate}[leftmargin=1.6em]
+  \item Warum hat ein Immer-Nein-Modell hier 96,5\,\% Treffer, und warum ist das nutzlos?
+  \item Definiere Precision und Recall.
+\end{enumerate}
+\par\textbf{Muster:} (1)~Nur 3,5\,\% der Antworten sind Ja, es irrt nur bei diesen. Es findet kein einziges Ja, der Recall ist 0. (2)~Precision $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, Recall $=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$.
+\end{selbsttest}
