@@ -1,0 +1,182 @@
+\chapter{Regressionen verstehen}
+\label{chap:statistik}
+
+Auch dieses Kapitel ist eine \textbf{eigene Erläuterung}. Der Vortrag zeigte die Tabellen der Arbeit und erklärte sie knapp (Abschnitt~\ref{sec:frage1}). Hier steht, was dahinter steckt, mit Herleitungen und Rechenbeispielen. Die Zahlen stammen von den Folien 22 bis 28, die Rechnungen sind eigene.
+
+\section{Das Modell hinter den Tabellen}
+
+Alle Tabellen schätzen eine Gleichung der Form
+\begin{equation}
+  y_{i,t+1}=\beta\,\mathrm{Index}_{i,t}+\gamma^{\top}\mathbf{x}_{i,t}+\mu_{g(i),t}+\varepsilon_{i,t+1}.
+  \label{eq:regression}
+\end{equation}
+Dabei ist $i$ das Unternehmen, $t$ das Jahr, $y_{i,t+1}$ die Ergebnisgröße im \emph{Folgejahr} (zum Beispiel die Ausgaben für Anlagen), $\mathrm{Index}_{i,t}$ der Capital Allocation Index, $\mathbf{x}_{i,t}$ die Kontrollvariablen (\enquote{this year's level + 15 controls}: der Wert der Ergebnisgröße im selben Jahr und 15 weitere Größen), $\mu_{g(i),t}$ ein fester Wert für jede Kombination aus Branche $g$ und Jahr ($\;$\enquote{Industry $\times$ year fixed effects}$\;$) und $\varepsilon$ der Rest. Die Koeffizienten $\beta,\gamma$ werden so gewählt, dass die Summe der Quadrate der Reste $\sum\varepsilon^{2}$ minimal wird (Methode der kleinsten Quadrate, wie bei einem Geradenfit).
+
+\textbf{Was $\beta$ bedeutet.} Nach dem Satz von Frisch, Waugh und Lovell ist $\hat\beta$ die Steigung einer einfachen Geraden durch die \emph{Restgrößen}: Man zieht aus $y$ und aus dem Index jeweils den Teil ab, den die Kontrollen erklären, und fittet dann
+\[
+  \hat\beta=\frac{\mathrm{Cov}(\tilde X,\tilde y)}{\mathrm{Var}(\tilde X)},\qquad
+  \tilde X=\mathrm{Index}-\widehat{\mathrm{Index}},\quad \tilde y=y-\hat y .
+\]
+Das ist wie eine \emph{partielle Korrelation}: Die Steigung gilt für Unternehmen, die sich in allen Kontrollen gleichen. Der Koeffizient 0,0136 aus der ersten Zeile der Tabelle~2 ist deshalb keine Steigung durch die rohen Punkte, sondern die Steigung unter \enquote{sonst gleichen Bedingungen}.
+
+\textbf{Standardfehler und $t$-Wert.} Für eine einfache Regression gilt
+\[
+  \mathrm{SE}(\hat\beta)=\frac{\sigma_{\varepsilon}}{\sqrt{N}\,\sigma_{\tilde X}},\qquad t=\frac{\hat\beta}{\mathrm{SE}(\hat\beta)} .
+\]
+Dabei ist $\sigma_\varepsilon$ die Streuung der Reste, $\sigma_{\tilde X}$ die Streuung der bereinigten Indexwerte und $N$ die Zahl der Beobachtungen. Der $t$-Wert ist wie das Verhältnis \enquote{Signal zu Rauschen} in der Physik. \emph{Gültigkeit:} Die Näherung gilt für unabhängige Beobachtungen und, bei großem $N$, für ungefähr normalverteilte Schätzer. Als Schwellen nennt die Folie $\lvert t\rvert>2$. Bei großen Stichproben entsprechen die Sterne etwa $\lvert t\rvert>1{,}65$ ($^{*}$), $>1{,}96$ ($^{**}$) und $>2{,}58$ ($^{***}$).
+
+\begin{ergaenzung}
+\textbf{Nachgerechnet.} Für die Anlagen ist $\hat\beta=0{,}0136$ und $t=17{,}54$, also $\mathrm{SE}=0{,}0136/17{,}54=0{,}00078$. Mit $N=42\,672$ folgt $\sigma_\varepsilon/\sigma_{\tilde X}=\mathrm{SE}\cdot\sqrt{N}\approx0{,}16$: Die Reste der Ausgaben streuen etwa 16\,\% so stark wie der bereinigte Index (in den Einheiten der Variablen). Für die Tabelle~5 (Analysten) ergibt sich aus den Koeffizienten und $t$-Werten ebenfalls ein konsistentes Bild: $\mathrm{SE}=0{,}0070/4{,}52\approx0{,}0015$.
+\end{ergaenzung}
+
+\section{Feste Effekte: Mittelwerte abziehen}
+
+Ein \emph{fester Effekt} (\emph{fixed effect}) ist ein eigener Wert für jede Gruppe. Das Verfahren ist gleichwertig dazu, von jeder Größe den \emph{Gruppenmittelwert} abzuziehen. Nach dem Abziehen bleibt nur die Variation \emph{innerhalb} der Gruppe. Zwei Arten kommen vor:
+
+\begin{itemize}
+  \item \textbf{Branche mal Jahr:} Es werden die Mittelwerte aller Unternehmen derselben Branche im selben Jahr abgezogen. Verglichen werden verschiedene Unternehmen im selben Umfeld. Allgemeine Branchenschwankungen (zum Beispiel ein Boom bei Energie) fallen heraus.
+  \item \textbf{Unternehmens-Effekt} (\emph{firm fixed effect}): Von jedem Unternehmen wird der Mittelwert \emph{über seine eigenen Jahre} abgezogen. Verglichen wird jedes Unternehmen nur mit sich selbst. Alles, was sich bei diesem Unternehmen nicht ändert (zum Beispiel eine dauerhaft gute Führung), fällt heraus.
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.45cm]
+    \draw[->] (0,0) -- (9,0) node[right] {Index};
+    \draw[->] (0,0) -- (0,10) node[above] {Ergebnis $y$};
+    \foreach \x/\yy in {1/4,2/4,3/4} \fill[blue!70] (\x,\yy) circle (2.5pt);
+    \foreach \x/\yy in {5/8,6/8,7/8} \fill[red!70] (\x,\yy) circle (2.5pt);
+    \draw[blue!70, thick] (0.5,4) -- (3.5,4);
+    \draw[red!70, thick] (4.5,8) -- (7.5,8);
+    \draw[dashed, gray] (0.5,3.0) -- (7.5,9.0);
+    \node[blue!70!black, font=\small] at (2,2.8) {Unternehmen A};
+    \node[red!70!black, font=\small] at (6,6.8) {Unternehmen B};
+  \end{tikzpicture}
+  \caption{Zahlenbeispiel zu Aufgabe~\ref{aufg:fe}. Zwei Unternehmen, je drei Jahre. Innerhalb jedes Unternehmens ist das Ergebnis konstant (Steigung 0), zusammen ergibt sich die gestrichelte Gerade mit Steigung $6/7\approx0{,}86$. Der Unternehmens-Effekt entfernt den Unterschied zwischen A und B.}
+  \label{fig:fe}
+\end{figure}
+
+\textbf{Zahlenbeispiel.} Unternehmen A hat die Indexwerte $1,2,3$ und das Ergebnis $4,4,4$, Unternehmen B die Indexwerte $5,6,7$ und das Ergebnis $8,8,8$ (Abbildung~\ref{fig:fe}). Ohne Unternehmens-Effekt liegen alle sechs Punkte auf einer gemeinsamen Geraden, die Steigung ist $\sum(x-\bar x)(y-\bar y)/\sum(x-\bar x)^{2}=24/28\approx0{,}86$. Mit Unternehmens-Effekt zieht man für jedes Unternehmen seinen Mittelwert ab, $\tilde x=-1,0,1$ und $\tilde y=0,0,0$, die Steigung ist $0$. Der scheinbare Zusammenhang kam nur davon, dass das Unternehmen B einen höheren Index \emph{und} ein höheres Ergebnis hat. \emph{Das ist der Grund, warum der Test mit Unternehmens-Effekt strenger ist}, und ein Zusammenhang, der darin bestehen bleibt, ist nicht durch feste Eigenschaften erklärbar. Er könnte aber immer noch durch Eigenschaften entstehen, die sich über die Zeit ändern.
+
+\textbf{Wie die Autoren es zeigen.} In der Tabelle~4 stehen die Koeffizienten ohne (Spalten 1, 3, 5) und mit Unternehmens-Effekt (Spalten 2, 4, 6). Sie sind in beiden Fällen positiv und deutlich: ROIC $0{,}0026$ gegen $0{,}0034$, ROA $0{,}0019$ gegen $0{,}0022$, ROE $0{,}0092$ gegen $0{,}0090$. Der Effekt bleibt also bestehen, wenn nur Änderungen \emph{innerhalb} der Unternehmen verglichen werden.
+
+\section{Geclusterte Standardfehler}
+
+Die Zeilen derselben Firma sind nicht unabhängig: Ein Unternehmen, das heute viel investiert, tut das meist auch morgen. Rechnet man so, als wären alle $N$ Beobachtungen unabhängig, ist der Standardfehler zu klein und der $t$-Wert zu groß. Die Folien sagen, die Standardfehler seien \emph{nach Unternehmen gruppiert} (\emph{clustered by firm}). Das heißt: Beobachtungen desselben Unternehmens dürfen beliebig miteinander zusammenhängen, verschiedene Unternehmen werden als unabhängig angenommen.
+
+\begin{ergaenzung}
+\textbf{Wie groß ist der Effekt?} Haben $m$ Beobachtungen je Unternehmen die mittlere Korrelation $\rho$, dann ist die Varianz des Mittelwerts um den \emph{Designeffekt} $D=1+(m-1)\rho$ größer, und die effektive Zahl unabhängiger Beobachtungen ist $N_{\mathrm{eff}}=N/D$. Beispiel mit zehn Jahren und $\rho=0{,}5$: $D=5{,}5$, der Standardfehler wächst um $\sqrt{5{,}5}\approx2{,}3$, der $t$-Wert sinkt um denselben Faktor. Ein falscher $t$-Wert von 6 wäre also in Wirklichkeit etwa 2,6. Die Zahlen sind ein Beispiel, die wirkliche Korrelation in den Daten ist nicht bekannt. \emph{Gültigkeit:} Die Formel gilt für gleich große Gruppen und eine gleichbleibende Korrelation. Die Methode der Autoren (geclusterte Standardfehler) rechnet allgemeiner und ist bei 5\,729 Unternehmen eine übliche Wahl. Dass die Unternehmen untereinander unabhängig sind, ist eine Annahme, die in Krisen wie Corona verletzt sein kann, weil dann alle Unternehmen gleichzeitig betroffen sind.
+\end{ergaenzung}
+
+\section{Statistische Signifikanz und wirtschaftliche Relevanz}
+\label{sec:relevanz}
+
+Der $t$-Wert sagt, wie sicher ein Effekt von null verschieden ist. Er sagt \emph{nicht}, wie groß der Effekt ist. Weil $\mathrm{SE}\propto1/\sqrt{N}$ gilt, werden bei sehr vielen Beobachtungen auch winzige Effekte \enquote{signifikant}. Ein Beispiel: Bei $N=42\,672$ reicht schon ein Korrelationskoeffizient von $r=0{,}02$ für $t\approx4{,}1$. Bei $N=100$ wäre derselbe Zusammenhang mit $t\approx0{,}2$ nicht erkennbar. Deshalb braucht man zusätzlich die \textbf{Effektgröße}: Wie viel ändert sich, und im Vergleich zu welcher Größe?
+
+Die Folien geben als Vergleich \emph{drei Indexpunkte} an. Nach der Folie 19 ist der Mittelwert des Index 3,41 und die Standardabweichung 2,39. Drei Punkte sind also etwa $3/2{,}39\approx1{,}26$ Standardabweichungen. Das ist ein deutlicher Unterschied, aber kein extremer. Die Tabelle stellt die Effekte für diesen Schritt dar (eigene Berechnung aus den Koeffizienten der Folien):
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{3.3cm}p{3.3cm}p{3.3cm}p{3.6cm}@{}}
+  \toprule
+  Größe & Effekt für 3 Punkte & Vergleichsgröße & relativ\\
+  \midrule
+  Gewinn je 100\,Euro (Tab.~4, ROIC) & $+0{,}78$\,Euro & 7,50\,Euro & $+10{,}4\,\%$\\
+  Prognosefehler (Tab.~5) & $-0{,}021$ & typischer Fehler $0{,}125$ & $-16{,}8\,\%$\\
+  Uneinigkeit (Tab.~5) & $-0{,}0072$ (Spalte 1) & typisch $0{,}083$ & $-8{,}7\,\%$\\
+  Kursreaktion (Tab.~6) & & Reaktion bei vagen Unternehmen & $-9$ bis $-14\,\%$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Die Tabelle~2 (Frage~1) steht nicht in dieser Übersicht, weil dort die erklärende Größe nicht der Index ist, sondern die Aussage \enquote{mehr Ausgaben} (0 oder 1), also ein Schritt von \enquote{nein} zu \enquote{ja}. Dieser Schritt erhöht die Ausgaben für Anlagen um 1,36 Prozentpunkte des Vermögens, relativ zum Median von 2,5\,\% sind das $+54\,\%$.
+
+\begin{achtung}
+\textbf{Ein großer $t$-Wert ist keine große Wirkung, und ein kleiner Anteil erklärter Streuung ist kein kleiner Effekt.} Das bereinigte Bestimmtheitsmaß ($R^{2}$) der Tabellen ist hoch (0,36 bis 0,86), weil \enquote{der Wert des Ergebnisses im selben Jahr} als Kontrolle eingeht und Unternehmen sich von Jahr zu Jahr wenig ändern. Die Folien zeigen nicht, wie viel der Index \emph{zusätzlich} erklärt. Dazu braucht man den Zuwachs von $R^{2}$ gegenüber einem Modell ohne den Index. Er wurde im Vortrag nicht gezeigt.
+\end{achtung}
+
+\textbf{Wirtschaftliche Relevanz.} Ob 0,78\,Euro mehr Gewinn je 100\,Euro Kapital oder 16,8\,\% kleinere Prognosefehler \enquote{viel} sind, hängt von der Frage ab. Beim Gewinn ist es etwa ein Zehntel mehr, das ist für einen Investor groß, für ein Unternehmen mit wenigen Prozent Rendite aber nicht gewaltig. Beim Prognosefehler ist der Unterschied relativ groß, in absoluten Zahlen aber klein, weil der typische Fehler selbst klein ist. Die Autoren geben diese Einordnung zum Teil selbst: Die Folie nennt zum Beispiel für den Gewinn \enquote{etwa ein Zehntel von dem, was das typische Unternehmen verdient}. Ein Urteil über wirtschaftliche Relevanz ist letztlich eine fachliche Bewertung, kein Rechenergebnis.
+
+\section{Prozent, Prozentpunkte und Bezugsgrößen}
+
+Viele Missverständnisse im Vortrag und in der automatischen Zusammenfassung entstehen aus der Bezugsgröße. Zur Übersicht:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{4.6cm}p{5.3cm}p{5.2cm}@{}}
+  \toprule
+  Aussage im Vortrag & Gemeint nach Folie und Tabelle & Falsches Verständnis\\
+  \midrule
+  \enquote{1,4\,\% mehr Ausgaben für Anlagen} & $+1{,}36$ Prozentpunkte des Vermögens, etwa $+54\,\%$ der typischen 2,5\,\% (Median) & 1,4\,\% mehr Ausgaben\\[0.3em]
+  \enquote{Ein Viertel mehr Übernahmen} & $+0{,}26$ Abschlüsse je Jahr, eine mehr in vier Jahren. Das Durchschnittsunternehmen kauft seltener als einmal in zwei Jahren (relativ also mehr als $+50\,\%$) & $+25\,\%$\\[0.3em]
+  \enquote{$-15\,\%$ Verluste bei Übernahmen} & $-15\,\%$ der Abschreibungen auf gekaufte Unternehmen (relativ zu deren Mittelwert) & 15 Prozentpunkte weniger\\[0.3em]
+  \enquote{$-16\,\%$ Prognosefehler} & $-16{,}8\,\%$ des typischen Fehlers für drei Indexpunkte & Fehlerquote um 16 Prozentpunkte kleiner\\[0.3em]
+  \enquote{9 bis 14\,\% kleinere Reaktion} & Die Kursreaktion fällt um 9 bis 14\,\% \emph{ihrer Größe} kleiner aus & 9 bis 14 Prozentpunkte\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{unsicher}
+\textbf{Widerspruch im Vortrag, nicht auflösbar:} Köchling sagte erst, Unternehmen mit mehr angekündigten Übernahmen hätten \enquote{ein Viertel mehr} Übernahmen, \enquote{also alle vier Jahre eine mehr} \zeit{28:39}. Ein paar Sätze später sprach er von Unternehmen mit zehn Übernahmen im Jahr, die \enquote{ein Viertel mehr} machten \zeit{28:53}. Beides passt nicht zusammen. Die Folie 22 und die Tabelle~2 (Koeffizient $0{,}2634$) stützen die erste Lesart: $+0{,}26$ Abschlüsse je Jahr. Das gilt hier.
+\end{unsicher}
+
+\section{Die Tabellen im Überblick}
+
+Die Zahlen der drei Tabellen von den Folien 23, 25 und 27, hier in eigener Schreibweise (Koeffizient, darunter in Klammern der $t$-Wert):
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccccc@{}}
+  \toprule
+  \multicolumn{7}{@{}l}{\textbf{Tabelle~2} (Folie 23), Ergebnis im Folgejahr, \enquote{wir geben mehr aus}}\\
+  \midrule
+   & CapEx & R\&D & M\&A & Dividenden & Rückkäufe & Schulden\\
+  $\hat\beta$ & $0{,}0136^{***}$ & $0{,}0090^{***}$ & $0{,}2634^{***}$ & $0{,}0100^{***}$ & $0{,}0278^{***}$ & $-0{,}0280^{***}$\\
+  $t$ & $17{,}54$ & $6{,}00$ & $8{,}26$ & $13{,}85$ & $11{,}88$ & $-5{,}03$\\
+  Beobachtungen & 42\,672 & 42\,672 & 42\,690 & 42\,541 & 39\,129 & 42\,605\\
+  $R^{2}$ (adj.) & 0,741 & 0,859 & 0,232 & 0,611 & 0,418 & 0,846\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccccc@{}}
+  \toprule
+  \multicolumn{7}{@{}l}{\textbf{Tabelle~4} (Folie 25), Capital Allocation Index, Gewinn im Folgejahr}\\
+  \midrule
+   & ROIC (1) & ROIC (2) & ROA (3) & ROA (4) & ROE (5) & ROE (6)\\
+  $\hat\beta$ & $0{,}0026$ & $0{,}0034$ & $0{,}0019$ & $0{,}0022$ & $0{,}0092$ & $0{,}0090$\\
+  $t$ & $5{,}24$ & $6{,}01$ & $6{,}76$ & $6{,}48$ & $5{,}43$ & $4{,}09$\\
+  Unternehmens-Effekt & nein & ja & nein & ja & nein & ja\\
+  Beobachtungen & 37\,412 & 37\,126 & 42\,673 & 42\,414 & 42\,667 & 42\,409\\
+  $R^{2}$ (adj.) & 0,500 & 0,580 & 0,586 & 0,671 & 0,107 & 0,169\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  \multicolumn{5}{@{}l}{\textbf{Tabelle~5} (Folie 27), Index in $[t-4,t-1]$, Prognosen der Analysten}\\
+  \midrule
+   & Uneinigkeit (1) & Uneinigkeit (2) & Fehler (3) & Fehler (4)\\
+  $\hat\beta$ & $-0{,}0024^{***}$ & $-0{,}0021^{**}$ & $-0{,}0070^{***}$ & $-0{,}0064^{***}$\\
+  $t$ & $-2{,}68$ & $-2{,}50$ & $-4{,}52$ & $-4{,}24$\\
+  Chef- und Gremien-Kontrollen & nein & ja & nein & ja\\
+  Beobachtungen & 64\,035 & 46\,678 & 63\,009 & 45\,962\\
+  $R^{2}$ (adj.) & 0,464 & 0,448 & 0,365 & 0,356\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Tabelle~5 hat in allen Spalten Unternehmens-Effekte und Jahr-mal-Quartal-Effekte. Tabelle~4 hat 15 Kontrollen, die die Fußnote der Folie nennt: Größe und Alter der Firma, Verschuldung, Bargeld, CapEx, Sachanlagen, Forschung und Entwicklung, Anteil institutioneller Anleger, Tobins~$Q$, Volatilität und Rendite der Aktie, Geschäftsfelder, Produktmarkt-Fluidität (englisch \emph{product market fluidity}, hier nicht weiter erklärt), Länge des Calls und Fog-Index.
+
+\begin{ergaenzung}
+\textbf{Plausibilitätsprobe.} Aus den Koeffizienten der Tabelle~5 lassen sich die \enquote{typischen Werte} zurückrechnen, die die Fußnote der Folie 26 verwendet: Für den Fehler ergibt $3\cdot0{,}0070/0{,}168=0{,}125$ und $3\cdot0{,}0064/0{,}154=0{,}125$ denselben typischen Fehler, für die Uneinigkeit ergeben $3\cdot0{,}0024/0{,}087$ und $3\cdot0{,}0021/0{,}076$ beide etwa 0,083. Die Folien sind also in sich stimmig. Ob die Zahlen mit der Arbeit übereinstimmen, kann ich nicht prüfen, solange sie unveröffentlicht ist.
+\end{ergaenzung}

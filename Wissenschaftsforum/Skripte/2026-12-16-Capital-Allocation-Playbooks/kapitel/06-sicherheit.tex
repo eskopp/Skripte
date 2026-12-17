@@ -10,6 +10,21 @@ Die Studie zeigt \emph{Korrelationen} \zeit{43:13}. Eine Ursache zu belegen ist 
 
 \foto{folie32-drittfaktor}{0.9}{drittfaktor}{Folie 32: Ein dritter Faktor (zum Beispiel gutes Management) könnte beides erklären. Rechts drei Gegenmaßnahmen. Unten: Das schließt weitgehend aus, dass manche Unternehmen immer besser sind, aber nicht, dass ein Unternehmen sich ändert und dann auch anders spricht.}{43:08}
 
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[node distance=2.2cm, every node/.style={font=\small}, box/.style={draw, rounded corners, align=center, minimum height=1cm, inner sep=5pt}]
+    \node[box, dashed] (z) at (3,2.4) {Dritter Faktor\\(Strategie, Management;\\nicht beobachtet)};
+    \node[box] (x) at (0,0) {Ausdrückliche Regeln\\(Index)};
+    \node[box] (y) at (6,0) {Ergebnis\\(Ausgaben, Gewinn, \ldots)};
+    \draw[->, thick] (z) -- (x);
+    \draw[->, thick] (z) -- (y);
+    \draw[->, thick, dashed] (x) -- node[above] {Wirkung?} (y);
+    \draw[->, thick, dotted] (y.south) to[bend left=25] node[below] {Rückwirkung?} (x.south);
+  \end{tikzpicture}
+  \caption{Kausalschema (eigene Zeichnung). Ein unbeobachteter dritter Faktor kann Index und Ergebnis zugleich verändern. Dann entsteht ein Zusammenhang ohne Wirkung des Index (gestrichelt). Auch die umgekehrte Richtung (punktiert) ist denkbar, zum Beispiel wenn Unternehmen ihre Pläne sagen, weil sie das Ergebnis erwarten.}
+  \label{fig:kausal}
+\end{figure}
+
 Dagegen gehen die Autoren auf die übliche Weise vor \zeit{44:08} (Folie 32):
 
 \begin{enumerate}
@@ -44,6 +59,35 @@ Die Autoren versuchen deshalb eine \emph{Differenz-in-Differenzen-Analyse} (\emp
   \widehat{\delta}=\bigl(Y_{\text{Beh.},\text{nach}}-Y_{\text{Beh.},\text{vor}}\bigr)-\bigl(Y_{\text{Kon.},\text{nach}}-Y_{\text{Kon.},\text{vor}}\bigr),
 \]
 mit der Größe $Y$ (hier zum Beispiel dem Prognosefehler der Analysten). Der zweite Klammerausdruck rechnet allgemeine Veränderungen heraus, die beide Gruppen treffen. \emph{Gültigkeit:} Die Rechnung liefert nur dann einen Effekt des Wechsels, wenn beide Gruppen ohne den Wechsel dieselbe Entwicklung genommen hätten (\emph{Annahme paralleler Trends}) und wenn der Wechsel nur die Kommunikation ändert. Genau das Zweite ist hier die Schwierigkeit. Ein Zahlenbeispiel steht in Aufgabe~\ref{aufg:did}.
+\end{ergaenzung}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=5cm, y=0.5cm]
+    \draw[->] (-0.1,14) -- (1.35,14) node[right] {Zeit};
+    \draw[->] (-0.1,14) -- (-0.1,21.5) node[above] {Prognosefehler $Y$};
+    \node[left] at (-0.1,20) {0,20};
+    \node[left] at (-0.1,15) {0,15};
+    \node[below] at (0,14) {vor};
+    \node[below] at (1,14) {nach};
+    \draw[thick, blue!70!black] (0,20) -- (1,15);
+    \draw[thick, gray] (0,20) -- (1,19);
+    \fill[blue!70!black] (0,20) circle (2pt) (1,15) circle (2pt);
+    \fill[gray] (1,19) circle (2pt);
+    \draw[<->, red!70!black, thick] (1.06,15) -- (1.06,19) node[midway, right] {$\widehat\delta=-0{,}04$};
+    \node[blue!70!black, anchor=north east] at (0.55,17.2) {Behandlung};
+    \node[gray, anchor=south east] at (0.97,19.3) {Kontrolle};
+  \end{tikzpicture}
+  \caption{Differenz-in-Differenzen (eigene Zeichnung mit den Zahlen der Aufgabe~\ref{aufg:did}). Die graue Linie der Kontrollgruppe zeigt, was ohne das Ereignis passiert wäre. Der Effekt ist der Abstand der Behandlungsgruppe von dieser Linie nach dem Ereignis.}
+  \label{fig:did}
+\end{figure}
+
+\begin{unsicher}
+\textbf{Stand: nicht abgeschlossen.} Die Analyse mit Chefwechseln ist \emph{geplant und in Arbeit}. Der Referent sagte \enquote{we tried to run} und \enquote{we are working on it} \zeit{47:09}, \zeit{50:19}. Es gibt keine Ergebnisse. Sie darf deshalb nicht als Beleg für eine Wirkung der Kommunikation gelesen werden.
+\end{unsicher}
+
+\begin{ergaenzung}
+\textbf{Schwierigkeiten der Idee} (eigene Überlegungen). (1)~Der Ruhestand wird meist lange vorher geplant, und ein Unternehmen kann schon davor seine Kommunikation ändern. Man müsste die Entwicklung vor dem Wechsel prüfen (die \enquote{parallelen Trends}). (2)~Gewählt sind nur Unternehmen, die gut dastehen und einen Insider als Nachfolger haben. Die Ergebnisse gelten dann vielleicht nur für diese Art von Unternehmen. (3)~Auch ein Insider kann die Strategie ändern. Die Annahme \enquote{Strategie gleich} lässt sich nicht beweisen, weil es keine anerkannte Zahl für die Strategie gibt (Köchling \zeit{1:01:09}).
 \end{ergaenzung}
 
 Auf eine Nachfrage aus dem Publikum nannte Köchling die Zahlen \zeit{59:19}: In der Stichprobe gibt es etwa \textbf{400 Rücktritte in den Ruhestand} von Chefs. Plötzliche Todesfälle seien viel weniger, sie wären perfekt, weil so exogen, aber dann folge oft ein Außenstehender. Die Rücktrittsidee glaubt er weiterhin \zeit{59:46}.

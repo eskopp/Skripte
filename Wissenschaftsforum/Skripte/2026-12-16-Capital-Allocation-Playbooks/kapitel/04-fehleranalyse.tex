@@ -1,0 +1,145 @@
+\chapter{Die Messung kritisch betrachtet}
+\label{chap:fehleranalyse}
+
+Dieses Kapitel ist eine \textbf{eigene Erläuterung}. Der Vortrag selbst gab für die Prüfung des Sprachmodells nur wenige Zahlen (Abschnitt~\ref{sec:validierung}). Hier wird gezeigt, wie man solche Zahlen als Physikerin oder Physiker liest: als Messung mit Effizienz, Untergrund und Messunsicherheit. Alle Rechnungen gehen von den Zahlen der Folien aus. Was die Autoren darüber hinaus getestet haben, ist nicht bekannt, weil die Arbeit noch nicht öffentlich ist. Das steht jeweils dabei.
+
+\begin{merke}
+\textbf{Übersetzung in die Sprache der Messtechnik.} Das Sprachmodell ist ein \emph{Detektor}, der in jedem Textabschnitt entscheidet: Signal (Ja) oder Untergrund (Nein). Die Menschen liefern die \emph{Referenz}. \emph{Recall} ist die Nachweiswahrscheinlichkeit (Effizienz), \emph{Precision} die Reinheit der ausgewählten Ereignisse, \emph{falsch positive} Antworten sind der Untergrund. Der Anteil der Ja-Antworten ist die \emph{Prävalenz}.
+\end{merke}
+
+\section{Die Konfusionsmatrix}
+
+Die Konfusionsmatrix zählt, wie Modell und Mensch zusammenpassen. Aus den Zahlen der Folien (13\,400 Antworten, 3,5\,\% Ja der Menschen, Recall 95\,\%, Precision 97\,\%) folgt sie vollständig:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+   & Modell: Ja & Modell: Nein & Summe\\
+  \midrule
+  Mensch: Ja & $\mathrm{TP}\approx446$ & $\mathrm{FN}\approx23$ & $469$\\
+  Mensch: Nein & $\mathrm{FP}\approx14$ & $\mathrm{TN}\approx12\,917$ & $12\,931$\\
+  \midrule
+  Summe & $460$ & $12\,940$ & $13\,400$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \fill[green!25] (0,2) rectangle (3,3.2);
+    \fill[red!20] (3,2) rectangle (6,3.2);
+    \fill[red!20] (0,0.8) rectangle (3,2);
+    \fill[blue!12] (3,0.8) rectangle (6,2);
+    \draw (0,0.8) rectangle (6,3.2) (3,0.8)--(3,3.2) (0,2)--(6,2);
+    \node at (1.5,2.6) {TP $\approx 446$};
+    \node at (4.5,2.6) {FN $\approx 23$};
+    \node at (1.5,1.4) {FP $\approx 14$};
+    \node at (4.5,1.4) {TN $\approx 12\,917$};
+    \node[above] at (1.5,3.2) {Modell: Ja};
+    \node[above] at (4.5,3.2) {Modell: Nein};
+    \node[left] at (0,2.6) {Mensch: Ja};
+    \node[left] at (0,1.4) {Mensch: Nein};
+    \draw[<->, thick] (0,0.4) -- (3,0.4) node[midway, below] {Precision $=\dfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}$};
+    \draw[<->, thick] (6.4,2) -- (6.4,3.2) node[midway, right] {Recall $=\dfrac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}$};
+  \end{tikzpicture}
+  \caption{Konfusionsmatrix der Validierung, rekonstruiert aus den Zahlen der Folien 16 und 17 (eigene Rechnung, auf ganze Zahlen gerundet). Precision liest man in der Spalte \enquote{Modell: Ja}, Recall in der Zeile \enquote{Mensch: Ja}.}
+  \label{fig:konfusion}
+\end{figure}
+
+\textbf{Kennzahlen.} Mit $N=13\,400$:
+\begin{align*}
+  \text{Trefferquote (accuracy)} &= \frac{\mathrm{TP}+\mathrm{TN}}{N}\approx\frac{446+12\,917}{13\,400}=99{,}72\,\%,\\
+  \text{Precision} &= \frac{446}{446+14}\approx97\,\%,\qquad
+  \text{Recall}=\frac{446}{446+23}\approx95\,\%,\\
+  F_1 &= \frac{2\,\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}\approx0{,}96 .
+\end{align*}
+Der $F_1$-Wert ist das harmonische Mittel aus Precision und Recall. Er kam im Vortrag \textbf{nicht} vor, die Folien nennen stattdessen die Übereinstimmung über den Zufall hinaus (Cohens $\kappa=0{,}96$). Beide Werte liegen hier zufällig bei 0,96.
+
+\textbf{Warum die Trefferquote täuscht.} Ein Modell, das immer Nein sagt, hat $\mathrm{TP}=0$ und $\mathrm{FP}=0$. Seine Trefferquote ist $\mathrm{TN}/N=1-p=96{,}5\,\%$ mit dem Anteil $p=3{,}5\,\%$ der Ja-Antworten, sein Recall ist 0. Das \emph{Klassenungleichgewicht} (wenige Ja, viele Nein) macht die Trefferquote also fast wertlos. $F_1$ ist für dieses Immer-Nein-Modell 0.
+
+\begin{ergaenzung}
+\textbf{Cohens $\kappa$ als \enquote{Übereinstimmung über den Zufall hinaus}.} Sei $p_o$ der Anteil übereinstimmender Antworten und $p_e$ der Anteil, den man bei zwei \emph{unabhängigen} Bewertern mit denselben Ja-Häufigkeiten erwarten würde. Dann ist
+\[
+  \kappa=\frac{p_o-p_e}{1-p_e}.
+\]
+Hier ist $p_o=0{,}9972$. Der Mensch sagt in $p=0{,}035$ der Fälle Ja, das Modell in $460/13\,400=0{,}0343$. Zufällige Übereinstimmung: $p_e=0{,}035\cdot0{,}0343+0{,}965\cdot0{,}9657\approx0{,}9331$. Also $\kappa=(0{,}9972-0{,}9331)/(1-0{,}9331)\approx0{,}958$. \emph{Gültigkeit:} $\kappa=1$ heißt vollständige Übereinstimmung, $\kappa=0$ nur zufällige. Die Folie sagt nicht, zwischen welchen Bewertern $\kappa$ gemessen wurde. Ich habe es für Modell gegen Mensch nachgerechnet, es passt.
+\end{ergaenzung}
+
+\section{Precision hängt von der Prävalenz ab}
+
+Die Precision ist die bedingte Wahrscheinlichkeit $P(\text{Mensch Ja}\mid\text{Modell Ja})$. Mit dem Satz von Bayes gilt, wenn Recall $r$ und die Rate falsch positiver Antworten $f=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$ gegeben sind:
+\[
+  \text{Precision}=\frac{r\,p}{r\,p+f\,(1-p)} .
+\]
+Hier ist $r=0{,}95$ und $f=14/12\,931\approx0{,}00107$. Für $p=0{,}035$ ergibt das $0{,}03325/(0{,}03325+0{,}00103)\approx0{,}970$, also die 97\,\% der Folie. \emph{Gültigkeit:} Die Formel gilt, wenn Recall und $f$ in beiden Fällen dieselben sind, nur die Prävalenz ändert sich.
+
+Das hat eine Folge: Für eine Frage, die nur in $p=0{,}5\,\%$ der Antworten mit Ja zu beantworten ist, wäre die Precision bei gleichem Detektor nur noch
+\[
+  \frac{0{,}95\cdot0{,}005}{0{,}95\cdot0{,}005+0{,}00107\cdot0{,}995}\approx0{,}82 .
+\]
+Seltene Fragen sind also anfälliger für falsch positive Antworten. Die Folien geben keine Werte je Frage an, sondern nur den Durchschnitt über alle.
+
+\section{Wie aussagekräftig sind die 13\,400 Antworten?}
+
+\textbf{Wie viele unabhängige Beobachtungen?} Die 13\,400 Antworten kommen aus nur 100 Calls und 134 Kombinationen aus Frage und Call-Teil ($67\cdot2$). Entscheidend für die Genauigkeit von Recall und Precision ist die Zahl der \emph{Ja-Fälle}: Es sind nur $469$ Ja der Menschen und $460$ Ja des Modells, im Mittel $469/134\approx3{,}5$ je Kombination aus Frage und Call-Teil.
+
+\textbf{Statistische Unsicherheit.} Behandelt man die Ja-Fälle als unabhängige Ziehungen, ist die Standardabweichung eines Anteils $x$ aus $n$ Fällen $\sqrt{x(1-x)/n}$. Das gibt für den Recall $\sqrt{0{,}95\cdot0{,}05/469}\approx0{,}010$ und für die Precision $\sqrt{0{,}97\cdot0{,}03/459}\approx0{,}008$. Ein 95-Prozent-Intervall nach Wilson ist etwa $92{,}6\,\%$ bis $96{,}6\,\%$ für den Recall und $95{,}0\,\%$ bis $98{,}2\,\%$ für die Precision. Die beiden Zahlen der Folie sind also nur auf etwa zwei Prozentpunkte genau.
+
+\begin{achtung}
+Diese Intervalle sind eine \textbf{Untergrenze der Unsicherheit}. Die Antworten innerhalb desselben Calls sind nicht unabhängig, ein langer oder unklar formulierter Call kann mehrere Fehler zugleich erzeugen. Die wahre Unsicherheit ist dann größer. Außerdem kann man aus 3,5 Ja-Fällen je Frage nichts über einzelne Fragen sagen. Ob manche Fragen deutlich schlechter abschneiden als der Durchschnitt, zeigen die Folien nicht.
+\end{achtung}
+
+\textbf{Die Referenz ist nicht fehlerfrei.} Auch die Menschen können sich irren. Eine Mitautorin beantwortete alle Fragen von Hand, eine zweite Person wurde zur Kontrolle eingesetzt \zeit{22:47}. Wo Modell und Mensch verschieden antworten, ist nicht immer klar, wer recht hat \zeit{24:09}. Die Zahlen messen deshalb die Übereinstimmung mit einer menschlichen Referenz, nicht die Genauigkeit gegen eine unbekannte Wahrheit. Ob die zweite Person unabhängig und ohne Kenntnis der ersten Antworten urteilte, geht aus dem Vortrag nicht hervor.
+
+\textbf{Was gemessen wird.} Das Modell wird an der Frage gemessen, ob \emph{eine bestimmte Textstelle die Aussage trägt}. Ob \enquote{ausdrückliche Regeln} dadurch gut abgebildet werden, ist eine andere Frage (\emph{Konstruktvalidität}). Dafür gibt es indirekte Hinweise, die die Autoren zeigten: Die Branchenmuster passen zur Erwartung (Abbildung~\ref{fig:branchen}), und die Ankündigungen sagen spätere Ausgaben voraus (Abschnitt~\ref{sec:frage1}). Das ist plausibel, aber noch kein Beweis, dass der Index genau die Ausdrücklichkeit misst.
+
+\begin{unsicher}
+Nicht gesichert ist, wie die 100 Calls gezogen wurden (\enquote{zufällig, aus kleinen und großen Unternehmen, verschiedenen Branchen und Quartalen} \zeit{22:10}), ob die Stichprobe geschichtet war und wie viele Ja je Call-Teil vorkamen. Der Satz zur Übereinstimmung mit anderen Sprachmodellen \zeit{24:27} ist in Transkript und Tonaufnahme unvollständig, eine Zahl gibt es dazu nicht. Auch ob die 100 Calls zum Abstimmen der Fragen und Anweisungen benutzt wurden (Abschnitt~\ref{sec:validierung}), ist offen.
+\end{unsicher}
+
+\section{Systematische Fehler und ihre Wirkung auf die Regressionen}
+
+Ein \emph{zufälliger} Messfehler macht Zusammenhänge schwächer. Sei $X^{*}$ der wahre Index und $X=X^{*}+u$ der gemessene, mit unabhängigem Rauschen $u$ der Varianz $\sigma_u^{2}$. Dann schätzt eine lineare Regression statt der wahren Steigung $\beta$ den Wert
+\[
+  \hat\beta=\lambda\,\beta,\qquad
+  \lambda=\frac{\sigma_{X^{*}}^{2}}{\sigma_{X^{*}}^{2}+\sigma_u^{2}}\le1 .
+\]
+Das ist die \emph{Dämpfung} (\emph{attenuation}): $\lambda$ heißt Reliabilität. \emph{Herleitung:} $\mathrm{Cov}(X,y)=\beta\,\mathrm{Var}(X^{*})$, denn $u$ ist unabhängig von $y$, und $\mathrm{Var}(X)=\mathrm{Var}(X^{*})+\sigma_u^{2}$. Die Steigung ist der Quotient.
+
+\begin{ergaenzung}
+\textbf{Größenordnung für diese Studie} (eigene Abschätzung, mit ausdrücklichen Annahmen). Angenommen, die Fehler des Modells sind unabhängig und für alle Fragen gleich. Dann gibt es je Call-Teil im Mittel etwa $67\cdot0{,}965\cdot0{,}00107\approx0{,}07$ falsch positive und $67\cdot0{,}035\cdot0{,}05\approx0{,}12$ falsch negative Antworten, zusammen etwa $0{,}19$. Die Varianz dieses Rauschens ist von derselben Größe, $\sigma_u^{2}\approx0{,}19$. Die Folie 19 nennt für den Index eine Standardabweichung von 2,39, also $\sigma^{2}\approx5{,}7$. Damit wäre $\lambda\approx5{,}7/(5{,}7+0{,}19)\approx0{,}97$: Das Rauschen schwächt die Steigung um etwa 3\,\%. Zählt man beide Call-Teile, sind es etwa 6\,\%. \emph{Gültigkeit:} nur wenn die Fehler tatsächlich zufällig sind, und dann ist der Effekt klein. Es gilt nicht, wenn die Fehler mit dem Text oder dem Unternehmen zusammenhängen.
+\end{ergaenzung}
+
+\textbf{Systematische Fehler.} Gefährlicher sind Fehler, die mit etwas zusammenhängen, das auch die Ergebnisgröße erklärt. Beispiele (eigene Überlegungen, nicht aus dem Vortrag): Das Modell erkennt Prioritäten in langen, ausführlichen Calls leichter, und lange Calls hängen mit Unternehmensgröße zusammen. Oder es übersieht Prioritäten, die in Fachsprache einer Branche stehen. Dann ist der Messfehler \emph{nicht klassisch}. Die Verzerrung kann in jede Richtung gehen und die Regression kann einen Zusammenhang erzeugen, der nicht vom Index kommt. Die Autoren haben dagegen, soweit bekannt, Kontrollen: Die 15 Kontrollvariablen der Folie~25 enthalten die Länge des Calls und den Fog-Index (ein Maß für die Lesbarkeit des Textes). Außerdem nannte Köchling Robustheitstests mit etwa 50 weiteren Variablen \zeit{48:48}. Das kontrolliert für messbare Eigenschaften, schließt aber unbekannte Eigenschaften nicht aus.
+
+\begin{unsicher}
+Fehlende Information: Eine Analyse der Modellfehler nach Branche, Firmengröße, Call-Länge oder Zeitraum wurde im Vortrag nicht gezeigt. Ob es sie in der Arbeit gibt, ist offen.
+\end{unsicher}
+
+\section{Look-ahead und Kontamination mit Trainingsdaten}
+\label{sec:kontamination}
+
+Zwei verwandte Risiken sind zu unterscheiden. Beide sind aus der Physik bekannt, wenn man an Auswertungen denkt, bei denen die Analyse die Daten \emph{vorher gesehen} hat.
+
+\begin{itemize}
+  \item \textbf{Look-ahead} (Vorausschau): Das Modell benutzt Wissen aus der \emph{Zukunft} des Textes. Beispiel: Es antwortet \enquote{Ja, das Unternehmen priorisiert Übernahmen}, weil es aus dem Training weiß, dass das Unternehmen danach tatsächlich viele Firmen kaufte. Dann wäre die Messung nicht unabhängig vom späteren Ergebnis, und die Regression \enquote{Aussage $\Rightarrow$ spätere Ausgaben} würde künstlich verstärkt.
+  \item \textbf{Kontamination:} Die Texte (oder ihre Zusammenfassungen) waren Teil der Trainingsdaten des Modells. Das Modell \emph{kennt} dann den Call. Das ist die Variante, über die der Vortrag sprach \zeit{24:39}.
+\end{itemize}
+
+\textbf{Was die Autoren dagegen taten} (laut Vortrag): Namen von Personen, Produkten und Orten werden durch Platzhalter ersetzt \zeit{1:03:28}. Die Antwort muss aus Zitaten des vorgelegten Textes begründet werden (Abschnitt~\ref{sec:modell}). Nach Köchling änderte die Anonymisierung die Zahlen nicht \zeit{25:07}. Er räumte ein, dass das Modell die Firma trotzdem erkennen könnte, weil die Texte im Netz stehen \zeit{1:03:48}. Seine Begründung, warum das kein Problem sei: Es sei eine Einordnung des vorgelegten Textes und keine Prognose \zeit{1:04:56}.
+
+\textbf{Einordnung.} Bei einer \emph{Extraktion} ist die richtige Antwort im Text enthalten. Kontamination schadet dann weniger als bei einer Vorhersage. Sie schadet aber, wenn das Modell die Zuordnung \emph{Aussage} gegen \emph{Wahrheit} durch Hintergrundwissen beeinflusst. Die Zitatpflicht begrenzt das, weil jede Ja-Antwort mit einer Textstelle belegbar ist. Sie beweist aber nicht, dass das Modell ohne Hintergrundwissen genauso geantwortet hätte. Die Folge ist: \textbf{Der Befund \enquote{Anonymisierung ändert nichts} ist ein wichtiger Test, aber er wurde nur berichtet und im Vortrag nicht gezeigt.}
+
+\begin{ergaenzung}
+\textbf{Weitere Tests, die man sich vorstellen kann} (eigene Überlegungen, \emph{nicht} Teil der Arbeit): (1)~Dasselbe Verfahren mit einem Modell, dessen Trainingsende \emph{vor} den ausgewerteten Calls liegt. (2)~Calls aus Zeiträumen \emph{nach} dem Trainingsende, die das Modell nicht kennen kann, als Gegenprobe. (3)~Prüfen, ob das Modell ohne den Text raten kann, welches Unternehmen und Jahr gemeint ist. (4)~Prüfen, ob die Ergebnisse für ältere Calls anders ausfallen als für jüngere, denn das fragte ein Zuhörer \zeit{1:02:32}. Ob die Autoren solche Tests gemacht haben, ist nicht bekannt.
+\end{ergaenzung}
+
+\begin{unsicher}
+\emph{Offen:} Der Referent nannte das Risiko \enquote{kein Problem} und sich \enquote{100\,\% sicher} \zeit{1:04:56}. Das ist seine Einschätzung. Ich habe weder die Tests noch die Daten gesehen. Dass die Gefahr bei einer Einordnung kleiner ist als bei einer Prognose, ist plausibel. Ganz ausgeschlossen ist sie damit nicht.
+\end{unsicher}
+
+\begin{merke}
+\textbf{Fehleranalyse in drei Sätzen.} (1)~Die Messung des Index ist nach den Folien gut mit der menschlichen Referenz verträglich (Recall 95\,\%, Precision 97\,\%), aber die Referenz ist klein (469 Ja-Fälle), nicht fehlerfrei und nicht je Frage ausgewertet. (2)~Zufällige Fehler schwächen Zusammenhänge nur wenig, systematische Fehler sind das eigentliche Risiko und wurden im Vortrag nicht ausgewertet. (3)~Der Schutz gegen Kontamination (Anonymisierung, Zitatpflicht) ist plausibel, sein Ergebnis wurde nur berichtet.
+\end{merke}
