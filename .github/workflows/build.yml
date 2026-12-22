@@ -14,10 +14,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read
     steps:
+      # The website shows the date of the last change of every document, which needs the whole history.
       - name: Check out the repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Find the documents
         id: documents
@@ -106,3 +112,46 @@ jobs:
               --upload-file "$pdf" "$base/$course/$kind/$topic.pdf"
             echo "Uploaded $course/$kind/$topic.pdf"
           done
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # Fails as long as GitHub Pages is not enabled; the website then assumes the default address.
+      - name: Read the address of GitHub Pages
+        id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v6
+
+      - name: Build the website
+        working-directory: web
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          PDF_DIR: ../dist
+          REQUIRE_PDFS: '1'
+        run: |
+          npm ci
+          npm run verify
+
+      - name: Upload the website
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

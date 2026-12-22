@@ -1,0 +1,31 @@
+{
+  "name": "skripte-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/copy-pdfs.mjs && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "verify": "prettier --check . && astro check && vitest run && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "katex": "^0.19.1",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
