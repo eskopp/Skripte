@@ -7,28 +7,24 @@ interface Props {
 }
 ---
 
-<ol class="lectures">
+<ul class="card-grid">
   {Astro.props.lectures.map((lecture) => (
-    <li>
+    <li class="card">
+      <h3>{lecture.title}</h3>
+      {lecture.summary && <p>{lecture.summary}</p>}
       <time datetime={lecture.date}>{germanDate(lecture.date)}</time>
-      <div>
-        <h3>{lecture.title}</h3>
-        {lecture.summary && <p>{lecture.summary}</p>}
-        <ul class="kinds">
-          {KINDS.map((kind) => {
-            const found = lecture.documents.find((document) => document.kind === kind);
-            return (
-              found && (
-                <li>
-                  <a href={href(`/${lecture.course}/${lecture.topic}/${kind.slug}/`)}>
-                    {kind.label}
-                  </a>
-                </li>
-              )
-            );
-          })}
-        </ul>
-      </div>
+      <ul class="kinds">
+        {KINDS.map((kind) => {
+          const found = lecture.documents.find((document) => document.kind === kind);
+          return (
+            found && (
+              <li>
+                <a href={href(`/${lecture.course}/${lecture.topic}/${kind.slug}/`)}>{kind.label}</a>
+              </li>
+            )
+          );
+        })}
+      </ul>
     </li>
   ))}
-</ol>
+</ul>

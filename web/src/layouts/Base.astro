@@ -47,42 +47,61 @@ const {
           <a href="https://labor.erikskopp.de/">Labor</a>
         </span>
         <form class="search" action={href('/suche/')} role="search">
-          <input type="search" name="q" placeholder="Suchen" aria-label="Skripte durchsuchen" />
+          <input
+            type="search"
+            name="q"
+            placeholder="Suchen (Taste /)"
+            autocomplete="off"
+            aria-label="Skripte durchsuchen"
+          />
         </form>
-        <button id="theme" type="button" aria-label="Hell oder dunkel" title="Hell oder dunkel">
-          ◐
+        <button id="theme" type="button" aria-label="Design wechseln">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
         </button>
       </div>
-      <nav class="wrap" aria-label="Module">
-        {courses.map((entry) => (
-          <a
-            href={href(`/${entry.course}/`)}
-            aria-current={entry.course === course ? 'page' : undefined}
-          >
-            {entry.name}
-          </a>
-        ))}
+      <nav aria-label="Module">
+        <div class="wrap">
+          {courses.map((entry) => (
+            <a
+              href={href(`/${entry.course}/`)}
+              aria-current={entry.course === course ? 'page' : undefined}
+            >
+              {entry.name}
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
     <main class="wrap" id="inhalt">
       <slot />
     </main>
-    <footer class="wrap">
-      <p>
-        Von einem Studenten erstellt, Fehler sind möglich. Offene Punkte sind in den Dokumenten
-        gekennzeichnet. Folien und Tafelbilder gehören den Vortragenden, die MIT-Lizenz gilt nur für
-        eigene Texte und Abbildungen.
-      </p>
-      <p>
-        <a href="https://github.com/eskopp/Skripte">Quelltext auf GitHub</a>. Die Seite setzt keine
-        Cookies und kein Tracking ein. GitHub Pages verarbeitet beim Abruf technische Zugriffsdaten.
-      </p>
+    <footer>
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Skripte, eigene Texte unter MIT-Lizenz</span>
+        <span>Fehler sind möglich. Folien und Tafelbilder gehören den Vortragenden.</span>
+        <span>
+          <a href="https://github.com/eskopp/Skripte">Quelltext auf GitHub</a> · Kein Tracking,
+          GitHub Pages verarbeitet Zugriffsdaten.
+        </span>
+      </div>
     </footer>
     <script>
       document.getElementById('theme')!.addEventListener('click', () => {
         const root = document.documentElement;
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', root.dataset.theme);
+      });
+      addEventListener('keydown', (event) => {
+        const typing = (event.target as HTMLElement).closest('input, textarea, select');
+        if (event.key !== '/' || typing) return;
+        event.preventDefault();
+        document.querySelector<HTMLInputElement>('input[type="search"]')!.focus();
       });
     </script>
   </body>
