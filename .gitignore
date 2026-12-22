@@ -14,9 +14,8 @@
 
 # Documents are built in the CI, not stored
 *.pdf
-/pdfcache/
-/pdfplan
 /dist/
+/upload/
 
 # Website
 web/node_modules/

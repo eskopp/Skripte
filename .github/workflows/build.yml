@@ -11,19 +11,19 @@ on:
         type: boolean
         default: false
 
-# A new push to the same pull request cancels the older run. A run on main is never cancelled while it is running, but a run
-# that is still waiting behind it is replaced by a newer one. That is fine, because every run uploads all PDFs that
-# Nextcloud does not have yet.
+# A new push to the same pull request cancels the older run, a run on main is never cancelled while it is running.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # To update TeX Live, set the current digest of ghcr.io/xu-cheng/texlive-alpine:latest.
+  TEXLIVE_IMAGE: ghcr.io/xu-cheng/texlive-alpine@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    outputs:
-      current: ${{ steps.main.outputs.current }}
     permissions:
       contents: read
       pages: read
@@ -34,44 +34,48 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Test the incremental build
-        run: bash .github/scripts/pdfs.test.sh
-
-      - name: Restore the PDFs of earlier runs
+      # latexmk needs the PDFs and its own notes of the last run to see what has not changed.
+      - name: Restore the last build
+        if: ${{ !inputs.rebuild }}
         uses: actions/cache/restore@v6
         with:
-          path: pdfcache
-          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: pdfs-
+          path: &built |
+            */*/*/*.pdf
+            **/*.aux
+            **/*.fdb_latexmk
+            **/*.fls
+            **/*.log
+            **/*.out
+            **/*.toc
+          key: latex-${{ hashFiles('.github/workflows/build.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: latex-${{ hashFiles('.github/workflows/build.yml') }}-
 
-      - name: Find the changed documents
-        id: documents
-        env:
-          REBUILD: ${{ inputs.rebuild }}
-        run: bash .github/scripts/pdfs.sh plan
-
-      # The action runs latexmk in a container with a complete TeX Live, maintained by its author. It is pinned to a commit
-      # (v4.1.0), Dependabot updates it. Every document is built in its own folder, so relative paths to the figures work.
-      # The TeX Live image is pinned too, so cached and new PDFs come from the same version. To update it, set the current
-      # digest of ghcr.io/xu-cheng/texlive-alpine:latest.
       - name: Build the changed documents
-        if: steps.documents.outputs.files != ''
-        timeout-minutes: 120
-        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4.1.0
-        with:
-          root_file: ${{ steps.documents.outputs.files }}
-          work_in_root_file_dir: true
-          docker_image: ghcr.io/xu-cheng/texlive-alpine@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work "$TEXLIVE_IMAGE" \
+            sh -c 'latexmk -pdf -cd -halt-on-error -interaction=nonstopmode */Skripte/*/skript.tex */Lernskripte/*/lernskript.tex */Lernzettel/*/lernzettel.tex'
 
-      - name: Collect the PDFs
-        run: bash .github/scripts/pdfs.sh collect
-
-      - name: Keep the PDFs for later runs
-        if: steps.documents.outputs.files != ''
+      - name: Keep the build for the next run
         uses: actions/cache/save@v6
         with:
-          path: pdfcache
-          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: *built
+          key: latex-${{ hashFiles('.github/workflows/build.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # dist/ has flat names for the website and the artifact, upload/ the folders of Nextcloud.
+      - name: Collect the PDFs
+        run: |
+          if grep -rlE '^\\documentclass' --include='*.tex' . |
+            grep -vE '^\./[^/]+/(Skripte/[^/]+/skript|Lernskripte/[^/]+/lernskript|Lernzettel/[^/]+/lernzettel)\.tex$'; then
+            echo "These documents are not where the README says, so they would be missing."
+            exit 1
+          fi
+          mkdir dist
+          for tex in */Skripte/*/skript.tex */Lernskripte/*/lernskript.tex */Lernzettel/*/lernzettel.tex; do
+            IFS=/ read -r course kind topic file <<< "$tex"
+            mkdir -p "upload/$course/$kind"
+            cp "${tex%.tex}.pdf" "dist/${course}__${kind}__${topic}.pdf"
+            cp "${tex%.tex}.pdf" "upload/$course/$kind/$topic.pdf"
+          done
 
       - name: Upload the PDFs
         uses: actions/upload-artifact@v7
@@ -79,19 +83,24 @@ jobs:
           name: pdfs
           path: dist/*.pdf
 
-      - name: Check that main has not moved on
-        id: main
+      # rclone only sends files that differ. A run by hand with "rebuild" sends everything.
+      - name: Upload the PDFs to Nextcloud
         if: github.ref == 'refs/heads/main'
-        run: bash .github/scripts/pdfs.sh current
-
-      - name: Upload the new PDFs to Nextcloud
-        if: steps.main.outputs.current == 'true'
         env:
           NEXTCLOUD_URL: ${{ secrets.NEXTCLOUD_URL }}
           NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
           NEXTCLOUD_APP_PASSWORD: ${{ secrets.NEXTCLOUD_APP_PASSWORD }}
-          REBUILD: ${{ inputs.rebuild }}
-        run: bash .github/scripts/pdfs.sh upload
+          RCLONE_CONFIG_NEXTCLOUD_TYPE: webdav
+          RCLONE_CONFIG_NEXTCLOUD_VENDOR: nextcloud
+          IGNORE_TIMES: ${{ inputs.rebuild }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y rclone
+          export RCLONE_CONFIG_NEXTCLOUD_URL="$NEXTCLOUD_URL/remote.php/dav/files/$NEXTCLOUD_USER"
+          export RCLONE_CONFIG_NEXTCLOUD_USER="$NEXTCLOUD_USER"
+          RCLONE_CONFIG_NEXTCLOUD_PASS="$(rclone obscure "$NEXTCLOUD_APP_PASSWORD")"
+          export RCLONE_CONFIG_NEXTCLOUD_PASS
+          rclone copy upload nextcloud:Skripte --checksum --ignore-times="${IGNORE_TIMES:-false}" --verbose
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -117,13 +126,13 @@ jobs:
           npm run verify
 
       - name: Upload the website
-        if: steps.main.outputs.current == 'true'
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
 
   deploy:
-    if: needs.build.outputs.current == 'true'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
