@@ -1,0 +1,87 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { lectures } from '../../../lib/catalog';
+import { germanDate, href } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return lectures.flatMap((lecture) =>
+    lecture.documents.map((document) => ({
+      params: { course: lecture.course, topic: lecture.topic, kind: document.kind.slug },
+      props: { lecture, document },
+    })),
+  );
+}
+
+const { lecture, document } = Astro.props;
+const pdf = document.pdf && href(`/pdf/${document.pdf.file}`);
+---
+
+<Base
+  title={`${document.title} (${document.kind.label})`}
+  description={lecture.summary}
+  course={lecture.course}
+>
+  <p class="crumbs">
+    <a href={href('/')}>Übersicht</a>
+    {' / '}
+    <a href={href(`/${lecture.course}/`)}>{lecture.courseName}</a>
+  </p>
+  <h1>{document.title}</h1>
+  <nav class="tabs" aria-label="Fassung">
+    {lecture.documents.map((other) => (
+      <a
+        href={href(`/${lecture.course}/${lecture.topic}/${other.kind.slug}/`)}
+        aria-current={other === document ? 'page' : undefined}
+      >
+        {other.kind.label}
+      </a>
+    ))}
+  </nav>
+  <dl class="facts">
+    {Object.entries(document.fields)
+      .filter(([label]) => label !== 'Dokument')
+      .map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    <div>
+      <dt>Zuletzt aktualisiert</dt>
+      <dd>
+        <time datetime={document.updated}>{germanDate(document.updated)}</time>
+      </dd>
+    </div>
+  </dl>
+  <p class="actions">
+    {pdf && (
+      <>
+        <a class="primary" href={pdf} download={document.pdf!.name}>
+          PDF herunterladen ({document.pdf!.megabytes.toFixed(1).replace('.', ',')} MB)
+        </a>
+        <a href={pdf}>PDF öffnen</a>
+      </>
+    )}
+    <a href={document.source}>LaTeX-Quelltext</a>
+  </p>
+  {document.headings.length > 0 && (
+    <details class="outline" open={document.headings.length <= 14}>
+      <summary>Inhalt</summary>
+      <ol>
+        {document.headings.map((heading) => (
+          <li class={`level-${heading.level}`} set:html={heading.html} />
+        ))}
+      </ol>
+    </details>
+  )}
+  {pdf ? (
+    <section class="preview" aria-label="Vorschau" data-pdf={pdf}>
+      <p data-status>Vorschau wird geladen …</p>
+    </section>
+  ) : (
+    <p class="preview-missing">Das PDF wird beim Veröffentlichen der Seite erzeugt.</p>
+  )}
+  <script>
+    import '../../../scripts/viewer';
+  </script>
+</Base>

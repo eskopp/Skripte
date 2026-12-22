@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site';
+---
+
+<Base title="Suche">
+  <h1>Suche</h1>
+  <p id="status" role="status" data-index={href('/search-index.json')}>
+    Suchbegriff oben eingeben. Durchsucht werden Titel, Beschreibungen und Überschriften.
+  </p>
+  <ul class="hits" id="hits"></ul>
+  <script>
+    import { search, type Entry } from '../lib/search';
+
+    const status = document.getElementById('status')!;
+    const list = document.getElementById('hits')!;
+    const input = document.querySelector<HTMLInputElement>('input[type="search"]')!;
+    const element = (name: string, text: string) =>
+      Object.assign(document.createElement(name), { textContent: text });
+
+    const entries: Promise<Entry[]> = fetch(status.dataset.index!).then((response) =>
+      response.json(),
+    );
+
+    async function run() {
+      const query = input.value.trim();
+      const hits = search(await entries, query);
+      status.textContent = query
+        ? `${hits.length} Treffer für „${query}“`
+        : 'Suchbegriff oben eingeben. Durchsucht werden Titel, Beschreibungen und Überschriften.';
+      list.replaceChildren(
+        ...hits.map((hit) => {
+          const item = document.createElement('li');
+          const link = element('a', hit.title) as HTMLAnchorElement;
+          link.href = hit.url;
+          item.append(link, element('p', `${hit.kind} · ${hit.course}`));
+          if (hit.matches.length) item.append(element('p', hit.matches.join(' · ')));
+          return item;
+        }),
+      );
+    }
+
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    input.addEventListener('input', () => void run());
+    input.form!.addEventListener('submit', (event) => event.preventDefault());
+    void run();
+    input.focus();
+  </script>
+</Base>

@@ -1,0 +1,34 @@
+---
+import { KINDS, type Lecture } from '../lib/catalog';
+import { germanDate, href } from '../lib/site';
+
+interface Props {
+  lectures: Lecture[];
+}
+---
+
+<ol class="lectures">
+  {Astro.props.lectures.map((lecture) => (
+    <li>
+      <time datetime={lecture.date}>{germanDate(lecture.date)}</time>
+      <div>
+        <h3>{lecture.title}</h3>
+        {lecture.summary && <p>{lecture.summary}</p>}
+        <ul class="kinds">
+          {KINDS.map((kind) => {
+            const found = lecture.documents.find((document) => document.kind === kind);
+            return (
+              found && (
+                <li>
+                  <a href={href(`/${lecture.course}/${lecture.topic}/${kind.slug}/`)}>
+                    {kind.label}
+                  </a>
+                </li>
+              )
+            );
+          })}
+        </ul>
+      </div>
+    </li>
+  ))}
+</ol>

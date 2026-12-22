@@ -20,6 +20,25 @@ LaTeX-Quelldateien meiner Skripte zu Universitätsvorlesungen. Für jedes Modul 
 
 Fächer: `Grundlagen-der-Chemie`, `Experimentalphysik-1`, `Wissenschaftsforum` (Vortrag).
 
+## Website
+
+Unter `web/` liegt eine statische Website (Astro, TypeScript), die alle Dokumente als Bibliothek anbietet: nach Modul und Vorlesung geordnet, mit Vorschau, Download, Inhaltsübersicht und Suche. Es gibt keine zweite Inhaltsliste. Die Website liest beim Bauen die Ordner und die `.tex`-Dateien:
+
+- Modul, Thema, Datum, Vortragende und Semester stammen aus `\title` und der Tabelle in `\author`.
+- Die Beschreibung ist die Zeile `% Kurzbeschreibung:` der Langfassung.
+- Die Inhaltsübersicht besteht aus den Kapiteln und Abschnitten.
+- Das Aktualisierungsdatum ist der letzte Commit im Ordner des Dokuments.
+
+Ein Dokument mit unvollständigem Titelblock lässt den Build mit Angabe des Ordners fehlschlagen. Der Workflow `Build` kompiliert zuerst die PDFs, lädt sie wie bisher nach Nextcloud und baut danach die Website mit den PDFs. Nach einem Merge auf `main` veröffentlicht er sie über GitHub Pages. Die Adresse (auch eine eigene Domain) stellt man in den Pages-Einstellungen ein, am Code ändert sich nichts.
+
+```bash
+cd web
+npm ci
+npm run dev      # Vorschau ohne PDFs
+PDF_DIR=/pfad/zu/den/pdfs npm run build   # mit PDFs, Namen wie im Artefakt
+npm run verify   # Format, Typen, Tests, Build
+```
+
 ## PDF erstellen
 
 ```bash

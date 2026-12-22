@@ -1,6 +1,8 @@
 # Rules for this repository
 
-- Stored are LaTeX sources, the README, the workflow and photos from the lecture. No built PDFs, no recordings, no transcripts.
+- Stored are LaTeX sources, the README, the workflow, the website in `web/` and photos from the lecture. No built PDFs, no recordings, no transcripts.
+- The website reads course, topic, date and speaker from `\title` and the `\author` table of every main file and the description from `% Kurzbeschreibung:`. Keep that form. Never add a second list of documents.
+- In `web/` run `npm run format` and `npm run verify` before a commit.
 - Photos: crop them so that no person is visible, remove all metadata (`magick ... -strip`), keep them small (about 1500 px wide). Slides and boards belong to the lecturer, so the README states that the licence does not cover them.
 - Figures are drawn with TikZ. Use only packages of a normal TeX Live installation, no `chemfig`, `mhchem` or `siunitx`.
 - Layout: `<Course>/Skripte/<date>-<topic>/skript.tex` (full lecture script, with `kapitel/` and `bilder/`), `<Course>/Lernskripte/<date>-<topic>/lernskript.tex` (study script, with `kapitel/`) and `<Course>/Lernzettel/<date>-<topic>/lernzettel.tex` (revision sheet), folder names with hyphens. Every main file starts with `\documentclass`, the workflow builds only those and fails on any other location. The three documents must compile independently of each other.

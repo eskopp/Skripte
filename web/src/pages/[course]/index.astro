@@ -1,0 +1,16 @@
+---
+import LectureList from '../../components/LectureList.astro';
+import Base from '../../layouts/Base.astro';
+import { courses } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return courses.map((entry) => ({ params: { course: entry.course }, props: entry }));
+}
+
+const { course, name, lectures } = Astro.props;
+---
+
+<Base title={name} description={`Vorlesungsskripte: ${name}`} course={course}>
+  <h1>{name}</h1>
+  <LectureList lectures={lectures} />
+</Base>

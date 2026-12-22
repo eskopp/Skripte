@@ -1,0 +1,19 @@
+---
+import LectureList from '../components/LectureList.astro';
+import Base from '../layouts/Base.astro';
+import { courses } from '../lib/catalog';
+import { href } from '../lib/site';
+---
+
+<Base>
+  <h1>Skripte zu Vorlesungen</h1>
+  <p class="lead">Langfassungen, Lernskripte und Lernzettel zum Lesen und Herunterladen.</p>
+  {courses.map((entry) => (
+    <section>
+      <h2>
+        <a href={href(`/${entry.course}/`)}>{entry.name}</a>
+      </h2>
+      <LectureList lectures={entry.lectures} />
+    </section>
+  ))}
+</Base>

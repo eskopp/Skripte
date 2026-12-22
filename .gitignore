@@ -14,3 +14,9 @@
 
 # Documents are built in the CI, not stored
 *.pdf
+
+# Website
+web/node_modules/
+web/dist/
+web/.astro/
+web/public/pdf/
