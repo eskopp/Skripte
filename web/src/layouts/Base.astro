@@ -25,7 +25,8 @@ const {
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <script is:inline>
       document.documentElement.dataset.theme =
         localStorage.getItem('theme') ||
