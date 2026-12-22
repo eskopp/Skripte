@@ -87,6 +87,7 @@ build() {
       sed -n 's/^% reads /INPUT /p' "$file"
     } > "${file%.tex}.fls"
     [[ -z "${NO_FLS:-}" ]] || rm "${file%.tex}.fls"
+    [[ -z "${EMPTY_FLS:-}" ]] || : > "${file%.tex}.fls"
   done
   : > "$tmp/out"
   bash .github/scripts/pdfs.sh collect > /dev/null
@@ -190,6 +191,8 @@ expect "reading a file of another lecture is rejected" "$(reading ../t1/bild.png
 expect "its absolute path is rejected too" "$(reading /container/A/Skripte/t1/bild.png)" failed
 expect "a rejected build leaves no PDF behind" "$(planned)" 1
 expect "a build without the file list is rejected" "$(NO_FLS=1 reading skript.aux)" failed
+expect "a build with an empty file list is rejected" "$(EMPTY_FLS=1 reading skript.aux)" failed
+expect "a lecture name deeper in another lecture is rejected" "$(reading ../t1/kapitel/t2/inhalt.tex)" failed
 
 git init -q --bare "$tmp/origin.git"
 git remote add origin "$tmp/origin.git"

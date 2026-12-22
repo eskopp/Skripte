@@ -71,7 +71,7 @@ check_inputs() {
   IFS=/ read -r course kind topic rest <<< "$file"
   dir="${file%/*}"
   fls="${file%.tex}.fls"
-  if [[ ! -f "$fls" ]]; then
+  if ! grep -q '^PWD ' "$fls" 2> /dev/null; then
     echo "$file: LaTeX left no list of the files it read ($fls)" >&2
     exit 1
   fi
@@ -86,7 +86,10 @@ check_inputs() {
       *) resolved="$dir/$path" ;;
     esac
     resolved="$(realpath -m --relative-to=. "$resolved")"
-    [[ "$resolved" == "$course"/*/"$topic"/* ]] && continue
+    # Spelled out, because * would also match slashes and let another lecture through.
+    case "$resolved" in
+      "$course/Skripte/$topic/"* | "$course/Lernskripte/$topic/"* | "$course/Lernzettel/$topic/"*) continue ;;
+    esac
     grep -qxF -- "$resolved" <<< "$allowed" && continue
     echo "$file reads $resolved, which is neither in its lecture nor in a shared folder of its course" >&2
     exit 1
