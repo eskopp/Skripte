@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # plan: lists the documents without a cached PDF. collect: puts all PDFs into dist/.
 # upload: sends the PDFs that Nextcloud does not have in this version.
+# current: tells the workflow whether this run is still the newest one of main.
 set -euo pipefail
 
 cache=pdfcache
@@ -50,22 +51,46 @@ fingerprint() {
 }
 
 check() {
-  local file course kind topic rest path resolved
+  local file course kind topic rest
   for file in $(documents); do
     IFS=/ read -r course kind topic rest <<< "$file"
     if [[ ! "$kind/$rest" =~ ^(Skripte/skript|Lernskripte/lernskript|Lernzettel/lernzettel)\.tex$ ]]; then
       echo "Unexpected location: $file (expected <Course>/Skripte/<Topic>/skript.tex, <Course>/Lernskripte/<Topic>/lernskript.tex or <Course>/Lernzettel/<Topic>/lernzettel.tex)" >&2
       exit 1
     fi
-    while read -r path; do
-      resolved="$(realpath -m --relative-to=. "$course/$kind/$topic/$path")"
-      if [[ "$resolved" =~ ^([^/]+)/(Skripte|Lernskripte|Lernzettel)/([^/]+)/ &&
-        "${BASH_REMATCH[1]}/${BASH_REMATCH[3]}" != "$course/$topic" ]]; then
-        echo "$file uses a file of another lecture, move it to a shared folder: $path" >&2
-        exit 1
-      fi
-    done < <(grep -rhoE --include='*.tex' --include='*.sty' '[^{}=, ]*\.\./[^{}, ]*' "$course/$kind/$topic" || true)
   done
+}
+
+find_courses() {
+  mapfile -t courses < <(documents | cut -d/ -f1 | sort -u)
+}
+
+# LaTeX lists every file it read. Each one of the repository must be part of the fingerprint.
+check_inputs() {
+  local file="$1" course kind topic rest dir fls root path resolved allowed
+  IFS=/ read -r course kind topic rest <<< "$file"
+  dir="${file%/*}"
+  fls="${file%.tex}.fls"
+  if [[ ! -f "$fls" ]]; then
+    echo "$file: LaTeX left no list of the files it read ($fls)" >&2
+    exit 1
+  fi
+  # The build runs in a container, where the repository lies elsewhere.
+  root="$(sed -n 's/^PWD //p' "$fls" | head -n1)"
+  root="${root%"/$dir"}"
+  allowed="$(shared "$course" | sed 's/^[0-9a-f]*  //')"
+  while IFS= read -r path; do
+    case "$path" in
+      "$root"/*) resolved="${path#"$root"/}" ;;
+      /*) continue ;; # TeX Live
+      *) resolved="$dir/$path" ;;
+    esac
+    resolved="$(realpath -m --relative-to=. "$resolved")"
+    [[ "$resolved" == "$course"/*/"$topic"/* ]] && continue
+    grep -qxF -- "$resolved" <<< "$allowed" && continue
+    echo "$file reads $resolved, which is neither in its lecture nor in a shared folder of its course" >&2
+    exit 1
+  done < <(sed -n 's/^INPUT //p' "$fls" | sort -u)
 }
 
 plan() {
@@ -74,7 +99,7 @@ plan() {
   local file course hash files="" all courses
   local -A shared_of=()
   all="$(documents)"
-  mapfile -t courses < <(cut -d/ -f1 <<< "$all" | sort -u)
+  find_courses
   # Once per course, not per document.
   for course in "${courses[@]}"; do shared_of[$course]="$(shared "$course")"; done
   : > "$plan_file"
@@ -90,11 +115,15 @@ plan() {
 collect() {
   rm -rf dist
   mkdir -p dist "$cache"
-  local file hash pdf
+  local file hash pdf courses
   local -A used=()
+  find_courses
   while IFS=$'\t' read -r hash file; do
     pdf="$cache/$hash.pdf"
-    [[ -f "$pdf" ]] || cp "${file%.tex}.pdf" "$pdf"
+    if [[ ! -f "$pdf" ]]; then
+      check_inputs "$file"
+      cp "${file%.tex}.pdf" "$pdf"
+    fi
     cp "$pdf" "dist/$(target "$file")"
     used[$pdf]=1
   done < "$plan_file"
@@ -109,6 +138,27 @@ dav() {
     --user "$NEXTCLOUD_USER:$NEXTCLOUD_APP_PASSWORD" "$@"
 }
 
+# curl counts a redirect as success although nothing was stored.
+put() {
+  local status
+  status="$(dav --output /dev/null --write-out '%{http_code}' --upload-file "$1" "$2")"
+  if [[ "$status" != 2* ]]; then
+    echo "Upload to $2 failed with status $status" >&2
+    return 1
+  fi
+}
+
+# A rerun of an older run must not replace newer PDFs or a newer website.
+current() {
+  local head
+  head="$(git ls-remote origin refs/heads/main | cut -f1)"
+  if [[ "$head" == "$GITHUB_SHA" ]]; then
+    echo "current=true" >> "${GITHUB_OUTPUT:-/dev/null}"
+  else
+    echo "::notice::main has moved on, this run publishes nothing"
+  fi
+}
+
 # What Nextcloud holds is recorded in Nextcloud itself, the build cache may be older or gone.
 upload() {
   local base="$NEXTCLOUD_URL/remote.php/dav/files/$NEXTCLOUD_USER/Skripte"
@@ -119,7 +169,8 @@ upload() {
   state="$work/upload-stand.tsv"
   # MKCOL answers 405 when the folder exists; a real error shows up in the PUT
   dav -X MKCOL "$base/" > /dev/null 2>&1 || true
-  if [[ "${REBUILD:-}" != true ]] && dav --fail --output "$state" "$base/upload-stand.tsv" 2> /dev/null; then
+  if [[ "${REBUILD:-}" != true ]] &&
+    [[ "$(dav --output "$state" --write-out '%{http_code}' "$base/upload-stand.tsv")" == 200 ]]; then
     while IFS=$'\t' read -r name hash; do there[$name]=$hash; done < "$state"
   fi
   : > "$state"
@@ -137,15 +188,15 @@ upload() {
     return
   fi
   # Forget the old versions first: if this run fails halfway, the next one sends them again.
-  dav --fail --upload-file "$state" "$base/upload-stand.tsv"
+  put "$state" "$base/upload-stand.tsv"
   for name in "${pending[@]}"; do
     IFS=/ read -r course kind topic <<< "${name//__//}"
     topic="${topic%.pdf}"
     dav -X MKCOL "$base/$course/" > /dev/null 2>&1 || true
     dav -X MKCOL "$base/$course/$kind/" > /dev/null 2>&1 || true
-    dav --fail --upload-file "dist/$name" "$base/$course/$kind/$topic.pdf"
+    put "dist/$name" "$base/$course/$kind/$topic.pdf"
     printf '%s\t%s\n' "$name" "${version[$name]}" >> "$state"
-    dav --fail --upload-file "$state" "$base/upload-stand.tsv"
+    put "$state" "$base/upload-stand.tsv"
     echo "Uploaded $course/$kind/$topic.pdf"
     count=$((count + 1))
   done
