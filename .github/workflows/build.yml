@@ -12,8 +12,8 @@ on:
         default: false
 
 # A new push to the same pull request cancels the older run. A run on main is never cancelled while it is running, but a run
-# that is still waiting behind it is replaced by a newer one. That is fine, because every run builds and uploads all PDFs
-# that are not in the cache of the last successful run.
+# that is still waiting behind it is replaced by a newer one. That is fine, because every run uploads all PDFs that
+# Nextcloud does not have yet.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -32,6 +32,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test the incremental build
+        run: bash .github/scripts/pdfs.test.sh
+
       - name: Restore the PDFs of earlier runs
         uses: actions/cache/restore@v6
         with:
@@ -47,6 +50,8 @@ jobs:
 
       # The action runs latexmk in a container with a complete TeX Live, maintained by its author. It is pinned to a commit
       # (v4.1.0), Dependabot updates it. Every document is built in its own folder, so relative paths to the figures work.
+      # The TeX Live image is pinned too, so cached and new PDFs come from the same version. To update it, set the current
+      # digest of ghcr.io/xu-cheng/texlive-alpine:latest.
       - name: Build the changed documents
         if: steps.documents.outputs.files != ''
         timeout-minutes: 120
@@ -54,10 +59,17 @@ jobs:
         with:
           root_file: ${{ steps.documents.outputs.files }}
           work_in_root_file_dir: true
-          texlive_version: latest
+          docker_image: ghcr.io/xu-cheng/texlive-alpine@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
 
       - name: Collect the PDFs
         run: bash .github/scripts/pdfs.sh collect
+
+      - name: Keep the PDFs for later runs
+        if: steps.documents.outputs.files != ''
+        uses: actions/cache/save@v6
+        with:
+          path: pdfcache
+          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload the PDFs
         uses: actions/upload-artifact@v7
@@ -71,36 +83,8 @@ jobs:
           NEXTCLOUD_URL: ${{ secrets.NEXTCLOUD_URL }}
           NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
           NEXTCLOUD_APP_PASSWORD: ${{ secrets.NEXTCLOUD_APP_PASSWORD }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          base="$NEXTCLOUD_URL/remote.php/dav/files/$NEXTCLOUD_USER/Skripte"
-          auth="$NEXTCLOUD_USER:$NEXTCLOUD_APP_PASSWORD"
-          # MKCOL answers 405 when the folder exists; a real error shows up in the PUT below
-          curl --silent --retry 3 --connect-timeout 20 --max-time 60 --user "$auth" -X MKCOL "$base/" > /dev/null || true
-          for pdf in changed/*.pdf; do
-            name="$(basename "$pdf" .pdf)"
-            course="${name%%__*}"
-            rest="${name#*__}"
-            kind="${rest%%__*}"
-            topic="${rest#*__}"
-            for folder in "$course" "$course/$kind"; do
-              curl --silent --retry 3 --connect-timeout 20 --max-time 60 --user "$auth" -X MKCOL "$base/$folder/" > /dev/null || true
-            done
-            curl --fail --silent --show-error \
-              --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 300 \
-              --user "$auth" \
-              --upload-file "$pdf" "$base/$course/$kind/$topic.pdf"
-            echo "Uploaded $course/$kind/$topic.pdf"
-          done
-
-      # Saved only after the upload, so a failed upload is repeated by the next run.
-      - name: Keep the PDFs for later runs
-        if: steps.documents.outputs.files != ''
-        uses: actions/cache/save@v6
-        with:
-          path: pdfcache
-          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
+          REBUILD: ${{ inputs.rebuild }}
+        run: bash .github/scripts/pdfs.sh upload
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
