@@ -67,10 +67,11 @@ Alles steht in [`.github/workflows/build.yml`](.github/workflows/build.yml), eig
 
 ### Lokal ausprobieren
 
-So wie im Workflow, mit dem Image aus `TEXLIVE_IMAGE` in `build.yml`:
+So wie im Workflow, mit dem TeX Live aus `.github/texlive/Dockerfile`:
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work <TEXLIVE_IMAGE> \
+docker build --tag texlive .github/texlive
+docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work texlive \
   sh -c 'latexmk -pdf -cd -halt-on-error -interaction=nonstopmode */Skripte/*/skript.tex */Lernskripte/*/lernskript.tex */Lernzettel/*/lernzettel.tex'
 ```
 
@@ -79,7 +80,7 @@ docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work"
 - **Ein Lauf ist rot:** unter Actions den roten Job öffnen. Bei `build`, Schritt „Build all documents“, steht der LaTeX-Fehler. Nach der Korrektur läuft es in der nächsten Nacht erneut, oder sofort mit „Run workflow“.
 - **Nur `nextcloud` ist rot:** Die Website ist trotzdem aktuell. Die nächste Nacht holt den Upload nach.
 - **Seit 60 Tagen nichts passiert:** GitHub schaltet den Zeitplan ab, unter Actions lässt er sich wieder einschalten.
-- **Neues TeX Live:** den Digest in `TEXLIVE_IMAGE` ändern.
+- **Neues TeX Live:** Dependabot prüft wöchentlich und öffnet einen Pull Request, der den Digest in `.github/texlive/Dockerfile` ändert. Er wird nicht automatisch gemergt. Vor dem Mergen die PDFs ansehen: Im Lauf des Pull Requests liegen sie unten im Artefakt `pdfs`. Umbrüche und Abstände können sich ändern, obwohl alles baut.
 
 ## Fotos und Rechte
 

@@ -1,0 +1,1 @@
+FROM ghcr.io/xu-cheng/texlive-alpine:latest@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7

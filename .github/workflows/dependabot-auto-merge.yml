@@ -2,7 +2,8 @@ name: Dependabot auto-merge
 
 # Enables auto-merge for the pull requests of Dependabot that are patch or minor updates. GitHub merges them
 # once the required check (build) has passed, and deletes the branch after the merge (repository setting).
-# Major updates stay open for a manual review.
+# Major updates and new TeX Live images stay open for a manual review: a new image can change how the PDFs look
+# although they still compile.
 
 on: pull_request
 
@@ -22,7 +23,9 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Enable auto-merge
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        if: >-
+          steps.metadata.outputs.update-type != 'version-update:semver-major' &&
+          steps.metadata.outputs.package-ecosystem != 'docker'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_URL: ${{ github.event.pull_request.html_url }}

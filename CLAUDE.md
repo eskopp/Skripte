@@ -20,6 +20,6 @@
 - Build locally with `pdflatex` three times before every commit.
 - The build lives in `.github/workflows/build.yml` alone. It publishes at night when main has changed since the last release, or by hand, and always builds all documents. Keep it that simple, the user maintains it without AI. Do not add own build or sync scripts, caches or further triggers. The README section "Wie der Build funktioniert" must stay correct.
 - You work on a branch of your own and open a pull request with auto-merge (squash), so it merges only when `build` passes. The PR title becomes the commit title. The user commits to main directly.
-- Dependabot updates the GitHub Actions weekly. Patch and minor updates merge on their own, major updates need a manual review.
+- Dependabot updates the GitHub Actions, the website packages and the TeX Live image in `.github/texlive/Dockerfile`. Patch and minor updates merge on their own. Major updates and TeX Live images need a manual review.
 
 - Shared look: `web/src/styles/family.css` is the same file in the Studium, Skripte and Labor repositories. Colours and font change there; copy the file to the other two by hand.
