@@ -4,9 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Build all documents again
+        type: boolean
+        default: false
 
 # A new push to the same pull request cancels the older run. A run on main is never cancelled while it is running, but a run
-# that is still waiting behind it is replaced by a newer one. That is fine, because every run builds and uploads all PDFs.
+# that is still waiting behind it is replaced by a newer one. That is fine, because every run builds and uploads all PDFs
+# that are not in the cache of the last successful run.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -14,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 150
     permissions:
       contents: read
       pages: read
@@ -25,40 +32,24 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Find the documents
+      - name: Restore the PDFs of earlier runs
+        uses: actions/cache/restore@v6
+        with:
+          path: pdfcache
+          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: pdfs-
+
+      - name: Find the changed documents
         id: documents
-        run: |
-          set -euo pipefail
-          declare -A seen
-          files=""
-          while read -r file; do
-            file="${file#./}"
-            dir="$(dirname "$file")"
-            name="$(basename "$file" .tex)"
-            IFS=/ read -r course kind topic rest <<< "$dir"
-            if [[ -z "$topic" || -n "$rest" || ! "$kind/$name" =~ ^(Skripte/skript|Lernskripte/lernskript|Lernzettel/lernzettel)$ ]]; then
-              echo "Unexpected location: $file (expected <Course>/Skripte/<Topic>/skript.tex, <Course>/Lernskripte/<Topic>/lernskript.tex or <Course>/Lernzettel/<Topic>/lernzettel.tex)"
-              exit 1
-            fi
-            target="${course}__${kind}__${topic}.pdf"
-            if [[ -n "${seen[$target]:-}" ]]; then
-              echo "Name collision: $target"
-              exit 1
-            fi
-            seen[$target]=1
-            files+="$file"$'\n'
-          done < <(grep -rl --include='*.tex' '^\\documentclass' . | sort)
-          {
-            echo "files<<EOF"
-            printf '%s' "$files"
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-          printf '%s' "$files"
+        env:
+          REBUILD: ${{ inputs.rebuild }}
+        run: bash .github/scripts/pdfs.sh plan
 
       # The action runs latexmk in a container with a complete TeX Live, maintained by its author. It is pinned to a commit
       # (v4.1.0), Dependabot updates it. Every document is built in its own folder, so relative paths to the figures work.
-      - name: Build all documents
-        timeout-minutes: 20
+      - name: Build the changed documents
+        if: steps.documents.outputs.files != ''
+        timeout-minutes: 120
         uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4.1.0
         with:
           root_file: ${{ steps.documents.outputs.files }}
@@ -66,18 +57,7 @@ jobs:
           texlive_version: latest
 
       - name: Collect the PDFs
-        env:
-          FILES: ${{ steps.documents.outputs.files }}
-        run: |
-          set -euo pipefail
-          mkdir -p dist
-          while read -r file; do
-            dir="$(dirname "$file")"
-            name="$(basename "$file" .tex)"
-            IFS=/ read -r course kind topic rest <<< "$dir"
-            cp "$dir/$name.pdf" "dist/${course}__${kind}__${topic}.pdf"
-          done <<< "$FILES"
-          ls -l dist
+        run: bash .github/scripts/pdfs.sh collect
 
       - name: Upload the PDFs
         uses: actions/upload-artifact@v7
@@ -85,19 +65,20 @@ jobs:
           name: pdfs
           path: dist/*.pdf
 
-      - name: Upload the PDFs to Nextcloud
-        if: github.event_name == 'push'
+      - name: Upload the new PDFs to Nextcloud
+        if: github.ref == 'refs/heads/main'
         env:
           NEXTCLOUD_URL: ${{ secrets.NEXTCLOUD_URL }}
           NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
           NEXTCLOUD_APP_PASSWORD: ${{ secrets.NEXTCLOUD_APP_PASSWORD }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
           base="$NEXTCLOUD_URL/remote.php/dav/files/$NEXTCLOUD_USER/Skripte"
           auth="$NEXTCLOUD_USER:$NEXTCLOUD_APP_PASSWORD"
           # MKCOL answers 405 when the folder exists; a real error shows up in the PUT below
           curl --silent --retry 3 --connect-timeout 20 --max-time 60 --user "$auth" -X MKCOL "$base/" > /dev/null || true
-          for pdf in dist/*.pdf; do
+          for pdf in changed/*.pdf; do
             name="$(basename "$pdf" .pdf)"
             course="${name%%__*}"
             rest="${name#*__}"
@@ -112,6 +93,14 @@ jobs:
               --upload-file "$pdf" "$base/$course/$kind/$topic.pdf"
             echo "Uploaded $course/$kind/$topic.pdf"
           done
+
+      # Saved only after the upload, so a failed upload is repeated by the next run.
+      - name: Keep the PDFs for later runs
+        if: steps.documents.outputs.files != ''
+        uses: actions/cache/save@v6
+        with:
+          path: pdfcache
+          key: pdfs-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -137,13 +126,13 @@ jobs:
           npm run verify
 
       - name: Upload the website
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
 
   deploy:
-    if: github.event_name == 'push'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
