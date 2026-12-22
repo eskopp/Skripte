@@ -11,6 +11,8 @@ const { course, name, lectures } = Astro.props;
 ---
 
 <Base title={name} description={`Vorlesungsskripte: ${name}`} course={course}>
-  <h1>{name}</h1>
+  <div class="page-head">
+    <h1>{name}</h1>
+  </div>
   <LectureList lectures={lectures} />
 </Base>
