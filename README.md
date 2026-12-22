@@ -46,7 +46,33 @@ cd Grundlagen-der-Chemie/Skripte/2026-12-09-Wasserstoffperoxid-und-Ozon
 pdflatex skript.tex   # Für das Inhaltsverzeichnis dreimal ausführen
 ```
 
-Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert. Der GitHub-Actions-Workflow `Build` kompiliert jede Hauptdatei (jede `.tex`-Datei mit `\documentclass`) und stellt die erzeugten PDFs als Artefakt `pdfs` des jeweiligen Workflow-Durchlaufs bereit (flache Namen der Form `Fach__Dokumentart__Thema.pdf`). Gebaut werden nur die Dokumente einer Vorlesung, deren Dateien sich geändert haben, die übrigen PDFs kommen aus dem Cache von GitHub. Ein Dokument darf deshalb nur Dateien seiner Vorlesung sowie gemeinsame Dateien aus der Wurzel oder seinem Fach lesen. Der Workflow prüft das nach dem Bauen und bricht sonst ab. Alles neu baut man unter Actions mit `Build`, „Run workflow“ und `rebuild`. Nach einem Merge auf `main` lädt er die PDFs, die Nextcloud noch nicht in diesem Stand hat (vermerkt in `Skripte/upload-stand.tsv`), dorthin hoch, getrennt nach Fach und Dokumentart: `Skripte/<Fach>/Skripte/<Thema>.pdf`, `Skripte/<Fach>/Lernskripte/<Thema>.pdf` und `Skripte/<Fach>/Lernzettel/<Thema>.pdf`.
+Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`texlive-latex-extra`, `texlive-pictures`, `texlive-lang-german` und `lmodern` unter Debian und Ubuntu). PDF-Dateien werden nicht im Repository gespeichert.
+
+## Wie der Build funktioniert
+
+Alles steht in [`.github/workflows/build.yml`](.github/workflows/build.yml), eigene Skripte gibt es nicht. Der Workflow `Build` macht der Reihe nach:
+
+1. **Letzten Stand holen.** PDFs und Hilfsdateien des vorigen Laufs kommen aus dem Cache von GitHub.
+2. **Bauen.** [`latexmk`](https://ctan.org/pkg/latexmk) läuft im TeX-Live-Container über alle Dokumente. Es hat sich gemerkt, welche Dateien jedes Dokument gelesen hat, und baut nur dort neu, wo sich deren Inhalt geändert hat.
+3. **Einsammeln.** Die PDFs werden nach `dist/` (flache Namen `Fach__Dokumentart__Thema.pdf`, für Website und Artefakt) und `upload/` (Ordner `Fach/Dokumentart/Thema.pdf`) kopiert.
+4. **Hochladen**, nur auf `main`. [`rclone copy`](https://rclone.org/commands/rclone_copy/) schickt nach `Skripte/` in der Nextcloud, was dort fehlt oder anders ist. Gelöscht wird dort nie etwas.
+5. **Website bauen und veröffentlichen.**
+
+### Lokal ausprobieren
+
+So wie im Workflow, mit dem Image aus `TEXLIVE_IMAGE` in `build.yml`:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work <TEXLIVE_IMAGE> \
+  sh -c 'latexmk -pdf -cd -halt-on-error -interaction=nonstopmode */Skripte/*/skript.tex */Lernskripte/*/lernskript.tex */Lernzettel/*/lernzettel.tex'
+```
+
+### Wenn etwas nicht stimmt
+
+- **Ein Build schlägt fehl:** Im Log des Schritts „Build the changed documents“ steht der LaTeX-Fehler.
+- **Ein PDF ist veraltet oder fehlt in der Nextcloud:** unter Actions `Build`, „Run workflow“ mit `rebuild` auf `main` starten. Das baut alles neu und lädt alles hoch.
+- **Neues TeX Live:** den Digest in `TEXLIVE_IMAGE` ändern. Jede Änderung an `build.yml` baut einmal alles neu.
+- **Alte Läufe** nicht erneut starten, sie würden ältere PDFs veröffentlichen.
 
 ## Fotos und Rechte
 
