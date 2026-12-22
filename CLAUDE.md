@@ -20,3 +20,5 @@
 - Build locally with `pdflatex` three times before every commit.
 - Changes go through pull requests with auto-merge (squash). The PR title becomes the commit title. The check `build` must pass before GitHub merges.
 - Dependabot updates the GitHub Actions weekly. Patch and minor updates merge on their own, major updates need a manual review.
+
+- Shared look: `web/src/styles/family.css` is the same file in the Studium, Skripte and Labor repositories. Colours and font change there; copy the file to the other two by hand.
