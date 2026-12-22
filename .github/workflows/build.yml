@@ -12,10 +12,6 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  # To update TeX Live, set the current digest of ghcr.io/xu-cheng/texlive-alpine:latest.
-  TEXLIVE_IMAGE: ghcr.io/xu-cheng/texlive-alpine@sha256:c06416ebbc69c8e90e07d1f1a6f7a3f9b334e773daa3543ce879ea533317c3a7
-
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -57,9 +53,11 @@ jobs:
         with:
           fetch-depth: 0
 
+      # The TeX Live version is pinned in .github/texlive/Dockerfile.
       - name: Build all documents
         run: |
-          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work "$TEXLIVE_IMAGE" \
+          docker build --tag texlive .github/texlive
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work" --workdir /work texlive \
             sh -c 'latexmk -pdf -cd -halt-on-error -interaction=nonstopmode */Skripte/*/skript.tex */Lernskripte/*/lernskript.tex */Lernzettel/*/lernzettel.tex'
 
       # dist/ has flat names for the website and the artifact, upload/ the folders of Nextcloud.
