@@ -29,7 +29,7 @@ Unter `web/` liegt eine statische Website (Astro, TypeScript), die alle Dokument
 - Die Inhaltsübersicht besteht aus den Kapiteln und Abschnitten.
 - Das Aktualisierungsdatum ist der letzte Commit im Ordner des Dokuments.
 
-Ein Dokument mit unvollständigem Titelblock lässt den Build mit Angabe des Ordners fehlschlagen. Der Workflow `Build` kompiliert zuerst die PDFs, lädt sie wie bisher nach Nextcloud und baut danach die Website mit den PDFs. Nach einem Merge auf `main` veröffentlicht er sie über GitHub Pages. Die Adresse (auch eine eigene Domain) stellt man in den Pages-Einstellungen ein, am Code ändert sich nichts.
+Ein Dokument mit unvollständigem Titelblock lässt den Build mit Angabe des Ordners fehlschlagen. Wann die Website veröffentlicht wird, steht unter „Wie der Build funktioniert“. Die Adresse (auch eine eigene Domain) stellt man in den Pages-Einstellungen ein, am Code ändert sich nichts.
 
 ```bash
 cd web
@@ -50,13 +50,20 @@ Die benötigten Pakete sind Bestandteil einer üblichen TeX-Live-Installation (`
 
 ## Wie der Build funktioniert
 
-Alles steht in [`.github/workflows/build.yml`](.github/workflows/build.yml), eigene Skripte gibt es nicht. Der Workflow `Build` macht der Reihe nach:
+Alles steht in [`.github/workflows/build.yml`](.github/workflows/build.yml), eigene Skripte gibt es nicht.
 
-1. **Letzten Stand holen.** PDFs und Hilfsdateien des vorigen Laufs kommen aus dem Cache von GitHub.
-2. **Bauen.** [`latexmk`](https://ctan.org/pkg/latexmk) läuft im TeX-Live-Container über alle Dokumente. Es hat sich gemerkt, welche Dateien jedes Dokument gelesen hat, und baut nur dort neu, wo sich deren Inhalt geändert hat.
-3. **Einsammeln.** Die PDFs werden nach `dist/` (flache Namen `Fach__Dokumentart__Thema.pdf`, für Website und Artefakt) und `upload/` (Ordner `Fach/Dokumentart/Thema.pdf`) kopiert.
-4. **Hochladen**, nur auf `main`. [`rclone copy`](https://rclone.org/commands/rclone_copy/) schickt nach `Skripte/` in der Nextcloud, was dort fehlt oder anders ist. Gelöscht wird dort nie etwas.
-5. **Website bauen und veröffentlichen.**
+**Wann veröffentlicht wird**
+
+- **Jede Nacht** um 3:17 Uhr (im Sommer 4:17), wenn es seit dem letzten Release neue Commits gibt. GitHub startet geplante Läufe manchmal später.
+- **Sofort:** unter Actions `Build`, „Run workflow“.
+- Ein Push allein veröffentlicht nichts. Ein Pull Request prüft nur, ob alles baut.
+
+**Was dann passiert**
+
+1. `check`: Gibt es etwas Neues?
+2. `build`: [`latexmk`](https://ctan.org/pkg/latexmk) baut im TeX-Live-Container **alle** Dokumente. Die PDFs werden nach `dist/` (`Fach__Dokumentart__Thema.pdf`, für die Website) und `upload/` (`Fach/Dokumentart/Thema.pdf`, für die Nextcloud) kopiert, dann wird die Website gebaut.
+3. `deploy` veröffentlicht die Website, `nextcloud` lädt die PDFs mit `rclone` nach `Skripte/` hoch. Gelöscht wird dort nie etwas.
+4. `release`: Nur wenn beides geklappt hat, entsteht ein Release mit Datum und Uhrzeit. Es markiert den veröffentlichten Stand und enthält keine PDFs.
 
 ### Lokal ausprobieren
 
@@ -69,10 +76,10 @@ docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/work"
 
 ### Wenn etwas nicht stimmt
 
-- **Ein Build schlägt fehl:** Im Log des Schritts „Build the changed documents“ steht der LaTeX-Fehler.
-- **Ein PDF ist veraltet oder fehlt in der Nextcloud:** unter Actions `Build`, „Run workflow“ mit `rebuild` auf `main` starten. Das baut alles neu und lädt alles hoch.
-- **Neues TeX Live:** den Digest in `TEXLIVE_IMAGE` ändern. Jede Änderung an `build.yml` baut einmal alles neu.
-- **Alte Läufe** nicht erneut starten, sie würden ältere PDFs veröffentlichen.
+- **Ein Lauf ist rot:** unter Actions den roten Job öffnen. Bei `build`, Schritt „Build all documents“, steht der LaTeX-Fehler. Nach der Korrektur läuft es in der nächsten Nacht erneut, oder sofort mit „Run workflow“.
+- **Nur `nextcloud` ist rot:** Die Website ist trotzdem aktuell. Die nächste Nacht holt den Upload nach.
+- **Seit 60 Tagen nichts passiert:** GitHub schaltet den Zeitplan ab, unter Actions lässt er sich wieder einschalten.
+- **Neues TeX Live:** den Digest in `TEXLIVE_IMAGE` ändern.
 
 ## Fotos und Rechte
 
